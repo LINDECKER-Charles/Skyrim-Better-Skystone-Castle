@@ -76,7 +76,8 @@ After a change of place, look at the result too: `.\tools\scenery.ps1 -Cell <cel
 | `ArmoryPlan.cs`, `layouts/armoryplan.json` | Its storeys, sections, voids and flights, for the tests and the audit |
 | `GardenCrops.cs`, `layouts/gardens.json` | The Terraced Gardens: the crops, then the room, its beds, its planting plans and the building site of each part |
 | `layouts/gallery.json` | The gallery of the Collection Hall: its walls, its dressing, the racks, plaques, cases and mannequins, its two doors and the places where guests stroll |
-| `layouts/hallrooms.json` | The rooms of the Collection Hall, their patch and what joins them, read and checked by `HallPlan`: [which ones show](../../docs/mods/hall-rooms.md). `works plan <folder>` draws it |
+| `layouts/hallrooms.json` | The rooms of the Collection Hall, their patch and what joins them, read and checked by `HallPlan`: [which ones show](../../docs/mods/hall-rooms.md). `works plan <folder>` draws it, `works rooms <patches>` says which ones show with these patches |
+| `layouts/hallwing.json` | The west wing of the Collection Hall: its shell, its dressing, its lamps, the room markers and the portal. See [The west wing](../../docs/mods/hall-wing.md) |
 | `CollectionWriter.cs`, `CollectionLayout.cs`, `layouts/collections/*.json` | The collection patches that are written as a whole, one file each: see [Patches written from a layout](../../docs/mods/collections.md#patches-written-from-a-layout) |
 | `Collectibles.cs`, `layouts/collectibles/*.json` | What the pieces of those mods are: paths, sizes, shapes, textures. Written by `works collectibles`, from the player's own copy of the mod |
 | `Exhibits.cs` | What the collections of the Deep Armory and of the patches share: a piece, its cast, the shapes to hide, the marker of the chest |
@@ -102,7 +103,9 @@ After a change of place, look at the result too: `.\tools\scenery.ps1 -Cell <cel
 | `ShaftMoveWriter` | What lays by the door whatever lay about in the Deep Armory of 0.3: `0F03B1` |
 | `GardensWriter` | The Terraced Gardens: room, door, light, the five sections, the crops, the bag that they are planted from, the day of the gardener there |
 | `GalleryWriter`, `HallMoveWriter` | The gallery with its exhibition room and its entrance; the closing of the Display Hall: the last visit, the chest of the former rooms and the doors of the armory |
-| `GalleryVisits` | The hours and the ways of the guests in the gallery, from its places to stop |
+| `HallWingWriter` | The west wing: its pieces, the boxes of the room markers of the whole hall, the portal of its doorway |
+| `GalleryVisits` | The hours and the ways of the guests in the gallery, from its places to stop: a ring for each room that may close, two ways through the others |
+| `HallRoomsWriter` | What makes the rooms of the Collection Hall [show or hide](../../docs/mods/hall-rooms.md): their markers, the walls of the doorways, the boxes that people walk around, the globals and the lists of `BSC_HallRooms`. `0F0380` to `0F039F` |
 | `CouncilWriter` | The flag of the war council, on the map of the war room. The packages that sit the adventurers there are in `HouseholdWriter` |
 | `NpcFactory`, `PackageFactory`, `GoodsFactory` | New people, their day, and what they eat, find and grow |
 | `WorksRemover.cs` | Takes the previous works out before writing them again, and gives back the references of the castle |

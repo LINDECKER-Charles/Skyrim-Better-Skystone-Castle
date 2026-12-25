@@ -34,11 +34,12 @@ sealed class GalleryWriter
     /// <param name="Arrival">In front of the door to the stairs.</param>
     /// <param name="Armory">In front of the door to the armory.</param>
     /// <param name="Decor">Chandeliers and lamps, that a decoration theme may change (<see cref="CastleDecorWriter"/>).</param>
+    /// <param name="MovedStands">Mannequins that an earlier version had elsewhere, by their key.</param>
     /// <param name="Strolls">Where a guest stops to look at something.</param>
     /// <param name="MoveChest">For what the player left in the rooms that are gone.</param>
     /// <param name="Register">For all the collections at once, in sight of both doors.</param>
     public record Room(float[] Origin, Layout.Piece Arrival, Layout.Piece Armory, Layout.Piece[] Pieces, Layout.Piece[] Decor, Layout.Piece[] Racks, Layout.Piece[] Plaques, Layout.Piece[] Cases,
-        Layout.Piece[] Mannequins, Stop[] Strolls, Layout.Piece MoveChest, MasterRegister Register)
+        Layout.Piece[] Mannequins, string[] MovedStands, Stop[] Strolls, Layout.Piece MoveChest, MasterRegister Register)
     {
         public static Room Read() => Layout.Read<Room>("gallery");
 
@@ -57,6 +58,9 @@ sealed class GalleryWriter
     public GalleryWriter(PluginBuilder plugin, FormKeyStore keys, Cell cell) => (this.plugin, this.keys, this.cell) = (plugin, keys, cell);
 
     P3Float Origin => room.OriginInCell;
+
+    /// <summary>Takes what the player left in a room that is gone, or that closed. Once written.</summary>
+    public FormKey Chest { get; private set; }
 
     /// <summary>Hangs the lamps, before the decoration of the castle is looked at.</summary>
     /// <returns>What a theme may change.</returns>
@@ -80,12 +84,12 @@ sealed class GalleryWriter
         foreach (var rack in room.Racks) rooms.PlaceRack(cell, Prefix, rack, Origin);
         foreach (var plaque in room.Plaques) displays.Plaque(plaque);
         foreach (var glass in room.Cases) displays.Case(glass);
-        foreach (var mannequin in room.Mannequins) displays.Stand(mannequin);
+        foreach (var mannequin in room.Mannequins) displays.Stand(mannequin, moved: room.MovedStands.Contains(mannequin.Key));
 
         room.Register.Write(plugin, cell, Prefix, Origin, RegisterName, "Register of the Whole Hall", "collection", "I carry nothing that has a place in this hall.", "BSC_CollectionMaster");
 
         var move = new HallMoveWriter(plugin, keys);
-        var chest = move.WriteChest(cell, Origin, room.MoveChest);
+        var chest = Chest = move.WriteChest(cell, Origin, room.MoveChest);
         var entrance = plugin.Place(cell, keys.Fixed("gallery:entrance", EntranceId), PluginBuilder.Heading, Origin + room.Arrival.Position, room.Arrival.Rotation, 1, "BSC_GalleryEntrance", persistent: true);
         entrance.VirtualMachineAdapter = Scripts.Attach(Script, Scripts.Of("Chest", chest));
 

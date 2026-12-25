@@ -63,7 +63,9 @@ sealed class DisplayWriter
     /// <summary>A mannequin on its base. Its script sends it to the marker on each arrival, and the box in front of it passes the hand of the player on.</summary>
     /// <param name="stand">The place of its base on the floor; it looks towards its own +Y.</param>
     /// <param name="onBase">False where the room has a plinth of its own under it, as high as the base.</param>
-    public void Stand(Layout.Piece stand, bool onBase = true)
+    /// <param name="moved">An earlier version had it elsewhere, and a save keeps the mannequin, its marker and its box there: BSC_Fixture brings the first and the last to markers that the save
+    /// does not know. What it wears stays on it, for it is the same reference.</param>
+    public void Stand(Layout.Piece stand, bool onBase = true, bool moved = false)
     {
         var (feet, turn) = (origin + stand.Position, stand.Rotation);
         if (onBase) plugin.Place(cell, $"{room}:base:{stand.Key}", MannequinBase, feet, default);
@@ -73,7 +75,13 @@ sealed class DisplayWriter
 
         // On from the start: a mannequin that a script turns on later needs another setting, and one that is hidden loses its place.
         var body = plugin.PlacePerson(cell, $"{room}:{stand.Key}", null, stand.Object, place, turn.Z, disabled: false);
-        body.LinkedReferences.Add(LinkTo(marker));
+        if (moved)
+        {
+            // Its script and BSC_Fixture both read the one link without a keyword: it is the new marker that they need.
+            plugin.Fix(cell, body, $"{room}:spot:{stand.Key}").LinkedReferences.Add(LinkTo(body));
+            plugin.Fix(cell, box, $"{room}:boxspot:{stand.Key}");
+        }
+        else body.LinkedReferences.Add(LinkTo(marker));
         marker.LinkedReferences.Add(LinkTo(body));
         var parent = new ActivateParent();
         parent.Reference.SetTo(box);

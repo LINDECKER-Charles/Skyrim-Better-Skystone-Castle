@@ -158,7 +158,7 @@ static class ThemeMarkerChecks
     {
         var states = themes.States;
         var carried = themes.Members.SelectMany(m => m.Element.Carries).ToHashSet();
-        var expected = states.Themes.Select(t => t.Showroom).Concat(states.Fixtures.Keys).Concat(themes.Members.Select(m => m.Element.Marker)).Concat(carried).Concat(states.Levels.Markers).ToHashSet();
+        var expected = states.Themes.Select(t => t.Showroom).Concat(states.Fixtures.Keys).Concat(themes.Members.Select(m => m.Element.Marker)).Concat(carried).Concat(states.Levels.Markers).Concat(states.Hall.Pairs.Keys).ToHashSet();
         var idle = states.Layers.Where(l => l.Value.IsOriginal && !carried.Contains(l.Key)).Select(l => l.Key).ToHashSet();
         var markers = themes.ControllerList("Markers").ToHashSet();
         var listedIdle = themes.ControllerList("IdleLayers").ToHashSet();

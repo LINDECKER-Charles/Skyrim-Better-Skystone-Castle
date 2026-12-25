@@ -710,8 +710,8 @@
     {"key": "dressA:carpet:1:end", "base": "0E9D7D:Skyrim.esm", "at": [662.96, -2245.0, 0.25], "turn": [0, 0, 90], "scale": 0.72},
     {"key": "dressA:carpet:south", "base": "0E9D7E:Skyrim.esm", "at": [0.0, -2780.0, 0.3]},
     {"key": "dressA:carpet:north", "base": "0E9D7D:Skyrim.esm", "at": [0.0, -1500.0, 0.3]},
-    {"key": "dressA:pedestal", "base": "_byoh\\architecture\\byohhouse\\byohbyohtrophypedistal02.nif", "at": [0.0, -2245.0, 33.48], "turn": [0, 0, 90], "scale": 0.72},
-    {"key": "dressA:skull", "base": "015BD5:HearthFires.esm", "at": [0.0, -2259.0, 36.42], "turn": [0, 0, 90], "scale": 0.7},
+    {"key": "dressA:pedestal", "base": "_byoh\\architecture\\byohhouse\\byohbyohtrophypedistal02.nif", "at": [-748.0, -2245.0, 33.48], "turn": [0, 0, 90], "scale": 0.72},
+    {"key": "dressA:skull", "base": "015BD5:HearthFires.esm", "at": [-748.0, -2259.0, 36.42], "turn": [0, 0, 90], "scale": 0.7},
     {"key": "dressA:cases:rug0", "base": "0B7E3E:Skyrim.esm", "at": [-259.0, -1727.0, 0.1], "turn": [0, 0, 90], "scale": 0.8},
     {"key": "dressA:cases:rug1", "base": "0B7E3E:Skyrim.esm", "at": [259.0, -1727.0, 0.1], "turn": [0, 0, 90], "scale": 0.8},
     {"key": "dressA:cases:rug2", "base": "0B7E3E:Skyrim.esm", "at": [-259.0, -2763.0, 0.1], "turn": [0, 0, 90], "scale": 0.8},
@@ -1356,7 +1356,7 @@
     {"key": "southhall:chandelier", "base": "012DBF:Dawnguard.esm", "at": [0.0, -1132.0, 360.0], "scale": 0.8},
     {"key": "southhall:chandelier:light", "base": "03611F:Skyrim.esm", "at": [0.0, -1132.0, 274.0], "radius": 264},
     {"key": "banquet:hearth:light", "base": "0CD065:Skyrim.esm", "at": [390.0, 1601.0, 60.0], "radius": -6},
-    {"key": "dressA:honour:light", "base": "03611F:Skyrim.esm", "at": [-692.0, -2245.0, 135.0], "radius": -6},
+    {"key": "dressA:honour:light", "base": "03611F:Skyrim.esm", "at": [70.0, -2245.0, 135.0], "radius": -6},
     {"key": "dressA:hall:light", "base": "03611F:Skyrim.esm", "at": [0.0, -1132.0, 180.0], "radius": 44}
   ],
   "racks": [
@@ -1397,7 +1397,7 @@
   ],
   "mannequins": [
     {"key": "stand:11", "base": "089A85:Skyrim.esm", "at": [-762.0, -1727.0, 0.0], "turn": [0, 0, 90.0], "scale": 1},
-    {"key": "stand:10", "base": "089A85:Skyrim.esm", "at": [-762.0, -2245.0, 0.0], "turn": [0, 0, 90.0], "scale": 1},
+    {"key": "stand:10", "base": "089A85:Skyrim.esm", "at": [0.0, -2245.0, 0.0], "turn": [0, 0, 90.0], "scale": 1},
     {"key": "stand:9", "base": "089A85:Skyrim.esm", "at": [-762.0, -2763.0, 0.0], "turn": [0, 0, 90.0], "scale": 1},
     {"key": "stand:0", "base": "089A85:Skyrim.esm", "at": [-518.0, -1483.0, 0.0], "turn": [0, 0, 180.0], "scale": 1},
     {"key": "stand:2", "base": "089A85:Skyrim.esm", "at": [518.0, -1483.0, 0.0], "turn": [0, 0, 180.0], "scale": 1},
@@ -1406,8 +1406,9 @@
     {"key": "stand:6", "base": "089A85:Skyrim.esm", "at": [518.0, -3007.0, 0.0], "turn": [0, 0, 0.0], "scale": 1},
     {"key": "stand:8", "base": "089A85:Skyrim.esm", "at": [-518.0, -3007.0, 0.0], "turn": [0, 0, 0.0], "scale": 1}
   ],
+  "movedStands": ["stand:10"],
   "strolls": [
-    {"key": "exhibition:suitWest", "at": [-547.0, -2245.0, 0], "turn": 270.0},
+    {"key": "exhibition:suitWest", "at": [215.0, -2245.0, 0], "turn": 270.0},
     {"key": "exhibition:suitNorth", "at": [-518.0, -1698.0, 0], "turn": 0.0},
     {"key": "exhibition:suitEast", "at": [547.0, -2763.0, 0], "turn": 90.0},
     {"key": "exhibition:suitSouth", "at": [-518.0, -2792.0, 0], "turn": 180.0},
@@ -1425,11 +1426,23 @@
     {"key": "globes:carousel", "at": [1655.7, -60.0, 0], "turn": 71.6},
     {"key": "globes:shelf", "at": [2160.3, 190.9, 0], "turn": 45.0},
     {"key": "lovecraft:books", "at": [-1292.0, 1622.0, 0], "turn": 270.0},
+    {"key": "lovecraft:storm", "at": [-1752.0, 1622.0, 0], "turn": 90.0},
     {"key": "jars:bonsai", "at": [1222.0, 1622.0, 0], "turn": 90.0},
+    {"key": "jars:shelf", "at": [1522.0, 1912.0, 0], "turn": 0.0},
     {"key": "banquet:silver", "at": [0.0, 1292.0, 0], "turn": 0.0},
     {"key": "banquet:shelf", "at": [-240.4, 1862.4, 0], "turn": 315.0},
     {"key": "treasury:auriel", "at": [0.0, 3276.0, 96], "turn": 0.0},
-    {"key": "treasury:plates", "at": [-430.0, 3146.0, 96], "turn": 270.0}
+    {"key": "treasury:plates", "at": [-430.0, 3146.0, 96], "turn": 270.0},
+    {"key": "connecting:statue", "at": [-1645.0, -2215.0, 0], "turn": 0.0},
+    {"key": "connecting:window", "at": [-2101.0, -2300.0, 0], "turn": 180.0},
+    {"key": "gremlinsJars:glade", "at": [-1645.0, -3400.0, 0], "turn": 0.0},
+    {"key": "gremlinsJars:shelf", "at": [-1930.0, -3171.0, 0], "turn": 270.0},
+    {"key": "gremlinsFish:map", "at": [-3005.0, -3330.0, 0], "turn": 0.0},
+    {"key": "gremlinsFish:basin", "at": [-2720.0, -2980.0, 0], "turn": 180.0},
+    {"key": "stolenGoods:horse", "at": [-3005.0, -1500.0, 0], "turn": 0.0},
+    {"key": "stolenGoods:shelf", "at": [-2720.0, -1319.0, 0], "turn": 90.0},
+    {"key": "skullTower:shrine", "at": [-4480.0, -2520.0, 0], "turn": 230.0},
+    {"key": "skullTower:ledge", "at": [-4000.0, -1800.0, 0], "turn": 45.0}
   ],
   "moveChest": {"key": "moved", "base": "BSC\\Containers\\Spoils.nif", "at": [-150, -2892, 0], "turn": [0, 0, 0]},
   "register": {

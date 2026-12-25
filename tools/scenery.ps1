@@ -60,6 +60,10 @@
     Writes again tools/works/layouts/solids.json: how much room each piece of the theme files takes, from the collision of its model. The works
     lay a box of that size, which people walk around, under what stands on a floor of the castle. To run after a theme file changed.
 
+.PARAMETER Patches
+    The collection patches that the player has, without BetterSkystoneCastle- (UniqueTreasures, HearthfireDolls...), or None: the others are left out, and the rooms of
+    the Collection Hall that need them are closed. All of them by default, with every room open.
+
 .PARAMETER NoBuild
     The tool is already compiled.
 
@@ -68,6 +72,9 @@
 
 .EXAMPLE
     tools/scenery.ps1 -Cell BSC_CollectionHall -ThemesOnly
+
+.EXAMPLE
+    tools/scenery.ps1 -Cell BSC_CollectionHall -Defects -State Theme1 -Patches LovecraftBooks
 
 .EXAMPLE
     tools/scenery.ps1 -Cell 00Skystone -Dump work/dump/Theme2 -State Theme2
@@ -100,6 +107,7 @@ param(
     [Parameter(ParameterSetName = 'Defects', Mandatory)] [switch] $Defects,
     [Parameter(ParameterSetName = 'Defects')] [switch] $All,
     [Parameter(ParameterSetName = 'Solids', Mandatory)] [switch] $Solids,
+    [string[]] $Patches,
     [switch] $NoBuild
 )
 
@@ -115,26 +123,35 @@ $data = if ($DataPath) { Resolve-UserPath $DataPath } else { $layout.WorkData }
 $program = Get-Tool -Name 'scenery' -NoBuild:$NoBuild
 
 $masters = @(Get-MasterNames -PluginsDir $layout.PluginsDir | ForEach-Object { Find-Master -Name $_ -Settings $settings })
-$ours = @(Get-ChildItem -LiteralPath $layout.PluginsDir -Directory | Sort-Object Name | ForEach-Object { Join-Path $data ($_.Name + '.esp') })
+$names = @(Get-ChildItem -LiteralPath $layout.PluginsDir -Directory | Sort-Object Name | ForEach-Object Name)
+$rooms = @()
+if ($Patches) {
+    $installed = @($Patches | Where-Object { $_ -ne 'None' })
+    $names = @($names | Where-Object { $_ -eq 'BetterSkystoneCastle' -or $installed -contains $_.Substring('BetterSkystoneCastle-'.Length) })
+    $works = Get-Tool -Name 'works' -NoBuild:$NoBuild
+    $rooms = @('--rooms', (& dotnet $works rooms @installed))
+    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+}
+$ours = @($names | ForEach-Object { Join-Path $data ($_ + '.esp') })
 # Other copies of the masters, installed apart (an ESL version and its original): their files are read last.
 $mods = @(Get-ChildItem -LiteralPath $settings.mo2ModsPath -Directory)
 $versions = @($masters | ForEach-Object { $master = $_; $mods | ForEach-Object { Join-Path $_.FullName (Split-Path -Leaf $master) } |
             Where-Object { $_ -ne $master -and [IO.File]::Exists($_) } })
-if ($Textures) { & dotnet $program textures @masters @ours '--versions' @versions }
-elseif ($Levels) { & dotnet $program levels $data $Cell $Skip $(if ($State) { $State } else { '*' }) @masters @ours '--versions' @versions }
+if ($Textures) { & dotnet $program textures @masters @ours '--versions' @versions @rooms }
+elseif ($Levels) { & dotnet $program levels $data $Cell $Skip $(if ($State) { $State } else { '*' }) @masters @ours '--versions' @versions @rooms }
 elseif ($Defects) {
     $options = @(if ($All) { '--all' })
-    & dotnet $program defects $data $Cell $(if ($State) { $State } else { '*' }) (Join-Path $layout.Root 'work\texture-scale.json') @options @masters @ours '--versions' @versions
+    & dotnet $program defects $data $Cell $(if ($State) { $State } else { '*' }) (Join-Path $layout.Root 'work\texture-scale.json') @options @masters @ours '--versions' @versions @rooms
 }
 elseif ($Solids) {
     $layouts = Join-Path $PSScriptRoot 'works\layouts'
-    & dotnet $program solids (Join-Path $layouts 'solids.json') (Join-Path $layouts 'themes') $data @masters @ours '--versions' @versions
+    & dotnet $program solids (Join-Path $layouts 'solids.json') (Join-Path $layouts 'themes') $data @masters @ours '--versions' @versions @rooms
 }
 elseif ($Sheet) { & dotnet $program sheet (Resolve-UserPath $Sheet) (Resolve-UserPath $Picture) @masters @ours }
-elseif ($View) { & dotnet $program view $data (Resolve-UserPath $View) $State @masters @ours '--versions' @versions }
-elseif ($Dump) { & dotnet $program dump $data $Cell $Skip (Resolve-UserPath $Dump) $State @masters @ours '--versions' @versions }
+elseif ($View) { & dotnet $program view $data (Resolve-UserPath $View) $State @masters @ours '--versions' @versions @rooms }
+elseif ($Dump) { & dotnet $program dump $data $Cell $Skip (Resolve-UserPath $Dump) $State @masters @ours '--versions' @versions @rooms }
 else {
     $options = @(if ($ThemesOnly) { '--themes-only' })
-    & dotnet $program check $data $Cell $Skip @options @masters @ours '--versions' @versions
+    & dotnet $program check $data $Cell $Skip @options @masters @ours '--versions' @versions @rooms
 }
 exit $LASTEXITCODE

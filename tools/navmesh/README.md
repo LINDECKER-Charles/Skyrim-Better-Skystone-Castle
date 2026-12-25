@@ -62,7 +62,8 @@ Problems of a plugin (`-Check`):
 | `no navigation mesh, nobody can walk there` | The tool was not run after the cell was added. |
 | `is placed away from the navigation mesh` | Someone stands in a wall, on furniture, or in a place too narrow. |
 | `is linked to ... triangles instead of one`, `do not arrive on its triangle`, `does not name the triangle that leads to it` | The door is not linked, or its arrival marker moved: run the tool again. |
-| `no way leads there from the bed of the guest` | A guest cannot walk to a place of our rooms where their day leads: it is off the floor, on an island, or behind a door or boards that what they wait for does not open. |
+| `no way leads there from the bed of the guest` | A guest cannot walk to a place of our rooms where their day leads: it is off the floor, on an island, or behind a door or boards that what they wait for does not open. With rooms behind the message: only these rooms of the Collection Hall show, those on one of the ways to the place. |
+| `nothing keeps people from the wall that stands there` | A doorway of the Collection Hall that [may be a wall](../../docs/mods/hall-rooms.md) has no box of layer `L_NAVCUT` that comes with the wall. |
 | `the guest stands away from the floor` | The place of the guest in their room is not on the mesh of the castle. |
 | `no guest goes to ...`, `the way there goes through ...` | A room where guests have no business (`VisitCheck.Private`) is at the end of their day, or on the shortest way to it. |
 | `missing in the map`, `the map puts it in another cell`, `the map does not have its doors`, `the map (NAVI) names ...`, `an island is a mesh without doors` | The map of the meshes no longer goes with them: run the tool again. |

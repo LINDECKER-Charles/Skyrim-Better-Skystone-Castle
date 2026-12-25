@@ -47,7 +47,9 @@ static class WorksWriter
         var merchants = Catalog.Merchants.Select(merchantWriter.Write).ToList();
         var rooms = new RoomWriter(plugin, castle);
         rooms.Write(plugin.PlaceHidden(hall, Rooms.Collections.OriginIn(hall), "marker:Gone", "BSC_GoneMarker", true).FormKey);
-        var household = WriteHousehold(plugin, keys, rooms, hall, Rooms.Collections.OriginIn(hall), sections);
+        // First, for the guests, who only go to the rooms that show.
+        var hallRooms = new HallRoomsWriter(plugin, keys, hall);
+        var household = WriteHousehold(plugin, keys, rooms, hall, Rooms.Collections.OriginIn(hall), sections, hallRooms);
         // Taken first: its script looks it up by number.
         var controller = keys.Fixed(Themes.ControllerKey, Themes.ControllerId);
         var showroom = new ShowroomWriter(plugin, wing, room);
@@ -59,6 +61,7 @@ static class WorksWriter
             Layout.Read<Layout.Room[]>("rooms"), dressed: gallery.Light());
         decor.Write();
         gallery.Write(rooms);
+        new HallWingWriter(plugin, hall, GalleryWriter.Room.Read().OriginInCell).Write(HallWingWriter.Plan.Read());
         var vips = new VipWriter(plugin, wing);
         sections.Add(Catalog.VipQuarters, vips.Write(rooms, sectionWriter));
         // Not one of the sections of the quest: BSC_LaterPurchases holds it.
@@ -81,7 +84,8 @@ static class WorksWriter
         plugin.FormList(keys.Fixed("flst:Later", DeepArmoryWriter.LaterId), DeepArmoryWriter.LaterName, [later, library.Control, .. gardens]);
         var planner = new ThemePlanner(decor, zones, cache, room, inputs.MeshExists ?? MeshIndex.OfGame(), inputs.Elements);
         new ThemeWriter(plugin, decor, showroom, planner, section => section == Catalog.DeepArmory ? later : section == Catalog.GreatLibrary ? library.Control : sections.TryGetValue(section, out var key) ? key
-            : throw new InvalidOperationException($"section {section} is not for sale: an element cannot need it")).Write(themes, controller, levels: new DetailWriter(plugin, cache, castle, patches, (showroom.Cell, showroom.Origin), path => DetailWriter.Look.Of(room.Models.Meshes[CastleScenery.GameFiles.ModelPath(path)])));
+            : throw new InvalidOperationException($"section {section} is not for sale: an element cannot need it")).Write(themes, controller, levels: new DetailWriter(plugin, cache, castle, patches, (showroom.Cell, showroom.Origin), path => DetailWriter.Look.Of(room.Models.Meshes[CastleScenery.GameFiles.ModelPath(path)])),
+            rooms: (known, startsOn) => hallRooms.Write(gallery.Chest, known, startsOn));
         var ways = plugin.CutWays();
         rooms.CheckUses();
 
@@ -109,7 +113,7 @@ static class WorksWriter
 
     /// <summary>The rooms that do something, and everyone who lives there.</summary>
     /// <returns>Quest of the household.</returns>
-    static FormKey WriteHousehold(PluginBuilder plugin, FormKeyStore keys, RoomWriter rooms, Cell office, P3Float officeOrigin, IReadOnlyDictionary<string, FormKey> sections)
+    static FormKey WriteHousehold(PluginBuilder plugin, FormKeyStore keys, RoomWriter rooms, Cell office, P3Float officeOrigin, IReadOnlyDictionary<string, FormKey> sections, HallRoomsWriter hall)
     {
         var npcs = new NpcFactory(plugin);
         var people = new PeopleWriter(plugin, rooms, npcs, office, officeOrigin, sections);
@@ -118,7 +122,7 @@ static class WorksWriter
         guests.Write();
         var served = plugin.Global("glob:Served", "BSC_MealIsServed");
         var council = plugin.Global("glob:Council", "BSC_CouncilCalled");
-        var household = new HouseholdWriter(plugin, rooms, people, guests, served, council, new GalleryVisits(plugin, office, GalleryWriter.Room.Read(), served, guests.Rooms.Count));
+        var household = new HouseholdWriter(plugin, rooms, people, guests, served, council, new GalleryVisits(plugin, office, GalleryWriter.Room.Read(), served, guests.Rooms.Count, hall));
         household.Write();
         guests.WriteRegister(household.Key);
         var services = new ServiceWriter(plugin, rooms, people, served, household.Key, office, officeOrigin);

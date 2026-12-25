@@ -28,6 +28,8 @@ static class GlassCheck
     {
         ["BSC_MCC_RLGBonsai01Spot"] = ("Glow1:0", 2, "pale blue glows, the first of the three is hidden"),
         ["BSC_MCC_RLGGiantJarQ01Spot"] = ("deathbell|bug", 5, "glows of the fireflies; 'bug' would reach the fifth, but take its firefly along"),
+        ["BSC_BGC_1aBGfairyLantern02Spot"] = ("Jar04", 1, "a small light that shares its name with the wall of the jar"),
+        ["BSC_BGC_1aBGfairyLantern06Spot"] = ("Jar04", 1, "a small light that shares its name with the wall of the jar"),
         ["BSC_SUT_aaahookapipeSpot"] = ("GlazedJugSmall01:5", 1, "embers in the bowl, of the name of the pipe itself"),
     };
 

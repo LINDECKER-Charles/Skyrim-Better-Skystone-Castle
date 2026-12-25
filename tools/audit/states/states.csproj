@@ -12,6 +12,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="..\..\scenery\ThemeStates.cs" Link="ThemeStates.cs" />
+    <Compile Include="..\..\scenery\HallRooms.cs" Link="HallRooms.cs" />
     <PackageReference Include="Mutagen.Bethesda.Skyrim" Version="0.54.4" />
     <InternalsVisibleTo Include="audit" />
   </ItemGroup>

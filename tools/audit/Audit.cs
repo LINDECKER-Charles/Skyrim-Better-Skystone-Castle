@@ -41,12 +41,14 @@ static class Audit
         Check("FormID blocks", (p, r) => BlockChecks.Run(p, themes, r));
         Check("retired FormIDs", (p, r) => RetiredChecks.Run(p, themes.Retired, draft, r));
         Check("household", HouseholdChecks.Run);
+        Check("rooms of the hall", HallRoomsChecks.Run);
         Check("visits to the gallery", VisitChecks.Run);
         Check("gatherings", GatheringChecks.Run);
         Check("VIP Quarters", VipChecks.Run);
         Check("Terraced Gardens", (p, r) => GardenChecks.Run(p, draft, r));
         Check("locks", LockChecks.Run);
         Check("boxes", BoxChecks.Run);
+        Check("room markers", ZoneChecks.Run);
         Check("displays", DisplayChecks.Run);
         Check("fixtures", FixtureChecks.Run);
         if (published != null) Check("things of the player since the published versions", (p, r) => HoldingChecks.Run(p, published, r));

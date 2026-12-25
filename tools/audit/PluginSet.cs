@@ -1,3 +1,4 @@
+using CastleScenery;
 using Mutagen.Bethesda;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Plugins.Cache;
@@ -25,7 +26,15 @@ sealed class PluginSet : IDisposable
         Records = Main.EnumerateMajorRecords().ToDictionary(r => r.FormKey, r => (IMajorRecordGetter)r);
         var onShow = Main.EnumerateMajorRecords<ICellGetter>().Where(c => c.EditorID == ShowroomChecks.Cell)
             .SelectMany(c => c.Persistent.Concat(c.Temporary)).Select(p => p.FormKey).ToHashSet();
-        Followers = Records.Values.OfType<IPlacedObjectGetter>().Where(r => r.EnableParent != null && !onShow.Contains(r.FormKey)).ToLookup(r => r.EnableParent.Reference.FormKey);
+        try
+        {
+            Hall = HallRooms.Read(Main);
+        }
+        catch (InvalidOperationException)
+        {
+            Hall = HallRooms.None; // HallRoomsChecks tells why
+        }
+        Followers = Records.Values.OfType<IPlacedObjectGetter>().Where(r => r.EnableParent != null && !onShow.Contains(r.FormKey)).ToLookup(r => ParentOf(r).Value);
     }
 
     public IReadOnlyList<ISkyrimModGetter> Masters { get; }
@@ -41,7 +50,13 @@ sealed class PluginSet : IDisposable
     /// <summary>Records of the main plugin.</summary>
     public IReadOnlyDictionary<FormKey, IMajorRecordGetter> Records { get; }
 
-    /// <summary>References of the main plugin, by the reference that shows or hides them. Without those of the showroom: what a stand shows of
+    /// <summary>The rooms of the Collection Hall that may close.</summary>
+    public HallRooms Hall { get; }
+
+    /// <summary>The reference that shows or hides a piece, null when nothing does. For what a layer has in a room of the hall that may close, it is the layer: see <see cref="HallRooms"/>.</summary>
+    public FormKey? ParentOf(IPlacedObjectGetter piece) => piece.EnableParent is { } parent ? Hall.StandsFor(parent.Reference.FormKey) : null;
+
+    /// <summary>References of the main plugin, by <see cref="ParentOf"/>. Without those of the showroom: what a stand shows of
     /// an element is no part of the castle (<see cref="StandChecks"/>).</summary>
     public ILookup<FormKey, IPlacedObjectGetter> Followers { get; }
 

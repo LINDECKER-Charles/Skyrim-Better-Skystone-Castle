@@ -7,21 +7,25 @@ namespace CastleScenery;
 /// <summary>A state of the decoration themes that the checks judge, or that a render shows.</summary>
 /// <remarks>Text forms, as <c>-State</c> takes them: <c>NewGame</c>, <c>Bare</c>, <c>AsBuilt</c>, <c>Theme1</c>..<c>Theme3</c>,
 /// <c>Found</c>, <c>Alone:&lt;t&gt;:&lt;Element&gt;</c>, <c>Owned:&lt;t&gt;:&lt;E1&gt;,&lt;E2&gt;...</c>. Any of them at a lower level of detail, 1 to 3, with <c>@&lt;level&gt;</c>
-/// behind it: <c>Theme1@3</c>.</remarks>
+/// behind it: <c>Theme1@3</c>. Any of them with only some rooms of the Collection Hall, behind all the rest: <c>Theme1~banquet,treasury</c>, and <c>Theme1~</c> with none
+/// of those that may close.</remarks>
 abstract record ThemeState
 {
     /// <summary>The level of detail that shows the least.</summary>
     public const int LowestLevel = 3;
 
-    const char LevelMark = '@';
+    const char LevelMark = '@', RoomsMark = '~';
 
     /// <summary>Level of detail: 0, the castle as it is, to <see cref="LowestLevel"/>.</summary>
     public int Level { get; init; }
 
-    /// <summary>The state without its level.</summary>
+    /// <summary>Keys of the rooms of the Collection Hall that show, by commas, among those that may close (<see cref="HallRooms"/>). Null for all of them.</summary>
+    public string Rooms { get; init; }
+
+    /// <summary>The state without its level nor its rooms.</summary>
     protected abstract string Name { get; }
 
-    public sealed override string ToString() => Level == 0 ? Name : $"{Name}{LevelMark}{Level}";
+    public sealed override string ToString() => $"{Name}{(Level == 0 ? "" : $"{LevelMark}{Level}")}{(Rooms == null ? "" : RoomsMark + Rooms)}";
 
     /// <summary>As the plugin starts: theme 1, nothing owned, the other purchases as the plugin starts them.</summary>
     public sealed record NewGame : ThemeState { protected override string Name => nameof(NewGame); }
@@ -47,7 +51,7 @@ abstract record ThemeState
     {
         protected override string Name => $"Owned:{Number}:{string.Join(",", Elements)}";
 
-        public bool Equals(Owned other) => other != null && Level == other.Level && Number == other.Number && Elements.SequenceEqual(other.Elements);
+        public bool Equals(Owned other) => other != null && Level == other.Level && Rooms == other.Rooms && Number == other.Number && Elements.SequenceEqual(other.Elements);
 
         public override int GetHashCode() => HashCode.Combine(Level, Number, Elements.Count);
     }
@@ -57,6 +61,7 @@ abstract record ThemeState
 
     public static ThemeState Parse(string text)
     {
+        if (text?.IndexOf(RoomsMark) is >= 0 and var rooms) return Parse(text[..rooms]) with { Rooms = text[(rooms + 1)..] };
         int mark = text?.LastIndexOf(LevelMark) ?? -1;
         if (mark < 0) return Whole(text);
         return int.TryParse(text[(mark + 1)..], out int level) && level is >= 0 and <= LowestLevel ? Whole(text[..mark]) with { Level = level }
@@ -76,7 +81,7 @@ abstract record ThemeState
             [var theme] when theme.StartsWith(nameof(Theme), StringComparison.Ordinal) && int.TryParse(theme[nameof(Theme).Length..], out int n) && n > 0 => new Theme(n),
             [nameof(Alone), var n, var element] when int.TryParse(n, out int number) && number > 0 && element.Length > 0 => new Alone(number, element),
             [nameof(Owned), var n, var elements] when int.TryParse(n, out int number) && number > 0 && elements.Length > 0 => new Owned(number, elements.Split(',')),
-            _ => throw new InvalidOperationException($"\"{text}\" is not a state: NewGame, Bare, AsBuilt, Found, Found:<FormKey>, Theme<n>, Alone:<n>:<Element> or Owned:<n>:<E1>,<E2>..., with @<level> behind it for less detail"),
+            _ => throw new InvalidOperationException($"\"{text}\" is not a state: NewGame, Bare, AsBuilt, Found, Found:<FormKey>, Theme<n>, Alone:<n>:<Element> or Owned:<n>:<E1>,<E2>..., with @<level> behind it for less detail, and ~<room>,<room>... for some rooms of the hall only"),
         };
     }
 }
@@ -201,7 +206,10 @@ sealed class ThemeStates
     /// <summary>The levels of detail.</summary>
     public Detail Levels { get; private init; } = Detail.None;
 
-    /// <summary>Every marker that the themes decide: showroom sets, element markers, layers, fixtures and walls. Those of <see cref="Levels"/> are not among them.</summary>
+    /// <summary>The rooms of the Collection Hall that may close.</summary>
+    public HallRooms Hall { get; private init; } = HallRooms.None;
+
+    /// <summary>Every marker that the themes decide: showroom sets, element markers, layers, fixtures and walls. Those of <see cref="Levels"/> and <see cref="Hall"/> are not among them.</summary>
     public IReadOnlySet<FormKey> Markers { get; }
 
     /// <summary>States that the scenery judges in every cell: <c>NewGame</c>, <c>Bare</c>, then each theme with all its elements.</summary>
@@ -246,6 +254,7 @@ sealed class ThemeStates
             Witnesses = placed.Select(p => ScriptOf(p, ShellScript)).Where(s => s != null).SelectMany(s => List(lists, s, "Witnesses"))
                 .SelectMany(l => lists.TryGetValue(l, out var pieces) ? pieces : []).ToHashSet(),
             Levels = Detail.Read(main.FormLists.Where(l => l.EditorID != null).GroupBy(l => l.EditorID).ToDictionary(g => g.Key, g => lists[g.First().FormKey])),
+            Hall = HallRooms.Read(placed, lists),
         };
     }
 
@@ -254,7 +263,7 @@ sealed class ThemeStates
     public IEnumerable<ThemeState> Thinned => Levels == Detail.None ? [] : new ThemeState[] { new ThemeState.Bare { Level = ThemeState.LowestLevel } }
         .Concat(Themes.SelectMany(t => Enumerable.Range(1, ThemeState.LowestLevel).Select(level => new ThemeState.Theme(t.Number) { Level = level })));
 
-    /// <summary>On or off, for every marker of <see cref="Markers"/> and of <see cref="Levels"/>.</summary>
+    /// <summary>On or off, for every marker of <see cref="Markers"/>, <see cref="Levels"/> and <see cref="Hall"/>.</summary>
     public IReadOnlyDictionary<FormKey, bool> Of(ThemeState state)
     {
         if (!HasThemes) return new Dictionary<FormKey, bool>();
@@ -268,6 +277,7 @@ sealed class ThemeStates
             _ => throw new InvalidOperationException($"no rule for {state}"),
         };
         Levels.Apply(wanted, state.Level);
+        Hall.Apply(wanted, state.Rooms);
         return wanted;
     }
 

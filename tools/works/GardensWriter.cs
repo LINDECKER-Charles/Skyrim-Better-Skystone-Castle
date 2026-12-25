@@ -49,7 +49,8 @@ sealed class GardensWriter
     /// <param name="Part">1 to 5.</param>
     public sealed record Plan(int Part, Layout.Piece Place);
 
-    public sealed record Bed(int Part, Layout.Piece Place);
+    /// <param name="Moved">An earlier version had it elsewhere: see <see cref="PluginBuilder.Fix"/>.</param>
+    public sealed record Bed(int Part, Layout.Piece Place, bool Moved = false);
 
     /// <param name="Boards">Planks that carry the offer.</param>
     /// <param name="Works">Stone, timber and tools.</param>
@@ -161,22 +162,24 @@ sealed class GardensWriter
         foreach (var (placed, drawn) in beds.Zip(room.Beds.Where(b => b.Part == number)))
         {
             placed.VirtualMachineAdapter = Scripts.Attach("BSC_GardenBed", Scripts.Of("Gardens", gardens.FormKey), Scripts.Of("Part", part.Control), Scripts.Of("Height", FormerSoil));
-            WriteSpots(drawn.Place, placed);
+            if (drawn.Moved) plugin.Fix(cell, placed, $"gardens:fixture:{drawn.Place.Key}");
+            WriteSpots(drawn, placed);
         }
         return part;
     }
 
     /// The soils of a bed, which show with it. A plant is turned as its soil is: the wide ones across the bed, and never as the next one.
-    void WriteSpots(Layout.Piece place, PlacedObject bed)
+    void WriteSpots(Bed drawn, PlacedObject bed)
     {
         spots.Add(bed.FormKey);
         for (int spot = 0; spot < SpotCount; spot++)
         {
             var at = bed.Placement.Position + Geometry.Turned((spot - (SpotCount - 1) / 2f) * SpotStep, 0, bed.Placement.Rotation.Z) + new P3Float(0, 0, SpotHeight);
             var turn = new P3Float(0, 0, Geometry.Wrapped(bed.Placement.Rotation.Z + (90 + (spots.Count / (SpotCount + 1) + spot) % 2 * 180) * Geometry.Degree));
-            var placed = plugin.Place(cell, $"gardens:{place.Key}:soil:{spot}", soil, at, turn, SoilScale, persistent: true);
+            var placed = plugin.Place(cell, $"gardens:{drawn.Place.Key}:soil:{spot}", soil, at, turn, SoilScale, persistent: true);
             placed.EnableParent = bed.EnableParent?.DeepCopy();
             placed.VirtualMachineAdapter = Scripts.Attach("BSC_GardenSoil", Scripts.Of("Bed", bed.FormKey));
+            if (drawn.Moved) plugin.Fix(cell, placed, $"gardens:fixture:{drawn.Place.Key}:soil:{spot}");
             spots.Add(placed.FormKey);
         }
     }

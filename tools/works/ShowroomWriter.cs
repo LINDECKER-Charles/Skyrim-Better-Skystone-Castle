@@ -21,8 +21,10 @@ enum Display { Desk, Table, Dais }
 /// <param name="Rack">Height of the arms of the rack that bears the lamps over this stand; 0 without one.</param>
 sealed record Stand(string Key, string Base, float[] At, float[] Turn, float Scale, float[] Ledger, float[] Box, Display Display = Display.Desk, float[] Desk = null, float Back = 69, bool IsOnWall = false, float Rack = 0)
 {
-    /// <summary>The ledgers of the kinds that were for sale had this size.</summary>
-    public const float LedgerScale = .8f;
+    /// <summary>The ledgers of the kinds that were for sale had the size of those of the desks. The small table of a platform is 40 units wide: a ledger as large would reach
+    /// over both its edges.</summary>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public float LedgerScale => Display == Display.Dais ? .66f : .8f;
 
     /// <summary>What stands on the floor begins here at the nearest, from the origin of a stand: people walk over the rug beyond.</summary>
     public const float Front = -140;
