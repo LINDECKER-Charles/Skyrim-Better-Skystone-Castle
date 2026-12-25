@@ -40,7 +40,7 @@
     {"key": "westNorth", "rooms": ["west", "northwest"], "at": [-1522, 796], "turn": 0, "scale": 0.65, "width": 166, "depth": 512, "pieces": ["west:arch1", "nwvault", "northwest:arch4"],
       "walls": {"west": {"like": "west:wall4", "with": ["dressB:dolls:panel:boards4", "dressB:dolls:picture4", "dressB:dolls:fur4"]}, "northwest": {"like": "northwest:wall5", "with": ["northwest:books:5"]}}},
     {"key": "westSouth", "rooms": ["west", "southwest"], "at": [-1522, -615.4], "turn": 180, "scale": 0.65, "width": 166, "depth": 150.8, "pieces": ["west:arch5"],
-      "walls": {"west": {"like": "west:wall6", "with": ["dressB:dolls:panel:boards6", "dressB:dolls:picture6", "dressB:dolls:fur6"]}}},
+      "walls": {"west": {"like": "west:wall7", "with": ["dressB:dolls:panel:boards7", "dressB:dolls:shelf7", "dressB:dolls:fur7"]}}},
     {"key": "eastNorth", "rooms": ["east", "northeast"], "at": [1522, 796], "turn": 0, "scale": 0.65, "width": 166, "depth": 512, "pieces": ["east:arch0", "nevault", "northeast:arch4"],
       "walls": {"east": {"like": "east:wall1", "with": ["dressB:globes:curtain1"]}}},
     {"key": "eastSouth", "rooms": ["east", "southeast"], "at": [1522, -615.4], "turn": 180, "scale": 0.65, "width": 166, "depth": 150.8, "pieces": ["east:arch6"],
