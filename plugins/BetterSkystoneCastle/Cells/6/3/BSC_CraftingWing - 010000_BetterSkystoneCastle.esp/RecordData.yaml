@@ -14930,7 +14930,7 @@ Temporary:
   FormKey: 010127:BetterSkystoneCastle.esp
   Base: 8458C7:SkystoneCastle.esp
   Placement:
-    Position: 8531.83, 10851, 45.850006
+    Position: 8530.33, 10851, 45.850006
     Rotation: 0, 0, -1.5707964
 - MutagenObjectType: PlacedObject
   FormKey: 010128:BetterSkystoneCastle.esp

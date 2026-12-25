@@ -18,7 +18,7 @@ static class GatheringChecks
     static void CheckGlobals(PluginSet plugins, Report report)
     {
         var ours = plugins.Ours.Select(m => m.ModKey).ToHashSet();
-        var held = Scripts(plugins).SelectMany(s => s.Properties).SelectMany(Targets).ToHashSet();
+        var held = Scripts(plugins).SelectMany(s => s.Properties).SelectMany(Targets).Concat(plugins.Hall.Shows).ToHashSet(); // the hall holds its own in a list
         foreach (var package in plugins.Records.Values.OfType<IPackageGetter>())
             foreach (var global in package.Conditions.Select(c => c.Data).OfType<IGetGlobalValueConditionDataGetter>().Select(d => d.Global.Link.FormKey))
                 if (ours.Contains(global.ModKey) && !held.Contains(global)) report.Problem($"{package} waits for {global}, which no script sets");

@@ -163,7 +163,7 @@ public sealed class ThemeScriptTests
     /// <summary>Before anything else is done with a loaded game.</summary>
     [Fact]
     public void The_walls_stand_again_first() =>
-        Assert.Matches(new Regex(@"Event OnPlayerLoadGame\(\)\s+(;[^\n]*\s+)*Bool Behind = False\s+BSC_ThemeShells Shells = BSC_ThemeShells\.Get\(\)\s+If Shells\s+BSC_DecorThemes Themes = BSC_DecorThemes\.Get\(\)\s+If Themes && Themes\.IsBehind\(\)\s+Behind = True\s+(;[^\n]*\s+)*If !BSC_Hall\.LeaveFormerArcanaeum\(\)\s+Shells\.LeaveRebuiltRooms\(\)\s+EndIf\s+EndIf\s+Shells\.Stand\(\)\s"), Text("BSC_WorksLoader"));
+        Assert.Matches(new Regex(@"Event OnPlayerLoadGame\(\)\s+(;[^\n]*\s+)*Bool Behind = False\s+BSC_ThemeShells Shells = BSC_ThemeShells\.Get\(\)\s+If Shells\s+BSC_DecorThemes Themes = BSC_DecorThemes\.Get\(\)\s+If Themes && Themes\.IsOlderThan\(5\)\s+Behind = True\s+(;[^\n]*\s+)*If !BSC_Hall\.LeaveFormerArcanaeum\(\)\s+Shells\.LeaveRebuiltRooms\(\)\s+EndIf\s+EndIf\s+Shells\.Stand\(\)\s"), Text("BSC_WorksLoader"));
 
     static string Body(string function) =>
         Regex.Match(Text(ThemeStates.ControllerScript), $@"^[^;\r\n]*\bFunction {function}\([^\n]*\n(.*?)^EndFunction", RegexOptions.Multiline | RegexOptions.Singleline).Groups[1].Value;

@@ -2,13 +2,13 @@ ScriptName BSC_WorksLoader Extends ReferenceAlias
 {Applies the progress of the castle to a loaded game, so that what a new version of the mod adds is closed or open as it should.}
 
 Event OnPlayerLoadGame()
-	; First, and whatever becomes of the rest: he leaves a room that was rebuilt around him, and the castle's own walls stand again in a save that a theme
+	; First, and whatever becomes of the rest: he leaves a room that was rebuilt around him, all of them in release 5 of the markers, and the castle's own walls stand again in a save that a theme
 	; had hidden them in.
 	Bool Behind = False
 	BSC_ThemeShells Shells = BSC_ThemeShells.Get()
 	If Shells
 		BSC_DecorThemes Themes = BSC_DecorThemes.Get()
-		If Themes && Themes.IsBehind()
+		If Themes && Themes.IsOlderThan(5)
 			Behind = True
 			; The former arcanaeum first: the way out of the hall it was in leads elsewhere.
 			If !BSC_Hall.LeaveFormerArcanaeum()
@@ -41,6 +41,10 @@ Event OnPlayerLoadGame()
 	BSC_HallMove Display = BSC_HallMove.Get()
 	If Display
 		Display.Loaded()
+	EndIf
+	BSC_HallRooms HallRooms = BSC_HallRooms.Get()
+	If HallRooms
+		HallRooms.Loaded()
 	EndIf
 	(GetOwningQuest() as BSC_Works).Loaded()
 	BSC_Showroom.Loaded()

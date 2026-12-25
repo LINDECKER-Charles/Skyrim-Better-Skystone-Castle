@@ -7,8 +7,9 @@ static class Audit
     /// <param name="sorted">Items by EditorID, and the container the sorting chest must send them to.</param>
     /// <param name="themes">What the decoration themes must be; the game's, with nothing pending, when not given.</param>
     /// <param name="losses">What the quests take back; the game's, when not given.</param>
+    /// <param name="published">What the published versions let the player store; not compared, when not given.</param>
     /// <param name="draft">The plugins are a draft of the works, which tools/supports.ps1 has not followed yet.</param>
-    public static Report Run(PluginSet plugins, IReadOnlyList<(string Item, string Bin)> sorted, ThemeRules themes = null, bool draft = false, IReadOnlyList<ReplicaChecks.Loss> losses = null)
+    public static Report Run(PluginSet plugins, IReadOnlyList<(string Item, string Bin)> sorted, ThemeRules themes = null, bool draft = false, IReadOnlyList<ReplicaChecks.Loss> losses = null, Published published = null)
     {
         themes = (themes ?? ThemeRules.Game) with { Draft = draft };
         var report = new Report();
@@ -27,6 +28,7 @@ static class Audit
         Check("pedestals", (p, r) => SupportChecks.Run(p, draft, r));
         Check("sorting", (p, r) => SortingChecks.Run(p, sorted, r));
         Check("show of the sorting", SortShowChecks.Run);
+        Check("shelves of the study", StudyShelfChecks.Run);
         Check("purchases", PurchaseChecks.Run);
         Check("prices", PriceChecks.Run);
         Check("loading sign", ProgressChecks.Run);
@@ -36,6 +38,7 @@ static class Audit
         Check("FormID blocks", (p, r) => BlockChecks.Run(p, themes, r));
         Check("retired FormIDs", (p, r) => RetiredChecks.Run(p, themes.Retired, draft, r));
         Check("household", HouseholdChecks.Run);
+        Check("rooms of the hall", HallRoomsChecks.Run);
         Check("visits to the gallery", VisitChecks.Run);
         Check("gatherings", GatheringChecks.Run);
         Check("VIP Quarters", VipChecks.Run);
@@ -45,6 +48,7 @@ static class Audit
         Check("room markers", ZoneChecks.Run);
         Check("displays", DisplayChecks.Run);
         Check("fixtures", FixtureChecks.Run);
+        if (published != null) Check("things of the player since the published versions", (p, r) => HoldingChecks.Run(p, published, r));
         Check("counters", CounterChecks.Run);
         Check("outside", ExteriorChecks.Run);
         Check("vendors", VendorChecks.Run);

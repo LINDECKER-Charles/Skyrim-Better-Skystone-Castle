@@ -149,6 +149,7 @@ EndFunction
 
 ; The stands of the castle and of the game destroy what is set on them, and only remember that they show it. Each gives back one of what it stands for.
 ; What hangs on a rack is a thing of its own: Gather picks it up. One activator of the hall in seven is a stand.
+; The stand forgets last: a visit that dies in between gives a second one the next time, and loses none.
 Function TakeDown(Cell akRoom, Int aiVisit)
 	Int Index = akRoom.GetNumRefs(24)
 	While Index > 0 && Continues(aiVisit)
@@ -167,28 +168,27 @@ Function TakeFrom(ObjectReference akStand)
 	dunLabyrinthianMaskBustSCRIPT OfPriest = akStand as dunLabyrinthianMaskBustSCRIPT
 	dunLabyrinthianUltraMaskBustSCRIPT OfKonahrik = akStand as dunLabyrinthianUltraMaskBustSCRIPT
 	If OfArmor && OfArmor.isPlaced
-		OfArmor.isPlaced = False
 		GiveBack(akStand, OfArmor.ClawToPlace)
+		OfArmor.isPlaced = False
 	ElseIf OfWeapon && OfWeapon.isPlaced
-		OfWeapon.isPlaced = False
 		GiveBack(akStand, OfWeapon.ClawToPlace)
+		OfWeapon.isPlaced = False
 	ElseIf OfGem && OfGem.isPlaced
-		OfGem.isPlaced = False
 		GiveBack(akStand, OfGem.ClawToPlace)
+		OfGem.isPlaced = False
 	ElseIf OfThing && OfThing.isPlaced
-		OfThing.isPlaced = False
 		GiveBack(akStand, OfThing.ClawToPlace)
+		OfThing.isPlaced = False
 	ElseIf OfMiraak && OfMiraak.isPlaced != 0
-		Form Mask = MaskOf(OfMiraak)
+		GiveBack(akStand, MaskOf(OfMiraak))
 		OfMiraak.isPlaced = 0
-		GiveBack(akStand, Mask)
 	ElseIf OfMask
 		Try(akStand, OfMask.myMask)
 	ElseIf OfPriest
 		Try(akStand, OfPriest.myMask)
 	ElseIf OfKonahrik && OfKonahrik.placed
-		OfKonahrik.placed = False
 		TakeKonahrik(OfKonahrik.ArmorDragonPriestMaskUltraHelmet)
+		OfKonahrik.placed = False
 	EndIf
 EndFunction
 

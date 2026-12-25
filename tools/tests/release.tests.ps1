@@ -68,6 +68,19 @@ function Get-Problems {
     @(Get-InstallerProblems -ConfigPath $config -PluginsDir (Join-Path $sandbox "$Case/plugins"))
 }
 
+# An installer with one option that installs nothing.
+function Get-OptionProblems {
+    param([string] $Case, [string] $Group = 'SelectAll', [string] $Type = 'Required')
+    $config = New-File "$Case/ModuleConfig.xml" ($latin.GetBytes("<config><group type='$Group'><plugins><plugin name='Thanks'><typeDescriptor><type name='$Type'/></typeDescriptor></plugin></plugins></group></config>"))
+    New-Item -ItemType Directory -Force -Path (Join-Path $sandbox "$Case/plugins") | Out-Null
+    @(Get-InstallerProblems -ConfigPath $config -PluginsDir (Join-Path $sandbox "$Case/plugins"))
+}
+
+function Get-Installer {
+    param([string] $Header = 'fomod/images/banner.jpg', [string] $Option = 'fomod/images/banner.jpg')
+    $latin.GetBytes("<config><moduleImage path='$Header'/><plugin><image path='$Option'/></plugin></config>")
+}
+
 # What the archive says of one file more than a sound content.
 function Get-ProblemsWith {
     param([string] $Case, [string] $Path, [byte[]] $Bytes = @(1))
@@ -117,6 +130,12 @@ try {
         Assert-Equal '' @(Get-InstallerProblems -ConfigPath (Join-Path $PSScriptRoot '../installer/ModuleConfig.xml') -PluginsDir (Join-Path $PSScriptRoot '../../plugins'))
     }
 
+    Test-That 'an option that installs nothing passes only when it is Required in a SelectAll group' {
+        Assert-Equal '' (Get-OptionProblems 'thanks')
+        Assert-Match 'Thanks: installs nothing' (Get-OptionProblems 'optional' -Type 'Optional')
+        Assert-Match 'Thanks: installs nothing' (Get-OptionProblems 'unticked' -Group 'SelectAny')
+    }
+
     # ---- Levels of detail
     Test-That 'a list that holds what the version hides passes, with more from older ones' {
         Assert-Equal '' @(Get-DetailProblems -Listed '{ "000001:A.esp": 2, "000002:A.esp": 1 }' -Published '{ "000001:A.esp": 2 }')
@@ -140,6 +159,33 @@ try {
         Assert-Match 'Core/SkystoneCastle\.esp: not something that the mod ships' (Get-ProblemsWith 'castle' 'Core/SkystoneCastle.esp')
         Assert-Match 'not something that the mod ships' (Get-ProblemsWith 'model' 'Core/meshes/clutter/bowl.nif')
         Assert-Match 'not something that the mod ships' (Get-ProblemsWith 'script' 'Core/Scripts/SKI_ConfigBase.pex')
+    }
+    Test-That 'the pictures that the installer names, in the archive under these paths, pass' {
+        New-File 'shown/content/fomod/images/banner.jpg' | Out-Null
+        Assert-Equal '' (Get-ProblemsWith 'shown' 'fomod/ModuleConfig.xml' (Get-Installer))
+    }
+    Test-That 'a picture that is named and not there is refused, the header as the option' {
+        Assert-Match 'fomod/images/banner\.jpg: named by the installer, and not in the archive' (Get-ProblemsWith 'absent' 'fomod/ModuleConfig.xml' (Get-Installer))
+        New-File 'option/content/fomod/images/banner.jpg' | Out-Null
+        Assert-Match 'other\.jpg: named by the installer' (Get-ProblemsWith 'option' 'fomod/ModuleConfig.xml' (Get-Installer -Option 'fomod/images/other.jpg'))
+    }
+    Test-That 'a path that differs by its case or its slashes is refused' {
+        New-File 'case/content/fomod/images/banner.jpg' | Out-Null
+        Assert-Match 'Banner\.jpg: named by the installer' (Get-ProblemsWith 'case' 'fomod/ModuleConfig.xml' (Get-Installer -Header 'fomod/images/Banner.jpg'))
+        New-File 'slash/content/fomod/images/banner.jpg' | Out-Null
+        Assert-Match 'named by the installer' (Get-ProblemsWith 'slash' 'fomod/ModuleConfig.xml' (Get-Installer -Header 'fomod\images\banner.jpg'))
+    }
+    Test-That 'a picture that no line names, or another than the banner, is refused' {
+        Assert-Match 'banner\.jpg: a picture that the installer does not name' (Get-ProblemsWith 'unnamed' 'fomod/images/banner.jpg')
+        Assert-Match 'other\.jpg: not something that the mod ships' (Get-ProblemsWith 'another' 'fomod/images/other.jpg')
+    }
+    Test-That 'the real installer goes into an archive with its pictures, and its banner stays light' {
+        $content = Join-Path $sandbox 'real/content'
+        Copy-InstallerFiles -Installer (Join-Path $PSScriptRoot '../installer') -Content $content -Version '9.9.9'
+        $archive = Join-Path $sandbox 'real/mod.zip'
+        New-ReleaseArchive -Folder $content -Path $archive
+        Assert-Equal '' @(Get-ArchiveProblems -Path $archive)
+        Assert-Equal 'True' ((Get-Item -LiteralPath (Join-Path $content 'fomod/images/banner.jpg')).Length -lt 250KB)
     }
     Test-That 'a script that names a computer, or a file that holds a path of one, is refused' {
         $script = [IO.File]::ReadAllBytes((New-Script 'loose/BSC_B.pex'))

@@ -54,7 +54,8 @@ in front of each, and end with an hour in the court, where they talk, sit or loo
 - **When**: each room has its own hour, whoever stays there, from 8:00 (West Room 1) to 17:00 (East Room 5). The first half of the rooms takes the even hours, the
   other half the odd ones. A visit lasts four hours of the game, twelve minutes for the player, the walk from the bed included: four guests at most are there at a time, between 8:00
   and 21:00.
-- **Where**: two ways, west and east, share the places to stop of `layouts/gallery.json`; neighbours of the same wing do not all take the same one. Nobody goes to the
+- **Where**: an hour in each of three rooms of the collections, never the same one twice nor two guests at the same one, then an hour in the court. A room that [does not show](mods/hall-rooms.md)
+  because its mod is missing is replaced by one of two ways, west and east, through the exhibition, the passage and the court. The places to stop are those of `layouts/gallery.json`. Nobody goes to the
   Deep Armory, the Great Library, the crafting wing or the VIP Quarters, not even on the way.
 - **What comes first**: a meal on the table, and the night. Without the Dining Hall, nobody visits anything: the guests are not there yet.
 - **Who**: the guests only. The people for hire keep their posts, which the services need, and the adventurers wait where the player looks for them. Followers come along with the
@@ -206,8 +207,8 @@ back at once.
 - The people for hire and the guests only live in the rooms of Skystone Castle. The VIP Quarters are the one room of this mod where people live.
 - **Followers of the player are not changed either.** An alias gives them a bed and two packages, on two conditions: the room is built, and they are not with the
   player. The alias is emptied when their stay ends or when they die, and nothing of it stays on them.
-- **The visits** are two packages per room, at the head of the day of its guests: a patrol of the base game along markers that are linked in a ring, then a sandbox in the court.
-  `GalleryVisits` makes both from the places to stop of the layout. No alias is added, moved or renumbered, and no package that was there before changes: a save
+- **The visits** are five packages per room, at the head of the day of its guests: three patrols of the base game of an hour each along the markers of a room of the gallery, linked in a ring, that wait
+  for the global of that room; the patrol through what always shows, for the hours when they do not run; then a sandbox in the court. `GalleryVisits` makes them all from the places to stop of the layout. No alias is added, moved or renumbered, and no package that was there before changes: a save
   keeps who stands in an alias by its number, and what is new comes at the head of its packages, as for the war council ([decision 9](ARCHITECTURE.md)).
   `tools/navmesh.ps1 -Check` walks from every bed to every place to stop.
 - Guests and new adventurers borrow the face, the voice and the race of people of the base game.

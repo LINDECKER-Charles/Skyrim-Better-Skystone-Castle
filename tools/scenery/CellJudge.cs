@@ -79,7 +79,7 @@ sealed class CellJudge(SceneReader reader, string cell, Reviews reviews, Collisi
         {
             var late = everything.Where(p => p.IsOurs && !p.IsBox && !Known.Contains(p.Id) && !steady.Contains(p.Id)).Select(p => p.Id).ToHashSet();
             if (late.Count == 0) return;
-            var doubtful = Judge(onBare.With(everything), p => late.Contains(p.Id), [], [], []).SelectMany(d => d.On).Select(p => p.Id).ToHashSet();
+            var doubtful = Judge(onBare.With(everything), p => late.Contains(p.Id), [], [], []).SelectMany(d => d.On).Select(p => p.Id).Where(late.Contains).ToHashSet();
             foreach (var family in everything.Where(p => doubtful.Contains(p.Id)).GroupBy(reader.ShownBy))
             {
                 var ids = family.Select(p => p.Id).ToHashSet();
@@ -148,7 +148,7 @@ sealed class CellJudge(SceneReader reader, string cell, Reviews reviews, Collisi
             var state = new ThemeState.Theme(theme.Number);
             var marked = theme.Elements.Select(e => e.Marker).ToHashSet();
             var lamps = reader.Shown(cell, state).Select(r => (Reference: r, Light: reader.BaseOf(r) as Mutagen.Bethesda.Skyrim.ILightGetter)).Where(r => r.Light != null)
-                .Select(r => Budget.Lamp.Of(r.Reference, r.Light, r.Reference.EnableParent is { } parent && marked.Contains(parent.Reference.FormKey))).ToList();
+                .Select(r => Budget.Lamp.Of(r.Reference, r.Light, r.Reference.EnableParent is { } parent && marked.Contains(reader.Themes.Hall.StandsFor(parent.Reference.FormKey)))).ToList();
             budget.Cell(cell, theme.Number, Budget.Count.Of(rooms[state]), built, lamps, bareLights);
         }
     }

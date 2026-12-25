@@ -71,7 +71,7 @@ static class ThemeShellChecks
             foreach (var placed in left)
             {
                 var parent = placed.EnableParent;
-                if (parent != null && (parent.Reference.FormKey == id && !parent.Flags.HasFlag(EnableParent.Flag.SetEnableStateToOppositeOfParent) || gone.Contains(parent.Reference.FormKey)) || IsTakenOut(placed)) continue;
+                if (parent != null && (plugins.ParentOf(placed) == id && !parent.Flags.HasFlag(EnableParent.Flag.SetEnableStateToOppositeOfParent) || gone.Contains(parent.Reference.FormKey)) || IsTakenOut(placed)) continue;
                 string problem = $"{placed} no longer follows {group.Marker}: a save that hid it with that marker never shows it again";
                 if (themes.Rules.Draft && placed.FormKey.ModKey != plugins.Main.ModKey && placed.FormKey.ModKey != plugins.Castle.ModKey) themes.Report.Note(problem + ". Run tools/supports.ps1");
                 else themes.Report.Problem(problem);
@@ -95,7 +95,7 @@ static class ThemeShellChecks
         }
         if (outside)
         {
-            var told = themes.Plugins.Followers[walls[0].EnableParent.Reference.FormKey].Where(w => (w.MajorRecordFlagsRaw & RecordChecks.PersistentFlag) != 0).Select(w => Exterior.GridOf(w.Placement.Position)).ToHashSet();
+            var told = themes.Plugins.Followers[themes.Plugins.ParentOf(walls[0]).Value].Where(w => (w.MajorRecordFlagsRaw & RecordChecks.PersistentFlag) != 0).Select(w => Exterior.GridOf(w.Placement.Position)).ToHashSet();
             foreach (var cell in walls.Select(w => Exterior.GridOf(w.Placement.Position)).Distinct().Where(c => !told.Contains(c)))
                 themes.Report.Problem($"no witness for the walls of {zone} in the cell {cell}: the spare ones would go before they stand");
         }

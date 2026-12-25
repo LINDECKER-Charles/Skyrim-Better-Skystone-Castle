@@ -15,6 +15,12 @@ sealed record Mesh(IReadOnlyList<MeshPart> Parts, IReadOnlyList<Vector3> Collisi
         ? Parts.Where(p => !p.IsGlow).SelectMany(p => p.Corners).ToList()
         : Parts.SelectMany(p => p.Corners).ToList();
 
+    /// <summary>Whether something of it can be touched: a beam of dust, a flame or a glow is light and nothing else.</summary>
+    public bool HasBody { get; } = Parts.Any(p => !p.IsGlow);
+
+    /// <summary>A plant that is nothing but leaves: they bend around what they meet, and hang over the pot that they grow in.</summary>
+    public bool IsLeaves { get; } = Parts.Any(p => p.IsLeaf) && Parts.All(p => p.IsLeaf || p.IsGlow);
+
     /// <summary>Collision layers of the triangles, each one once.</summary>
     public IEnumerable<int> UsedLayers => Layers?.Distinct() ?? [];
 
@@ -25,4 +31,5 @@ sealed record Mesh(IReadOnlyList<MeshPart> Parts, IReadOnlyList<Vector3> Collisi
 /// <param name="Corners">Three per triangle.</param>
 /// <param name="Tint">Colour of each corner, that the texture is multiplied by. The game paints potions and gems this way.</param>
 /// <param name="Texture">Path of the colour texture, or an empty string.</param>
-sealed record MeshPart(string Name, Vector3[] Corners, Vector2[] TextureAt, Vector3[] Tint, string Texture, bool HasHoles, bool IsGlow);
+/// <param name="IsLeaf">Moves in the wind, as the game draws leaves and grass.</param>
+sealed record MeshPart(string Name, Vector3[] Corners, Vector2[] TextureAt, Vector3[] Tint, string Texture, bool HasHoles, bool IsGlow, bool IsLeaf = false);

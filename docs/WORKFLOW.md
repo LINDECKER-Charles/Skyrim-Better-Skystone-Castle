@@ -32,7 +32,7 @@ mod is left alone. Logs are in `work\test\logs`.
 |---|---|
 | `check-repo` | Forbidden files, invalid JSON, collection lists that no longer line up, FormIDs out of range or unknown to the scripts |
 | `check-repo tests`, `assets tests`, `release tests`, `tools tests` | A mistake in the tools: each check must report the defect planted in a made-up plugin (`tools/tests`) |
-| `audit` | Links to nothing, doors, script properties, spots of the collections, sorting rules, purchases, staff, guests and services, closed sections (`tools/audit`) |
+| `audit` | Links to nothing, doors, script properties, spots of the collections, sorting rules, purchases, staff, guests and services, closed sections, [what the player has stored](#what-the-player-has-stored) (`tools/audit`) |
 | `containers build` | A [model or a material](../tools/containers/README.md) that cannot be built from its recipe. A texture or a model of the base game that stands in for a missing source is reported as skipped |
 | `stand-ins` | A stand-in that cannot take the place of a missing source: everything is built once more without the works of other authors, into `work\test\stand-ins` |
 | `scenery` | Pieces of ours that float, lean, show their back or cannot be reached ([details](../tools/scenery/README.md)). The Collection Hall is reported as skipped: most of its models have not been looked at yet |
@@ -45,6 +45,7 @@ mod is left alone. Logs are in `work\test\logs`.
 - `-WithoutGame` keeps the checks that need neither Skyrim nor the mods. CI runs it.
 - An item lands in the wrong container: add it to `tools/audit/SortingExamples.cs`, run, then correct the rule.
 - `scenery` refuses a model that nobody has looked at: draw it, find its front, add its line. Never guess it.
+- What the player has stored: a [list of exceptions](#what-the-player-has-stored) says which script carries the content of a place that changes.
 - The audit replays the sorting rules with a C# copy of `BSC_SortChest`. When the script changes how it chooses a container, change
   `tools/audit/SortingRules.cs` too.
 - **Nothing runs in the game**: menus, payments, merchants, lighting and saves still have to be tested by hand ([roadmap](ROADMAP.md)).
@@ -57,13 +58,42 @@ mod is left alone. Logs are in `work\test\logs`.
 3. Write in `tools/works/layouts/delivereddetail.json` what `dotnet tools/works/bin/Release/net9.0/works.dll detail work/Data/BetterSkystoneCastle.esp` prints, and commit it. It only grows:
    saves made at a low level of detail hold these pieces as hidden. The next step refuses a list that is out of date.
 4. `.\tools\release.ps1 -Version 0.1.0` builds the commit into `work\release`, never into `work\Data`, and makes the archive: only the models that the plugins use, an installer
-   ([`tools/installer`](../tools/installer/ModuleConfig.xml)) that offers a patch only when its mod is active, the credits, the licence. It takes the names of the Windows account and of the
+   ([`tools/installer`](../tools/installer/ModuleConfig.xml)) that offers a patch only when its mod is active and ends on a page of thanks with the banner (`tools/installer/images`), the credits, the licence. It takes the names of the Windows account and of the
    computer out of the compiled scripts, then reads the archive back and refuses anything that is not ours.
-5. Install that archive in a mod manager and load a save.
+5. Install that archive in a mod manager and load a copy of a save that holds things: they are all there.
 6. Push, wait for CI, then tag `v0.1.0` and attach the archive to the GitHub release. The text of the release holds the requirements, the notice of the
    [Creation Kit licence](nexus/permissions.md#copies-of-game-geometry) and what was not seen in game.
 
+7. Write what this version lets the player store, from the plugins of the release with their masters beside them, and commit it: every later version is compared with it.
+   `dotnet tools/audit/bin/Release/net9.0/audit.dll --holdings <folder> scripts/Source > tools/audit/published/0.1.0.json`, from Git Bash: Windows PowerShell would write another
+   encoding. This file is never changed afterwards, nor taken away: a save may come from any version.
+
 A new patch needs its lines in the installer: `release tests` fails until it has them.
+
+## What the player has stored
+
+A save finds by its FormID whatever he put something in. The audit compares the build with each file of `tools/audit/published`, one for each published version (`0.3.0.json` stands for 0.1.0 and 0.2.0 too: it lacks nothing of theirs), and refuses:
+
+- a container, a rack, a shelf, a stand or a mannequin that is gone, has another base, another cell or no longer stays loaded, starts out of sight or behind another marker,
+  respawns, moves without a marker to bring it back, or ends up where nobody walks;
+- an item that its chest no longer knows, or a record of ours that is gone or became something else: an item, a global, a container;
+- a script that is gone from its record, or one of its properties that changes: a save keeps the former value. What is new goes on a new reference, or into the FormList that the property names;
+- a container or a stand of the castle that we take out of sight, move or delete, even one that no earlier version touched;
+- a room that is gone, resets, loses its last door, or whose former floor is out of reach: he may have laid something there.
+
+To make this comparison alone, on a folder that has the built plugins and their masters: `dotnet tools/audit/bin/Release/net9.0/audit.dll --stored <folder> scripts/Source`.
+
+A room may still be made anew. A script takes the content out first, and a line of `tools/audit/published/exceptions.json` says so:
+
+```json
+{ "rule": "hidden", "list": "BSC_ArmoryRetired2", "carrier": "0F0XXX:BetterSkystoneCastle.esp", "script": "BSC_SomeMove", "test": "SomeMoveTests.Everything_reaches_the_chest", "why": "Its content goes to the chest by the door." }
+```
+
+- `rule` is one of `hidden`, `follows`, `moved`, `out of reach`, `unlisted`, `named`, `floor`. Nothing excuses the others: no script opens a holder that is gone.
+- `list` is the FormList that the script empties; `what` gives the holders one by one instead: `<chest> <item>` for `unlisted`, `<record> <script> <property>` for `named`, the cell for `floor`.
+- The test plays the real script and counts every item before and after, with the script stopped at each of its calls (`HallMoveTests.Cuts.cs`).
+- **A script that has run does not run again**: it remembers in the save that it is done. A new move goes on a new reference. For a carrier that a published version had already, `again` names the test
+  that proves that it goes again in a save where it had finished.
 
 ## Rules
 
