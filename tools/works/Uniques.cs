@@ -12,13 +12,16 @@ static class Uniques
     /// <param name="Families">How the items of a kind are shown.</param>
     /// <param name="Models">What differs for one model, by its path.</param>
     /// <param name="Casts">The model that a cast is made of, by the one of the piece: what glows from end to end cannot be glass, and has a solid twin.</param>
-    public sealed record Catalogue(bool Enabled, Stratum[] Strata, Dictionary<string, Family> Families, Dictionary<string, Look> Models, Item[] Items, Dictionary<string, string> Casts = null)
+    /// <param name="Themes">Sections of the room, by who or what a visitor thinks of. A chest holds a stratum, whatever the section: a save knows the chests.</param>
+    public sealed record Catalogue(bool Enabled, Stratum[] Strata, Dictionary<string, Family> Families, Dictionary<string, Look> Models, Item[] Items, Dictionary<string, string> Casts = null,
+        Stratum[] Themes = null)
     {
         /// <summary>Everything wrong with the file at once.</summary>
         public Catalogue Checked()
         {
             var wrong = new List<string>();
             var strata = Strata.Select(s => s.Key).ToHashSet();
+            var themes = Themes?.Select(t => t.Key).ToHashSet();
             foreach (var twice in Items.GroupBy(i => i.Key).Where(g => g.Count() > 1)) wrong.Add($"two items are named {twice.Key}");
             foreach (var twice in Items.SelectMany(i => i.Records.Select(r => (i.Key, Record: r))).GroupBy(r => r.Record).Where(g => g.Count() > 1)) wrong.Add($"{twice.Key} belongs to {string.Join(" and ", twice.Select(t => t.Key))}");
             foreach (var item in Items)
@@ -26,11 +29,14 @@ static class Uniques
                 if (item.Records is not { Length: > 0 }) wrong.Add($"{item.Key} has no record");
                 else if (!item.Records.Contains(item.Shows)) wrong.Add($"{item.Key} shows {item.Shows}, which is not one of its records");
                 if (!strata.Contains(item.Stratum)) wrong.Add($"{item.Key} is in {item.Stratum}, which is no part of the collection");
+                if (themes?.Contains(item.Theme ?? "") == false) wrong.Add($"{item.Key} has the theme {item.Theme ?? "of nothing"}, which is no section of the room");
                 if (!Families.ContainsKey(item.Family)) wrong.Add($"{item.Key} is a {item.Family}, a kind that nothing says how to show");
             }
             foreach (var pair in Items.Where(i => i.Pair != null).GroupBy(i => i.Pair))
                 if (pair.Select(i => i.SideOf).Distinct().Count() < 2 || pair.Select(i => i.Stratum).Distinct().Count() > 1) wrong.Add($"the choice {pair.Key} needs two sides at least, all in one part of the collection");
             foreach (var suit in Suits(Items).Where(s => s.Select(i => i.Stratum).Distinct().Count() > 1)) wrong.Add($"the suit {suit.Key} is in several parts of the collection");
+            foreach (var group in Items.Where(i => i.Set != null).GroupBy(i => $"the set {i.Set}").Concat(Items.Where(i => i.Pair != null).GroupBy(i => $"the choice {i.Pair}")).Where(g => g.Select(i => i.Theme).Distinct().Count() > 1))
+                wrong.Add($"{group.Key} is shown in several sections: {string.Join(", ", group.Select(i => i.Theme).Distinct())}");
             return wrong.Count == 0 ? this : throw new InvalidOperationException("the unique items are refused:\n  " + string.Join("\n  ", wrong));
         }
 
@@ -87,9 +93,12 @@ static class Uniques
     /// <param name="Optional">The player only keeps it by leaving a quest unfinished: it does not count.</param>
     /// <param name="QuestItem">Held for a quest while it runs.</param>
     /// <param name="Warning">What the empty place says about it, when the player could lose it by using it.</param>
+    /// <param name="Theme">Section of the room where a visitor looks for it. What could go in two goes where the quest that gives it belongs.</param>
+    /// <param name="Why">Why that section, when another one was possible. For who reads the file.</param>
     /// <param name="Replica">Never in the file: the copy that the player can make once a quest took the item, the last of its records (<see cref="Replicas.Add"/>).</param>
     public sealed record Item(string Key, string Name, string[] Records, string Shows, string Family, string Origin, string Stratum, int Tier, string Set = null, string Mesh = null,
-        string Pair = null, string Side = null, bool Optional = false, bool QuestItem = false, string Warning = null, string Replica = null, string ReplicaName = null)
+        string Pair = null, string Side = null, bool Optional = false, bool QuestItem = false, string Warning = null, string Replica = null, string ReplicaName = null,
+        string Theme = null, string Why = null)
     {
         /// <summary>What must be there together for a choice to be made: the suit, or the item alone.</summary>
         public string SideOf => Side ?? Set ?? Key;
