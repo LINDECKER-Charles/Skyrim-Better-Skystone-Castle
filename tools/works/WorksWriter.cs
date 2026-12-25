@@ -72,7 +72,9 @@ static class WorksWriter
         var arcanaeum = ArcanaeumWriter.Room.Read();
         ArcanaeumWriter.Write(plugin, library.Cell, library.Origin, arcanaeum);
         ArcanaeumWriter.Retire(plugin, hall, Rooms.Collections.OriginIn(hall), library.Cell, library.Origin, arcanaeum);
-        BookWriter.Write(plugin, library.Cell, library.Origin, library.Layout.Shelves, library.Layout.Places, Books.Read(uniques), uniques.Items.SelectMany(i => i.Forms), room.Models, masters);
+        var books = Books.Read(uniques);
+        BookWriter.Write(plugin, library.Cell, library.Origin, library.Layout.Shelves, library.Layout.Places, books, uniques.Items.SelectMany(i => i.Forms), room.Models, masters);
+        StudyShelvesWriter.Write(plugin, rooms, castle, books);
         // After every place that sorts: the show stands over it.
         SortShowWriter.Write(plugin, path => room.Models.Meshes[CastleScenery.GameFiles.ModelPath(path)]);
         // Read by the save as it goes: a new purchase comes last.

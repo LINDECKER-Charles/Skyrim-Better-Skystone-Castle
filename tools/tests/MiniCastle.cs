@@ -161,6 +161,7 @@ sealed class MiniCastle
         game.Packages.Add(new Package(PackageFactory.PatrolTemplate, Release) { EditorID = "Patrol" });
         var keep = Keep = AddCell(castle, 0x000900, "00Skystone", Cell.Flag.IsInteriorCell);
         AddCastle(keep);
+        MiniStudy.AddShelves(game, castle, keep);
         AddDisplayHall();
 
         Hall = AddCell(Main, 0x000800, "BSC_CollectionHall", Cell.Flag.IsInteriorCell);

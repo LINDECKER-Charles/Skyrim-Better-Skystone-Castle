@@ -151,7 +151,8 @@
     "uses": [
       {"key": "orders", "base": "2904FB:SkystoneCastle.esp", "at": [2060, -1652, 66.1], "turn": [0, 0, 180]},
       {"key": "study", "base": "A04159:SkystoneCastle.esp", "at": [-2544, -355, 62.8], "turn": [0, 0, 15], "scale": 0.7},
-      {"key": "bath", "base": "83B627:SkystoneCastle.esp", "at": [-931, -3427, -212], "turn": [0, 0, 180]}
+      {"key": "bath", "base": "83B627:SkystoneCastle.esp", "at": [-931, -3427, -212], "turn": [0, 0, 180]},
+      {"key": "shelves", "base": "0F4B4B:Skyrim.esm", "at": [-2816, -418, 0]}
     ],
     "plates": [
       {"key": "plate:0", "base": "82C1CD:SkystoneCastle.esp", "at": [3, -1235, 58]},
