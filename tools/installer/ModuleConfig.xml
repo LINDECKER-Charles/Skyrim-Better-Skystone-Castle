@@ -245,6 +245,7 @@ It stands on Skystone Castle SE, by Lazz: without that castle, there would be no
 
 A bug report or an endorsement helps the mod a lot.</description>
               <image path="fomod/images/banner.jpg"/>
+              <files/>
               <typeDescriptor>
                 <type name="Required"/>
               </typeDescriptor>
