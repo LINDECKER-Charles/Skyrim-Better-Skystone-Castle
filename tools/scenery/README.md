@@ -53,6 +53,11 @@ nothing holds it there. The same spot is within half a unit of height: the rugs 
 A plugin made before the themes (the decoration kinds and their `Styles`) has no state of the themes: it is judged as a new game, then with
 everything bought in each of its styles, as before. That reading goes once no plugin has a `BSC_DecorKind` with styles.
 
+### Rooms of the Collection Hall
+
+`~` behind a state, last of all, names the rooms of the hall that show among those that [may close](../../docs/mods/hall-rooms.md): `Theme1~banquet,treasury`, or `Theme1~` for none. Without it, every room shows.
+`-Patches` works them out from the patches that the player has, and leaves the plugins of the others out: `-Patches LovecraftBooks`, `-Patches None`. It goes with every other choice of the script.
+
 ### Levels of detail
 
 `@1` to `@3` behind a state shows it at a lower [level of detail](../../docs/CASTLE-WORKS.md#levels-of-detail): `Theme1@3`. `-Dump`, `-View` and `-Defects` take it
