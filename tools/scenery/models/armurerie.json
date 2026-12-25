@@ -1,4 +1,11 @@
 {
+  "meshes\\dlc01\\dungeons\\castle\\lghalls\\caslghall2way01.nif": { "mount": "Room" },
+  "meshes\\dlc01\\dungeons\\castle\\lghalls\\caslghall3way01.nif": { "mount": "Room" },
+  "meshes\\dlc01\\dungeons\\castle\\lghalls\\caslghallfreewall01.nif": { "mount": "Room" },
+  "meshes\\dlc01\\dungeons\\castle\\platforms\\casplatmid01.nif": { "mount": "Room" },
+  "meshes\\dlc01\\dungeons\\castle\\platforms\\casplatrail512.nif": { "mount": "Room" },
+  "meshes\\dlc01\\dungeons\\castle\\platforms\\casplatrailpost01.nif": { "mount": "Room" },
+  "meshes\\bsc\\deep\\vaultovervoid.nif": { "mount": "Room" },
   "meshes\\dlc01\\dungeons\\castle\\lghalls\\casexfreelg01.nif": { "mount": "Room" },
   "meshes\\_byoh\\architecture\\byohhouse\\trophy\\byohbyohmannequinbase01.nif": { "mount": "Stands" },
   "meshes\\bsc\\deep\\shelfarmor.nif": { "mount": "Stands", "front": "-Y" },
