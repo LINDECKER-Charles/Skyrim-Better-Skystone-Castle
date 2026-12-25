@@ -1,6 +1,6 @@
 ScriptName BSC_DecorThemes Extends ObjectReference
 {Decides every marker of the decoration themes from the globals: the active theme, the elements owned, the trial, the level of detail. Nothing else enables or
-disables them. Safe to run at any time, as often as wanted: it only touches the markers whose state differs, the ones to turn off first. The
+disables them. What a layer has in a room of the Collection Hall that may close follows the room too: see BSC_HallRooms. Safe to run at any time, as often as wanted: it only touches the markers whose state differs, the ones to turn off first. The
 castle's own walls are none of them: BSC_ThemeShells keeps those up.}
 
 GlobalVariable Property Theme Auto
@@ -17,7 +17,7 @@ FormList Property StartsOn Auto
 {The markers of Markers that the plugin starts on. A marker this script has never applied is still in that state.}
 Message Property TryingMessage Auto
 Float Property TrialHours = 2.0 AutoReadOnly
-Int Property Release = 5 AutoReadOnly
+Int Property Release = 6 AutoReadOnly
 {Raise it in a release that moves pieces from one marker to another: every save then cycles every marker once. Not named Version as it was before:
 a save made in the middle of a change of walls still runs the former code, which would read the new number and set Refreshed without its work done.}
 
@@ -25,7 +25,7 @@ a save made in the middle of a change of walls still runs the former code, which
 ; whose instance only exists from this version on.
 BSC_ThemeElement Trying
 Float TrialEnds
-Int Refreshed = 5 ; that of Release: a new instance finds the markers as the plugin starts them, and has nothing to repair
+Int Refreshed = 6 ; that of Release: a new instance finds the markers as the plugin starts them, and has nothing to repair
 Bool Busy
 Bool Again
 Form[] Applied   ; Markers as last applied
@@ -69,9 +69,9 @@ Function Loaded()
 	EndIf
 EndFunction
 
-; Whether this save comes from a version whose rooms or markers were not those of now, and has not been brought up to date yet.
-Bool Function IsBehind()
-	Return Refreshed < Release
+; Whether this save comes from a version whose markers were those of an older release than this one, and has not been brought up to date yet.
+Bool Function IsOlderThan(Int aiRelease)
+	Return Refreshed < aiRelease
 EndFunction
 
 ; aiRun is the Run it belongs to: a game loaded meanwhile stops it, for the pass that follows the load may want something else.
@@ -99,6 +99,10 @@ Function Update(Int aiRun)
 	MarkElements(All, Elements, Wanted, False) ; then what they hide: hiding wins
 	Int Level = BSC_Detail.Level()
 	MarkDetail(All, Wanted, Level)
+	BSC_HallRooms HallRooms = BSC_HallRooms.Get()
+	If HallRooms
+		HallRooms.MarkPairs(All, Wanted)
+	EndIf
 
 	Bool[] Was = States(All)
 	Bool Cycling = Refreshed < Release
