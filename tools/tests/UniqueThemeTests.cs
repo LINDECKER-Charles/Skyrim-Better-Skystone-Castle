@@ -27,6 +27,20 @@ public class UniqueThemeTests
         Assert.True(item is not ("skeleton-key" or "chillrend" or "keening") || found.Why?.Length > 20, $"{item} could go elsewhere and nothing says why it does not");
     }
 
+    /// <summary>The page that people read says the same as the file: docs/ARMORY-SECTIONS.md.</summary>
+    [Fact]
+    public void The_page_of_the_sections_is_up_to_date()
+    {
+        string[] lines = File.ReadAllLines(Path.Combine(Repository.Tools, "..", "docs", "ARMORY-SECTIONS.md"));
+        foreach (var section in Delivered.Themes)
+        {
+            var items = Delivered.Items.Where(i => i.Theme == section.Key).ToList();
+            Assert.Contains(lines, l => l.StartsWith($"| {section.Title} |") && l.Contains($" | {items.Count} | ") && l.EndsWith($" | {items.Count(i => i.Tier == 1)} |"));
+            string text = string.Join(" ", lines.SkipWhile(l => l != "### " + section.Title).Skip(1).TakeWhile(l => !l.StartsWith('#')));
+            Assert.All(items, i => Assert.Contains(i.Name, text));
+        }
+    }
+
     [Fact]
     public void A_section_that_does_not_exist_is_refused() => Refused(Item("sword", "nowhere"), "sword has the theme nowhere");
 
