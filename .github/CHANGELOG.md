@@ -24,6 +24,9 @@ A pre-release that answers the first session played with 0.3.0. The fixes were c
 - The merchants' registers in the crafting wing lie wholly on their counters, in existing saves too. The contract on an empty counter lies flat beside the register and faces you, and
   the quills, the bowl of soul gems and the bread basket no longer hang over the edge.
 - A row of books, a bread basket and a pie in the crafting wing sit properly on their shelf or table, and the guest register in the Companions' hall fits on its table.
+- Books and bottles in the VIP Quarters stand wholly on their shelves.
+- In the themes, some thirty pieces no longer run into a wall, a railing, a fireplace or what already stood there: braziers and lantern of the library, planters of the kitchen and of
+  the shrine of Talos, urns of the pool, bowls and candles of the guest rooms, barrels of the armory, jugs and lamps of the undercroft.
 
 ## [0.3.0] - 2026-12-24
 
