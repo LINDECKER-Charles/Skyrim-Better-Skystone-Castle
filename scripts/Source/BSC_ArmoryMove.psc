@@ -31,6 +31,11 @@ Function Loaded()
 	EndIf
 EndFunction
 
+; For BSC_ShaftMove. It stays true for good in a save made while the move was at work.
+Bool Function IsWorking()
+	Return Busy && !Done
+EndFunction
+
 Function Move()
 	If Done || Busy
 		Return

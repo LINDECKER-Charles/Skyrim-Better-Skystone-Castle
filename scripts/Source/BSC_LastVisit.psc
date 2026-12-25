@@ -46,7 +46,7 @@ Function Begin()
 		Return
 	EndIf
 	If SKSE.GetVersion() == 0
-		Debug.Notification("Without SKSE64, what I left here cannot be carried to the gallery: this room stays open.")
+		TellWithoutSkse()
 		Return
 	EndIf
 	Visit += 1
@@ -119,6 +119,11 @@ EndFunction
 
 ; As it ends, or as he leaves before its end.
 Function Tell()
+EndFunction
+
+; Without it, the game does not tell what a room holds.
+Function TellWithoutSkse()
+	Debug.Notification("Without SKSE64, what I left here cannot be carried to the gallery: this room stays open.")
 EndFunction
 
 ; Two rooms bring their things to the same chest: the second lays its own between those of the first.

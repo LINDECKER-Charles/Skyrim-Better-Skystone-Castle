@@ -16,6 +16,11 @@ FormList Function Vaults() Global
 	Return Game.GetFormFromFile(0x0F0051, BSC_Hall.PluginName()) as FormList
 EndFunction
 
+; BSC_UniqueSections: the registers of the sections, as one walks down.
+FormList Function Sections() Global
+	Return Game.GetFormFromFile(0x0F03B0, BSC_Hall.PluginName()) as FormList
+EndFunction
+
 ; BSC_UniquePreview: 1 while every place shows its piece.
 GlobalVariable Function Preview() Global
 	Return Game.GetFormFromFile(0x0F0052, BSC_Hall.PluginName()) as GlobalVariable

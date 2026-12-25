@@ -38,6 +38,10 @@ Event OnPlayerLoadGame()
 	If Armory
 		Armory.Loaded()
 	EndIf
+	BSC_ShaftMove Shaft = BSC_ShaftMove.Get()
+	If Shaft
+		Shaft.Loaded()
+	EndIf
 	BSC_HallMove Display = BSC_HallMove.Get()
 	If Display
 		Display.Loaded()

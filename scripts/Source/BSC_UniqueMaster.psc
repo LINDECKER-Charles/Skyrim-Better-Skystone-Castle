@@ -1,5 +1,5 @@
 ScriptName BSC_UniqueMaster Extends BSC_CollectionMaster
-{Register at the entrance of the Deep Armory, for its six parts: the one of the Collection Hall, with the chests of the unique items.}
+{Register at the entrance of the Deep Armory, for the whole room: the one of the Collection Hall, with the chests of the unique items.}
 
 FormList Property Records Auto
 {Every record that has a place in the room, whatever its chest: one question tells whether the player carries any, and one reading which ones.}
@@ -18,6 +18,30 @@ EndFunction
 
 Int Function Place()
 	Return BSC_SortShow.DeepArmory()
+EndFunction
+
+; By section, as the room is walked through: a chest holds pieces of several of them.
+String Function HowFar(Form[] akChests)
+	FormList All = BSC_Uniques.Sections()
+	If !All
+		Return Parent.HowFar(akChests)
+	EndIf
+	Form[] Sections = All.ToArray()
+	String Lines = ""
+	Int Shown = 0
+	Int Total = 0
+	Int Index = 0
+	While Index < Sections.Length
+		BSC_SectionRegister Section = Sections[Index] as BSC_SectionRegister
+		If Section
+			Int[] Sum = Section.Count()
+			Lines += "\n" + Section.Room() + ": " + Sum[0] + " of " + Sum[1]
+			Shown += Sum[0]
+			Total += Sum[1]
+		EndIf
+		Index += 1
+	EndWhile
+	Return Room() + ": " + Shown + " of " + Total + " pieces on display.\n" + Lines
 EndFunction
 
 Bool Function IsPreviewing()

@@ -454,8 +454,77 @@ Int Function Count(Bool abHeld)
 	Return Counted
 EndFunction
 
+; Writes into akSlots, from aiFrom, where each entry of a list stands in Items, for CountSlots, and answers where it ends. Neither list changes before another game is loaded.
+Int Function PutSlots(FormList akEntries, Int[] akSlots, Int aiFrom)
+	Form[] All = Items.ToArray()
+	Form[] Entries = akEntries.ToArray()
+	Int Next = aiFrom
+	Int Index = 0
+	While Index < Entries.Length
+		Int Slot = All.Find(Entries[Index])
+		If Slot >= 0
+			akSlots[Next] = Slot
+			Next += 1
+		EndIf
+		Index += 1
+	EndWhile
+	Return Next
+EndFunction
+
+; The same count as above, among the entries whose places stand in akSlots from aiFrom until before aiEnd: adds how many are held to the first number of akSum, how many there are to the second one. A choice is
+; never spread over two of these lists. Once the chest was read, this calls nothing of the game.
+Function CountSlots(Int[] akSlots, Int aiFrom, Int aiEnd, Int[] akSum)
+	LearnKinds()
+	If !Held || Held.Length < Kinds.Length
+		ReadChest() ; the first seconds after a load
+	EndIf
+	Int[] Present = new Int[64] ; by side of a choice
+	Int[] Here = new Int[64]
+	Int Shown = 0
+	Int All = 0
+	Int Index = aiEnd
+	While Index > aiFrom
+		Index -= 1
+		Int Slot = akSlots[Index]
+		Int Kind = Kinds[Slot]
+		If Kind == 0
+			All += 1
+			If Held[Slot]
+				Shown += 1
+			EndIf
+		ElseIf Kind > 0
+			Present[Kind] = Present[Kind] + 1
+			If Held[Slot]
+				Here[Kind] = Here[Kind] + 1
+			EndIf
+		EndIf
+	EndWhile
+
+	Int Known = -1
+	Int Done = -1
+	Index = SideSizes.Length
+	While Index > 1
+		Index -= 1
+		If Present[Index] > 0
+			If SideChoices[Index] != Known
+				Known = SideChoices[Index]
+				All += 1
+			EndIf
+			If Here[Index] >= SideSizes[Index] && SideChoices[Index] != Done
+				Done = SideChoices[Index]
+				Shown += 1
+			EndIf
+		EndIf
+	EndWhile
+	akSum[0] = akSum[0] + Shown
+	akSum[1] = akSum[1] + All
+EndFunction
+
 Function LearnKinds()
 	Int Now = CurrentSession()
+	If Now > 0 && KindsSession == Now && Kinds && Total > 0
+		Return ; the lists only grow between two loads
+	EndIf
 	Int Size = GetCollectionSize()
 	If Kinds && Kinds.Length == Size && Total > 0 && KindsSession == Now
 		Return
