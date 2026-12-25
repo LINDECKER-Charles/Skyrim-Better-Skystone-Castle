@@ -8,8 +8,16 @@ namespace CastleScenery;
 /// <summary>Called by tools/scenery.ps1. See the README for the commands.</summary>
 static class SceneryProgram
 {
+    /// <summary>The rooms of the Collection Hall that show, from the option <c>--rooms</c> of any command: <c>none</c>, or their keys by commas. All of them without it.</summary>
+    static string rooms;
+
     static int Main(string[] args)
     {
+        if (Array.IndexOf(args, "--rooms") is > 0 and var option)
+        {
+            rooms = args[option + 1] == "none" ? "" : args[option + 1];
+            args = [.. args[..option], .. args[(option + 2)..]];
+        }
         try
         {
             return args[0] switch
@@ -39,7 +47,7 @@ static class SceneryProgram
         bool themesOnly = args.FirstOrDefault() == "--themes-only";
         var (plugins, versions) = SplitVersions(themesOnly ? args[1..] : args);
         var mods = plugins.Select(p => (ISkyrimModGetter)SkyrimMod.CreateFromBinaryOverlay(p, SkyrimRelease.SkyrimSE)).ToList();
-        var reader = new SceneReader(mods, new MeshReader(new GameFiles(plugins, ours, versions)));
+        var reader = new SceneReader(mods, new MeshReader(new GameFiles(plugins, ours, versions))) { Rooms = rooms };
         var layers = CollisionLayers.Read(mods);
         var reviews = Reviews.Load(Path.Combine(AppContext.BaseDirectory, "models.json"));
         var accepted = Accepted.Load(Path.Combine(AppContext.BaseDirectory, "accepted.json"));
@@ -74,7 +82,7 @@ static class SceneryProgram
     {
         var (plugins, versions) = SplitVersions(args);
         var mods = plugins.Select(p => (ISkyrimModGetter)SkyrimMod.CreateFromBinaryOverlay(p, SkyrimRelease.SkyrimSE)).ToList();
-        var reader = new SceneReader(mods, new MeshReader(new GameFiles(plugins, ours, versions)));
+        var reader = new SceneReader(mods, new MeshReader(new GameFiles(plugins, ours, versions))) { Rooms = rooms };
         var reviews = Reviews.Load(Path.Combine(AppContext.BaseDirectory, "models.json"));
         var layers = CollisionLayers.Read(mods);
         var states = state == "*" ? reader.Themes.Thinned.ToList() : [ThemeState.Parse(state)];
@@ -101,7 +109,7 @@ static class SceneryProgram
     {
         var (plugins, versions) = SplitVersions(args);
         var mods = plugins.Select(p => (ISkyrimModGetter)SkyrimMod.CreateFromBinaryOverlay(p, SkyrimRelease.SkyrimSE)).ToList();
-        var reader = new SceneReader(mods, new MeshReader(new GameFiles(plugins, ours, versions)));
+        var reader = new SceneReader(mods, new MeshReader(new GameFiles(plugins, ours, versions))) { Rooms = rooms };
         var shown = ThemeState.Parse(state);
         if (!reader.Themes.HasThemes && shown is not (ThemeState.NewGame or ThemeState.Bare or ThemeState.AsBuilt or ThemeState.Found))
             throw new InvalidOperationException($"the plugin has no decoration themes: {shown} cannot be shown");
@@ -118,7 +126,7 @@ static class SceneryProgram
         var (plugins, versions) = SplitVersions(args);
         var mods = plugins.Select(p => (ISkyrimModGetter)SkyrimMod.CreateFromBinaryOverlay(p, SkyrimRelease.SkyrimSE)).ToList();
         var files = new GameFiles(plugins, ours, versions);
-        var reader = new SceneReader(mods, new MeshReader(files));
+        var reader = new SceneReader(mods, new MeshReader(files)) { Rooms = rooms };
         var shown = ThemeState.Parse(state);
         _ = reader.Themes.Of(shown); // An unknown theme or element fails here.
         foreach (string frame in View.Draw(reader, shown, new TextureReader(files), picture)) Console.WriteLine($"from {frame}");
@@ -166,7 +174,7 @@ static class SceneryProgram
         var (plugins, versions) = SplitVersions(everything ? args[1..] : args);
         var mods = plugins.Select(p => (ISkyrimModGetter)SkyrimMod.CreateFromBinaryOverlay(p, SkyrimRelease.SkyrimSE)).ToList();
         var files = new GameFiles(plugins, ours, versions);
-        var reader = new SceneReader(mods, new MeshReader(files));
+        var reader = new SceneReader(mods, new MeshReader(files)) { Rooms = rooms };
         var known = reader.Cells.ToHashSet();
         var states = state switch { "*" => reader.Judged, "Levels" => reader.Themes.Thinned.ToList(), _ => [ThemeState.Parse(state)] };
         var check = new DefectCheck(reader, files, TextureScale.Read(files, cache));

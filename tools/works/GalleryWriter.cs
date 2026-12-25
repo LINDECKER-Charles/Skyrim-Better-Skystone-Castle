@@ -58,6 +58,9 @@ sealed class GalleryWriter
 
     P3Float Origin => room.OriginInCell;
 
+    /// <summary>Takes what the player left in a room that is gone, or that closed. Once written.</summary>
+    public FormKey Chest { get; private set; }
+
     /// <summary>Hangs the lamps, before the decoration of the castle is looked at.</summary>
     /// <returns>What a theme may change.</returns>
     public IReadOnlySet<FormKey> Light()
@@ -85,7 +88,7 @@ sealed class GalleryWriter
         room.Register.Write(plugin, cell, Prefix, Origin, RegisterName, "Register of the Whole Hall", "collection", "I carry nothing that has a place in this hall.", "BSC_CollectionMaster");
 
         var move = new HallMoveWriter(plugin, keys);
-        var chest = move.WriteChest(cell, Origin, room.MoveChest);
+        var chest = Chest = move.WriteChest(cell, Origin, room.MoveChest);
         var entrance = plugin.Place(cell, keys.Fixed("gallery:entrance", EntranceId), PluginBuilder.Heading, Origin + room.Arrival.Position, room.Arrival.Rotation, 1, "BSC_GalleryEntrance", persistent: true);
         entrance.VirtualMachineAdapter = Scripts.Attach(Script, Scripts.Of("Chest", chest));
 

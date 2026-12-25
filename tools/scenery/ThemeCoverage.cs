@@ -28,7 +28,7 @@ static class ThemeCoverage
         return problems;
 
         // The markers themselves show nothing.
-        List<IPlacedObjectGetter> Shown(ThemeState state) => cells.SelectMany(c => reader.Shown(c, state)).Where(r => !reader.Themes.Markers.Contains(r.FormKey)).ToList();
-        bool Follows(IPlacedObjectGetter reference) => reference.EnableParent is { } parent && parents.Contains(parent.Reference.FormKey);
+        List<IPlacedObjectGetter> Shown(ThemeState state) => cells.SelectMany(c => reader.Shown(c, state)).Where(r => !reader.Themes.Markers.Contains(r.FormKey) && !reader.Themes.Hall.Pairs.ContainsKey(r.FormKey)).ToList();
+        bool Follows(IPlacedObjectGetter reference) => reference.EnableParent is { } parent && parents.Contains(reader.Themes.Hall.StandsFor(parent.Reference.FormKey));
     }
 }

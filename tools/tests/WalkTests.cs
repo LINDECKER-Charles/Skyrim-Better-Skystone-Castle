@@ -182,4 +182,97 @@ public class WalkTests
         if (waits) tour.Conditions.Add(PackageCondition.GlobalIs(owned.FormKey, 1));
         Assert.Equal(waits, Problems().Count == 0);
     }
+
+    // ---- The rooms of the hall
+
+    /// Two rooms one behind the other in the gallery, from the south to the north, each behind a doorway across it: the stops are in the last one, "west".
+    /// <param name="second">The doorway of "west" stands between it and the hall instead, and "banquet" is beside the way.</param>
+    (FormKey West, FormKey Banquet, IReadOnlyList<PlacedObject> Boxes) CloseRooms(bool second = false)
+    {
+        FormKey Listed(string name, params FormKey[] items)
+        {
+            var list = new FormList(Next(), Release) { EditorID = "BSC_" + name };
+            foreach (var item in items) list.Items.Add(new FormLink<ISkyrimMajorRecordGetter>(item));
+            mod.FormLists.Add(list);
+            return list.FormKey;
+        }
+        FormKey Named(string name)
+        {
+            var marker = Place(gallery, default);
+            marker.EditorID = name;
+            return marker.FormKey;
+        }
+        FormKey Global(string room)
+        {
+            var global = new GlobalShort(Next(), Release) { EditorID = "BSC_HallShows_" + room, Data = 1 };
+            mod.Globals.Add(global);
+            return global.FormKey;
+        }
+        PlacedObject Wall(FormKey doorway, float y)
+        {
+            var box = Place(gallery, new(200, y, 0));
+            box.CollisionLayer = BoxLayer;
+            box.Primitive = new PlacedPrimitive { Type = PlacedPrimitive.TypeEnum.Box, Bounds = new(1000, 40, 300) };
+            box.EnableParent = PluginBuilder.Follow(doorway, opposite: true);
+            return box;
+        }
+        var (banquet, west) = (Global("banquet"), Global("west"));
+        var doorways = new[] { Named("BSC_HallDoorway_court_banquet"), Named(second ? "BSC_HallDoorway_court_west" : "BSC_HallDoorway_banquet_west") };
+        IReadOnlyList<PlacedObject> boxes = [Wall(doorways[0], second ? 5000 : 100), Wall(doorways[1], 220)];
+        var none = Listed("None");
+        Place(gallery, default).VirtualMachineAdapter = Scripts.Attach("BSC_HallRooms", Scripts.Of("Rooms", Listed("Rooms", Named("BSC_HallRoom_banquet"), Named("BSC_HallRoom_west"))),
+            Scripts.Of("Doorways", Listed("Doorways", doorways)), Scripts.Of("Visited", Listed("Visited", banquet, west)), Scripts.Of("Layers", Listed("Layers", none, none)), Scripts.Of("Pairs", Listed("Pairs", none, none)));
+        return (west, banquet, boxes);
+    }
+
+    void WaitFor(FormKey global) => tour.Conditions.Add(PackageCondition.GlobalIs(global, 1));
+
+    [Fact]
+    public void A_way_through_the_rooms_that_lead_there()
+    {
+        WaitFor(CloseRooms().West);
+        Assert.Empty(Problems());
+    }
+
+    /// A game where nothing shows but what always does.
+    [Fact]
+    public void A_way_that_goes_through_a_room_which_may_be_closed()
+    {
+        CloseRooms();
+        Finds("no way leads there");
+    }
+
+    /// The last room does not show: that the first one does is not enough.
+    [Fact]
+    public void A_way_that_waits_for_the_wrong_room()
+    {
+        WaitFor(CloseRooms().Banquet);
+        Finds("no way leads there");
+    }
+
+    [Fact]
+    public void A_box_that_a_doorway_does_not_take_away()
+    {
+        var (west, _, boxes) = CloseRooms();
+        WaitFor(west);
+        boxes[1].EnableParent = null;
+        Finds("no way leads there");
+    }
+
+    [Fact]
+    public void A_doorway_without_its_box()
+    {
+        var (west, _, boxes) = CloseRooms();
+        WaitFor(west);
+        gallery.Persistent.Remove(boxes[1]);
+        Finds("nothing keeps people from the wall");
+    }
+
+    /// The other room is beside the way: closed, it stops nobody.
+    [Fact]
+    public void A_room_beside_the_way_may_be_closed()
+    {
+        WaitFor(CloseRooms(second: true).West);
+        Assert.Empty(Problems());
+    }
 }

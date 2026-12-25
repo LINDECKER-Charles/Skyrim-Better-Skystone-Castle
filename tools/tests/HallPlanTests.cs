@@ -102,30 +102,47 @@ public class HallPlanTests
         Assert.Equal(1024, count);
     }
 
+    /// <summary>With its own patch, or because a room behind it shows that nothing else leads to.</summary>
     [Fact]
-    public void A_room_only_shows_for_a_patch_of_its_own_or_of_a_room_behind_it()
+    public void A_room_only_shows_when_something_needs_it()
     {
         foreach (var patches in EverySet())
         {
             var shown = Plan.Shown(patches);
             foreach (string key in shown.Except(HallPlan.AlwaysShown))
-                Assert.True(patches.Contains(Plan[key].Patch ?? "") || Plan.Rooms.Any(r => r.Parent == key && shown.Contains(r.Key)), $"{key} for {string.Join(", ", patches)}");
+                Assert.True(patches.Contains(Plan[key].Patch ?? "") || Plan.Rooms.Any(r => r.Parent == key && shown.Contains(r.Key) && !(r.SecondWay != null && shown.Contains(r.SecondWay))),
+                    $"{key} for {string.Join(", ", patches)}");
         }
+    }
+
+    [Theory]
+    [InlineData("LovecraftBooks", "northwest west", "westNorth courtWest")]
+    [InlineData("LovecraftBooks UniqueTreasures", "banquet northwest treasury", "banquetWest courtBanquet banquetTreasury")]
+    [InlineData("LovecraftBooks UniqueTreasures HearthfireDolls", "banquet northwest treasury west", "banquetWest courtBanquet banquetTreasury westNorth courtWest")]
+    [InlineData("LovecraftBooks UniqueTreasures WorldOfDucky", "banquet northwest southwest treasury west", "banquetWest courtBanquet banquetTreasury westNorth courtWest westSouth")]
+    public void Lovecraft_is_reached_through_the_banquet_when_it_shows_and_through_the_dolls_otherwise(string patches, string rooms, string doorways)
+    {
+        var shown = Plan.Shown(patches.Split(' ').ToHashSet());
+        Assert.Equal(rooms.Split(' ').Order(), shown.Except(HallPlan.AlwaysShown).Order());
+        Assert.Equal(doorways.Split(' ').Order(), Plan.Doorways.Where(d => HallPlan.IsOpen(d, shown) && !d.Rooms.All(HallPlan.AlwaysShown.Contains)).Select(d => d.Key).Order());
     }
 
     [Fact]
     public void Every_doorway_that_closes_has_a_wall_on_the_side_that_one_sees()
     {
+        var seen = new HashSet<(string, string)>();
         foreach (var patches in EverySet())
         {
             var shown = Plan.Shown(patches);
             foreach (var doorway in Plan.Doorways.Where(d => !HallPlan.IsOpen(d, shown)))
                 foreach (string room in doorway.Rooms.Where(shown.Contains))
                 {
+                    seen.Add((doorway.Key, room));
                     Assert.Contains(room, Plan.Faces(doorway));
                     Assert.InRange(Plan.Closing(doorway, room).Scale, HallPlanChecks.PanelScales.From, HallPlanChecks.PanelScales.To);
                 }
         }
+        Assert.Equal(seen.Order(), Plan.Doorways.SelectMany(d => Plan.Faces(d).Select(r => (d.Key, r))).Order()); // no wall that nobody could see
     }
 
     [Fact]
@@ -154,6 +171,14 @@ public class HallPlanTests
         Assert.Equal(wall.Key, closing.Key); // the same record: a version that is published never loses one
     }
 
+    /// <summary>The east wall of the court is at 768, and this tile starts at 782: its edge shows under the foot of the wall.</summary>
+    [Fact]
+    public void A_tile_under_the_wall_of_the_court_never_goes()
+    {
+        Assert.Null(Plan.RoomOfTile(1038, 285, 256));
+        Assert.Equal("east", Plan.RoomOfTile(1550, 285, 256));
+    }
+
     /// <summary>The floor is one grid, and a tile reaches into two rooms at times: it must not go with the wrong one.</summary>
     [Fact]
     public void No_room_that_shows_misses_a_tile()
@@ -165,7 +190,7 @@ public class HallPlanTests
             float half = 256 * tile.Scale;
             string owner = Plan.RoomOfTile(tile.At[0], tile.At[1], half);
             var square = new Outline([[tile.At[0] - half, tile.At[1] + half], [tile.At[0] + half, tile.At[1] + half], [tile.At[0] + half, tile.At[1] - half], [tile.At[0] - half, tile.At[1] - half]]);
-            var under = Plan.Rooms.Where(r => square.Overlap(r.Inside) > 1).Select(r => r.Key).ToList();
+            var under = Plan.Rooms.Where(r => square.Overlap(r.Outside) > 1).Select(r => r.Key).ToList();
             foreach (var shown in EverySet().Select(Plan.Shown).Where(s => under.Any(s.Contains))) Assert.True(owner == null || shown.Contains(owner), $"{tile.Key} goes with {owner}");
         }
     }
@@ -179,11 +204,30 @@ public class HallPlanTests
     public void A_room_without_a_doorway_from_its_parent_is_found() => Finds("southwest: no doorway from west", Plan with { Doorways = Plan.Doorways.Where(d => d.Key != "westSouth").ToList() });
 
     [Fact]
+    public void A_second_way_without_a_doorway_is_found() => Finds("no doorway from its second way treasury", With("northwest", r => r with { SecondWay = "treasury" }));
+
+    [Fact]
+    public void Two_rooms_that_count_on_each_other_are_found() => Finds("its second way banquet hangs on a room that has one", With("banquet", r => r with { SecondWay = "northwest" }));
+
+    [Fact]
     public void A_room_before_its_parent_is_found() => Finds("does not come before it", Plan with { Rooms = Plan.Rooms.Reverse().ToList() });
 
     [Fact]
     public void A_doorway_without_a_wall_is_found() =>
         Finds("so none can close it", Plan with { Doorways = Plan.Doorways.Select(d => d.Key == "connectingStolen" ? d with { At = [d.At[0] + 100, d.At[1]] } : d).ToList() });
+
+    [Fact]
+    public void A_wall_that_looks_like_nothing_is_found() =>
+        Finds("westSouth: nothing says what its wall looks like in west", Plan with { Doorways = Plan.Doorways.Select(d => d.Key == "westSouth" ? d with { Walls = null } : d).ToList() });
+
+    /// The numbers of the script are places in these lists.
+    [Fact]
+    public void A_built_room_after_one_to_come_is_found()
+    {
+        var late = With("banquet", r => r with { New = true });
+        Finds("a room that is built comes after one that is not", late);
+        Finds("a doorway that is built comes after one that is not", late);
+    }
 
     [Fact]
     public void A_narrow_doorway_is_found() => Finds("two people need", Plan with { Doorways = Plan.Doorways.Select(d => d with { Width = 120 }).ToList() });

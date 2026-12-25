@@ -21,7 +21,7 @@ sealed class VisitCheck
     sealed record Section(FormKey Owned, FormKey Shown, IReadOnlyList<FormKey> Doors);
 
     readonly ISkyrimModGetter mod;
-    readonly RoomReader rooms;
+    readonly RoomReader reader;
     readonly IReadOnlyDictionary<FormKey, IPackageGetter> packages;
     readonly Dictionary<FormKey, ICellGetter> cells = new();
     readonly Dictionary<FormKey, (FormKey Cell, IPlacedGetter Reference)> placed = new();
@@ -29,11 +29,15 @@ sealed class VisitCheck
     readonly IReadOnlyList<Section> sections;
     readonly IReadOnlySet<FormKey> shown;
     readonly IReadOnlyDictionary<FormKey, IReadOnlyList<Cut>> boxes;
+    readonly HallRooms hall;
+
+    /// <summary>What people walk around while a doorway of the hall is a wall, by its marker.</summary>
+    readonly IReadOnlyDictionary<string, IReadOnlyList<Cut>> walls;
     readonly List<string> problems = new();
 
     VisitCheck(ISkyrimModGetter mod, ISkyrimModGetter castle, RoomReader rooms)
     {
-        (this.mod, this.rooms, packages) = (mod, rooms, mod.Packages.ToDictionary(p => p.FormKey, p => p));
+        (this.mod, reader, packages) = (mod, rooms, mod.Packages.ToDictionary(p => p.FormKey, p => p));
         var meshes = new Dictionary<FormKey, (FormKey Cell, string Room, Shape Shape)>();
         foreach (var cell in new[] { castle, mod }.SelectMany(m => m.Cells.Records).SelectMany(b => b.SubBlocks).SelectMany(b => b.Cells))
         {
@@ -48,6 +52,11 @@ sealed class VisitCheck
         var seen = shapes.Select(s => (s.Cell, s.Room)).Distinct().ToDictionary(s => s.Cell, s => rooms.Scenes.Shown(s.Room));
         shown = seen.Values.SelectMany(s => s).Select(r => r.FormKey).ToHashSet();
         boxes = seen.ToDictionary(s => s.Key, s => Cut.Among(s.Value));
+        hall = HallRooms.Read(mod);
+        var doorways = hall.Doorways.Select(d => d.Marker).ToHashSet();
+        walls = Cut.Among(placed.Values.Select(p => p.Reference).OfType<IPlacedObjectGetter>().Where(p => p.EnableParent is { } parent && doorways.Contains(parent.Reference.FormKey) && parent.Flags.HasFlag(EnableParent.Flag.SetEnableStateToOppositeOfParent)))
+            .GroupBy(c => c.Parent).ToDictionary(g => g.Key, g => (IReadOnlyList<Cut>)g.ToList());
+        foreach (var (marker, one, other) in hall.Doorways.Where(d => !walls.ContainsKey(d.Marker.ToString()))) problems.Add($"{one}-{other}: nothing keeps people from the wall that stands there while one of these rooms does not show");
     }
 
     /// <returns>Problems found, none when all is well.</returns>
@@ -85,19 +94,36 @@ sealed class VisitCheck
                 }
                 var bought = package.Conditions.OfType<IConditionFloatGetter>().Where(c => c.CompareOperator == CompareOperator.EqualTo && c.ComparisonValue == 1).Select(c => c.Data)
                     .OfType<IGetGlobalValueConditionDataGetter>().Select(d => d.Global.Link.FormKey).Append(quarters).ToHashSet();
-                Follow(name, bed, new(placed[place].Cell, At(placed[place].Reference)), place, bought);
+                foreach (var rooms in Ways(bought)) Follow(name + (rooms.Count == 0 ? "" : $", by {string.Join(", ", rooms.Order(StringComparer.Ordinal))}"), bed, new(placed[place].Cell, At(placed[place].Reference)), place, bought, rooms);
             }
     }
 
-    void Follow(string name, Spot bed, Spot place, FormKey marker, IReadOnlySet<FormKey> bought)
+    /// <summary>The fewest rooms of the hall that may show when a package runs: none of them, or, when it waits for one, those on each way that leads to it from what always shows. Every other
+    /// doorway is a wall. More rooms only open more ways.</summary>
+    IReadOnlyList<IReadOnlySet<string>> Ways(IReadOnlySet<FormKey> waits)
     {
-        var walk = WalkFrom(bed, bought);
+        var ways = new List<IReadOnlySet<string>>();
+        var closable = hall.Rooms.Select(r => r.Key).ToHashSet();
+        foreach (var (_, room) in hall.Rooms.Where((_, i) => waits.Contains(hall.Shows[i]))) From(room, []);
+        return ways.Count == 0 ? [new HashSet<string>()] : ways.DistinctBy(w => string.Join(",", w.Order(StringComparer.Ordinal))).ToList();
+
+        void From(string room, IReadOnlyList<string> behind)
+        {
+            if (!closable.Contains(room)) ways.Add(behind.ToHashSet());
+            else if (!behind.Contains(room))
+                foreach (var next in hall.Doorways.Where(d => d.One == room || d.Other == room).Select(d => d.One == room ? d.Other : d.One)) From(next, [.. behind, room]);
+        }
+    }
+
+    void Follow(string name, Spot bed, Spot place, FormKey marker, IReadOnlySet<FormKey> bought, IReadOnlySet<string> open)
+    {
+        var walk = WalkFrom(bed, bought, open);
         if (!walk.Starts) problems.Add($"{name}: the guest stands away from the floor, at {bed.At.X:0}, {bed.At.Y:0}, {bed.At.Z:0}");
         else if (walk.To(place) is not { } way) problems.Add($"{name}: no way leads there from the bed of the guest, at {place.At.X:0}, {place.At.Y:0}, {place.At.Z:0}");
         else
         {
             visited.Add(marker);
-            foreach (var through in new[] { Through(way), Through(WalkFrom(bed, bought, hidden: true).To(place)) })
+            foreach (var through in new[] { Through(way), Through(WalkFrom(bed, bought, open, hidden: true).To(place)) })
             {
                 if (through.FirstOrDefault(Private.Contains) is { } room) problems.Add($"{name}: the way there goes through {room}");
                 crossed.Add(string.Join(" > ", through));
@@ -107,19 +133,24 @@ sealed class VisitCheck
     }
 
     /// The cells on the way, the one of the start left out.
-    IReadOnlyList<string> Through((float Length, IReadOnlyList<FormKey> Doors)? way) => way?.Doors.Select(d => cells[rooms.Doors[rooms.Doors[d].Other].Cell].EditorID).ToList() ?? [];
+    IReadOnlyList<string> Through((float Length, IReadOnlyList<FormKey> Doors)? way) => way?.Doors.Select(d => cells[reader.Doors[reader.Doors[d].Other].Cell].EditorID).ToList() ?? [];
 
     /// One walk for all that starts at the same bed with the same rooms bought.
+    /// <param name="rooms">The rooms of the hall that show, among those that may close.</param>
     /// <param name="hidden">With the doors that a script shows or hides later on: a shorter way may open.</param>
-    Walk WalkFrom(Spot bed, IReadOnlySet<FormKey> bought, bool hidden = false)
+    Walk WalkFrom(Spot bed, IReadOnlySet<FormKey> bought, IReadOnlySet<string> rooms, bool hidden = false)
     {
-        string name = $"{bed}{hidden}{string.Join(",", bought.Select(b => b.ToString()).Order(StringComparer.Ordinal))}";
+        string name = $"{bed}{hidden}{string.Join(",", rooms.Order(StringComparer.Ordinal))};{string.Join(",", bought.Select(b => b.ToString()).Order(StringComparer.Ordinal))}";
         if (walks.TryGetValue(name, out var known)) return known;
         var (open, closed) = (sections.Where(s => bought.Contains(s.Owned)).ToList(), sections.Where(s => !bought.Contains(s.Owned)).ToList());
         var opened = open.Select(s => s.Shown.ToString()).ToHashSet();
         var shut = closed.SelectMany(s => s.Doors).ToHashSet();
-        var doors = rooms.Doors.Where(d => (hidden || shown.Contains(d.Key)) && !shut.Contains(d.Key)).ToDictionary(d => d.Key, d => d.Value);
-        return walks[name] = new(shapes.Select(s => new Floor(s.Cell, s.Room, s.Shape, boxes[s.Cell].Where(b => b.Parent == null || !opened.Contains(b.Parent)).ToList())).ToList(), doors, bed);
+        var closing = hall.Doorways.Where(d => !Shows(d.One) || !Shows(d.Other)).SelectMany(d => walls.GetValueOrDefault(d.Marker.ToString(), [])).ToList();
+        var home = hall.Reference is { } reference ? placed[reference].Cell : default;
+        var doors = reader.Doors.Where(d => (hidden || shown.Contains(d.Key)) && !shut.Contains(d.Key)).ToDictionary(d => d.Key, d => d.Value);
+        return walks[name] = new(shapes.Select(s => new Floor(s.Cell, s.Room, s.Shape, boxes[s.Cell].Where(b => b.Parent == null || !opened.Contains(b.Parent)).Concat(s.Cell == home ? closing : []).ToList())).ToList(), doors, bed);
+
+        bool Shows(string room) => rooms.Contains(room) || hall.Rooms.All(r => r.Key != room);
     }
 
     /// <summary>The references that a package leads to: its place, and every marker of a patrol, from the first one along the links.</summary>

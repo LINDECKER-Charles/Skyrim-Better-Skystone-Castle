@@ -148,7 +148,7 @@ sealed class CellJudge(SceneReader reader, string cell, Reviews reviews, Collisi
             var state = new ThemeState.Theme(theme.Number);
             var marked = theme.Elements.Select(e => e.Marker).ToHashSet();
             var lamps = reader.Shown(cell, state).Select(r => (Reference: r, Light: reader.BaseOf(r) as Mutagen.Bethesda.Skyrim.ILightGetter)).Where(r => r.Light != null)
-                .Select(r => Budget.Lamp.Of(r.Reference, r.Light, r.Reference.EnableParent is { } parent && marked.Contains(parent.Reference.FormKey))).ToList();
+                .Select(r => Budget.Lamp.Of(r.Reference, r.Light, r.Reference.EnableParent is { } parent && marked.Contains(reader.Themes.Hall.StandsFor(parent.Reference.FormKey)))).ToList();
             budget.Cell(cell, theme.Number, Budget.Count.Of(rooms[state]), built, lamps, bareLights);
         }
     }

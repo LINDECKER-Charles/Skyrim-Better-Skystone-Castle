@@ -34,8 +34,21 @@ static class HallPlanChecks
             else if (room.Parent is { } parent && !plan.Doorways.Any(d => d.Rooms.SequenceEqual([parent, room.Key]))) yield return $"{room.Key}: no doorway from {parent}";
             if (room.New && room.Parent is { } behind && plan.Rooms.FirstOrDefault(r => r.Key == behind)?.Patch != null) yield return $"{room.Key}: stands behind {behind}, a room of a collection";
             if (!known.Add(room.Key)) yield return $"{room.Key}: twice";
+            if (room.SecondWay is not { } way) continue;
+            if (room.Parent == null || !plan.Doorways.Any(d => d.Rooms.Contains(way) && d.Rooms.Contains(room.Key))) yield return $"{room.Key}: no doorway from its second way {way}";
+            // Two rooms that each count on the other would show with no way to either.
+            if (WayTo(plan, way).Any(r => r.SecondWay != null)) yield return $"{room.Key}: its second way {way} hangs on a room that has one";
         }
+        // The lists of the script stop where what is built does.
+        if (plan.Closable.SkipWhile(r => !r.New).Any(r => !r.New)) yield return "a room that is built comes after one that is not";
+        if (plan.ClosingDoorways.SkipWhile(d => !plan.IsNew(d)).Any(d => !plan.IsNew(d))) yield return "a doorway that is built comes after one that is not";
         foreach (var entrance in plan.Entrances.Where(e => !HallPlan.AlwaysShown.Contains(e.Room))) yield return $"{entrance.Key}: leads to {entrance.Room}, that may not show";
+    }
+
+    /// <summary>A room and those that one comes through, from its parent on.</summary>
+    static IEnumerable<HallPlan.Room> WayTo(HallPlan plan, string key)
+    {
+        for (var room = plan.Rooms.FirstOrDefault(r => r.Key == key); room != null; room = plan.Rooms.FirstOrDefault(r => r.Key == room.Parent)) yield return room;
     }
 
     static IEnumerable<string> Doorways(HallPlan plan)
@@ -45,6 +58,8 @@ static class HallPlanChecks
             var rooms = doorway.Rooms.Select(k => plan.Rooms.FirstOrDefault(r => r.Key == k)).ToList();
             if (rooms.Count != 2 || rooms.Contains(null)) { yield return $"{doorway.Key}: does not join two rooms"; continue; }
             foreach (var room in rooms.Where(r => HallPlan.SideOf(doorway, r) == null)) yield return $"{doorway.Key}: no wall of {room.Key} stands there, so none can close it";
+            if (doorway.Pieces != null)
+                foreach (string room in plan.Faces(doorway).Where(r => doorway.Walls?.ContainsKey(r) != true)) yield return $"{doorway.Key}: nothing says what its wall looks like in {room}";
             if (doorway.Width < TwoAbreast) yield return $"{doorway.Key}: {doorway.Width} wide, two people need {TwoAbreast}";
         }
     }

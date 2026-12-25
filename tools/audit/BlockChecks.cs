@@ -13,7 +13,7 @@ static class BlockChecks
         var workshop = Replicas.Ids(Replicas.Read()).ToHashSet();
         var own = plugins.Records.Values.Where(r => r.FormKey.ModKey == plugins.Main.ModKey).ToList();
         // The statics and lights that the patches and the themes name have chosen numbers too, and so has the map of the arcanaeum. DetailChecks sees to those of the levels of detail, SortShowChecks to those that the callers of a show name.
-        var chosen = plugins.Sources.AllLookedUp.Concat(OwnObjects.Ids(OwnObjects.Read())).Append(ArcanaeumChecks.MapId).Append(LibraryWriter.SectionId).Concat(Detail.Ids).Concat(SortShowWriter.Places.SelectMany(p => new[] { p.Id, SortShowWriter.ClosingId(p) })).ToHashSet();
+        var chosen = plugins.Sources.AllLookedUp.Concat(OwnObjects.Ids(OwnObjects.Read())).Append(ArcanaeumChecks.MapId).Append(LibraryWriter.SectionId).Concat(Detail.Ids).Concat(HallRoomsWriter.Ids).Concat(SortShowWriter.Places.SelectMany(p => new[] { p.Id, SortShowWriter.ClosingId(p) })).ToHashSet();
         foreach (var record in own)
         {
             uint id = record.FormKey.ID;
@@ -92,7 +92,7 @@ static class BlockChecks
             }
             var markers = theme.Elements.Select(e => e.Marker).Append(theme.Showroom).Concat(glass).ToHashSet();
             bool belongs = reference.FormKey == theme.Reference || markers.Contains(reference.FormKey) || theme.Elements.Any(e => e.Reference == reference.FormKey)
-                || (reference.EnableParent is { } parent && markers.Contains(parent.Reference.FormKey));
+                || (plugins.ParentOf(reference) is { } parent && markers.Contains(parent));
             if (!belongs) report.Problem($"{reference} lies in the block of theme {theme.Key} but is neither its reference, an element, one of its markers, nor a piece that follows them");
         }
     }

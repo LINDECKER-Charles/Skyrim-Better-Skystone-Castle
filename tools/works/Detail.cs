@@ -100,7 +100,8 @@ static class Detail
     public static IReadOnlyDictionary<FormKey, int> Published(ISkyrimModGetter plugin)
     {
         var until = plugin.FormLists.Single(l => l.EditorID == Always).Items.Select(i => i.FormKey).ToList();
+        var hall = CastleScenery.HallRooms.Read(plugin);
         return plugin.EnumerateMajorRecords<IPlacedObjectGetter>().Where(p => p.EnableParent is { } parent && !parent.Flags.HasFlag(EnableParent.Flag.SetEnableStateToOppositeOfParent)
-            && until.Contains(parent.Reference.FormKey)).ToDictionary(p => p.FormKey, p => until.IndexOf(p.EnableParent.Reference.FormKey) + 1);
+            && until.Contains(hall.StandsFor(parent.Reference.FormKey))).ToDictionary(p => p.FormKey, p => until.IndexOf(hall.StandsFor(p.EnableParent.Reference.FormKey)) + 1);
     }
 }

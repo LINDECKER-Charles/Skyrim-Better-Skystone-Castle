@@ -101,7 +101,7 @@ static class StyleCheck
         var owners = states.Themes.SelectMany(t => t.Elements.Select(e => (e.Marker, Name: $"{t.Key}.{e.Key}")).Append((Marker: t.Showroom, Name: $"{t.Key} showroom"))).ToDictionary(o => o.Marker, o => o.Name);
         foreach (var cell in main.EnumerateMajorRecords<ICellGetter>())
             foreach (var piece in cell.Persistent.Concat(cell.Temporary).OfType<IPlacedObjectGetter>())
-                if (piece.EnableParent is { } parent && owners.TryGetValue(parent.Reference.FormKey, out var owner)) yield return (piece.Base.FormKey, owner);
+                if (piece.EnableParent is { } parent && owners.TryGetValue(states.Hall.StandsFor(parent.Reference.FormKey), out var owner)) yield return (piece.Base.FormKey, owner);
                 else if (cell.EditorID is DeepArmory or Showroom) yield return (piece.Base.FormKey, cell.EditorID);
     }
 
