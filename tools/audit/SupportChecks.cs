@@ -15,6 +15,8 @@ static partial class SupportChecks
     /// <summary>The trophy pedestals of Hearthfire themselves: a patch that names them needs their master.</summary>
     static readonly FormKey[] Raw = [FormKey.Factory("00A8F0:HearthFires.esm"), FormKey.Factory("00A8F1:HearthFires.esm")];
 
+    static readonly FormKey Long = FormKey.Factory(Supports.Long);
+
     /// <param name="draft">These plugins are a draft of the works, before <c>tools/supports.ps1</c>.</param>
     public static void Run(PluginSet plugins, bool draft, Report report)
     {
@@ -37,6 +39,7 @@ static partial class SupportChecks
                 }
             if (standing.Count > 0 && (!plugins.Records.TryGetValue(marker, out var walls) || walls.EditorID != Supports.MarkerName))
                 report.Problem($"{patch.ModKey}: its pedestals follow {marker}, which is not {Supports.MarkerName}");
+            foreach (var (one, other) in OpenJoints(standing)) mend($"{one} and {other} stand side by side with a groove between their tops, and the piece in the middle stands over it: run tools/supports.ps1");
             foreach (var twins in standing.GroupBy(Spot).Where(g => g.Count() > 1)) report.Problem($"{twins.First()} stands {twins.Count()} times in one place");
         }
     }
@@ -47,6 +50,12 @@ static partial class SupportChecks
         var pedestals = plugins.Main.Statics.Where(s => PedestalName().IsMatch(s.EditorID ?? "")).Select(s => s.FormKey).ToHashSet();
         return plugins.Ours.Where(m => m != plugins.Main).SelectMany(m => m.EnumerateMajorRecords<IPlacedObjectGetter>()).Where(p => pedestals.Contains(p.Base.FormKey) && p.EnableParent != null)
             .Select(p => p.EnableParent.Reference.FormKey).Where(m => m.ModKey == plugins.Main.ModKey && !plugins.Records.ContainsKey(m)).ToHashSet();
+    }
+
+    static IEnumerable<(IPlacedObjectGetter, IPlacedObjectGetter)> OpenJoints(IEnumerable<IPlacedObjectGetter> standing)
+    {
+        var all = standing.Where(p => p.Base.FormKey == Long).Select(p => (Placed: p, At: new Supports.Pedestal(p.Placement.Position.X, p.Placement.Position.Y, p.Placement.Position.Z, p.Placement.Rotation.Z, p.Scale ?? 1))).ToList();
+        return all.SelectMany((a, i) => all.Skip(i + 1).Where(b => Supports.Joint.Pairs(a.At, b.At) && !Supports.Joint.Closed(a.At, b.At)).Select(b => (a.Placed, b.Placed)));
     }
 
     static (FormKey, float, float, float, float, float, float, float) Spot(IPlacedObjectGetter pedestal)

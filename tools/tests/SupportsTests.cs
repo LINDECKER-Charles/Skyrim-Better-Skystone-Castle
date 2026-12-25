@@ -58,6 +58,38 @@ public class SupportsTests
         Assert.Contains("names 2 pedestals, 1 were understood", Assert.Throws<InvalidOperationException>(() =>
             Alone(Room(Pedestal("000802", look), Pedestal("000803", look).Replace("  Base", "    Base")))).Message);
 
+    // ---- Two pedestals side by side
+
+    static string At(string id, string x, string y, string z = "8272", string turn = "0", string look = "0F0101") =>
+        Pedestal(id, look, Walls).Replace("Position: 1, 2, 3\n", $"Position: {x}, {y}, {z}\n    Rotation: 0, 0, {turn}\n");
+
+    static Supports.Pedestal[] Standing(string room) => [.. System.Text.RegularExpressions.Regex.Matches(room, @"Scale: (\S+)[^-]*?Position: (\S+), (\S+), (\S+)\n    Rotation: 0, 0, (\S+)")
+        .Select(m => m.Groups.Values.Skip(1).Select(g => float.Parse(g.Value, System.Globalization.CultureInfo.InvariantCulture)).ToArray()).Select(n => new Supports.Pedestal(n[1], n[2], n[3], n[4], n[0]))];
+
+    /// <summary>Their tops touch, the pair keeps its middle, and no two faces of theirs share a plane.</summary>
+    [Theory]
+    [InlineData("0", "145", "0"), InlineData("1.5707964", "0", "-145"), InlineData("0.785398", "102.53", "-102.53"), InlineData("2.3561945", "-102.53", "-102.53")]
+    public void Two_pedestals_side_by_side_close_up(string turn, string x, string y)
+    {
+        var result = Alone(Room(At("000802", "0", "0", turn: turn), At("000803", x, y, turn: turn)));
+        var (a, b) = (Standing(result.Text)[0], Standing(result.Text)[1]);
+        Assert.Equal(1, result.Closed);
+        Assert.Equal(152.3f * .9f, MathF.Sqrt((b.X - a.X) * (b.X - a.X) + (b.Y - a.Y) * (b.Y - a.Y)), .05f);
+        Assert.Equal(float.Parse(x, System.Globalization.CultureInfo.InvariantCulture) / 2, (a.X + b.X) / 2, .01f);
+        Assert.Equal(float.Parse(y, System.Globalization.CultureInfo.InvariantCulture) / 2, (a.Y + b.Y) / 2, .01f);
+        Assert.True(Supports.Joint.Closed(a, b));
+        Assert.Equal((result.Text, 0), (Alone(result.Text).Text, Alone(result.Text).Closed));
+    }
+
+    /// <summary>One above the other, one behind the other, one far along the wall, and the small square ones.</summary>
+    [Theory]
+    [InlineData("145", "0", "8232", "0F0101"), InlineData("0", "29", "8272", "0F0101"), InlineData("290", "0", "8272", "0F0101"), InlineData("145", "0", "8272", "0F0100")]
+    public void Any_other_neighbours_stay(string x, string y, string z, string look)
+    {
+        string room = Room(At("000802", "0", "0", look: look), At("000803", x, y, z, look: look));
+        Assert.Equal((room, 0), (Alone(room).Text, Alone(room).Closed));
+    }
+
     [Fact]
     public void A_room_without_pedestals_stays_as_it_is() => Assert.Equal(new(Room(), 0, 0), Alone(Room()));
 
@@ -80,10 +112,10 @@ public class SupportsTests
         uint next = 0x000A00;
         public readonly PlacedObject Pedestal, Walls;
 
-        public Shown()
+        public Shown(uint standing = 0x0F0100, string name = "BSC_Pedestal01Bare")
         {
             room = castle.Patch.EnumerateMajorRecords<Cell>().Single(c => c.FormKey == castle.Hall.FormKey);
-            (bare, hunters) = (Look(0x0F0100, "BSC_Pedestal01Bare"), Look(0x0F0102, "BSC_Pedestal01Hunters"));
+            (bare, hunters) = (Look(standing, name), Look(0x0F0102, "BSC_Pedestal01Hunters"));
             Pedestal = Another();
             Walls = new PlacedObject(FormKey.Factory(Supports.Marker), SkyrimRelease.SkyrimSE) { EditorID = Supports.MarkerName, Placement = new Placement() };
             castle.Hall.Persistent.Add(Walls);
@@ -127,6 +159,18 @@ public class SupportsTests
     {
         var shown = new Shown();
         shown.Another().Placement.Position = new P3Float(9, 2, 3);
+        Assert.Empty(shown.Problems());
+    }
+
+    [Fact]
+    public void An_open_joint_is_found_but_on_a_draft()
+    {
+        var shown = new Shown(0x0F0101, "BSC_Pedestal02Bare");
+        var other = shown.Another();
+        other.Placement.Position = new P3Float(146, 2, 3);
+        Assert.Contains("a groove between their tops", Assert.Single(shown.Problems()));
+        Assert.Empty(shown.Problems(draft: true));
+        other.Placement.Position = new P3Float(1 + 152.3f * .9f, 2, 3);
         Assert.Empty(shown.Problems());
     }
 
