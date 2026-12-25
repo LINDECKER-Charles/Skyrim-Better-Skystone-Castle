@@ -43,6 +43,7 @@ static class Audit
         Check("boxes", BoxChecks.Run);
         Check("displays", DisplayChecks.Run);
         Check("fixtures", FixtureChecks.Run);
+        Check("counters", CounterChecks.Run);
         Check("outside", ExteriorChecks.Run);
         Check("vendors", VendorChecks.Run);
         Check("Skyshard Arcanaeum", ArcanaeumChecks.Run);
