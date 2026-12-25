@@ -419,23 +419,23 @@ sealed class PluginBuilder
     public PlacedObject Fix(Cell cell, PlacedObject placed, string name)
     {
         placed.VirtualMachineAdapter ??= Scripts.Empty();
-        return Fix(cell, placed.Placement, placed.LinkedReferences, placed.VirtualMachineAdapter, name);
+        return Fix(cell, placed.Placement, placed.LinkedReferences, placed.VirtualMachineAdapter, "BSC_Fixture", name);
     }
 
     /// <summary>The same for someone who never walks: a mannequin.</summary>
     public PlacedObject Fix(Cell cell, PlacedNpc placed, string name)
     {
         placed.VirtualMachineAdapter ??= Scripts.Empty();
-        return Fix(cell, placed.Placement, placed.LinkedReferences, placed.VirtualMachineAdapter, name);
+        return Fix(cell, placed.Placement, placed.LinkedReferences, placed.VirtualMachineAdapter, "BSC_FixtureBody", name);
     }
 
-    PlacedObject Fix(Cell cell, Placement at, IList<LinkedReferences> links, VirtualMachineAdapter scripts, string name)
+    PlacedObject Fix(Cell cell, Placement at, IList<LinkedReferences> links, VirtualMachineAdapter scripts, string script, string name)
     {
         var spot = Place(cell, name, Heading, at.Position, at.Rotation, persistent: true);
         var link = new LinkedReferences();
         link.Reference.SetTo(spot);
         links.Add(link);
-        scripts.Scripts.Add(Scripts.Entry("BSC_Fixture"));
+        scripts.Scripts.Add(Scripts.Entry(script));
         return spot;
     }
 

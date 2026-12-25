@@ -157,7 +157,7 @@ public class DisplayTests
         var spot = body.LinkedReferences.Single().Reference.FormKey;
         Assert.Equal(castle.Keys.Find("test:spot:moved"), spot);
         Assert.NotEqual(castle.Keys.Find("test:marker:moved"), spot);
-        Assert.Equal("BSC_Fixture", body.VirtualMachineAdapter.Scripts.Single().Name);
+        Assert.Equal("BSC_FixtureBody", body.VirtualMachineAdapter.Scripts.Single().Name);
         var box = Placed("0D750D").Last();
         Assert.Equal((body.ActivateParents.Parents.Single().Reference.FormKey, castle.Keys.Find("test:boxspot:moved").Value), (box.FormKey, box.LinkedReferences.Single().Reference.FormKey));
         Assert.Empty(Problems());
@@ -172,11 +172,12 @@ public class DisplayTests
 
     /// <summary>A save where the suit stands at its old place, dressed: what loads with the cell goes to the new one, once, and nothing touches what it wears.</summary>
     [Theory]
-    [InlineData("OnLoad")] // The mannequin, that has a model.
-    [InlineData("OnCellAttach")] // Its box, that has none.
-    public void A_dressed_mannequin_of_an_older_save(string comes)
+    [InlineData("BSC_FixtureBody", "OnLoad")]
+    [InlineData("BSC_FixtureBody", "OnCellAttach")]
+    [InlineData("BSC_Fixture", "OnCellAttach")] // Its box, that has no model and never loads.
+    public void A_dressed_mannequin_of_an_older_save(string script, string comes)
     {
-        var game = new Save();
+        var game = new Save(script);
         game.Suit.Call(comes);
         Assert.Equal((1, 0.0), (game.Moves, game.Away));
         game.Suit.Call(comes);
@@ -191,7 +192,11 @@ public class DisplayTests
         public double Away { get; private set; } = 762;
         public int Moves { get; private set; }
 
-        public Save() => Suit = new(File.ReadAllText(Path.Combine(Repository.Scripts, "BSC_Fixture.psc")), this);
+        readonly Papyrus.Instance shared;
+
+        public Save(string script) => (Suit, shared) = (Script(script), Script("BSC_Fixture"));
+
+        Papyrus.Instance Script(string name) => new(File.ReadAllText(Path.Combine(Repository.Scripts, name + ".psc")), this);
 
         public object Cast(object value, string type) => value;
 
@@ -199,6 +204,7 @@ public class DisplayTests
         {
             switch (function)
             {
+                case "GoBack": return shared.Call(function, arguments);
                 case "GetLinkedRef": return spot;
                 case "GetDistance": return Away;
                 case "GetAngleZ": return 0.0;
