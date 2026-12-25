@@ -474,7 +474,7 @@ sealed class MiniCastle
 
         var chest = new Container(Id(Patch, 0x000806), Release) { EditorID = "BSC_DUCK_ChestBase" };
         Patch.Containers.Add(chest);
-        var vault = Place(Patch, room, 0x000807, "BSC_DUCK_Chest", chest.FormKey, true);
+        var vault = Place(Patch, room, 0x000800, "BSC_DUCK_Chest", chest.FormKey, true);
         vault.VirtualMachineAdapter = Scripts.Attach("BSC_CollectionVault", Scripts.Of("Items", Items.FormKey), Scripts.Of("Pieces", Pieces.FormKey));
 
         var shown = Duck(0x000808, "BSC_DUCK_Piece", "BSC_CollectionPiece", duck, vault.FormKey);

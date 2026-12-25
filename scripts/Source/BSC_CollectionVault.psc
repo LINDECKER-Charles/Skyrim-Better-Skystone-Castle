@@ -175,15 +175,21 @@ Int Function StoreAmong(Form[] akRecords, Actor akActor, Form[] akForQuests, BSC
 	If !akRecords
 		Return 0
 	EndIf
-	Form[] All = Items.ToArray()
+	; The shorter list is read, the other one searched: with ten collections, a full bag read once for each of them would take seconds.
+	Form[] Read = akRecords
+	Form[] Searched = Items.ToArray()
+	If Searched.Length < Read.Length
+		Read = Searched
+		Searched = akRecords
+	EndIf
 	Form[] Inside = GetContainerForms() ; nothing at all for an empty chest
 	Int Stored = 0
 	Int Done = 0
-	Int Index = akRecords.Length
+	Int Index = Read.Length
 	While Index > 0
 		Index -= 1
-		Form Item = akRecords[Index]
-		If Item && All.Find(Item) >= 0
+		Form Item = Read[Index]
+		If Item && Searched.Find(Item) >= 0
 			If Inside && Inside.Find(Item) >= 0
 				LeftOver += 1
 			ElseIf akForQuests && akForQuests.Find(Item) >= 0 ; the quests of other mods: only that mark tells

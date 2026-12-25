@@ -36,7 +36,7 @@ A and B are drawings, not modelled: their numbers are estimates.
 
 ## How it is proven
 
-- `works plan` fills the places with the real packer, each section as if it were a part of the collection: **335 of 335 items placed on 177 places**, each on a kind of support that its family accepts, and none outside its section.
+- `works armoryplan` fills the places with the real packer, each section as if it were a part of the collection: **335 of 335 items placed on 177 places**, each on a kind of support that its family accepts, and none outside its section.
 - `ArmoryPlanTests`: no two places overlap, none leaves its section, stands over the void or in a stair, sections never overlap, a stair leads to each storey, each section has one register, each chest has a place.
 - The plan was drafted in a copy of the plugin, which nothing ships, and went through the checks of a real room: `tools/scenery.ps1 -Defects` finds no hole in the shell. The walk down is **not proven yet**: on the last draft measured, `tools/navmesh` covers storeys 0 and -1, then stops at the foot of the second flight, on its last step, and reports 0 problems all the same. The cause is not known: the first flight is built alike and passes. The slabs under the stairs were lowered since, without a new measure. It has to be taken storey by storey, and settled before the shell is built.
 - The shell is made of pieces of the castle kit of Dawnguard and of one recipe of ours, `VaultOverVoid`: the vault of the kit without its floor (`without`), which `tools/containers` builds today.

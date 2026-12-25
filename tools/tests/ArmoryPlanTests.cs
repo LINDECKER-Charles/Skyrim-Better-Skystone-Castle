@@ -8,7 +8,7 @@ using CastleWorks;
 namespace CastleTests;
 
 /// <summary>The plan of the Deep Armory by sections, and the rule that an item is shown in the section of its theme. Whether each place is large enough needs the models of the game:
-/// <c>works plan</c> answers that.</summary>
+/// <c>works armoryplan</c> answers that.</summary>
 public class ArmoryPlanTests
 {
     static readonly Uniques.Catalogue Catalogue = Uniques.Read();

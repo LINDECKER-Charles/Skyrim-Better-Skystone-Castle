@@ -172,8 +172,8 @@ Event OnCellAttach()
 EndEvent
 
 Bool Function IsWatched()
-	Cell Here = GetParentCell()
-	Return Here && Game.GetPlayer().GetParentCell() == Here
+	Cell Room = GetParentCell()
+	Return Room && Game.GetPlayer().GetParentCell() == Room
 EndFunction
 
 ; One of the goods leaves. It goes back to its place first, while nobody sees it.

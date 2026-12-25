@@ -34,6 +34,12 @@ sealed class FormKeyStore
     /// <summary>From here on, FormIDs that a script looks up by number: each one is chosen in the code, never given by the store.</summary>
     public const uint LookedUp = 0x0F0000;
 
+    /// <summary>The block of a light patch: the number that the game keeps of its FormIDs has three digits.</summary>
+    public const uint PatchFirst = 0x800, PatchLast = 0xFFF;
+
+    /// <summary>Folder of the keys of the patches that the works write, one file each, in <see cref="Folder"/>.</summary>
+    public const string Patches = "patches";
+
     /// <summary>Folder of the theme files, next to the main file.</summary>
     public const string Folder = "formkeys";
 
@@ -54,10 +60,13 @@ sealed class FormKeyStore
         /// <summary>Unknown for a theme file read from disk until <see cref="FormKeyStore.For"/> names its number, when the file is empty.</summary>
         public (uint First, uint Last)? Block { get; set; }
 
+        /// <summary>Where the numbers of this file begin.</summary>
+        public uint Start => Block is var (first, _) ? first : First;
+
         public string Prefix => Theme == null ? "" : ThemePrefix + Theme + ":";
 
         public uint Next => Theme == null
-            ? Ids.Values.Where(id => id < LookedUp).DefaultIfEmpty(First - 1).Max() + 1
+            ? Ids.Values.Where(id => id < LookedUp).DefaultIfEmpty(Start - 1).Max() + 1
             : Block is var (first, _) ? Ids.Values.DefaultIfEmpty(first - 1).Max() + 1 : throw new InvalidOperationException($"theme {Theme} has no block yet");
     }
 
@@ -94,6 +103,18 @@ sealed class FormKeyStore
 
     FormKeyStore(Files files, KeyFile own) => (this.files, this.own) = (files, own);
 
+    /// <summary>The keys of a patch that the works write: one file, all in the block of a light plugin, without themes.</summary>
+    /// <param name="file">In the folder <see cref="Patches"/>. A key that is there stays there: a number that a version was published with never serves again.</param>
+    public static FormKeyStore OfPatch(string file, ModKey patch)
+    {
+        var keys = new KeyFile(file, null, Read(file)) { Block = (PatchFirst, PatchLast) };
+        if (keys.Ids.FirstOrDefault(p => p.Value is < PatchFirst or > PatchLast) is { Key: { } outside, Value: var id }) throw new InvalidOperationException($"{file}: {outside} has {id:X6}, which no light plugin can hold");
+        if (keys.Ids.GroupBy(p => p.Value).FirstOrDefault(g => g.Count() > 1) is { } twice) throw new InvalidOperationException($"{file}: {twice.Key:X6} is given to {string.Join(" and ", twice.Select(p => p.Key))}");
+        return new FormKeyStore(new Files(patch, keys), keys);
+    }
+
+    bool IsPatch => files.Main.Start == PatchFirst;
+
     /// <summary>Folder of the theme files that goes with a main file.</summary>
     public static string FolderOf(string mainFile) => Path.Combine(Path.GetDirectoryName(Path.GetFullPath(mainFile)), Folder);
 
@@ -116,7 +137,7 @@ sealed class FormKeyStore
     public uint Next => own.Next;
 
     /// <summary>The plugin's next FormID: past every theme block, and past every key that is not looked up.</summary>
-    public uint NextFormID => Math.Max(ThemesEnd, AllFiles.SelectMany(f => f.Ids.Values).Where(id => id < LookedUp).DefaultIfEmpty(0u).Max() + 1);
+    public uint NextFormID => IsPatch ? own.Next : Math.Max(ThemesEnd, AllFiles.SelectMany(f => f.Ids.Values).Where(id => id < LookedUp).DefaultIfEmpty(0u).Max() + 1);
 
     /// <summary>Keys of every file that this run neither asked for nor reserved: their records are no longer written.</summary>
     public IReadOnlyList<string> Unused => AllFiles.SelectMany(f => f.Ids.Keys).Where(k => !files.Used.Contains(k) && !files.Reserved.Contains(k)).ToList();
@@ -168,7 +189,7 @@ sealed class FormKeyStore
     public void Pin(string name, uint id)
     {
         if (own.Theme != null) throw new InvalidOperationException($"{name}: only the main file holds FormIDs that scripts look up");
-        if (id < LookedUp) throw new InvalidOperationException($"{name}: {id:X6} is not in the range of the FormIDs that scripts look up");
+        if (IsPatch ? id is < PatchFirst or > PatchLast : id < LookedUp) throw new InvalidOperationException($"{name}: {id:X6} is not in the range of the FormIDs that scripts look up");
         if (AllFiles.SelectMany(f => f.Ids).FirstOrDefault(p => p.Value == id && p.Key != name) is { Key: { } other }) throw new InvalidOperationException($"{name}: {id:X6} belongs to {other}");
         if (files.Main.Ids.TryGetValue(name, out var known) && known != id) throw new InvalidOperationException($"{name} already has {known:X6}");
         files.Main.Ids[name] = id;
@@ -193,11 +214,7 @@ sealed class FormKeyStore
     public void Save()
     {
         Write(files.Main);
-        foreach (var theme in files.Themes.Values.Where(f => f.Ids.Count > 0))
-        {
-            Directory.CreateDirectory(Path.GetDirectoryName(theme.Path));
-            Write(theme);
-        }
+        foreach (var theme in files.Themes.Values.Where(f => f.Ids.Count > 0)) Write(theme);
     }
 
     uint IdOf(string full)
@@ -236,6 +253,9 @@ sealed class FormKeyStore
         ? new(JsonSerializer.Deserialize<Dictionary<string, uint>>(File.ReadAllText(file)), StringComparer.Ordinal)
         : new(StringComparer.Ordinal);
 
-    static void Write(KeyFile file) =>
+    static void Write(KeyFile file)
+    {
+        Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(file.Path)));
         File.WriteAllText(file.Path, JsonSerializer.Serialize(file.Ids, new JsonSerializerOptions { WriteIndented = true }).ReplaceLineEndings("\n") + "\n");
+    }
 }

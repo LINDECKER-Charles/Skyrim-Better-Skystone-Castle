@@ -9,7 +9,7 @@ Description:
     Feast, 150 gold: health, magicka and stamina +40. Stew, 80: stamina +40, and it comes back faster. Pie, 80: carry weight +50. Soups, 40: potato for faster health, cabbage for magicka, tomato for stamina. Sweet rolls, 60: magicka +40. Tart, 60: health +40.
 
 
-    Served in the Dining Hall half an hour later, it stays on the table for three hours. Its effects last eight hours, and the guests pay for their plates.
+    Served at once in the Dining Hall, it stays on the table for three hours. Its effects last eight hours, and the guests pay for their plates.
 Name:
   TargetLanguage: English
   Value: Order Book

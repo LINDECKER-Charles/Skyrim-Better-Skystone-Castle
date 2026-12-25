@@ -19,9 +19,9 @@ merge is a fast-forward: build, and nothing has to be replayed. Otherwise:
 3. `.\tools\build.ps1`. It overwrites `work/Data`: first make sure that what the Creation Kit saved there is synced and committed.
 4. `.\tools\works.ps1 -Replace`. It writes nothing unless its audit finds no problem, then runs [`tools/navmesh.ps1`](../navmesh/README.md): the meshes go with the rooms.
 5. `.\tools\sync.ps1` (every plugin: the works also write the patches; `-Force` when the merge is not committed yet), `.\tools\supports.ps1`,
-   `.\tools\build.ps1`, then `.\tools\test.ps1`. `supports.ps1` must end with `291 pedestals, 0 copies stand` for the six
-   patches of 2026-12-22: commit the patches with the rest.
-6. Commit `plugins/` and `tools/works/formkeys.json` together.
+   `.\tools\build.ps1`, then `.\tools\test.ps1`. `supports.ps1` must end with `0 copies stand`, and with `291 pedestals` for
+   the six patches of 2026-12-22, more with those that have a layout: commit the patches with the rest.
+6. Commit `plugins/`, `tools/works/formkeys.json` and `tools/works/formkeys/` together.
 
 **Do not replay after editing the works in the Creation Kit**: `-Replace` writes them again from the catalogue. Bring the change
 into the catalogue first, or edit by hand from then on. Edits to anything else are kept, but not new records: the Creation Kit gives
@@ -74,6 +74,10 @@ After a change of place, look at the result too: `.\tools\scenery.ps1 -Cell <cel
 | `layouts/deeparmory.json` | The Deep Armory: its pieces, the shelves, chests, racks, plaques, glass cases and mannequins that the player fills |
 | `GardenCrops.cs`, `layouts/gardens.json` | The Terraced Gardens: the crops, then the room, its beds, its planting plans and the building site of each part |
 | `layouts/gallery.json` | The gallery of the Collection Hall: its walls, its dressing, the racks, plaques, cases and mannequins, its two doors and the places where guests stroll |
+| `layouts/hallrooms.json` | The rooms of the Collection Hall, their patch and what joins them, read and checked by `HallPlan`: [which ones show](../../docs/mods/hall-rooms.md). `works plan <folder>` draws it |
+| `CollectionWriter.cs`, `CollectionLayout.cs`, `layouts/collections/*.json` | The collection patches that are written as a whole, one file each: see [Patches written from a layout](../../docs/mods/collections.md#patches-written-from-a-layout) |
+| `Collectibles.cs`, `layouts/collectibles/*.json` | What the pieces of those mods are: paths, sizes, shapes, textures. Written by `works collectibles`, from the player's own copy of the mod |
+| `Exhibits.cs` | What the collections of the Deep Armory and of the patches share: a piece, its cast, the shapes to hide, the marker of the chest |
 | `layouts/regroup.json`, `layouts/retired.json` | How the collections were carried to the gallery, and the FormIDs that no record may use again: see [Carrying the collections](#carrying-the-collections) |
 | `Rooms.cs` | Rooms of the hall and of the wing, relative to one reference per cell, so that a cell can move as a whole |
 | `SectionWriter`, `MerchantWriter`, `ShowroomWriter`, `RoomWriter` | Records of the castle works |
@@ -99,7 +103,7 @@ After a change of place, look at the result too: `.\tools\scenery.ps1 -Cell <cel
 | `NpcFactory`, `PackageFactory`, `GoodsFactory` | New people, their day, and what they eat, find and grow |
 | `WorksRemover.cs` | Takes the previous works out before writing them again, and gives back the references of the castle |
 | `WorksComparison.cs` | Compares the plugin before and after: nothing but the works may change. The checks of the result are in `tools/audit` |
-| `formkeys.json`, `formkeys/<Theme>.json` | FormID of every record, by name: the main file, and one file per theme. Saves rely on them: never edit them, never delete them |
+| `formkeys.json`, `formkeys/<Theme>.json`, `formkeys/patches/<Patch>.json` | FormID of every record, by name: the main file, one file per theme, and one per collection patch that has a layout. Saves rely on them: never edit them, never delete them |
 
 **Clicking**: anything the player must click (pages, guest keys, meal plates) is an invisible activator made by `PluginBuilder.ClickTrigger`, never a box without a model: the audit refuses those. A persistent trigger that must move on an old save also gets `PluginBuilder.Fix` (a marker heading and `BSC_Fixture`). The bath is a trigger over the pool (`BSC_BathWater`), so walking in serves it.
 
@@ -109,7 +113,7 @@ New records start at FormID `020000`. A record keeps its FormID from one run to 
 never given to another record. A record that a script looks up by number gets a FormID chosen in the code, from `0F0000` up
 (`FormKeyStore.Fixed`): it cannot depend on the order in which branches add records. `BSC_TableServiceQuest` is `0F0000`.
 The controller of the themes, `BSC_DecorThemesRef`, is `0F0001`, the loading sign, `BSC_ProgressQuest`, `0F0002`, `BSC_AtmosphereQuest` `0F0003`, `BSC_ShowroomRef` `0F0007` and
-`BSC_ThemeShellsRef` `0F0013`, with its lists `0F0020` to `0F0022`. The switch of the developer's pages, `BSC_DevMenu`, is `0F00A0` (`ConfigMenuWriter`). The aimed spell of the VIP Quarters, `BSC_VipAimedSpell`, is `0F0300`, and its messages `0F0301` to `0F0303` (`VipWriter`). `0F0200` to `0F023F` belong to `layouts/replicas.json`. `0F0100` to `0F01FF` belong to `layouts/objects.json`: a patch or a theme
+`BSC_ThemeShellsRef` `0F0013`, with its lists `0F0020` to `0F0022`. The switch of the developer's pages, `BSC_DevMenu`, is `0F00A0` (`ConfigMenuWriter`). The aimed spell of the VIP Quarters, `BSC_VipAimedSpell`, is `0F0300`, and its messages `0F0301` to `0F0303` (`VipWriter`). `0F0380` to `0F039F` are kept for the rooms and doorways of the Collection Hall ([which is which](../../docs/mods/hall-rooms.md#the-script)), `0F03A0` to `0F03AF` for its new collections. `0F0200` to `0F023F` belong to `layouts/replicas.json`. `0F0100` to `0F01FF` belong to `layouts/objects.json`: a patch or a theme
 file names these numbers, so one that was delivered never changes nor serves again. Theme *n* takes its FormIDs from its own block, `030000 + (n - 1) × 8000`,
 in `formkeys/<Theme>.json`. The plugin's next FormID is past every key below `0F0000` and never below `048000`, so that the Creation Kit
 never makes a record in a block or among the FormIDs that scripts look up. Spriggit does not keep it: `tools/build.ps1` writes it after each
