@@ -59,7 +59,13 @@ sealed class PluginBuilder
     /// <param name="zones">Tell what stands outside from what is seen from afar. The ones of <c>zones.json</c> by default.</param>
     /// <param name="solids">The room that the pieces of the themes take. The ones of <c>solids.json</c> by default.</param>
     /// <param name="sizes">The bounds of the models that no record gives. The ones of <c>sizes.json</c> by default.</param>
-    public PluginBuilder(SkyrimMod mod, FormKeyStore keys, ILinkCache<ISkyrimMod, ISkyrimModGetter> masters, Zones zones = null, Solids solids = null, Sizes sizes = null)
+    public PluginBuilder(SkyrimMod mod, FormKeyStore keys, ILinkCache<ISkyrimMod, ISkyrimModGetter> masters, Zones zones = null, Solids solids = null, Sizes sizes = null) : this(mod, keys, masters, true, zones, solids, sizes) { }
+
+    /// <summary>The builder of a patch: it sells nothing, so it has none of the records that the prices of the main plugin need.</summary>
+    /// <param name="masters">The main plugin is one of them.</param>
+    public static PluginBuilder OfPatch(SkyrimMod patch, FormKeyStore keys, ILinkCache<ISkyrimMod, ISkyrimModGetter> masters) => new(patch, keys, masters, false, null, null, null);
+
+    PluginBuilder(SkyrimMod mod, FormKeyStore keys, ILinkCache<ISkyrimMod, ISkyrimModGetter> masters, bool sells, Zones zones, Solids solids, Sizes sizes)
     {
         this.mod = mod;
         this.keys = keys;
@@ -72,6 +78,7 @@ sealed class PluginBuilder
         this.sizes = new(() => sizes ?? Sizes.Read());
         outside = new(() => new Exterior(zones ?? Layout.Zones(), RecordOf));
         ways = new(masters, RecordOf, solids == null ? null : () => solids);
+        if (!sells) return;
         allFree = Global("glob:AllFree", "BSC_AllFree");
         tooPoor = Message("BSC_TooPoor", "I need %.0f gold.");
     }

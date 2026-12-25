@@ -287,7 +287,9 @@ String Function WhyEmpty()
 	String Text = "This hall is ready, but its shelves are still waiting. Each collection comes from another mod:\n"
 	Int Index = 0
 	While Index < Names.Length
-		Text += "\n" + Names[Index]
+		If Index != BSC_Tally.MapRank()
+			Text += "\n" + Names[Index]
+		EndIf
 		Index += 1
 	EndWhile
 	Return Text + "\n\nInstall the ones you like, then add their patches with the installer of Better Skystone Castle. The rest of the hall fills up by itself."

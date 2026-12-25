@@ -28,6 +28,12 @@ static class CollectionChecks
         ["BSC_Unique_GhostbladeSpot"] = @"BSC\Uniques\Arms\Draugrsword.nif",
     };
 
+    /// BSC_Tally looks for the chest of a patch by this number.
+    const uint PatchChest = 0x800;
+
+    /// Start of the lists of the unique items.
+    const string Armory = "BSC_Unique_";
+
     /// BSC_SkyshardMap reads its crystals into a Papyrus array, 128 entries at most.
     const int MostShards = 128;
 
@@ -40,6 +46,9 @@ static class CollectionChecks
     {
         foreach (var mod in plugins.Ours)
         {
+            if (mod != plugins.Main)
+                foreach (var chest in mod.EnumerateMajorRecords<IPlacedObjectGetter>().Where(r => r.Script("BSC_CollectionVault") != null && r.FormKey != new FormKey(mod.ModKey, PatchChest)))
+                    report.Problem($"{chest} is the chest of a patch: the register of the hall and the menu look for it at {PatchChest:X6}");
             var lists = mod.FormLists.Where(l => l.EditorID != null).ToDictionary(l => l.EditorID);
             foreach (var (name, items) in lists.Where(l => l.Key.EndsWith("_Items")))
                 if (Partner(name, "_Items", "_Pieces") is { } pieces) CheckPieces(plugins, mod, name, items, pieces, report);
@@ -66,6 +75,7 @@ static class CollectionChecks
             var piece = plugins.Links.Resolve<IPlacedObjectGetter>(pieces.Items[i].FormKey);
             var shown = plugins.Links.Resolve<IActivatorGetter>(piece.Base.FormKey);
             if (shown.Script("BSC_CollectionPiece")?.One("Item") != items.Items[i].FormKey) report.Problem($"{where}: {piece} shows another item");
+            if (!name.StartsWith(Armory, StringComparison.Ordinal) && !LooksLike(plugins, items.Items[i].FormKey, shown)) report.Problem($"{where}: {piece} does not look like its item: another model, or other textures on it");
             if ((piece.MajorRecordFlagsRaw & HiddenAtStart) != HiddenAtStart) report.Problem($"{where}: {piece} must be persistent and start hidden");
 
             var around = spots[piece.FormKey].ToList();
@@ -73,6 +83,15 @@ static class CollectionChecks
             else CheckSpot(plugins, where, piece, shown, around[0], report);
         }
         report.Note($"  {name}: {items.Items.Count} pieces");
+    }
+
+    /// Some items are one model in other textures: without them, each would show as any other. The armory has models of its own.
+    static bool LooksLike(PluginSet plugins, FormKey item, IActivatorGetter shown)
+    {
+        if (!plugins.Links.TryResolve<ISkyrimMajorRecordGetter>(item, out var record) || record is not IModeledGetter { Model: { } own }) return true;
+        return string.Equals(own.File.GivenPath, shown.Model?.File.GivenPath, StringComparison.OrdinalIgnoreCase) && Skins(own).SetEquals(Skins(shown.Model));
+
+        static HashSet<(int, FormKey)> Skins(IModelGetter model) => model.AlternateTextures?.Select(t => (t.Index, t.NewTexture.FormKey)).ToHashSet() ?? [];
     }
 
     static void CheckSpot(PluginSet plugins, string where, IPlacedObjectGetter piece, IActivatorGetter shown, IPlacedObjectGetter spot, Report report)

@@ -171,10 +171,9 @@ EndFunction
 ; Left column: what the castle keeps for Skyrim itself. Right column: what comes from other mods.
 Function Collections(BSC_ConfigMenu akMenu) Global
 	akMenu.AddHeaderOption("Deep Armory")
-	AddArmory(akMenu)
+	Form[] Vaults = AddArmory(akMenu)
 	Int Index = 0
-	If IsArmoryBuilt()
-		Form[] Vaults = BSC_Uniques.Vaults().ToArray()
+	If Vaults[0]
 		String[] Parts = PartTitles()
 		While Index < Vaults.Length && Index < Parts.Length
 			AddSum(akMenu, Parts[Index], BSC_Tally.Of(Vaults[Index] as BSC_CollectionVault), "In the Deep Armory. The register of this part places every piece you carry, and shows what is missing.")
@@ -202,14 +201,21 @@ Function Collections(BSC_ConfigMenu akMenu) Global
 	BSC_Works Works = BSC_Works.Get()
 	Bool Known = Works.KnowsPatches()
 	Form[] Patches = Works.KnownPatches()
+	String[] Files
+	Int MapRank = BSC_Tally.MapRank()
 	While Index < Names.Length
 		BSC_CollectionVault Vault = Patches[Index] as BSC_CollectionVault
-		If !Known
+		If Index == MapRank
+			; its own part comes below
+		ElseIf !Known
 			AddCounting(akMenu, Names[Index])
 		ElseIf Vault
 			AddSum(akMenu, Names[Index], BSC_Tally.Of(Vault), "In the Collection Hall. The register beside its chest places every piece you carry for it, and shows what is missing. The Register of the Whole Hall does it for all the collections at once.")
 		Else
-			AddMissingPatch(akMenu, Names[Index], BSC_Tally.PatchOf(Index))
+			If !Files
+				Files = BSC_Tally.PatchNames() ; not for a player who has them all: the page opens at once
+			EndIf
+			AddMissingPatch(akMenu, Names[Index], Files[Index])
 		EndIf
 		Index += 1
 	EndWhile
@@ -226,15 +232,17 @@ Function Collections(BSC_ConfigMenu akMenu) Global
 	EndIf
 EndFunction
 
-Function AddArmory(BSC_ConfigMenu akMenu) Global
+; Answers its chests, or a list with nothing in it while it is not built.
+Form[] Function AddArmory(BSC_ConfigMenu akMenu) Global
 	If !IsArmoryBuilt()
 		akMenu.AddGrey("Unique items", NotBuilt())
 		akMenu.AddGrey("Replicas", NotBuilt())
-		Return
+		Return new Form[1]
 	EndIf
 	Form[] Vaults = BSC_Uniques.Vaults().ToArray()
 	AddSum(akMenu, "Unique items", BSC_Tally.Uniques(Vaults), "On display in the Deep Armory. Of the items that a quest gives a choice between, one counts.")
 	AddSum(akMenu, "Replicas", BSC_Tally.Replicas(Vaults), "Copies of the items that a quest takes back, made at the Replica Workbench of the Deep Armory. The original takes the place of its replica: you may never need them all.")
+	Return Vaults
 EndFunction
 
 ; aiShelves is what Shelves answers.
