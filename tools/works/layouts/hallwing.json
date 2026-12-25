@@ -496,6 +496,7 @@
     {"key": "stolenGoods:lantern4", "base": "02D847:Skyrim.esm", "at": [-3181.34, -1076.29, 300.0], "turn": [0.0, 0.0, 120.0], "scale": 1.5},
     {"key": "stolenGoods:lanternchain4", "base": "02BD92:Skyrim.esm", "at": [-3181.34, -1076.29, 562.0]},
     {"key": "stolenGoods:lantern4:light", "base": "0E203D:Skyrim.esm", "at": [-3181.34, -1076.29, 285.0], "radius": 130, "fade": 0.4},
+    {"key": "stolenGoods:chimeschain", "base": "02BD92:Skyrim.esm", "at": [-3290.32, -1226.29, 506.0]},
     {"key": "skullTower:ledge0:1", "base": "007F5F:Dawnguard.esm", "at": [-3737.03, -1750.03, 85.0], "turn": [0.0, 0.0, 45.0], "scale": 0.55},
     {"key": "skullTower:glow0:1:light", "base": "08E7A0:Skyrim.esm", "at": [-3779.45, -1792.45, 165.0], "radius": -40, "fade": 0.3},
     {"key": "skullTower:candle0:1:-1", "base": "0C56C4:Skyrim.esm", "at": [-3826.83, -1696.99, 85.0], "turn": [0.0, 0.0, 15.0]},
