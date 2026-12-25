@@ -80,17 +80,21 @@ are still those of the game: open one to add or take books, or take a book that 
 
 The player may walk away: the shelf at hand is finished, and the rest waits until he asks again.
 
-**No book can be lost.** A book leaves its chest in one move and what stands on the shelf is only a copy, made after the move and taken off after the way back. When a job is cut short, a watch takes up the shelf
+**No book is lost.** A book leaves its chest in one move and what stands on the shelf is only a copy, made after the move and taken off after the way back. When a job is cut short, a watch takes up the shelf
 that was left, and each shelf is checked against what it really holds before it is filled. `StudyShelfScriptTests` runs the scripts with the shelves of the game and with those of the unofficial patch, cuts them at random
 moments, opens shelves and takes books meanwhile, and counts every book.
+
+The shelves of the game have one trap: a copy that goes while its shelf still holds that title takes the book with it, to nowhere, unless the triggers of the shelf sleep. The script of the shelf puts them to sleep while the
+player has it open, and `BSC_ShelfHand` never touches them: waking them then loses the whole shelf. It asks the shelf itself, not its list, before it takes a copy off, and when he opened a shelf meanwhile it lets that end
+before it leaves.
 
 **Time**: in the simulation, at 60 frames a second, the first books stand after 0.8 seconds.
 
 | Books | Fill | Send back |
 |---|---|---|
-| 100 | 2 s | 3 s |
-| 400 | 5 s | 6 s |
-| 880 | 12 s | 12 s |
+| 100 | 3 s | 3 s |
+| 400 | 6 s | 7 s |
+| 880 | 13 s | 14 s |
 
 Eight scripts share the shelves, since the game answers a script about once per frame. That it answers eight of them in the same frame is what these numbers take for granted: with one at a time,
 880 books would take a minute and a half.
