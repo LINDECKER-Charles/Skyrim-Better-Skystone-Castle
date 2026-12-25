@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-25
+
+A pre-release that answers the first session played with 0.3.0. The fixes were checked outside the game only.
+
 ### Changed
 
 - **The sorting shows end without the chime.** Once the last of the goods has faded, a crate falls shut at the sorting cart, and a book closes at the registers and at the book
@@ -119,7 +123,8 @@ the stairs of the Great Library, the last visit to the Display Hall. The rest wa
   of the configuration menu, puts them right.
 - Without powerofthree's Papyrus Extender the glass of the empty places is an opaque pale stone.
 
-[Unreleased]: https://github.com/LINDECKER-Charles/Skyrim-Better-Skystone-Castle/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/LINDECKER-Charles/Skyrim-Better-Skystone-Castle/compare/v0.3.1...HEAD
+[0.3.1]: https://github.com/LINDECKER-Charles/Skyrim-Better-Skystone-Castle/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/LINDECKER-Charles/Skyrim-Better-Skystone-Castle/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/LINDECKER-Charles/Skyrim-Better-Skystone-Castle/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/LINDECKER-Charles/Skyrim-Better-Skystone-Castle/releases/tag/v0.1.0
