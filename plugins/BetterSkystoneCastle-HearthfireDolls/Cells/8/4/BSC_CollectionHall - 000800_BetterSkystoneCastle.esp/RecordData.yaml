@@ -612,7 +612,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 22534.148, 8683.35, 8272
+    Position: 22538.113, 8683.15, 8272
 - MutagenObjectType: PlacedObject
   FormKey: 0008E2:BetterSkystoneCastle-HearthfireDolls.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -621,7 +621,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 22534.148, 8683.35, 8232
+    Position: 22538.113, 8683.15, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 0008E3:BetterSkystoneCastle-HearthfireDolls.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -630,7 +630,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 22679.148, 8683.35, 8272
+    Position: 22675.183, 8683.55, 8272
 - MutagenObjectType: PlacedObject
   FormKey: 0008E4:BetterSkystoneCastle-HearthfireDolls.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -639,7 +639,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 22679.148, 8683.35, 8232
+    Position: 22675.183, 8683.55, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 0008E5:BetterSkystoneCastle-HearthfireDolls.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -648,7 +648,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 22534.148, 8596.05, 8232
+    Position: 22538.113, 8595.85, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 0008E6:BetterSkystoneCastle-HearthfireDolls.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -657,7 +657,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 22679.148, 8596.05, 8232
+    Position: 22675.183, 8596.25, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 0008E7:BetterSkystoneCastle-HearthfireDolls.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -666,7 +666,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 22207.95, 8488.172, 8272
+    Position: 22210.894, 8490.834, 8272
     Rotation: 0, 0, 5.497788
 - MutagenObjectType: PlacedObject
   FormKey: 0008E8:BetterSkystoneCastle-HearthfireDolls.esp
@@ -676,7 +676,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 22207.95, 8488.172, 8232
+    Position: 22210.894, 8490.834, 8232
     Rotation: 0, 0, 5.497788
 - MutagenObjectType: PlacedObject
   FormKey: 0008E9:BetterSkystoneCastle-HearthfireDolls.esp
@@ -686,7 +686,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 22310.479, 8590.702, 8272
+    Position: 22307.535, 8588.04, 8272
     Rotation: 0, 0, 5.497788
 - MutagenObjectType: PlacedObject
   FormKey: 0008EA:BetterSkystoneCastle-HearthfireDolls.esp
@@ -696,7 +696,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 22310.479, 8590.702, 8232
+    Position: 22307.535, 8588.04, 8232
     Rotation: 0, 0, 5.497788
 - MutagenObjectType: PlacedObject
   FormKey: 0008EB:BetterSkystoneCastle-HearthfireDolls.esp
@@ -706,7 +706,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 22269.678, 8426.441, 8232
+    Position: 22272.623, 8429.104, 8232
     Rotation: 0, 0, 5.497788
 - MutagenObjectType: PlacedObject
   FormKey: 0008EC:BetterSkystoneCastle-HearthfireDolls.esp
@@ -716,7 +716,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 22372.209, 8528.972, 8232
+    Position: 22369.264, 8526.309, 8232
     Rotation: 0, 0, 5.497788
 - MutagenObjectType: PlacedObject
   FormKey: 0008ED:BetterSkystoneCastle-HearthfireDolls.esp
@@ -726,7 +726,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 22310.479, 7793.298, 8272
+    Position: 22307.817, 7796.243, 8272
     Rotation: 0, 0, 3.926991
 - MutagenObjectType: PlacedObject
   FormKey: 0008EE:BetterSkystoneCastle-HearthfireDolls.esp
@@ -736,7 +736,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 22310.479, 7793.298, 8232
+    Position: 22307.817, 7796.243, 8232
     Rotation: 0, 0, 3.926991
 - MutagenObjectType: PlacedObject
   FormKey: 0008EF:BetterSkystoneCastle-HearthfireDolls.esp
@@ -746,7 +746,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 22207.95, 7895.828, 8272
+    Position: 22210.612, 7892.883, 8272
     Rotation: 0, 0, 3.926991
 - MutagenObjectType: PlacedObject
   FormKey: 0008F0:BetterSkystoneCastle-HearthfireDolls.esp
@@ -756,7 +756,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 22207.95, 7895.828, 8232
+    Position: 22210.612, 7892.883, 8232
     Rotation: 0, 0, 3.926991
 - MutagenObjectType: PlacedObject
   FormKey: 0008F1:BetterSkystoneCastle-HearthfireDolls.esp
@@ -766,7 +766,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 22372.209, 7855.0283, 8232
+    Position: 22369.546, 7857.973, 8232
     Rotation: 0, 0, 3.926991
 - MutagenObjectType: PlacedObject
   FormKey: 0008F2:BetterSkystoneCastle-HearthfireDolls.esp
@@ -776,7 +776,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 22269.678, 7957.5586, 8232
+    Position: 22272.341, 7954.614, 8232
     Rotation: 0, 0, 3.926991
 - MutagenObjectType: PlacedObject
   FormKey: 0008F3:BetterSkystoneCastle-HearthfireDolls.esp
@@ -786,7 +786,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 22679.148, 7700.6504, 8272
+    Position: 22675.183, 7700.85, 8272
     Rotation: 0, 0, 3.1415925
 - MutagenObjectType: PlacedObject
   FormKey: 0008F4:BetterSkystoneCastle-HearthfireDolls.esp
@@ -796,7 +796,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 22679.148, 7700.6504, 8232
+    Position: 22675.183, 7700.85, 8232
     Rotation: 0, 0, 3.1415925
 - MutagenObjectType: PlacedObject
   FormKey: 0008F5:BetterSkystoneCastle-HearthfireDolls.esp
@@ -806,7 +806,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 22534.148, 7700.6504, 8272
+    Position: 22538.113, 7700.45, 8272
     Rotation: 0, 0, 3.1415925
 - MutagenObjectType: PlacedObject
   FormKey: 0008F6:BetterSkystoneCastle-HearthfireDolls.esp
@@ -816,7 +816,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 22534.148, 7700.6504, 8232
+    Position: 22538.113, 7700.45, 8232
     Rotation: 0, 0, 3.1415925
 - MutagenObjectType: PlacedObject
   FormKey: 0008F7:BetterSkystoneCastle-HearthfireDolls.esp
@@ -826,7 +826,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 22679.148, 7787.95, 8232
+    Position: 22675.183, 7788.15, 8232
     Rotation: 0, 0, 3.1415925
 - MutagenObjectType: PlacedObject
   FormKey: 0008F8:BetterSkystoneCastle-HearthfireDolls.esp
@@ -836,7 +836,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 22534.148, 7787.95, 8232
+    Position: 22538.113, 7787.75, 8232
     Rotation: 0, 0, 3.1415925
 - MutagenObjectType: PlacedObject
   FormKey: 0008F9:BetterSkystoneCastle-HearthfireDolls.esp
@@ -846,7 +846,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 23350.172, 8590.702, 8272
+    Position: 23352.834, 8587.757, 8272
     Rotation: 0, 0, 0.785398
 - MutagenObjectType: PlacedObject
   FormKey: 0008FA:BetterSkystoneCastle-HearthfireDolls.esp
@@ -856,7 +856,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 23350.172, 8590.702, 8232
+    Position: 23352.834, 8587.757, 8232
     Rotation: 0, 0, 0.785398
 - MutagenObjectType: PlacedObject
   FormKey: 0008FB:BetterSkystoneCastle-HearthfireDolls.esp
@@ -866,7 +866,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 23452.701, 8488.172, 8272
+    Position: 23450.039, 8491.117, 8272
     Rotation: 0, 0, 0.785398
 - MutagenObjectType: PlacedObject
   FormKey: 0008FC:BetterSkystoneCastle-HearthfireDolls.esp
@@ -876,7 +876,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 23452.701, 8488.172, 8232
+    Position: 23450.039, 8491.117, 8232
     Rotation: 0, 0, 0.785398
 - MutagenObjectType: PlacedObject
   FormKey: 0008FD:BetterSkystoneCastle-HearthfireDolls.esp
@@ -886,7 +886,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 23452.701, 7895.828, 8272
+    Position: 23449.757, 7893.166, 8272
     Rotation: 0, 0, 2.356194
 - MutagenObjectType: PlacedObject
   FormKey: 0008FE:BetterSkystoneCastle-HearthfireDolls.esp
@@ -896,7 +896,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 23452.701, 7895.828, 8232
+    Position: 23449.757, 7893.166, 8232
     Rotation: 0, 0, 2.356194
 - MutagenObjectType: PlacedObject
   FormKey: 0008FF:BetterSkystoneCastle-HearthfireDolls.esp
@@ -906,7 +906,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 23350.172, 7793.298, 8272
+    Position: 23353.116, 7795.96, 8272
     Rotation: 0, 0, 2.356194
 - MutagenObjectType: PlacedObject
   FormKey: 000900:BetterSkystoneCastle-HearthfireDolls.esp
@@ -916,7 +916,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 23350.172, 7793.298, 8232
+    Position: 23353.116, 7795.96, 8232
     Rotation: 0, 0, 2.356194
 - MutagenObjectType: PlacedObject
   FormKey: 000901:BetterSkystoneCastle-HearthfireDolls.esp

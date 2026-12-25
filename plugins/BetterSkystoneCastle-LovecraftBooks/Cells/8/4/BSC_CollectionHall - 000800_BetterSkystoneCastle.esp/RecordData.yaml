@@ -968,11 +968,24 @@ Persistent:
       - MutagenObjectType: ScriptObjectProperty
         Name: Vault
         Object: 000800:BetterSkystoneCastle-LovecraftBooks.esp
+    - Name: BSC_Fixture
   Base: 000808:BetterSkystoneCastle.esp
   Scale: 0.95
+  LinkedReferences:
+  - Reference: 000B2D:BetterSkystoneCastle-LovecraftBooks.esp
   Placement:
-    Position: 23526.787, 9659.297, 8282.6
-    Rotation: 0, 0, 1.9634957
+    Position: 23522.24, 9661.181, 8290.915
+    Rotation: 0.20758235, 0.46169117, 2.0124507
+- MutagenObjectType: PlacedObject
+  FormKey: 000B2D:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_HPL_RegisterSpot
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 23522.24, 9661.181, 8290.915
+    Rotation: 0.20758235, 0.46169117, 2.0124507
 Temporary:
 - MutagenObjectType: PlacedObject
   FormKey: 000981:BetterSkystoneCastle-LovecraftBooks.esp
@@ -1006,7 +1019,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 23371.385, 10233.915, 8272
+    Position: 23374.047, 10230.97, 8272
     Rotation: 0, 0, 0.785398
 - MutagenObjectType: PlacedObject
   FormKey: 000986:BetterSkystoneCastle-LovecraftBooks.esp
@@ -1016,7 +1029,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 23371.385, 10233.915, 8232
+    Position: 23374.047, 10230.97, 8232
     Rotation: 0, 0, 0.785398
 - MutagenObjectType: PlacedObject
   FormKey: 000987:BetterSkystoneCastle-LovecraftBooks.esp
@@ -1026,7 +1039,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 23473.914, 10131.385, 8272
+    Position: 23471.252, 10134.33, 8272
     Rotation: 0, 0, 0.785398
 - MutagenObjectType: PlacedObject
   FormKey: 000988:BetterSkystoneCastle-LovecraftBooks.esp
@@ -1036,7 +1049,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 23473.914, 10131.385, 8232
+    Position: 23471.252, 10134.33, 8232
     Rotation: 0, 0, 0.785398
 - MutagenObjectType: PlacedObject
   FormKey: 000989:BetterSkystoneCastle-LovecraftBooks.esp
@@ -1046,7 +1059,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 23309.654, 10172.185, 8232
+    Position: 23312.317, 10169.24, 8232
     Rotation: 0, 0, 0.785398
 - MutagenObjectType: PlacedObject
   FormKey: 00098A:BetterSkystoneCastle-LovecraftBooks.esp
@@ -1056,7 +1069,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 23412.186, 10069.654, 8232
+    Position: 23409.523, 10072.599, 8232
     Rotation: 0, 0, 0.785398
 - MutagenObjectType: PlacedObject
   FormKey: 00098B:BetterSkystoneCastle-LovecraftBooks.esp
@@ -1066,7 +1079,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 22981.5, 10335.35, 8272
+    Position: 22985.465, 10335.15, 8272
 - MutagenObjectType: PlacedObject
   FormKey: 00098C:BetterSkystoneCastle-LovecraftBooks.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -1075,7 +1088,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 22981.5, 10335.35, 8232
+    Position: 22985.465, 10335.15, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 00098D:BetterSkystoneCastle-LovecraftBooks.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -1084,7 +1097,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 23126.5, 10335.35, 8272
+    Position: 23122.535, 10335.55, 8272
 - MutagenObjectType: PlacedObject
   FormKey: 00098E:BetterSkystoneCastle-LovecraftBooks.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -1093,7 +1106,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 23126.5, 10335.35, 8232
+    Position: 23122.535, 10335.55, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 00098F:BetterSkystoneCastle-LovecraftBooks.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -1102,7 +1115,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 22981.5, 10248.05, 8232
+    Position: 22985.465, 10247.85, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 000990:BetterSkystoneCastle-LovecraftBooks.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -1111,7 +1124,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 23126.5, 10248.05, 8232
+    Position: 23122.535, 10248.25, 8232
 - MutagenObjectType: PlacedObject
   FormKey: 000991:BetterSkystoneCastle-LovecraftBooks.esp
   Base: 0F0101:BetterSkystoneCastle.esp
@@ -1120,7 +1133,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 22634.086, 10131.385, 8272
+    Position: 22637.03, 10134.047, 8272
     Rotation: 0, 0, 5.497787
 - MutagenObjectType: PlacedObject
   FormKey: 000992:BetterSkystoneCastle-LovecraftBooks.esp
@@ -1130,7 +1143,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 22634.086, 10131.385, 8232
+    Position: 22637.03, 10134.047, 8232
     Rotation: 0, 0, 5.497787
 - MutagenObjectType: PlacedObject
   FormKey: 000993:BetterSkystoneCastle-LovecraftBooks.esp
@@ -1140,7 +1153,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 22736.615, 10233.915, 8272
+    Position: 22733.671, 10231.253, 8272
     Rotation: 0, 0, 5.497787
 - MutagenObjectType: PlacedObject
   FormKey: 000994:BetterSkystoneCastle-LovecraftBooks.esp
@@ -1150,7 +1163,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 22736.615, 10233.915, 8232
+    Position: 22733.671, 10231.253, 8232
     Rotation: 0, 0, 5.497787
 - MutagenObjectType: PlacedObject
   FormKey: 000995:BetterSkystoneCastle-LovecraftBooks.esp
@@ -1160,7 +1173,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 22695.814, 10069.654, 8232
+    Position: 22698.76, 10072.317, 8232
     Rotation: 0, 0, 5.497787
 - MutagenObjectType: PlacedObject
   FormKey: 000996:BetterSkystoneCastle-LovecraftBooks.esp
@@ -1170,7 +1183,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 22798.346, 10172.185, 8232
+    Position: 22795.4, 10169.522, 8232
     Rotation: 0, 0, 5.497787
 - MutagenObjectType: PlacedObject
   FormKey: 000997:BetterSkystoneCastle-LovecraftBooks.esp
@@ -1180,7 +1193,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 22532.65, 9741.5, 8272
+    Position: 22532.85, 9745.465, 8272
     Rotation: 0, 0, 4.7123895
 - MutagenObjectType: PlacedObject
   FormKey: 000998:BetterSkystoneCastle-LovecraftBooks.esp
@@ -1190,7 +1203,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 22532.65, 9741.5, 8232
+    Position: 22532.85, 9745.465, 8232
     Rotation: 0, 0, 4.7123895
 - MutagenObjectType: PlacedObject
   FormKey: 000999:BetterSkystoneCastle-LovecraftBooks.esp
@@ -1200,7 +1213,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 22532.65, 9886.5, 8272
+    Position: 22532.45, 9882.535, 8272
     Rotation: 0, 0, 4.7123895
 - MutagenObjectType: PlacedObject
   FormKey: 00099A:BetterSkystoneCastle-LovecraftBooks.esp
@@ -1210,7 +1223,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 22532.65, 9886.5, 8232
+    Position: 22532.45, 9882.535, 8232
     Rotation: 0, 0, 4.7123895
 - MutagenObjectType: PlacedObject
   FormKey: 00099B:BetterSkystoneCastle-LovecraftBooks.esp
@@ -1220,7 +1233,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 22619.95, 9741.5, 8232
+    Position: 22620.15, 9745.465, 8232
     Rotation: 0, 0, 4.7123895
 - MutagenObjectType: PlacedObject
   FormKey: 00099C:BetterSkystoneCastle-LovecraftBooks.esp
@@ -1230,7 +1243,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 22619.95, 9886.5, 8232
+    Position: 22619.75, 9882.535, 8232
     Rotation: 0, 0, 4.7123895
 - MutagenObjectType: PlacedObject
   FormKey: 00099D:BetterSkystoneCastle-LovecraftBooks.esp
@@ -1240,7 +1253,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 23473.916, 9496.615, 8272
+    Position: 23470.971, 9493.953, 8272
     Rotation: 0, 0, 2.356194
 - MutagenObjectType: PlacedObject
   FormKey: 00099E:BetterSkystoneCastle-LovecraftBooks.esp
@@ -1250,7 +1263,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 23473.916, 9496.615, 8232
+    Position: 23470.971, 9493.953, 8232
     Rotation: 0, 0, 2.356194
 - MutagenObjectType: PlacedObject
   FormKey: 00099F:BetterSkystoneCastle-LovecraftBooks.esp
@@ -1260,7 +1273,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 23371.385, 9394.085, 8272
+    Position: 23374.33, 9396.747, 8272
     Rotation: 0, 0, 2.356194
 - MutagenObjectType: PlacedObject
   FormKey: 0009A0:BetterSkystoneCastle-LovecraftBooks.esp
@@ -1270,7 +1283,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 23371.385, 9394.085, 8232
+    Position: 23374.33, 9396.747, 8232
     Rotation: 0, 0, 2.356194
 - MutagenObjectType: PlacedObject
   FormKey: 0009A1:BetterSkystoneCastle-LovecraftBooks.esp
@@ -1280,7 +1293,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 22736.615, 9394.085, 8272
+    Position: 22733.952, 9397.03, 8272
     Rotation: 0, 0, 3.926991
 - MutagenObjectType: PlacedObject
   FormKey: 0009A2:BetterSkystoneCastle-LovecraftBooks.esp
@@ -1290,7 +1303,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 22736.615, 9394.085, 8232
+    Position: 22733.952, 9397.03, 8232
     Rotation: 0, 0, 3.926991
 - MutagenObjectType: PlacedObject
   FormKey: 0009A3:BetterSkystoneCastle-LovecraftBooks.esp
@@ -1300,7 +1313,7 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 22634.084, 9496.615, 8272
+    Position: 22636.747, 9493.67, 8272
     Rotation: 0, 0, 3.926991
 - MutagenObjectType: PlacedObject
   FormKey: 0009A4:BetterSkystoneCastle-LovecraftBooks.esp
@@ -1310,11 +1323,11 @@ Temporary:
     Reference: 021438:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 22634.084, 9496.615, 8232
+    Position: 22636.747, 9493.67, 8232
     Rotation: 0, 0, 3.926991
 - MutagenObjectType: PlacedObject
   FormKey: 0009A5:BetterSkystoneCastle-LovecraftBooks.esp
-  Base: 026C97:Dragonborn.esm
+  Base: 0F4B4B:Skyrim.esm
   Placement:
     Position: 23526.787, 9659.297, 8192
     Rotation: 0, 0, 1.9634957

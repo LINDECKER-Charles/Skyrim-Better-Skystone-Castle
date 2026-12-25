@@ -52,7 +52,10 @@ over it lands on the floor of the hall, 360 units below, and walks back up. The 
 | Door in the armory | Room `ArmoryWorkshop` of `tools/works/layouts/rooms.json` |
 
 A **bay** is a free volume for the slots: `kind` (`wall`, `case`, `shelf`, `niche`, `pedestal`, `stand`), `stratum`, `size` along its own axes, `from` (its lowest
-height), what it `holds`, and `spots` when the places are fixed. Its back lies on +Y before it is turned: a slot faces -Y. The dressing never enters that volume.
+height), what it `holds`, and `spots` when the places are fixed. On a stand with a sloping top, `lean` gives the slope and the piece leans with it; `scale` makes the piece smaller than elsewhere. Its back lies on +Y before it is turned: a slot faces -Y. The dressing never enters that volume.
+
+`moved`, on a bay or on a container, says that an earlier version had it elsewhere: what stands there gets a marker and `BSC_Fixture`, for a save keeps the place of a
+persistent reference. Leave it on in every later version. A place that moves a second time needs a new marker too, for a save keeps that of the first one.
 
 `BSC_SectionDeepArmoryRef` is `0F0005`. A save keeps the list of sections of `BSC_Works` as it was, so this one is in the list
 `BSC_LaterPurchases`, `0F000B`, which scripts look up by FormID: never renumber either.
