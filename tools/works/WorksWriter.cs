@@ -43,7 +43,7 @@ static class WorksWriter
 
         var sectionWriter = new SectionWriter(plugin, masterCache, castle, hall, Rooms.Collections.OriginIn(hall));
         var sections = Catalog.Sections.Where(s => s.Gates.Length > 0).ToDictionary(s => s.Key, s => sectionWriter.Write(s));
-        var merchantWriter = new MerchantWriter(plugin, wing, Rooms.Crafting.OriginIn(wing), new FreeSpace(wing, patches, cache));
+        var merchantWriter = new MerchantWriter(plugin, wing, Rooms.Crafting.OriginIn(wing));
         var merchants = Catalog.Merchants.Select(merchantWriter.Write).ToList();
         var rooms = new RoomWriter(plugin, castle);
         rooms.Write(plugin.PlaceHidden(hall, Rooms.Collections.OriginIn(hall), "marker:Gone", "BSC_GoneMarker", true).FormKey);
