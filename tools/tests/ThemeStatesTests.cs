@@ -164,6 +164,10 @@ public class ThemeStatesTests
     [InlineData("Theme3", true)]
     [InlineData("Alone:2:Court", true)]
     [InlineData("Owned:1:Dragon,HallRug", true)]
+    [InlineData("Theme1@3", true)]
+    [InlineData("Theme1~", true)]
+    [InlineData("NewGame~west", false)]
+    [InlineData("Theme2@1~banquet,treasury", true)]
     public void A_state_reads_from_its_text(string text, bool othersBought)
     {
         var state = ThemeState.Parse(text);
@@ -178,5 +182,6 @@ public class ThemeStatesTests
     [InlineData("Alone:1")]
     [InlineData("Owned:x:Dragon")]
     [InlineData("bare")]
+    [InlineData("~west")]
     public void A_wrong_state_is_refused(string text) => Assert.Throws<InvalidOperationException>(() => ThemeState.Parse(text));
 }
