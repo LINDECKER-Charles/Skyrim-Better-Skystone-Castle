@@ -54,6 +54,8 @@ sealed class StudyShelves : Papyrus.IHost
         public int Size { get; init; }
         public string State = "";
         public bool Rejecting;
+        /// The player has just closed it, and its script is not done yet.
+        public bool Opened;
 
         public Item Book(int slot) => (Item)Script[$"PlacedBook{slot + 1:00}"];
         public void Write(int slot, Item item) => Script[$"PlacedBook{slot + 1:00}"] = item;
@@ -255,6 +257,14 @@ sealed class StudyShelves : Papyrus.IHost
         return (int)(Now - before);
     }
 
+    /// <summary>He uses the register, and the job is under way.</summary>
+    public void Begin(string answer)
+    {
+        Open(answer);
+        while (!IsBusy)
+            if (!Step()) throw new InvalidOperationException($"{answer} began nothing: {Said[^1]}");
+    }
+
     /// <summary>He uses the register, and waits for the end. Gives the seconds of the job.</summary>
     public double Do(string answer)
     {
@@ -274,10 +284,11 @@ sealed class StudyShelves : Papyrus.IHost
         Settle();
     }
 
-    /// <summary>He opens a shelf, puts books there or takes some, and closes it.</summary>
+    /// <summary>He opens a shelf, puts books there or takes some, and closes it. He is not so quick that he opens it again before its script is done: the game alone loses books then.</summary>
     public void Use(Shelf shelf, Dictionary<Item, int> given, int taken)
     {
-        if (shelf.State == "PickingUp") return;
+        if (shelf.State == "PickingUp" || shelf.Opened) return;
+        shelf.Opened = true;
         Start(0, Activated(shelf, given, taken));
     }
 
@@ -308,7 +319,7 @@ sealed class StudyShelves : Papyrus.IHost
                 if (shelf.Shown(slot) is { } old)
                 {
                     yield return 2;
-                    TakeOff(old);
+                    TakeOff(old, 1);
                 }
                 Copy placed = null;
                 if (shelf.Book(slot) is { } book && slot < shelf.Size)
@@ -318,16 +329,18 @@ sealed class StudyShelves : Papyrus.IHost
                 }
                 shelf.Show(slot, placed);
             }
+            yield return 1 + shelf.Standing.Count(); // it gives the books back to the player one at a time
             foreach (var copy in shelf.Standing) copy.Blocked = false;
             shelf.State = "";
         }
         shelf.Trigger.State = "WaitForBooks";
+        shelf.Opened = false;
     }
 
     /// <summary>He takes a book that stands on a shelf.</summary>
     public bool Take(Copy copy)
     {
-        if (copy.Gone || copy.Taken || copy.Blocked) return false;
+        if (copy.Gone || copy.Taken || copy.Blocked || copy.Shelf.Opened) return false;
         copy.Taken = true;
         Player.Add(copy.Item, 1);
         Start(random.Next(1, Late + 1), Leaves(copy));
@@ -364,11 +377,11 @@ sealed class StudyShelves : Papyrus.IHost
         shelf.State = "";
     }
 
-    void TakeOff(Copy copy)
+    void TakeOff(Copy copy, int late)
     {
         if (copy.Gone) return;
         copy.Gone = true;
-        if (!copy.Taken) Start(random.Next(1, Late + 1), Leaves(copy));
+        if (!copy.Taken) Start(random.Next(1, late + 1), Leaves(copy));
     }
 
     static void Forget(Shelf shelf, Item item, int count)
@@ -528,7 +541,7 @@ sealed class StudyShelves : Papyrus.IHost
             case "IsDisabled": return copy.Gone;
             case "GetDistance": return copy.Shelf == ((Marker)arguments[0]).Shelf && copy.Slot == ((Marker)arguments[0]).Slot ? 0.0 : 1000.0;
             case "IsActivationBlocked": return copy.Blocked;
-            case "DisableNoWait" or "Delete": TakeOff(copy); return null;
+            case "DisableNoWait" or "Delete": TakeOff(copy, Late); return null;
             default: throw new NotSupportedException(function);
         }
     }
@@ -551,6 +564,9 @@ sealed class StudyShelves : Papyrus.IHost
 
     /// <summary>Every book there is, wherever it is. What the script of a shelf destroyed stood for a copy that the player holds: it counts on neither side.</summary>
     public Dictionary<Item, int> Total() => Shelves.Select(s => s.Inside).Append(Spare).Append(Player).SelectMany(c => c.Items).GroupBy(i => i.Key, i => i.Value).ToDictionary(g => g.Key, g => g.Sum());
+
+    /// <summary>A copy that stands on a shelf before anything happens.</summary>
+    public void Stand(Shelf shelf, int slot, Item item) => shelf.Show(slot, new(item, shelf, slot));
 
     public int OnShelves => Shelves.Sum(s => s.Inside.Items.Values.Sum());
 

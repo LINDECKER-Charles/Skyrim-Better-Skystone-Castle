@@ -8,6 +8,9 @@ public class StudyShelfScriptTests
 
     public static IEnumerable<object[]> Seeds => Enumerable.Range(1, 30).SelectMany(s => new[] { false, true }.Select(p => new object[] { s, p }));
 
+    /// <summary>What goes wrong only when he does the wrong thing within a few frames does not show in thirty runs.</summary>
+    public static IEnumerable<object[]> ManySeeds => Enumerable.Range(1, 150).SelectMany(s => new[] { false, true }.Select(p => new object[] { s, p }));
+
     static void Stock(StudyShelves game, Random random, int kinds, int most = 4)
     {
         foreach (var item in game.Known.Where(k => k != game.Needed && k != game.Deed).OrderBy(_ => random.Next()).Take(kinds)) game.Spare.Add(item, random.Next(1, most + 1));
@@ -109,7 +112,7 @@ public class StudyShelfScriptTests
         var game = new StudyShelves(1, patched, shelves: 10);
         foreach (var item in game.Known.Take(100)) game.Spare.Add(item, 1);
         var all = game.Total();
-        game.Open(Fill);
+        game.Begin(Fill);
         game.Until(game.Now + 20);
         game.Open(Empty);
         Assert.Equal("BusyMessage", game.Said[^1]);
@@ -128,7 +131,7 @@ public class StudyShelfScriptTests
         foreach (string job in new[] { Fill, Empty })
         {
             game.Attached = true;
-            game.Open(job);
+            game.Begin(job);
             game.Until(game.Now + new Random(seed).Next(5, 100));
             game.Attached = false;
             game.Settle();
@@ -145,26 +148,58 @@ public class StudyShelfScriptTests
         var game = new StudyShelves(seed, patched, shelves: 16);
         Stock(game, random, 120);
         var all = game.Total();
+        int cut = 0;
         foreach (string job in new[] { Fill, Empty, Fill })
         {
-            game.Open(job);
+            game.Begin(job);
             for (int i = 0; i < 3 && game.IsBusy; i++)
             {
                 game.Until(game.Now + random.Next(1, 90));
                 bool each = random.Next(2) == 0;
-                game.Cut(s => each || random.Next(2) == 0);
+                cut += game.Cut(s => each || random.Next(2) == 0);
             }
             game.Settle();
             Assert.False(game.IsBusy);
             Same(all, game.Total());
         }
+        Assert.True(cut > 0, "nothing was cut");
         game.Do(Empty);
         game.Do(Fill);
         IsWhole(game, all);
     }
 
-    /// <summary>He opens the shelves and takes books down while the hands are at work. A book of the game may come twice there, as it does without us; none may go.</summary>
+    /// <summary>What the game does alone with the same moves: it loses no book either. Without this, the next test would prove nothing about our scripts.</summary>
     [Theory, MemberData(nameof(Seeds))]
+    public void The_shelves_of_the_game_lose_no_book_by_themselves(int seed, bool patched)
+    {
+        var random = new Random(seed);
+        var game = new StudyShelves(seed, patched, shelves: 12);
+        foreach (var item in game.Known.Take(60)) game.Player.Add(item, random.Next(1, 3));
+        var all = game.Total();
+        for (int i = 0; i < 60; i++)
+        {
+            Meddle(game, random);
+            game.Until(game.Now + random.Next(1, 30));
+        }
+        game.Settle();
+        NoneIsLost(all, game, "his moves");
+    }
+
+    static void Meddle(StudyShelves game, Random random)
+    {
+        var shelf = game.Shelves[random.Next(game.Shelves.Count)];
+        if (random.Next(2) == 0 && shelf.Standing.FirstOrDefault() is { } copy) game.Take(copy);
+        else game.Use(shelf, game.Player.Items.Keys.Take(random.Next(3)).ToDictionary(b => b, _ => 1), random.Next(3));
+    }
+
+    static void NoneIsLost(Dictionary<StudyShelves.Item, int> before, StudyShelves game, string after)
+    {
+        var now = game.Total();
+        Assert.All(before, i => Assert.True(now.GetValueOrDefault(i.Key) >= i.Value, $"{i.Key.Name}: {i.Value} before, {now.GetValueOrDefault(i.Key)} after {after}"));
+    }
+
+    /// <summary>He opens the shelves and takes books down while the hands are at work. A book of the game may come twice there, as it does without us; none may go.</summary>
+    [Theory, MemberData(nameof(ManySeeds))]
     public void Whatever_he_does_meanwhile_no_book_is_lost(int seed, bool patched)
     {
         var random = new Random(seed);
@@ -172,20 +207,22 @@ public class StudyShelfScriptTests
         Stock(game, random, 90);
         foreach (var item in game.Known.Take(30)) game.Player.Add(item, 1);
         var all = game.Total();
+        int done = 0;
         foreach (string job in new[] { Fill, Empty, Fill, Empty })
         {
-            game.Open(job);
+            game.Begin(job);
             for (int i = 0; i < 12 && game.IsBusy; i++)
             {
+                done++;
                 game.Until(game.Now + random.Next(1, 30));
-                var shelf = game.Shelves[random.Next(12)];
-                if (random.Next(2) == 0 && shelf.Standing.FirstOrDefault() is { } copy) game.Take(copy);
-                else game.Use(shelf, game.Player.Items.Keys.Take(random.Next(3)).ToDictionary(b => b, _ => 1), random.Next(3));
+                Meddle(game, random);
             }
             game.Settle();
-            var now = game.Total();
-            Assert.All(all, i => Assert.True(now.GetValueOrDefault(i.Key) >= i.Value, $"{i.Key.Name}: {i.Value} before, {now.GetValueOrDefault(i.Key)} after {job}"));
+            NoneIsLost(all, game, job);
+            Assert.DoesNotContain(game.Shelves.SelectMany(s => s.Standing), c => c.Blocked);
+            Assert.All(game.Shelves, s => Assert.Equal(("", "WaitForBooks"), (s.State, s.Trigger.State)));
         }
+        Assert.True(done >= 8, "he did nothing");
     }
 
     /// <summary>The book return brings more spare books while the shelves fill.</summary>
@@ -195,7 +232,7 @@ public class StudyShelfScriptTests
         var random = new Random(seed);
         var game = new StudyShelves(seed, patched, shelves: 20);
         Stock(game, random, 40);
-        game.Open(Fill);
+        game.Begin(Fill);
         for (int i = 0; i < 10; i++)
         {
             game.Until(game.Now + random.Next(1, 25));
@@ -225,6 +262,51 @@ public class StudyShelfScriptTests
         game.Do(Empty);
         Same(all, game.Spare.Items);
         Assert.Empty(game.Problems());
+    }
+
+    /// <summary>A copy whose book is gone stands beside one of the same title: it goes, and the other book stays.</summary>
+    [Theory, MemberData(nameof(Seeds))]
+    public void A_copy_too_many_takes_no_book_with_it(int seed, bool patched)
+    {
+        var random = new Random(seed);
+        var game = new StudyShelves(seed, patched, shelves: 3);
+        foreach (var shelf in game.Shelves)
+        {
+            var item = game.Known[random.Next(3)];
+            shelf.Inside.Add(item, 1);
+            int written = random.Next(4);
+            shelf.Write(written, item);
+            for (int slot = 0; slot < 4; slot++) game.Stand(shelf, slot, item);
+            shelf.Amount = random.Next(0, 6);
+        }
+        Stock(game, random, 40);
+        var all = game.Total();
+        game.Do(Fill);
+        IsWhole(game, all);
+        Assert.Empty(game.Destroyed.Items);
+    }
+
+    /// <summary>He opens the shelf that a hand holds, and leaves a book there: he can take every book afterwards, and sees his own.</summary>
+    [Theory, MemberData(nameof(Seeds))]
+    public void A_shelf_that_he_opens_meanwhile_ends_as_he_left_it(int seed, bool patched)
+    {
+        var random = new Random(seed);
+        var game = new StudyShelves(seed, patched, shelves: 1, hands: 1);
+        var (his, before) = (game.Known[0], game.Known[1]);
+        game.Player.Add(his, 1);
+        game.Player.Add(before, 1);
+        if (seed % 2 == 0) game.Use(game.Shelves[0], new() { [before] = 1 }, 0);
+        game.Settle();
+        foreach (var item in game.Known.Skip(2).Take(5)) game.Spare.Add(item, 1);
+        var all = game.Total();
+        foreach (string job in new[] { Fill, Empty })
+        {
+            game.Begin(job);
+            game.Until(game.Now + random.Next(1, 45));
+            game.Use(game.Shelves[0], new() { [his] = 1 }, 0);
+            game.Settle();
+            IsWhole(game, all);
+        }
     }
 
     /// <summary>The library as it is: 80 shelves, 880 places. The menu does not wait, and the player sees the first book within a second.</summary>
