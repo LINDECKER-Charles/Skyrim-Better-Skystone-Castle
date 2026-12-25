@@ -1,7 +1,8 @@
 # Plan of the Deep Armory, by sections
 
-The room that is meant to replace the [present one](DEEP-ARMORY.md): a shaft of four storeys that one goes down, where everything of one guild, one people or one war is in one place.
-**Nothing of it is built yet.** The data is `tools/works/layouts/armoryplan.json`, read by nothing that writes the plugin; who is where is in [ARMORY-SECTIONS.md](ARMORY-SECTIONS.md).
+Why the [Deep Armory](DEEP-ARMORY.md) of 0.4 is as it is: a shaft of four storeys that one goes down, where everything of one guild, one people or one war is in one place.
+Its storeys, sections, voids and flights are in `tools/works/layouts/armoryplan.json`, its pieces and bays in the [layouts of the room](DEEP-ARMORY.md#how-it-is-made); who is where is in [ARMORY-SECTIONS.md](ARMORY-SECTIONS.md).
+"The present room" below is the one of 0.3.
 
 ## The room
 
@@ -13,7 +14,7 @@ The room that is meant to replace the [present one](DEEP-ARMORY.md): a shaft of 
 | -3, the bottom | -1080 | Dragons | Blades, Miraak, Ahzidal; the altar of the masks on the wall beside the arch | A dragon's skeleton under the shaft |
 | -3, beyond the arch | -1202 | The Princes | A nave with Meridia at its end, and six chapels | Meridia in the apse, seen from the arch |
 
-- Footprint 2048 x 2560 (alcoves: 2560 wide), then the rooms of the Princes: 3072 x 2300. The hall is one bay of 512 longer than the present one, with two storeys more.
+- Footprint 2048 x 2560 (alcoves: 2560 wide), then the rooms of the Princes: 3072 x 2300. The hall is one bay of 512 longer than that of 0.3, with two storeys more.
 - The void is 1000 wide and 1360 to 2050 long. From the balcony in front of the door one sees the skeleton at the bottom, and a corner of each storey.
 - Three straight flights of 360, two of the kit's stairs each, at three quarters: twenty steps of 18. At full size they are 24 high, more than `tools/navmesh` climbs (22): the great stair of the present room has no navigation mesh for that reason, so followers have no path down. Computed, not timed, from the door: storey -1 in 3 s, -2 in 6 s, -3 in 9 s, the farthest chapel
   in about 17 s at a run (370 units a second, `NPC_Default_MT`); the present room takes about 9 s.
@@ -55,17 +56,15 @@ A and B are drawings, not modelled: their numbers are estimates.
 
 - `works armoryplan` fills the places with the real packer, each section as if it were a part of the collection: **335 of 335 items placed on 178 places**, each on a kind of support that its family accepts, and none outside its section.
 - `ArmoryPlanTests`: no two places overlap, none leaves its section, stands over the void or in a stair, sections never overlap, a stair leads to each storey, each section has one register, each chest has a place.
-- The plan was drafted in a copy of the plugin, which nothing ships, and went through the checks of a real room: `tools/scenery.ps1 -Defects` found no hole in the shell, before the rooms of the Princes were drawn anew: to run again on them. The walk down is covered, by the floor that `tools/navmesh` computes: one piece from the door to the feet of Meridia. It used to stop at the foot of the second flight: the last step ended 3 units before the slab, whose rim is 5 low, a drop of 22.7 where the tool climbs 22; the first flight has the same gap and drops 21.4.
-  Each slab now reaches 8 under the last step. The tool reported 0 problems all the same, for it leaves out what no door touches: `StoreyCheck` now refuses a storey with things to use that nobody can walk to. The apse of Meridia was cut off as well, as it is in the present room: slabs under its arch join it.
-  The meshes themselves are not written yet, and nobody walked there in the game.
-- The shell is made of pieces of the castle kit of Dawnguard and of one recipe of ours, `VaultOverVoid`: the vault of the kit without its floor (`without`), which `tools/containers` builds today.
-- **Not proven:** the look of each section. The draft had 195 remarks of `tools/scenery.ps1` before the Princes were drawn anew, most of them flags and boards a few units off a wall, and models that nobody has looked at yet: the lanes that dress the room take them to 0. One place, Shiv, was out of reach and was moved since. Followers on the stairs are to be tried in the game.
+- The walk down holds in one piece, from the door to the feet of Meridia, on the floor that `tools/navmesh` computes. In the draft it stopped at the foot of the second flight: the last step ended 3 units before the slab, whose rim is 5 low, a drop of 22.7
+  where the tool climbs 22. Each slab now reaches 8 under the last step, `StoreyCheck` refuses a storey with things to use that nobody can walk to, and slabs under the arch join the apse. Nobody walked there in the game.
+- The shell is made of pieces of the castle kit of Dawnguard and of one recipe of ours, `VaultOverVoid`: the vault of the kit without its floor (`without`), which `tools/containers` builds.
+- **Not proven:** the look of each section, and followers on the stairs. Both are to be tried in the game.
 
 ## The rule
 
 `SectionChecks` (`tools/audit`) refuses an item shown outside its section. It reads the sections of the plan, and where each piece stands in the plugin.
-`"built": false` in `armoryplan.json` keeps it off: each audit then prints `OFF: sections of the Deep Armory`, with the number of items it would refuse: 320 of 335 today. It becomes a problem as soon as that number is 0, so that nobody forgets it;
-the test `The_present_room_breaks_the_rule` pins today's number and fails the day `built` is true. **To switch it on: `"built": true`, then remove that test.**
+`SectionRegisterChecks` holds the registers to the chests: each entry of a chest belongs to one section, whose register reaches it.
 
 ## From the present room, in his save
 
@@ -76,18 +75,16 @@ leaves a chest full, at worst out of reach until the next visit.
 
 | Holder of the present room | Its content | Where it stands | If no script ran |
 |---|---|---|---|
-| 6 chests of relics (`BSC_UniqueVault`) | In the same chest | Together by the door, storey 0 | Men, Nords, Elves and Night still stand on a floor. Dragons and Daedra hang in the air, but any register gives their items back: it reads the chest, wherever it is |
+| 6 chests of relics (`BSC_UniqueVault`) | In the same chest | In a row on the wall of the door, storey 0 | Men, Nords, Elves and Night still stand on a floor. Dragons and Daedra hang in the air, but any register gives their items back: it reads the chest, wherever it is |
 | 10 chests of the armourer's room, 3 shelves, the bookshelf | In the same one | **Not moved** | Same |
 | 8 chests along the great stair: staves, enchanted weapons, clothing, enchanted clothing, gems, jewelry, soul gems, ingots | In the same chest | One row in the armourer's room, 100 to 460 units away, same storey | Over the void, full but out of reach |
 | 14 weapon racks, 4 mannequins | Hung and worn as he left them | **Not moved** | Same |
 | The chest by the door, which the move to 0.2 filled | In the same chest | **Not moved** | Same |
 | Chests, racks, cases, mannequins retired by 0.2 | In the chest by the door since 0.2; from 0.1 straight to 0.4, `BSC_ArmoryMove` empties them as it does today | Out of sight, still in the plugin | As in 0.2 |
-| Things dropped where the floor stays | Untouched | Where they lie | Same |
-| Things dropped where the floor goes | In the chest by the door | Storey 0 | They fall to the floor below: under the whole room lies the last storey, never the void of the world |
+| Things dropped anywhere else in the room, but for what hangs on the racks | Laid by the rail, to the right of the register: nothing goes into anything | Storey 0 | They fall to the floor below: under the whole room lies the last storey, never the void of the world |
 
-The ten chests that do move have two ways to get there, each enough alone and both run again at every visit: `BSC_Fixture` as the chest loads (`ReturnToSpot` for the relics), and the list of a new mover. The mover of 0.2, `BSC_ArmoryMove`, does not count: it has finished in his save and never runs again.
-A line of the register of the whole armory, *Bring my chests back*, runs the same list by hand: whatever went wrong, nothing stays out of reach.
-The check of the holders (branch `test/objets-conserves`) must pass on the first build of the shell, before any section is dressed.
+The fourteen chests that do move follow a marker that no save has met, each time they load: `BSC_Fixture` for the eight sorted ones, `ReturnToSpot` for the relics. The mover of 0.2, `BSC_ArmoryMove`, does not count: it has finished in his save and never runs again.
+The list by hand that this plan first had, *Bring my chests back*, was left out: both run again each time the chest loads, so one visit is enough.
 
 ### The rest
 
@@ -97,12 +94,12 @@ A save keeps a persistent reference where it first met it. A move needs a marker
 |---|---|---|
 | The 335 pieces on display | They are pictures of the items, not the items. All get a new place; a choice, a count or a replica does not change: they go by the chest | `BSC_Fixture`, new markers for all of them, also for those that moved before |
 | The glass casts | Not persistent: they follow the plugin | Not verified after a second move |
-| The 26 click targets of the suits | Persistent and without a marker today: they would stay in the old room | `BSC_Fixture` to add |
+| The 26 click targets of the suits | Persistent and without a marker in 0.3: they would stay in the old room | `BSC_Fixture` |
 | The six registers | Out of sight, still in the plugin: a script of the save keeps its number | Retired, as in 0.2 |
-| Twelve new registers, one per section | Place, take back, show the missing ones, for the items of one section in whichever chests they are | A new script beside `BSC_UniqueLedger`, on `StoreListed` and `ReturnListed`, which exist |
-| The register of the whole armory | Stays on its lectern; its table by part becomes a table by section | `BSC_UniqueMaster`, `BSC_MenuPages` |
+| Twelve new registers, one per section | Place, take back, show the missing ones, for the items of one section in whichever chests they are | `BSC_SectionRegister` |
+| The register of the whole armory | Stays on its lectern; its table by part becomes a table by section | `BSC_UniqueMaster` |
 | Replica workbench | Does not move, no recipe changes: a recipe names a chest | - |
-| A save made inside, followers left there | Taken to the door as the game loads. If the script came late he would fall 360 to 720 units onto a floor | A second mover, on a new reference, with a script that extends `BSC_LastVisit`, called by `BSC_WorksLoader`. `BSC_ArmoryMove` is not used again: it is done in his save, and one that died midway stays marked as busy. It gathers only what lies where a floor goes: the racks are not swept. Not verified: whether he is hurt first |
+| A save made inside, followers left there | Taken to the door as the game loads. If the script came late he would fall 360 to 720 units onto a floor | `BSC_ShaftMove`, a second mover on a new reference, called by `BSC_WorksLoader`. `BSC_ArmoryMove` is not used again: it is done in his save, and one that died midway stays marked as busy. Not verified: whether he is hurt first |
 
 *Not verified* covers the first run in the game as a whole: only a save of 0.3 loaded on the new room tells.
 
@@ -125,16 +122,3 @@ What costs is the view: from the balcony the camera sees down the whole shaft, w
 2. Room markers, written as those of the wing of the Collection Hall, once they are seen to work in the game: four groups (the shaft, the nave, the chapels of each side) and seven portals (the arch, the six mouths of the chapels). The joints at the far ends need none: they
    stay inside a group. The shaft itself stays one group: its void is open. Estimated from the weights, not seen: from the shaft, 1,030,000 triangles with the nave in view, where all is drawn today (1,140,000); from a chapel that does not look at the arch, 157,000 at most.
 3. One cell per storey (B): the shaft is lost. Only if the two others fail.
-
-## Building it, in lanes
-
-| Lane | Files of its own |
-|---|---|
-| 1. Shell, stairs, light, armourer's room | `layouts/deeparmory.json`, `assets/meshes/BSC/Deep`, `DeepArmoryWriter` |
-| 2. Storey 0 | `layouts/deeparmory/today.json` |
-| 3. Storey -1 | `layouts/deeparmory/guilds.json` |
-| 4. Storey -2 | `layouts/deeparmory/before.json` |
-| 5. Storey -3 and the Princes | `layouts/deeparmory/dragons.json`, `sanctum.json` |
-| 6. Save, registers, rule | `UniqueWriter`, `ArmoryMoveWriter`, `scripts/Source`, `tools/audit`, `MenuPages` |
-
-Lanes 2 to 5 start from the bays of `armoryplan.json`, once 1 has laid the floors. The replay of the works, the navigation mesh and the sync are done once, after the last merge.

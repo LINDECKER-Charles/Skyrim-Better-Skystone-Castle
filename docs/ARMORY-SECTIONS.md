@@ -1,6 +1,6 @@
 # Sections of the Deep Armory
 
-Which part of the collection each of the 335 [unique items](UNIQUE-ITEMS.md) belongs to, for the [planned room](ARMORY-PLAN.md). The room of 0.3 does not follow it yet.
+Which part of the collection each of the 335 [unique items](UNIQUE-ITEMS.md) belongs to, in the [room](ARMORY-PLAN.md) of 0.4.
 
 The file is `tools/works/layouts/uniques.json`: `themes` lists the sections, `theme` puts an item in one, and `why` tells the reason when another one was possible.
 **What settles it: the quest that gives the item, then who a visitor thinks of.** A set, or the two sides of a choice, never leaves its section. The chests (`stratum`) are another matter: they hold what they always held.
