@@ -26,7 +26,7 @@ Model:
   File: armor\stormcloaks\shield3rd.nif
   AlternateTextures:
   - Name: Symbol
-    NewTexture: 000897:BetterSkystoneCastle.esp
+    NewTexture: 000898:BetterSkystoneCastle.esp
   - Name: Shield01:0
     NewTexture: 000897:BetterSkystoneCastle.esp
     Index: 1
