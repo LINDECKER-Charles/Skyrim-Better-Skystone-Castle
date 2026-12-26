@@ -46,7 +46,7 @@
     {"key": "eastSouth", "rooms": ["east", "southeast"], "at": [1522, -615.4], "turn": 180, "scale": 0.65, "width": 166, "depth": 150.8, "pieces": ["east:arch6"],
       "walls": {"east": {"like": "east:wall5", "with": ["dressB:globes:curtain5"]}}},
     {"key": "exhibitionWest", "rooms": ["exhibition", "connecting"], "at": [-864, -2245], "turn": 270, "scale": 0.75, "width": 192, "depth": 174, "wall": "exhibition:wall10", "pieces": ["exhibitionWest:arch"],
-      "walls": {"exhibition": {"like": "exhibition:wall10", "with": ["exhibition:banner:10", "dressA:sconce-1:10", "dressA:sconce1:10", "dressA:brazier-1:10", "dressA:fire-1:10", "dressA:axe-1:10", "dressA:brazier1:10", "dressA:fire1:10", "dressA:axe1:10", "dressA:head:10", "dressA:pedestal", "dressA:skull"]}}},
+      "walls": {"exhibition": {"like": "exhibition:wall10", "with": ["exhibition:post:10", "exhibition:banner:10", "dressA:sconce-1:10", "dressA:sconce1:10", "dressA:brazier-1:10", "dressA:fire-1:10", "dressA:axe-1:10", "dressA:brazier1:10", "dressA:fire1:10", "dressA:axe1:10", "dressA:head:10", "dressA:pedestal", "dressA:skull"]}}},
     {"key": "connectingJars", "rooms": ["connecting", "gremlinsJars"], "at": [-1645, -2533], "turn": 180, "scale": 0.672, "width": 172, "depth": 156, "pieces": ["connectingJars:arch"],
       "walls": {"connecting": {"like": "connecting:south:2549", "with": ["connecting:sideboard3", "connecting:sconce3:-1", "connecting:sconce3:1"]}}},
     {"key": "connectingFish", "rooms": ["connecting", "gremlinsFish"], "at": [-3005, -2533], "turn": 180, "scale": 0.672, "width": 172, "depth": 156, "pieces": ["connectingFish:arch"],
