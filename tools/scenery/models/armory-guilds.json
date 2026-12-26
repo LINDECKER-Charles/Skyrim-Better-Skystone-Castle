@@ -1,0 +1,9 @@
+{
+  "meshes\\architecture\\winterhold\\winterholdpit01.nif": { "mount": "Room" },
+  "meshes\\clutter\\containers\\chestopen01.nif": { "mount": "Stands", "front": "+Y" },
+  "meshes\\clutter\\dbhood\\dbdoor01.nif": { "mount": "Room" },
+  "meshes\\clutter\\quest\\tg08standingstone.nif": { "mount": "Stands", "front": "+Y" },
+  "meshes\\dlc02\\clutter\\dlc2darkelflantern05.nif": { "mount": "Ceiling" },
+  "meshes\\dungeons\\riften\\thievesguild\\riftenrwraggedsign01.nif": { "mount": "Ceiling", "front": "-X" },
+  "meshes\\magic\\lightspellstaticlight.nif": { "mount": "Free" }
+}
