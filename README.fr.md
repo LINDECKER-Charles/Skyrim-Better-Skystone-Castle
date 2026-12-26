@@ -92,14 +92,14 @@ Copy-Item local.settings.example.json local.settings.json   # renseigner vos che
 - **More Colorful Collectibles** ([Nexus 27873](https://www.nexusmods.com/skyrimspecialedition/mods/27873)): Mentha (avec Tamira, Strotli, CDante, Skinnytecboy, credited on its page).
 - **HP Lovecraft Books (SSE)** ([Nexus 57093](https://www.nexusmods.com/skyrimspecialedition/mods/57093)): stabtown et DanielKelly1978 (stories by H.P. Lovecraft, text from hplovecraft.com).
 - **World of Ducky** ([Nexus 144138](https://www.nexusmods.com/skyrimspecialedition/mods/144138)): treboy et dae (full credits in the `Permissions.txt` shipped with the mod).
-- **Golden Egg Treasure Hunt SSE** ([Nexus 19437](https://www.nexusmods.com/skyrimspecialedition/mods/19437)): Kahjiit Raj et fiskin1 (textures: Wyeko, struckdumb, super_chicken, bigsteve7743, Enchantedgal, Wandering Soul, kuschelirmel, Wisdoms_Pe, ttainted_sharben, Elder Scrolls Wiki).
+- **Golden Egg Treasure Hunt SSE** ([Nexus 19437](https://www.nexusmods.com/skyrimspecialedition/mods/19437)): Kahjiit Raj et fiskin1 (textures: Wyeko, struckdumb, super_chicken, bigsteve7743, Enchantedgal, Wandering Soul, kuschelirmel, Wisdoms_Pe, ttainted_sharben, Elder Scrolls Wiki) ; version ESL ([Nexus 103161](https://www.nexusmods.com/skyrimspecialedition/mods/103161)) mise en ligne par quasart.
 - **Additional Hearthfire Dolls** ([Nexus 46930](https://www.nexusmods.com/skyrimspecialedition/mods/46930)): Kelretu (avec Ic0nic0de, sirjesto).
 - **Skyrim's Unique Treasures** ([Nexus 5261](https://www.nexusmods.com/skyrimspecialedition/mods/5261)): clintmich, Icecreamassassin et SirJesto (avec Kettlewitch, RonnieMagnum, richardphat, clintster74, Bond123).
 - **BadGremlins Collection** ([Nexus 15092](https://www.nexusmods.com/skyrimspecialedition/mods/15092)): BadGremlin.
 - **Immersive Stolen Goods** ([Nexus 28431](https://www.nexusmods.com/skyrimspecialedition/mods/28431)): Skyward (avec Oaristys, Tony67, CD PROJEKT RED, Elianora, Jokerine, mathy79, Stroti et Tamira, crédités sur sa page).
 - **100 Demon Skulls** ([Nexus 159426](https://www.nexusmods.com/skyrimspecialedition/mods/159426)): dwelker91.
-- **Skyshards** ([Nexus 60748](https://www.nexusmods.com/skyrimspecialedition/mods/60748)): Deadmano.
-- **Diziet's Player Home Bath Undressing for SkyrimSE** ([Nexus 30265](https://www.nexusmods.com/skyrimspecialedition/mods/30265)): Diziet (?: d'après le nom du mod).
+- **Skyshards** ([Nexus 60748](https://www.nexusmods.com/skyrimspecialedition/mods/60748)): Deadmano ; version ESL ([Nexus 115820](https://www.nexusmods.com/skyrimspecialedition/mods/115820)) : WhereDeadAngelsLie.
+- **Diziet's Player Home Bath Undressing for SkyrimSE** ([Nexus 30265](https://www.nexusmods.com/skyrimspecialedition/mods/30265)): diziet, d'après les scripts de psychoslaphead.
 - Œuvres du domaine public, sous CC0 ou CC BY 4.0, d'où viennent certains de nos modèles et textures : [crédits](docs/CREDITS.md).
 - Chaque mod intégré par la suite est crédité ici et dans [`docs/mods/`](docs/mods/README.md).
 

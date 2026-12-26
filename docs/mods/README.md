@@ -20,7 +20,7 @@ reinvent, and this is where each author is credited. A mod is never bundled unle
 | [BadGremlins Collection](badgremlins-collection.md) | BadGremlin | Collection patch `BetterSkystoneCastle-BadGremlins.esp` | integrated |
 | [Immersive Stolen Goods](immersive-stolen-goods.md) | Skyward | Collection patch `BetterSkystoneCastle-StolenGoods.esp` | integrated |
 | [100 Demon Skulls](100-demon-skulls.md) | dwelker91 | Collection patch `BetterSkystoneCastle-DemonSkulls.esp` | integrated |
-| [Diziet's Player Home Bath Undressing](diziet-bath-undressing.md) | Diziet (?) | Patch `BetterSkystoneCastle-BathUndressing.esp`: nobody undresses in the drained pools | integrated |
+| [Diziet's Player Home Bath Undressing](diziet-bath-undressing.md) | diziet | Patch `BetterSkystoneCastle-BathUndressing.esp`: nobody undresses in the drained pools | integrated |
 | [SKSE64](skse64.md) | SKSE team | Required by the [crafting wing](../CRAFTING-WING.md), by the [VIP Quarters](../HOUSEHOLD.md#vip-quarters) and by SkyUI | integrated |
 | [SkyUI](skyui.md) | SkyUI team | Mod configuration menu, optional | integrated |
 | [Nether's Follower Framework](nethers-follower-framework.md) | netherworks | Its followers can be sent to the VIP Quarters, optional | integrated |

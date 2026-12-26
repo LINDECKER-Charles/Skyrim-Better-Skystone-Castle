@@ -2,10 +2,10 @@
 
 | Field | Value |
 |---|---|
-| Author | Diziet, from the name of the mod (?: the page could not be read) |
+| Author | diziet (uploaded by dizietemblesssma), after the scripts of psychoslaphead |
 | Nexus | SSE 30265 - https://www.nexusmods.com/skyrimspecialedition/mods/30265 |
 | Version | 7.1.2.7, the installed files (read 2026-12-22) |
-| Permissions | ? : the page answers 403 without an account (tried 2026-12-22); [ledger](../nexus/permissions.md) |
+| Permissions | No table on the page. May be reused with credit to psychoslaphead (checked 2026-12-24); [ledger](../nexus/permissions.md) |
 | Role | Required master of `BetterSkystoneCastle-BathUndressing.esp` only |
 | What we use | The FormKeys of four of its triggers. Nothing of its files is shipped |
 | Patch strategy | Overrides of `000C02`, `000C03`, `000C05` and `000C06` of `dz_skystone.esp`: each one now follows `BSC_GoneMarker` (`020C32`), which nothing shows |

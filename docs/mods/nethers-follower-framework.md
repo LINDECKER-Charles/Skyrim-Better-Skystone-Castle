@@ -5,7 +5,7 @@
 | Author | netherworks (account seen on the posts tab of the page through a search on 2026-12-21, page not opened) |
 | Nexus | SSE 55653 - https://www.nexusmods.com/skyrimspecialedition/mods/55653 |
 | Version | 2.8.6b |
-| Permissions | ? (not read); [ledger](../nexus/permissions.md) |
+| Permissions | Upload and conversion not allowed; modification, asset use, forks and AI use require permission. Add-ons that require the main mod are allowed (checked 2026-12-24); [ledger](../nexus/permissions.md) |
 | Role | Optional runtime dependency: nothing changes for a player who does not have it |
 | What we use | Its quest `nwsFollowerController` (`00434F`): the VIP Quarters put a follower into its alias `followerSpeaker` before they ask the game to dismiss them. Its faction `nwsFF_ImportFac` (`016EB1`) tells which followers it only borrowed from another mod: these are never dismissed. Nothing of its files is shipped |
 | Patch strategy | None: no patch plugin. `BSC_VipQuarters` looks the quest up by FormID when the plugin is installed, and checks the name of the alias before it is used |
