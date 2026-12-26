@@ -17,8 +17,7 @@ Skystone Castle SE ([`ARCHITECTURE.md`](ARCHITECTURE.md#1-legal-boundary-a-patch
 - [x] 0.1.0, on GitHub only: the castle as it stands, with the menu that follows its progress ([changelog](../.github/CHANGELOG.md))
 - [x] 0.2.0, on GitHub only: four levels of detail for slower computers
 - [x] 0.3.0, on GitHub only: one register that places everything in each museum, a spell that sends one companion to bed, golden Skyshards, levels of prices, something to see while the castle sorts
-- [x] 0.4.0, on GitHub only: three more collections in a west wing, rooms that show only with their mod, the shelves beside the Dining Hall filled with spare books, meals served at once
-- [ ] Next: the Deep Armory as a shaft of four storeys, sorted by theme, with a nave for the Daedric Princes
+- [x] 0.4.0, on GitHub only: three more collections in a west wing, rooms that show only with their mod, the shelves beside the Dining Hall filled with spare books, meals served at once, the Deep Armory as a shaft of four storeys, sorted by theme, with a nave for the Daedric Princes
 - [ ] Later: room markers in the rest of the Collection Hall, once the portal of the west wing has been tried in game
 - [ ] Nexus page, with pictures taken in game ([checklist](nexus/go-public-checklist.md))
 
@@ -78,14 +77,14 @@ Every room has [a use](HOUSEHOLD.md). Covers items 11 (followers), 13 (garden) a
 - [x] Guest register: current guest, terms and the three candidates of each room
 - [x] Service at the tables: server and a waitress (500 gold) who come over when the player sits down
 - [x] VIP Quarters: twenty free beds for the followers of any mod, sent there from anywhere
-- [x] [Deep Armory](DEEP-ARMORY.md): two storeys under the armory, built from pieces of the game and of Skystone Castle, with a place for every unique item of the game
+- [x] [Deep Armory](DEEP-ARMORY.md): four storeys around a shaft under the armory, and the nave of the Daedric Princes, built from pieces of the game and of Skystone Castle, with a place for every unique item of the game
 - [x] [Unique items](UNIQUE-ITEMS.md): a place in the Deep Armory for each of the 335 of the base game and its three expansions; *Fill the Deep Armory* previews them all
 - [x] [Replicas](REPLICAS.md): a workbench in the Deep Armory copies the 13 unique items that a quest takes back, once it has taken them
 - [x] [Terraced Gardens](TERRACED-GARDENS.md): two floors and a grotto behind the garden, bought in five parts, 52 bare beds where the player plants any of 40 crops from the inventory
 - [x] Navigation meshes of the six rooms of this mod, linked to the castle on both sides of their doors
 - [ ] Test in game: followers and merchants on these meshes
 - [ ] Test in game: Replica Workbench, with nothing lost, after each quest, and with the replica on display
-- [ ] Test in game: Deep Armory, coming from the earlier room (the chest by the stair holds what was left there), its frame rate, its stairs, a jump over the balustrade, its light on every wall, its followers
+- [ ] Test in game: Deep Armory, coming from the earlier room (every chest, shelf and rack keeps its content, what lay on the floor is by the rail), its frame rate, above all looking down the shaft, its stairs, a jump over the balustrade, its light on every wall, its followers
 - [ ] Test in game: unique items, each kind placed and taken back, a tempered one, one of several levels, one that a quest still needs, a suit at once, the count, the preview, the time the glass takes on entering
 - [ ] Test in game: Terraced Gardens, each part bought in turn (scaffolds gone, beds bare), a bed planted, picked a day later, picked again three days later, also after waiting beside it, changed and cleared, the soil that turns over, a whole part planted at once with something that does not grow in the bag, the beds that the version of 2026-12-23 planted (same crop, three real plants), two weeks away with and without the gardener, the gardener on the stairs, the frame rate
 - [ ] Test in game: the day of each person, doors and stairs on their way, meals, expeditions while away, accounts after a long absence

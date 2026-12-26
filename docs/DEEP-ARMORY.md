@@ -31,7 +31,7 @@ door, serves them all at once, and tells how far each one is.
 ## Coming from an earlier room
 
 **No item changes container.** Each chest, shelf, rack and mannequin keeps its record, in the same cell: what is in it stays in it, whether or not any script runs. What stands elsewhere now follows
-a marker, by `BSC_Fixture`, or by its own script for the six chests of the collection.
+a marker, by `BSC_Fixture`, or by its own script for the six chests of the collection. The chest *From the Former Armory*, which 0.2 filled, was at the head of the stair: it stands against the pillar on its left.
 
 | Coming from | What happens |
 |---|---|
@@ -58,7 +58,7 @@ void lies the last storey, never the void of the world.
 | The chests of the collection | `coffers` in `deeparmory.json` |
 | Registers of the sections | `SectionRegisterWriter`, `BSC_SectionRegister`, `Lectern` for how the book lies |
 | Records | `DeepArmoryWriter`, `ArmoryMoveWriter`, `ShaftMoveWriter`, and `DisplayWriter` for the mannequins, of [`tools/works`](../tools/works/README.md) |
-| Architecture and furniture | Pieces of the game and of Skystone Castle, by their record. Ours, in `assets/meshes/BSC/Deep`: the shelves, which show what they hold, and the vault of the kit without its floor, over the shaft |
+| Architecture and furniture | Pieces of the game and of Skystone Castle, by their record. Ours, in `assets/meshes/BSC/Deep`: the shelves, which show what they hold, the vault of the kit without its floor, over the shaft, and the wall of the snow elves cut under its floor, for it would hang from the ceiling of the dragons |
 | Replica Workbench | `tools/works/layouts/replicas.json`, `ReplicaWriter` |
 | Door in the armory | Room `ArmoryWorkshop` of `tools/works/layouts/rooms.json` |
 
@@ -76,9 +76,9 @@ persistent. A unit test keeps a lamp within reach of everything the player uses,
 
 ## Limits
 
-- Lights: the game draws a limited number of lights on one piece of wall, and this room has 65 lamps. Measured on
-  the models, three large pieces of the shell meet 8 of them, and all the others 7 or fewer. To brighten a dark corner, raise `fade`, the strength of a lamp,
-  before its radius.
+- Lights: the game draws a limited number of lights on one piece of wall, and this room has 75 lamps. **7 at most reach any piece wider than 200 units**, measured from each lamp to the triangles of the models. Five
+  pieces are at that limit: the walls `upper:w:3`, `lower:w:1` and `lower:w:3`, the slab `gallery2:w:3`, and the arch of the Princes `arch:hall`. No lamp may be added around them, nor reach further.
+  To brighten a dark corner, raise `fade`, the strength of a lamp, before its radius.
 - Triangles: 1,137,769 with every item on display. `tools/scenery.ps1` refuses a room above 1,450,000. From the balcony the camera sees down the whole shaft, where a floor used to hide half
   of the room: what one view costs has not been measured again since the shaft, nor any frame rate in the game.
 - The racks, mannequins and shelves belong to the player from the first visit. Whatever is left in them goes with the mod if it is removed.

@@ -58,7 +58,7 @@ A and B are drawings, not modelled: their numbers are estimates.
 - `ArmoryPlanTests`: no two places overlap, none leaves its section, stands over the void or in a stair, sections never overlap, a stair leads to each storey, each section has one register, each chest has a place.
 - The walk down holds in one piece, from the door to the feet of Meridia, on the floor that `tools/navmesh` computes. In the draft it stopped at the foot of the second flight: the last step ended 3 units before the slab, whose rim is 5 low, a drop of 22.7
   where the tool climbs 22. Each slab now reaches 8 under the last step, `StoreyCheck` refuses a storey with things to use that nobody can walk to, and slabs under the arch join the apse. Nobody walked there in the game.
-- The shell is made of pieces of the castle kit of Dawnguard and of one recipe of ours, `VaultOverVoid`: the vault of the kit without its floor (`without`), which `tools/containers` builds.
+- The shell is made of pieces of the castle kit of Dawnguard and of two recipes of ours, which `tools/containers` builds: `VaultOverVoid`, the vault of the kit without its floor (`without`), and `ChapelWall`, the wall of the snow elves cut inside the slab that it stands on (`within`).
 - **Not proven:** the look of each section, and followers on the stairs. Both are to be tried in the game.
 
 ## The rule
@@ -79,11 +79,11 @@ leaves a chest full, at worst out of reach until the next visit.
 | 10 chests of the armourer's room, 3 shelves, the bookshelf | In the same one | **Not moved** | Same |
 | 8 chests along the great stair: staves, enchanted weapons, clothing, enchanted clothing, gems, jewelry, soul gems, ingots | In the same chest | One row in the armourer's room, 100 to 460 units away, same storey | Over the void, full but out of reach |
 | 14 weapon racks, 4 mannequins | Hung and worn as he left them | **Not moved** | Same |
-| The chest by the door, which the move to 0.2 filled | In the same chest | **Not moved** | Same |
+| The chest by the door, which the move to 0.2 filled | In the same chest | Beside the head of the stair, against the pillar, 140 units away | At the head of the stair, full and within reach |
 | Chests, racks, cases, mannequins retired by 0.2 | In the chest by the door since 0.2; from 0.1 straight to 0.4, `BSC_ArmoryMove` empties them as it does today | Out of sight, still in the plugin | As in 0.2 |
 | Things dropped anywhere else in the room, but for what hangs on the racks | Laid by the rail, to the right of the register: nothing goes into anything | Storey 0 | They fall to the floor below: under the whole room lies the last storey, never the void of the world |
 
-The fourteen chests that do move follow a marker that no save has met, each time they load: `BSC_Fixture` for the eight sorted ones, `ReturnToSpot` for the relics. The mover of 0.2, `BSC_ArmoryMove`, does not count: it has finished in his save and never runs again.
+The fifteen chests that do move follow a marker that no save has met, each time they load: `BSC_Fixture` for the eight sorted ones and the one by the door, `ReturnToSpot` for the relics. The mover of 0.2, `BSC_ArmoryMove`, does not count: it has finished in his save and never runs again.
 The list by hand that this plan first had, *Bring my chests back*, was left out: both run again each time the chest loads, so one visit is enough.
 
 ### The rest

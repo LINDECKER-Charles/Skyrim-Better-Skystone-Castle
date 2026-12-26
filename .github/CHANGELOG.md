@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.4.0] - 2026-12-26
 
-A pre-release that answers the first session played with 0.3.0, and opens three more collections. All of it was checked outside the game only.
+A pre-release that answers the first session played with 0.3.0, builds the Deep Armory again by themes, and opens three more collections. All of it was checked outside the game only.
 
 ### Added
 
@@ -22,6 +22,13 @@ A pre-release that answers the first session played with 0.3.0, and opens three 
 
 ### Changed
 
+- **The Deep Armory is a new room, sorted by theme.** It goes down around a shaft of four storeys, and everything of one guild, one people or one war is in one place. By the door, the Skyrim of today: the
+  Civil War, the Companions, the cities, the hunters. Below, the College, the Thieves Guild with the Nightingales, and the Dark Brotherhood; then the ancient Nords, the Dwemer, vampires and Dawnguard; at
+  the bottom, dragons, Blades and dragon priests. Behind the great arch, each Daedric Prince has a wall of their own. Suits, great weapons and relics stand alone, in the light. See
+  [Deep Armory](../docs/DEEP-ARMORY.md).
+- **What you had put in the former Deep Armory stays yours.** Your chests, shelves, racks and mannequins keep their content: they are in the armorer's room, under the door, and the six chests of the collection are
+  by the door. The pieces on display go to their new places by themselves. What you had dropped on the floor is laid by the rail, to the right of the register.
+- Twelve registers, one per section, replace the six of the Deep Armory. The Register of the Whole Armory, near the door, still places everything at once.
 - **The rooms of the Collection Hall now show only when their mod's patch is installed; the others are walled off.** What you dropped in a room that closes, and any follower waiting there, comes to the
   entrance. **Empty a collection's chest before removing its patch: what is inside goes with it.** See [rooms of the hall](../docs/mods/hall-rooms.md).
 - **Meals are served at once.** A dish that is ordered from the order book or from a waitress is on the table right away, and no longer half an hour later. The rest stays: three hours
@@ -44,8 +51,6 @@ A pre-release that answers the first session played with 0.3.0, and opens three 
 - Books and bottles in the VIP Quarters stand wholly on their shelves.
 - In the Collection Hall, pieces no longer stand over the gap between two pedestals, the register of the Lovecraft library lies on a lectern of its size, the plates of the Elder
   Scrolls hang against the wall, and what stuck out of the cases and sideboards is back on its shelf.
-- In the Deep Armory, five relics rest on their slanted stands, the weapon, armor and clothing containers no longer run into each other or into the walls, two lamps came out of the
-  wall, and the crystals stand wholly on their dais.
 - In the themes, some thirty pieces no longer run into a wall, a railing, a fireplace or what already stood there: braziers and lantern of the library, planters of the kitchen and of
   the shrine of Talos, urns of the pool, bowls and candles of the guest rooms, barrels of the armory, jugs and lamps of the undercroft.
 
