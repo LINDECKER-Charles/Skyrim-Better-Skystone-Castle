@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [0.4.2] - 2026-12-26
+## [0.4.2] - 2026-12-27
 
 A pre-release that goes over the Deep Armory with a fine comb, after its author's second visit. Checked outside the game, on the saves of that visit.
 
@@ -31,6 +31,7 @@ A pre-release that goes over the Deep Armory with a fine comb, after its author'
   workbench beside it. The skull of the dragon is back on its neck.
 - **Deep Armory: ten unique items changed places**, such as the Dawnguard rune axe, which hung in the chapel of Auriel. An item that you already placed moves with its place.
 - **Deep Armory: the two lower stairs are lit.** No lamp reached the middle of one and the top of the other.
+- **Slabs, panels and columns no longer flicker** where two of them lay in one plane: in the Terraced Gardens, the Collection Hall and the armory, and in the three decoration themes.
 
 ## [0.4.1] - 2026-12-26
 
