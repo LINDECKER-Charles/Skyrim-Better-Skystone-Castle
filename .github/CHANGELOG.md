@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Deep Armory: the glass casts of the pieces you have not found stand in their new places.** In a game begun with 0.3.0 or earlier they had stayed where the former room had them: in the walls, or in
   mid-air, with whole sections left empty. They go to their places the first time you walk in. The pieces on display and what is in your chests were never concerned. Thirteen casts of the Skyrim's Unique
   Treasures room, a few inches off, do the same.
+- The glass cast of the Shield of Solitude no longer shows a square plate behind the shield, and the lower stairs of the Deep Armory are better lit.
 
 ## [0.4.0] - 2026-12-26
 
