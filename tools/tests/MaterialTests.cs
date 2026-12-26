@@ -241,15 +241,15 @@ public sealed class MaterialTests : IDisposable
         Plain("Work/c.png", 10, 20, 30);
         mini.Material("Stone", """{ "colour": "Work/c.png", "fallback": "stone" }""");
         var store = new SkinStore(Path.Combine(mini.Folder, "store"));
-        Task reader = null;
+        bool closed = false;
         store.Get(@"textures\BSC\Stone", mini.Library().Recipe("Stone"), ["a"], folder =>
         {
             var skin = GameSkin.Tiled(@"textures\BSC\Stone", new(mini.Library().Recipe("Stone"), mini.Manifest.Read), folder);
             var open = File.OpenRead(Directory.GetFiles(folder, "*.dds", SearchOption.AllDirectories)[0]);
-            reader = Task.Run(async () => { await Task.Delay(300); open.Dispose(); });
+            _ = Task.Run(async () => { await Task.Delay(300); closed = true; open.Dispose(); });
             return skin;
         }, mini.Data);
-        Assert.True(reader.IsCompleted);
+        Assert.True(closed);
         Assert.True(File.Exists(Built("Stone")));
     }
 
