@@ -39,6 +39,7 @@ static class StyleCheck
         [@"meshes\dlc01\dungeons\castle\animated\maingate\"] = "a gate that stays shut: arms hang on it",
         [@"meshes\dungeons\nordic\doors\animated\portcullis\"] = "a gate that stays shut: arms hang on it",
         [@"meshes\dungeons\nordic\doors\animated\puzzledoor\"] = "a door that stays shut behind the claws",
+        [@"meshes\clutter\ruins\pillar\"] = "a pillar whose puzzle was solved long ago",
     };
 
     /// <summary>The glass of what the showroom still sells: never more than a look at the piece.</summary>
