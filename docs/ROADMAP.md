@@ -19,6 +19,7 @@ Skystone Castle SE ([`ARCHITECTURE.md`](ARCHITECTURE.md#1-legal-boundary-a-patch
 - [x] 0.3.0, on GitHub only: one register that places everything in each museum, a spell that sends one companion to bed, golden Skyshards, levels of prices, something to see while the castle sorts
 - [x] 0.4.0, on GitHub only: three more collections in a west wing, rooms that show only with their mod, the shelves beside the Dining Hall filled with spare books, meals served at once, the Deep Armory as a shaft of four storeys, sorted by theme, with a nave for the Daedric Princes
 - [x] 0.4.1, on GitHub only: the glass casts of the Deep Armory at their new places in existing saves, and the lecterns of the west wing towards the entrance
+- [x] 0.4.2, on GitHub only: the stairs, rails and banners of the Deep Armory made again, two fountains with what their water pours from, and the fires in front of its door
 - [ ] Later: room markers in the rest of the Collection Hall, once the portal of the west wing has been tried in game
 - [ ] Nexus page, with pictures taken in game ([checklist](nexus/go-public-checklist.md))
 

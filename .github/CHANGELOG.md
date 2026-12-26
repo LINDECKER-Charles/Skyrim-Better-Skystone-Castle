@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.2] - 2026-12-26
+
+A pre-release that goes over the Deep Armory with a fine comb, after its author's second visit. Checked outside the game, on the saves of that visit.
+
+### Changed
+
+- **The fires at the doors of the armory** are two torch pillars, the same as the castle's other ones. The large braziers were half inside the pillars, their embers hovered above the bowl, and two people of
+  the castle used to lean on the wall right in the flames: those two spots are gone.
+
+### Fixed
+
+- **The fountain of the courtyard has its statue again**, in every decoration theme too: the water poured out of nothing until you bought it. The fountain of the garden lounge had lost its war horn the same way.
+- **Deep Armory: the stairs are made again.** Their underside is closed with one clean face of stone, where slabs overlapped and left slits, and the rails follow the slope instead of climbing in steps, with a post
+  at each end.
+- **Deep Armory: the rails and the floors no longer flicker** where a post stood inside a rail or two slabs lay in one plane. The invisible wall that keeps you from falling had two gaps, at the corners of the
+  landing and of the bridge: they are closed.
+- **Banners hang free of the walls.** Fifteen in the Deep Armory went through a wall, a pillar, a board or a suit of armor, and two that no one could see are gone. The banner over the door of the Great Library was
+  inside the wall. In the Collection Hall, those of the exhibition ran through the cornice, and hang smaller under their arch.
+
 ## [0.4.1] - 2026-12-26
 
 A pre-release that puts right what its author saw on his first visit to 0.4.0. Checked outside the game, on the saves of that visit.
@@ -167,7 +186,8 @@ the stairs of the Great Library, the last visit to the Display Hall. The rest wa
   of the configuration menu, puts them right.
 - Without powerofthree's Papyrus Extender the glass of the empty places is an opaque pale stone.
 
-[Unreleased]: https://github.com/LINDECKER-Charles/Skyrim-Better-Skystone-Castle/compare/v0.4.1...HEAD
+[Unreleased]: https://github.com/LINDECKER-Charles/Skyrim-Better-Skystone-Castle/compare/v0.4.2...HEAD
+[0.4.2]: https://github.com/LINDECKER-Charles/Skyrim-Better-Skystone-Castle/compare/v0.4.1...v0.4.2
 [0.4.1]: https://github.com/LINDECKER-Charles/Skyrim-Better-Skystone-Castle/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/LINDECKER-Charles/Skyrim-Better-Skystone-Castle/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/LINDECKER-Charles/Skyrim-Better-Skystone-Castle/compare/v0.2.0...v0.3.0
