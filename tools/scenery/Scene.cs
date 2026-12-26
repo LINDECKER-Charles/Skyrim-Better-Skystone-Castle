@@ -107,8 +107,13 @@ sealed class SceneReader
     IReadOnlySet<FormKey> ReadProgress()
     {
         var ours = mods.Where(m => m.ModKey.Name.StartsWith(MainName, StringComparison.Ordinal)).ToList();
-        var adapters = ours.SelectMany(m => m.EnumerateMajorRecords()).OfType<IHaveVirtualMachineAdapterGetter>().Select(r => r.VirtualMachineAdapter).Where(a => a != null).ToList();
-        var named = adapters.SelectMany(a => a.EnumerateFormLinks()).Select(l => l.FormKey).Concat(ours.SelectMany(m => m.FormLists).SelectMany(l => l.Items).Select(i => i.FormKey)).ToHashSet();
+        var scripted = ours.SelectMany(m => m.EnumerateMajorRecords()).Where(r => r is IHaveVirtualMachineAdapterGetter { VirtualMachineAdapter: not null }).ToList();
+        var listed = ours.SelectMany(m => m.FormLists).SelectMany(l => l.Items).Select(i => i.FormKey).ToHashSet();
+        var names = scripted.ToLookup(r => r.FormKey, r => ((IHaveVirtualMachineAdapterGetter)r).VirtualMachineAdapter.EnumerateFormLinks().Select(l => l.FormKey).ToHashSet());
+        // A lectern put away for good, that nothing else names, brings its book back to nobody.
+        var away = scripted.OfType<IPlacedObjectGetter>().Where(IsPutAway).Select(r => r.FormKey).Where(k => !listed.Contains(k) && !names.Any(l => l.Key != k && l.Any(n => n.Contains(k)))).ToHashSet();
+        var adapters = scripted.Where(r => !away.Contains(r.FormKey)).Select(r => ((IHaveVirtualMachineAdapterGetter)r).VirtualMachineAdapter).ToList();
+        var named = names.Where(l => !away.Contains(l.Key)).SelectMany(l => l).SelectMany(n => n).Concat(listed).ToHashSet();
         var elsewhere = adapters.SelectMany(a => a.Scripts).SelectMany(s => s.Properties).Where(p => Elsewhere.Contains(p.Name))
             .SelectMany(p => p is IScriptObjectListPropertyGetter list ? list.Objects.Select(o => o.Object.FormKey) : p is IScriptObjectPropertyGetter one ? [one.Object.FormKey] : []).ToHashSet();
         named.ExceptWith(elsewhere.Concat(ours.SelectMany(m => m.FormLists).Where(l => elsewhere.Contains(l.FormKey)).SelectMany(l => l.Items).Select(i => i.FormKey)));
@@ -116,6 +121,9 @@ sealed class SceneReader
         return ours.SelectMany(m => m.EnumerateMajorRecords<IPlacedObjectGetter>()).Where(r => (r.MajorRecordFlagsRaw & StartsDisabled) != 0 && IsOurs(r))
             .Select(r => r.FormKey).Where(k => named.Contains(k) && !decided.ContainsKey(k)).ToHashSet();
     }
+
+    static bool IsPutAway(IPlacedObjectGetter reference) => (reference.MajorRecordFlagsRaw & StartsDisabled) != 0 && reference.EnableParent == null
+        && reference.VirtualMachineAdapter?.Scripts.Any(s => s.Name == "BSC_RegisterStand") == true;
 
     /// <summary>What of <see cref="Progress"/> shows a piece: the piece itself, or the marker that it follows in the end. Null when nothing does.</summary>
     public FormKey? ShownBy(Piece piece)
