@@ -1,1 +1,4 @@
-[]
+[
+  { "rule": "floor", "what": ["0214B4:BetterSkystoneCastle.esp"], "carrier": "0F03B1:BetterSkystoneCastle.esp", "script": "BSC_ShaftMove", "test": "ShaftMoveTests.A_move_that_dies_anywhere_loses_nothing",
+    "why": "One alcove of the room of 0.3 is a wall now: what lay there is laid by the entrance, and what hangs on the racks stays." }
+]
