@@ -23,7 +23,7 @@
     {"key": "nords:hall:mural", "base": "02C5D1:Skyrim.esm", "at": [-1002.5, -985.0, -700]},
     {"key": "nords:hall:lamp:0", "base": "0368B2:Skyrim.esm", "at": [-966.0, -1163.0, -720], "turn": [0, 0, 270]},
     {"key": "nords:hall:lamp:1", "base": "0368B2:Skyrim.esm", "at": [-966.0, -807.0, -720], "turn": [0, 0, 270]},
-    {"key": "light:nords:2", "base": "088238:Skyrim.esm", "at": [-852.0, -985.0, -530], "radius": 124, "fade": 0.35},
+    {"key": "light:nords:2", "base": "088238:Skyrim.esm", "at": [-830.0, -1025.0, -530], "radius": 124, "fade": 0.35},
     {"key": "nords:offering:table", "base": "0267CD:Skyrim.esm", "at": [-768.0, 130.0, -720]},
     {"key": "nords:offering:candle", "base": "0368B8:Skyrim.esm", "at": [-768.0, 140.0, -657.8]},
     {"key": "nords:flag:n", "base": "0EA1EC:Skyrim.esm", "at": [-768.0, 190.8, -455], "turn": [0, 0, 270], "scale": 0.8},
@@ -91,11 +91,11 @@
     {"key": "night:volkihar:arms:back", "base": "DLC01\\Dungeons\\Castle\\Animated\\MainGate\\CasExtMainTowerGate01.nif", "at": [995.0, 51.0, -710], "turn": [0, 0, 90], "scale": 0.62},
     {"key": "night:suit:volkihar:plinth:0", "base": "0028A6:Dawnguard.esm", "at": [974.0, -133.0, -704], "turn": [0, 0, 90], "scale": 0.5},
     {"key": "volkihar:coffin", "base": "DLC01\\Clutter\\VampireCoffin\\VampireCoffin02.nif", "at": [968.0, -133.0, -704], "turn": [0, 0, 90], "scale": 1.05},
-    {"key": "volkihar:fountain", "base": "019D7D:Dawnguard.esm", "at": [725.0, 78.0, -720], "scale": 0.8},
+    {"key": "volkihar:fountain", "base": "019D7D:Dawnguard.esm", "at": [698.0, 78.0, -720], "scale": 0.8},
     {"key": "volkihar:candles:0", "base": "05F222:Skyrim.esm", "at": [626.0, -8.0, -720]},
     {"key": "volkihar:candles:1", "base": "05F222:Skyrim.esm", "at": [930.0, -232.0, -720]},
-    {"key": "volkihar:gargoyle:0", "base": "013B85:Dawnguard.esm", "at": [590.0, 169.0, -709.2], "turn": [0, 0, 180], "scale": 0.9},
-    {"key": "volkihar:gargoyle:1", "base": "013B85:Dawnguard.esm", "at": [862.0, 169.0, -709.2], "turn": [0, 0, 180], "scale": 0.9},
+    {"key": "volkihar:gargoyle:0", "base": "013B85:Dawnguard.esm", "at": [588.0, 169.0, -709.2], "turn": [0, 0, 180], "scale": 0.9},
+    {"key": "volkihar:gargoyle:1", "base": "013B85:Dawnguard.esm", "at": [808.0, 169.0, -709.2], "turn": [0, 0, 180], "scale": 0.9},
     {"key": "light:dawnguard:n", "base": "0C812D:Skyrim.esm", "at": [728.0, -20.0, -560], "radius": 80, "fade": 1.2}
   ],
   "bays": [

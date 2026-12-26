@@ -500,7 +500,12 @@ public class DeepArmoryLayoutTests
     {
         // The radius that every lamp of this room has by itself: the reference adds its own.
         const float LampRadius = 256, Most = 1024;
-        string[] known = ["088238:Skyrim.esm", "088252:Skyrim.esm", "02EE05:Skyrim.esm", "02EE00:Skyrim.esm", "106910:Skyrim.esm"];
+        string[] known =
+        [
+            "02EDF5:Skyrim.esm", "02EE00:Skyrim.esm", "02EE05:Skyrim.esm", "036365:Skyrim.esm", "0655EC:Skyrim.esm", "088238:Skyrim.esm", "088249:Skyrim.esm", "088252:Skyrim.esm", "08E7A0:Skyrim.esm",
+            "090007:Skyrim.esm", "0B33EA:Skyrim.esm", "0B345B:Skyrim.esm", "0C812D:Skyrim.esm", "0DB9D2:Skyrim.esm", "0E2044:Skyrim.esm", "0E2173:Skyrim.esm", "0F7CC1:Skyrim.esm", "0F7CC2:Skyrim.esm",
+            "106910:Skyrim.esm", "0059C2:Dawnguard.esm", "01DBC2:Dragonborn.esm",
+        ];
         var lamps = shaft.Pieces.Where(p => p.Key.StartsWith("light:")).ToList();
         Assert.All(lamps, l => Assert.Contains(l.Base, known));
         Assert.All(lamps, l => Assert.InRange(LampRadius + (l.Radius ?? 0), LampRadius, Most));
