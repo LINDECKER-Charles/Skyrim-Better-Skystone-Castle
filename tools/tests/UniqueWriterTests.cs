@@ -206,6 +206,9 @@ public class UniqueWriterTests
     {
         var piece = main.EnumerateMajorRecords<PlacedObject>().Single(r => r.Base.FormKey == main.Activators.Single(a => a.EditorID == "BSC_Unique_" + item).FormKey);
         Assert.Equal(follows, piece.VirtualMachineAdapter?.Scripts.Any(s => s.Name == "BSC_Fixture") == true);
+        // Its cast is frozen by its script: the save keeps that one too.
+        var cast = main.EnumerateMajorRecords<PlacedObject>().Single(r => r.EnableParent?.Reference.FormKey == piece.FormKey);
+        Assert.Equal(piece.LinkedReferences.Select(l => l.Reference.FormKey), cast.LinkedReferences.Select(l => l.Reference.FormKey));
         if (!follows) return;
         var spot = main.EnumerateMajorRecords<PlacedObject>().Single(r => r.FormKey == piece.LinkedReferences.Single().Reference.FormKey);
         Assert.Equal((piece.Placement.Position, piece.Placement.Rotation), (spot.Placement.Position, spot.Placement.Rotation));
