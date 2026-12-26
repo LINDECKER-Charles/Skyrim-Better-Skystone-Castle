@@ -76,7 +76,7 @@
     {"key": "brotherhood:poisons:1:shelf", "base": "007F5F:Dawnguard.esm", "at": [1095.0, -1727.3, -286.2], "turn": [0, 0, 180], "scale": 0.3299},
     {"key": "brotherhood:gloves:plinth", "base": "0D5ACF:Skyrim.esm", "at": [905, -1327, -360], "turn": [0, 0, 90], "scale": 1.05},
     {"key": "brotherhood:heirloom:plinth", "base": "0D5ACF:Skyrim.esm", "at": [905, -775, -360], "turn": [0, 0, 90], "scale": 1.05},
-    {"key": "light:brotherhood:1", "base": "02EE00:Skyrim.esm", "at": [1090, -1563, -165], "radius": 64},
+    {"key": "light:brotherhood:1", "base": "02EE00:Skyrim.esm", "at": [1112, -1563, -170], "radius": 64},
     {"key": "brotherhood:worn-shrouded:plinth", "base": "0028A6:Dawnguard.esm", "at": [938.0, -868.0, -344], "turn": [0, 0, 90], "scale": 0.5},
     {"key": "brotherhood:shrouded:plinth", "base": "0028A6:Dawnguard.esm", "at": [938.0, -990.0, -344], "turn": [0, 0, 90], "scale": 0.5},
     {"key": "brotherhood:ancient-shrouded:plinth", "base": "0028A6:Dawnguard.esm", "at": [938.0, -1112.0, -344], "turn": [0, 0, 90], "scale": 0.5},
