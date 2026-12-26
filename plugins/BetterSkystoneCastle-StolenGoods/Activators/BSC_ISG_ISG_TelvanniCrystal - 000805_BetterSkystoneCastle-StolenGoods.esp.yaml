@@ -1,0 +1,26 @@
+FormKey: 000805:BetterSkystoneCastle-StolenGoods.esp
+EditorID: BSC_ISG_ISG_TelvanniCrystal
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 00AF6A:ImmersiveStolenGoods.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-StolenGoods.esp
+ObjectBounds:
+  First: -15, -15, 0
+  Second: 15, 15, 50
+Name:
+  TargetLanguage: English
+  Value: Telvanni Crystal
+Model:
+  File: ImmersiveStolenGoods\CrystalBall_Red.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

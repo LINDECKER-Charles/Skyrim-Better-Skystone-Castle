@@ -1,0 +1,26 @@
+FormKey: 000935:BetterSkystoneCastle-BadGremlins.esp
+EditorID: BSC_BGC_1aBGfaeMap01
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 00084D:BGCollectables.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-BadGremlins.esp
+ObjectBounds:
+  First: -45, -40, -1
+  Second: 45, 40, 33
+Name:
+  TargetLanguage: English
+  Value: Fairy Map
+Model:
+  File: BGcapturedFairies\BGaFairyMap01FIN.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

@@ -1,0 +1,26 @@
+FormKey: 0008C1:BetterSkystoneCastle-BadGremlins.esp
+EditorID: BSC_BGC_1aBGfairyLantern021
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 00084B:BGCollectables.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-BadGremlins.esp
+ObjectBounds:
+  First: -10, -9, -2
+  Second: 10, 9, 42
+Name:
+  TargetLanguage: English
+  Value: Fairy 14
+Model:
+  File: BGcapturedFairies\BGlanternFairy021FIN.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

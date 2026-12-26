@@ -1,0 +1,7 @@
+FormKey: 0251B6:BetterSkystoneCastle.esp
+EditorID: BSC_StudyBackLeft
+Description:
+  TargetLanguage: English
+  Value: '%.0f books went back. The rest waits for your return.'
+INAM: 0x00000000
+DisplayTime: 2

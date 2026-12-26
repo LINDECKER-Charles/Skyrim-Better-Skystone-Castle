@@ -1,0 +1,87 @@
+FormKey: 000916:BetterSkystoneCastle-BadGremlins.esp
+EditorID: BSC_BGC_1abgfishglobe04Spot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 00082E:BGCollectables.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-BadGremlins.esp
+ObjectBounds:
+  First: -13, -13, 0
+  Second: 13, 13, 29
+Name:
+  TargetLanguage: English
+  Value: Betta - Red
+Model:
+  File: BGfindFishys\BGbettaglobe01redFin.nif
+  AlternateTextures:
+  - Name: BSX_1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: BGbettaswimglobe01:14
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: Cork04
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: Cork04_1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 4
+  - Name: MothLunarInJar:26
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 5
+  - Name: Dirt04
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 6
+  - Name: Jar04
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 7
+  - Name: Warp04
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 8
+  - Name: :44
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 9
+  - Name: :48
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 10
+  - Name: :61
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 11
+  - Name: Bee04:0:70
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 12
+  - Name: Bee04:0:73
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 13
+  - Name: Bee04:0:76
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 14
+  - Name: wing02
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 15
+  - Name: Bee04
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 16
+  - Name: wing02:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 17
+  - Name: Bee04:0:88
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 18
+  - Name: Bee04:0:91
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 19
+  - Name: Plane05
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 20
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

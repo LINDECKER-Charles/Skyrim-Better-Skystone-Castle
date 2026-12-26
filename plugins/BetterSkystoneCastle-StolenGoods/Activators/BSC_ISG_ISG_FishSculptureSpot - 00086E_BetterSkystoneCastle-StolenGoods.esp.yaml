@@ -1,0 +1,29 @@
+FormKey: 00086E:BetterSkystoneCastle-StolenGoods.esp
+EditorID: BSC_ISG_ISG_FishSculptureSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 01F387:ImmersiveStolenGoods.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-StolenGoods.esp
+ObjectBounds:
+  First: -9, -14, -1
+  Second: 9, 10, 41
+Name:
+  TargetLanguage: English
+  Value: Golden Fish Sculpture
+Model:
+  File: ImmersiveStolenGoods\Fish_gold.nif
+  AlternateTextures:
+  - Name: fish
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

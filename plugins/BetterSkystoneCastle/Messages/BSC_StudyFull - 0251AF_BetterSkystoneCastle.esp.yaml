@@ -1,0 +1,7 @@
+FormKey: 0251AF:BetterSkystoneCastle.esp
+EditorID: BSC_StudyFull
+Description:
+  TargetLanguage: English
+  Value: 'The shelves are full: %.0f books went up.'
+INAM: 0x00000000
+DisplayTime: 2

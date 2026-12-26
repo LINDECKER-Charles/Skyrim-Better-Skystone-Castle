@@ -1,0 +1,26 @@
+FormKey: 0008ED:BetterSkystoneCastle-BadGremlins.esp
+EditorID: BSC_BGC_1abgfishglobe01
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 00082C:BGCollectables.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-BadGremlins.esp
+ObjectBounds:
+  First: -13, -13, 0
+  Second: 13, 13, 29
+Name:
+  TargetLanguage: English
+  Value: Jellyfish
+Model:
+  File: BGfindFishys\BGjellyglobe01Fin.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

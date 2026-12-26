@@ -63,7 +63,7 @@ again, 340 up for 920 along, 20 degrees. Whoever arrives walks a quarter of the 
 |---|---|---|
 | Walls, ceilings, columns, dressing of a room that closes, without a parent so far | 758 | The marker of the **room** |
 | Pieces of a room that closes, which already have one (lights, themes, levels of detail) | 183 | A marker for that layer **and** that room: 45 of them |
-| Arches of a doorway, the panel above them, vault ribs | 30 in 10 doorways, 15 with the wing | The marker of the **doorway** |
+| Arches of a doorway, the panel above them, vault ribs, the lid and the sides of a passage with several arches | 30 in 10 doorways, 15 with the wing; 16 more since 0.4.0 | The marker of the **doorway** |
 | Panel that closes a doorway, and what hangs on it | one for each side that one can see, 52 pieces with the boxes | The marker of the doorway, opposite |
 | Box of layer `L_NAVCUT` in the passage | 1 for each doorway | The marker of the doorway, opposite |
 | Everything in a collection patch | | None of this: see below |

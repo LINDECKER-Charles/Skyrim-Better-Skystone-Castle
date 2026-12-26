@@ -1,0 +1,26 @@
+FormKey: 0008D5:BetterSkystoneCastle-BadGremlins.esp
+EditorID: BSC_BGC_aBGtrophyHead05
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 00081F:BGCollectables.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-BadGremlins.esp
+ObjectBounds:
+  First: -16, -16, -1
+  Second: 16, 16, 28
+Name:
+  TargetLanguage: English
+  Value: Wood Elf
+Model:
+  File: BGtrophyHeads\BGtrophyWood.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

@@ -1,0 +1,26 @@
+FormKey: 000869:BetterSkystoneCastle-StolenGoods.esp
+EditorID: BSC_ISG_ISG_CoffeeGrinder
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 01F383:ImmersiveStolenGoods.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-StolenGoods.esp
+ObjectBounds:
+  First: -15, -10, -10
+  Second: 9, 9, 23
+Name:
+  TargetLanguage: English
+  Value: Coffee Grinder
+Model:
+  File: ImmersiveStolenGoods\Grinder_CL.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

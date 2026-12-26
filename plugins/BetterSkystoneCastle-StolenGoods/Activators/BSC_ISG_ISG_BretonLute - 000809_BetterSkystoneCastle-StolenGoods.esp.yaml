@@ -1,0 +1,26 @@
+FormKey: 000809:BetterSkystoneCastle-StolenGoods.esp
+EditorID: BSC_ISG_ISG_BretonLute
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 01F38D:ImmersiveStolenGoods.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-StolenGoods.esp
+ObjectBounds:
+  First: -16, -35, -13
+  Second: 16, 41, 3
+Name:
+  TargetLanguage: English
+  Value: Breton Lute
+Model:
+  File: ImmersiveStolenGoods\MusicLuth.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

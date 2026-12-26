@@ -1,0 +1,26 @@
+FormKey: 000865:BetterSkystoneCastle-StolenGoods.esp
+EditorID: BSC_ISG_ISG_SabreTeeth
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 01F3AA:ImmersiveStolenGoods.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-StolenGoods.esp
+ObjectBounds:
+  First: -13, -13, -1
+  Second: 13, 13, 31
+Name:
+  TargetLanguage: English
+  Value: Jar of Sabre Teeth
+Model:
+  File: ImmersiveStolenGoods\JarSabrecatTeeth.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

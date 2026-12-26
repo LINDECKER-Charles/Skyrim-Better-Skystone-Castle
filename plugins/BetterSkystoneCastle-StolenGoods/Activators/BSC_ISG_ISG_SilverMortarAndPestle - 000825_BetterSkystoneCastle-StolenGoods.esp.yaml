@@ -1,0 +1,26 @@
+FormKey: 000825:BetterSkystoneCastle-StolenGoods.esp
+EditorID: BSC_ISG_ISG_SilverMortarAndPestle
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 00AF6B:ImmersiveStolenGoods.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-StolenGoods.esp
+ObjectBounds:
+  First: -12, -12, 0
+  Second: 12, 12, 19
+Name:
+  TargetLanguage: English
+  Value: Silver Mortar and Pestle
+Model:
+  File: ImmersiveStolenGoods\MortarPestleCopper_Silver.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

@@ -1,0 +1,26 @@
+FormKey: 000829:BetterSkystoneCastle-StolenGoods.esp
+EditorID: BSC_ISG_ISG_OldAlchemistText
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 01F381:ImmersiveStolenGoods.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-StolenGoods.esp
+ObjectBounds:
+  First: -31, -21, -1
+  Second: 30, 21, 7
+Name:
+  TargetLanguage: English
+  Value: Old Alchemist's Text
+Model:
+  File: ImmersiveStolenGoods\mathys_repo_book_open_01.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

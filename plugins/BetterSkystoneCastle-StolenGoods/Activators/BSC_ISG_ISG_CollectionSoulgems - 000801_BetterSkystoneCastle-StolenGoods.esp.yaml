@@ -1,0 +1,26 @@
+FormKey: 000801:BetterSkystoneCastle-StolenGoods.esp
+EditorID: BSC_ISG_ISG_CollectionSoulgems
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 01F391:ImmersiveStolenGoods.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-StolenGoods.esp
+ObjectBounds:
+  First: -18, -16, 3
+  Second: 26, 11, 41
+Name:
+  TargetLanguage: English
+  Value: Collection of Souls
+Model:
+  File: ImmersiveStolenGoods\soulgemchest.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

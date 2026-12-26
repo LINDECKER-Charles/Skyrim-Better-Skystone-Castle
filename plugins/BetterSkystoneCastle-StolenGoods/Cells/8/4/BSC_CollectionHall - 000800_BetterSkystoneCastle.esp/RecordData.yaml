@@ -1,0 +1,1054 @@
+FormKey: 000800:BetterSkystoneCastle.esp
+EditorID: BSC_CollectionHall
+Name:
+  TargetLanguage: English
+  Value: Skystone Collection Hall
+Flags:
+- IsInteriorCell
+Lighting:
+  AmbientColor: '#004A423A'
+  DirectionalColor: '#004D3E37'
+  FogNearColor: '#000E0D0C'
+  FogNear: 2500
+  FogFar: 9000
+  DirectionalFade: 1
+  FogPower: 0.8
+  AmbientColors:
+    DirectionalXPlus: '#004A423A'
+    DirectionalXMinus: '#004A423A'
+    DirectionalYPlus: '#004A423A'
+    DirectionalYMinus: '#004A423A'
+    DirectionalZPlus: '#00585046'
+    DirectionalZMinus: '#003A342E'
+    Specular: '#00000000'
+    Scale: 1
+  FogFarColor: '#001E1D1B'
+  FogMax: 0.5
+  LightFadeBegin: 6500
+  LightFadeEnd: 7500
+  Inherits:
+  - DirectionalColor
+  - DirectionalRotation
+  - DirectionalFade
+LightingTemplate: 06AB01:Skyrim.esm
+Location: 3EEDE1:SkystoneCastle.esp
+Owner: 000DB1:Skyrim.esm
+AcousticSpace: 0C5B6D:Skyrim.esm
+EncounterZone: 0F90B1:Skyrim.esm
+Music: 06D542:Skyrim.esm
+Persistent:
+- MutagenObjectType: PlacedObject
+  FormKey: 000800:BetterSkystoneCastle-StolenGoods.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_ISG_Chest
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_CollectionVault
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Items
+        Object: 000885:BetterSkystoneCastle-StolenGoods.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Pieces
+        Object: 000886:BetterSkystoneCastle-StolenGoods.esp
+  Base: 000807:BetterSkystoneCastle.esp
+  Scale: 0.8
+  LinkedReferences:
+  - Reference: 000887:BetterSkystoneCastle-StolenGoods.esp
+  Placement:
+    Position: 21703, 6443, 8192
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 000803:BetterSkystoneCastle-StolenGoods.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000801:BetterSkystoneCastle-StolenGoods.esp
+  Scale: 1.15
+  Placement:
+    Position: 21784.355, 7256.63, 8290.89
+    Rotation: 0, 0, 3.9269907
+- MutagenObjectType: PlacedObject
+  FormKey: 000807:BetterSkystoneCastle-StolenGoods.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000805:BetterSkystoneCastle-StolenGoods.esp
+  Scale: 0.95
+  Placement:
+    Position: 21867.28, 7290.9, 8269.999
+    Rotation: 0, 0, 0.7853982
+- MutagenObjectType: PlacedObject
+  FormKey: 00080B:BetterSkystoneCastle-StolenGoods.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000809:BetterSkystoneCastle-StolenGoods.esp
+  Scale: 1.2
+  Placement:
+    Position: 21946.852, 7210.992, 8304.526
+    Rotation: 0, 0, 2.3561945
+- MutagenObjectType: PlacedObject
+  FormKey: 00080F:BetterSkystoneCastle-StolenGoods.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00080D:BetterSkystoneCastle-StolenGoods.esp
+  Scale: 1.1
+  Placement:
+    Position: 21866.227, 7181.2607, 8243.512
+    Rotation: 0, 0, 0.9599311
+- MutagenObjectType: PlacedObject
+  FormKey: 000813:BetterSkystoneCastle-StolenGoods.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000811:BetterSkystoneCastle-StolenGoods.esp
+  Scale: 1.05
+  Placement:
+    Position: 21963.44, 7088.67, 8270.189
+    Rotation: 0, 0, 0.7853982
+- MutagenObjectType: PlacedObject
+  FormKey: 000817:BetterSkystoneCastle-StolenGoods.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000815:BetterSkystoneCastle-StolenGoods.esp
+  Scale: 0.62
+  Placement:
+    Position: 22003.527, 6997.6484, 8269.953
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 00081B:BetterSkystoneCastle-StolenGoods.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000819:BetterSkystoneCastle-StolenGoods.esp
+  Scale: 1.7
+  Placement:
+    Position: 22075.666, 6952.1045, 8294.076
+    Rotation: 0, 0, 1.6406095
+- MutagenObjectType: PlacedObject
+  FormKey: 00081F:BetterSkystoneCastle-StolenGoods.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00081D:BetterSkystoneCastle-StolenGoods.esp
+  Scale: 1.5
+  Placement:
+    Position: 22076, 6794, 8293.667
+    Rotation: 0, 0, 3.054326
+- MutagenObjectType: PlacedObject
+  FormKey: 000823:BetterSkystoneCastle-StolenGoods.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000821:BetterSkystoneCastle-StolenGoods.esp
+  Scale: 2.1
+  Placement:
+    Position: 22001, 6748, 8267.976
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000827:BetterSkystoneCastle-StolenGoods.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000825:BetterSkystoneCastle-StolenGoods.esp
+  Scale: 1.6
+  Placement:
+    Position: 21996, 6873, 8243.009
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 00082B:BetterSkystoneCastle-StolenGoods.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000829:BetterSkystoneCastle-StolenGoods.esp
+  Scale: 0.85
+  Placement:
+    Position: 21965.004, 6552.796, 8271.194
+    Rotation: 0, 0, 5.497787
+- MutagenObjectType: PlacedObject
+  FormKey: 00082F:BetterSkystoneCastle-StolenGoods.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00082D:BetterSkystoneCastle-StolenGoods.esp
+  Scale: 1.15
+  Placement:
+    Position: 21921.02, 6508.84, 8273.505
+    Rotation: 0, 0, 2.3561945
+- MutagenObjectType: PlacedObject
+  FormKey: 000833:BetterSkystoneCastle-StolenGoods.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000831:BetterSkystoneCastle-StolenGoods.esp
+  Scale: 1.1
+  Placement:
+    Position: 21884.473, 6472.0317, 8271.122
+    Rotation: 0, 0, 2.4958208
+- MutagenObjectType: PlacedObject
+  FormKey: 000837:BetterSkystoneCastle-StolenGoods.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000835:BetterSkystoneCastle-StolenGoods.esp
+  Scale: 1.1
+  Placement:
+    Position: 21957.951, 6663.2046, 8294.448
+    Rotation: 0, 0, 5.5850534
+- MutagenObjectType: PlacedObject
+  FormKey: 00083B:BetterSkystoneCastle-StolenGoods.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000839:BetterSkystoneCastle-StolenGoods.esp
+  Scale: 0.95
+  Placement:
+    Position: 21783.758, 6483.545, 8294.373
+    Rotation: 0, 0, 2.2863812
+- MutagenObjectType: PlacedObject
+  FormKey: 00083F:BetterSkystoneCastle-StolenGoods.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00083D:BetterSkystoneCastle-StolenGoods.esp
+  Scale: 1.6
+  Placement:
+    Position: 21359.848, 6484.8823, 8294.267
+    Rotation: 0, 0, 0.8901179
+- MutagenObjectType: PlacedObject
+  FormKey: 000843:BetterSkystoneCastle-StolenGoods.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000841:BetterSkystoneCastle-StolenGoods.esp
+  Scale: 0.013
+  Placement:
+    Position: 21210.018, 6519.8022, 8317.356
+    Rotation: 0, 0, 5.497787
+- MutagenObjectType: PlacedObject
+  FormKey: 000847:BetterSkystoneCastle-StolenGoods.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000845:BetterSkystoneCastle-StolenGoods.esp
+  Scale: 1.7
+  Placement:
+    Position: 21186.15, 6665.884, 8294.36
+    Rotation: 0, 0, 3.822271
+- MutagenObjectType: PlacedObject
+  FormKey: 00084B:BetterSkystoneCastle-StolenGoods.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000849:BetterSkystoneCastle-StolenGoods.esp
+  Scale: 3.4
+  Placement:
+    Position: 21298.06, 6544.9, 8248.889
+    Rotation: 0, 0, 3.9269907
+- MutagenObjectType: PlacedObject
+  FormKey: 00084F:BetterSkystoneCastle-StolenGoods.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00084D:BetterSkystoneCastle-StolenGoods.esp
+  Scale: 1.35
+  Placement:
+    Position: 21242.9, 6600.06, 8243.498
+    Rotation: 0, 0, 3.9269907
+- MutagenObjectType: PlacedObject
+  FormKey: 000853:BetterSkystoneCastle-StolenGoods.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000851:BetterSkystoneCastle-StolenGoods.esp
+  Placement:
+    Position: 21141.629, 6748.0796, 8269.757
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000857:BetterSkystoneCastle-StolenGoods.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000855:BetterSkystoneCastle-StolenGoods.esp
+  Scale: 0.75
+  Placement:
+    Position: 21063.97, 6792.336, 8294.24
+    Rotation: 0, 0, 4.7822022
+- MutagenObjectType: PlacedObject
+  FormKey: 00085B:BetterSkystoneCastle-StolenGoods.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000859:BetterSkystoneCastle-StolenGoods.esp
+  Scale: 1.45
+  Placement:
+    Position: 21066, 6905, 8293.157
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 00085F:BetterSkystoneCastle-StolenGoods.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00085D:BetterSkystoneCastle-StolenGoods.esp
+  Scale: 1.2
+  Placement:
+    Position: 21140.996, 6997.8037, 8269.938
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000863:BetterSkystoneCastle-StolenGoods.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000861:BetterSkystoneCastle-StolenGoods.esp
+  Scale: 1.6
+  Placement:
+    Position: 21145.244, 6873.089, 8243.192
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000867:BetterSkystoneCastle-StolenGoods.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000865:BetterSkystoneCastle-StolenGoods.esp
+  Scale: 1.3
+  Placement:
+    Position: 21178.56, 7088.67, 8270.0625
+    Rotation: 0, 0, 5.497787
+- MutagenObjectType: PlacedObject
+  FormKey: 00086B:BetterSkystoneCastle-StolenGoods.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000869:BetterSkystoneCastle-StolenGoods.esp
+  Scale: 1.35
+  Placement:
+    Position: 21160.19, 7177.835, 8307.395
+    Rotation: 0, 0, 5.4105206
+- MutagenObjectType: PlacedObject
+  FormKey: 00086F:BetterSkystoneCastle-StolenGoods.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00086D:BetterSkystoneCastle-StolenGoods.esp
+  Scale: 1.2
+  Placement:
+    Position: 21271.32, 7287.51, 8294.533
+    Rotation: 0, 0, 0.7853982
+- MutagenObjectType: PlacedObject
+  FormKey: 000873:BetterSkystoneCastle-StolenGoods.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000871:BetterSkystoneCastle-StolenGoods.esp
+  Scale: 0.95
+  Placement:
+    Position: 21353.39, 7268.1533, 8269.807
+    Rotation: 0, 0, 5.497787
+- MutagenObjectType: PlacedObject
+  FormKey: 000877:BetterSkystoneCastle-StolenGoods.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000875:BetterSkystoneCastle-StolenGoods.esp
+  Scale: 0.3
+  Placement:
+    Position: 21571.395, 6801.0015, 8237.981
+- MutagenObjectType: PlacedObject
+  FormKey: 00087B:BetterSkystoneCastle-StolenGoods.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000879:BetterSkystoneCastle-StolenGoods.esp
+  Scale: 0.31
+  Placement:
+    Position: 21516.994, 6909.117, 8238.509
+    Rotation: 0, 0, 2.0943952
+- MutagenObjectType: PlacedObject
+  FormKey: 00087F:BetterSkystoneCastle-StolenGoods.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00087D:BetterSkystoneCastle-StolenGoods.esp
+  Scale: 1.1
+  Placement:
+    Position: 21635.361, 6917.3506, 8238
+    Rotation: 0, 0, 4.1887903
+- MutagenObjectType: PlacedObject
+  FormKey: 000883:BetterSkystoneCastle-StolenGoods.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000881:BetterSkystoneCastle-StolenGoods.esp
+  Scale: 1.6
+  Placement:
+    Position: 21285.68, 6965.71, 8440.429
+- MutagenObjectType: PlacedObject
+  FormKey: 000887:BetterSkystoneCastle-StolenGoods.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_ISG_ChestSpot
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Scale: 0.8
+  LinkedReferences:
+  - Reference: 000888:BetterSkystoneCastle-StolenGoods.esp
+  Placement:
+    Position: 21703, 6443, 8192
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 000888:BetterSkystoneCastle-StolenGoods.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_ISG_HiddenShapes
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_HiddenShapes
+      Properties:
+      - MutagenObjectType: ScriptObjectListProperty
+        Name: Casts
+        Objects:
+        - Name: ''
+          Object: 000806:BetterSkystoneCastle-StolenGoods.esp
+        - Name: ''
+          Object: 000806:BetterSkystoneCastle-StolenGoods.esp
+        - Name: ''
+          Object: 000806:BetterSkystoneCastle-StolenGoods.esp
+      - MutagenObjectType: ScriptStringListProperty
+        Name: Shapes
+        Data:
+        - Fx_Sphere03
+        - Fx_Sphere02
+        - Fx_Sphere01
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 21703, 6443, 8192
+- MutagenObjectType: PlacedObject
+  FormKey: 00088A:BetterSkystoneCastle-StolenGoods.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_ISG_Register
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_CollectionLedger
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Menu
+        Object: 000801:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: NothingToStoreMessage
+        Object: 000803:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: ReturnedMessage
+        Object: 000804:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: StoredMessage
+        Object: 000802:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Vault
+        Object: 000800:BetterSkystoneCastle-StolenGoods.esp
+  Base: 000808:BetterSkystoneCastle.esp
+  Scale: 0.95
+  Placement:
+    Position: 21439, 6447.922, 8290.92
+    Rotation: 0.503126, -4.2152337E-08, -3.1415925
+Temporary:
+- MutagenObjectType: PlacedObject
+  FormKey: 000804:BetterSkystoneCastle-StolenGoods.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000802:BetterSkystoneCastle-StolenGoods.esp
+  Scale: 1.15
+  EnableParent:
+    Reference: 000803:BetterSkystoneCastle-StolenGoods.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 21784.355, 7256.63, 8290.89
+    Rotation: 0, 0, 3.9269907
+- MutagenObjectType: PlacedObject
+  FormKey: 000808:BetterSkystoneCastle-StolenGoods.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000806:BetterSkystoneCastle-StolenGoods.esp
+  Scale: 0.95
+  EnableParent:
+    Reference: 000807:BetterSkystoneCastle-StolenGoods.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 21867.28, 7290.9, 8269.999
+    Rotation: 0, 0, 0.7853982
+- MutagenObjectType: PlacedObject
+  FormKey: 00080C:BetterSkystoneCastle-StolenGoods.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 00080A:BetterSkystoneCastle-StolenGoods.esp
+  Scale: 1.2
+  EnableParent:
+    Reference: 00080B:BetterSkystoneCastle-StolenGoods.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 21946.852, 7210.992, 8304.526
+    Rotation: 0, 0, 2.3561945
+- MutagenObjectType: PlacedObject
+  FormKey: 000810:BetterSkystoneCastle-StolenGoods.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 00080E:BetterSkystoneCastle-StolenGoods.esp
+  Scale: 1.1
+  EnableParent:
+    Reference: 00080F:BetterSkystoneCastle-StolenGoods.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 21866.227, 7181.2607, 8243.512
+    Rotation: 0, 0, 0.9599311
+- MutagenObjectType: PlacedObject
+  FormKey: 000814:BetterSkystoneCastle-StolenGoods.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000812:BetterSkystoneCastle-StolenGoods.esp
+  Scale: 1.05
+  EnableParent:
+    Reference: 000813:BetterSkystoneCastle-StolenGoods.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 21963.44, 7088.67, 8270.189
+    Rotation: 0, 0, 0.7853982
+- MutagenObjectType: PlacedObject
+  FormKey: 000818:BetterSkystoneCastle-StolenGoods.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000816:BetterSkystoneCastle-StolenGoods.esp
+  Scale: 0.62
+  EnableParent:
+    Reference: 000817:BetterSkystoneCastle-StolenGoods.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 22003.527, 6997.6484, 8269.953
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 00081C:BetterSkystoneCastle-StolenGoods.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 00081A:BetterSkystoneCastle-StolenGoods.esp
+  Scale: 1.7
+  EnableParent:
+    Reference: 00081B:BetterSkystoneCastle-StolenGoods.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 22075.666, 6952.1045, 8294.076
+    Rotation: 0, 0, 1.6406095
+- MutagenObjectType: PlacedObject
+  FormKey: 000820:BetterSkystoneCastle-StolenGoods.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 00081E:BetterSkystoneCastle-StolenGoods.esp
+  Scale: 1.5
+  EnableParent:
+    Reference: 00081F:BetterSkystoneCastle-StolenGoods.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 22076, 6794, 8293.667
+    Rotation: 0, 0, 3.054326
+- MutagenObjectType: PlacedObject
+  FormKey: 000824:BetterSkystoneCastle-StolenGoods.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000822:BetterSkystoneCastle-StolenGoods.esp
+  Scale: 2.1
+  EnableParent:
+    Reference: 000823:BetterSkystoneCastle-StolenGoods.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 22001, 6748, 8267.976
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000828:BetterSkystoneCastle-StolenGoods.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000826:BetterSkystoneCastle-StolenGoods.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 000827:BetterSkystoneCastle-StolenGoods.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 21996, 6873, 8243.009
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 00082C:BetterSkystoneCastle-StolenGoods.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 00082A:BetterSkystoneCastle-StolenGoods.esp
+  Scale: 0.85
+  EnableParent:
+    Reference: 00082B:BetterSkystoneCastle-StolenGoods.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 21965.004, 6552.796, 8271.194
+    Rotation: 0, 0, 5.497787
+- MutagenObjectType: PlacedObject
+  FormKey: 000830:BetterSkystoneCastle-StolenGoods.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 00082E:BetterSkystoneCastle-StolenGoods.esp
+  Scale: 1.15
+  EnableParent:
+    Reference: 00082F:BetterSkystoneCastle-StolenGoods.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 21921.02, 6508.84, 8273.505
+    Rotation: 0, 0, 2.3561945
+- MutagenObjectType: PlacedObject
+  FormKey: 000834:BetterSkystoneCastle-StolenGoods.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000832:BetterSkystoneCastle-StolenGoods.esp
+  Scale: 1.1
+  EnableParent:
+    Reference: 000833:BetterSkystoneCastle-StolenGoods.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 21884.473, 6472.0317, 8271.122
+    Rotation: 0, 0, 2.4958208
+- MutagenObjectType: PlacedObject
+  FormKey: 000838:BetterSkystoneCastle-StolenGoods.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000836:BetterSkystoneCastle-StolenGoods.esp
+  Scale: 1.1
+  EnableParent:
+    Reference: 000837:BetterSkystoneCastle-StolenGoods.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 21957.951, 6663.2046, 8294.448
+    Rotation: 0, 0, 5.5850534
+- MutagenObjectType: PlacedObject
+  FormKey: 00083C:BetterSkystoneCastle-StolenGoods.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 00083A:BetterSkystoneCastle-StolenGoods.esp
+  Scale: 0.95
+  EnableParent:
+    Reference: 00083B:BetterSkystoneCastle-StolenGoods.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 21783.758, 6483.545, 8294.373
+    Rotation: 0, 0, 2.2863812
+- MutagenObjectType: PlacedObject
+  FormKey: 000840:BetterSkystoneCastle-StolenGoods.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 00083E:BetterSkystoneCastle-StolenGoods.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 00083F:BetterSkystoneCastle-StolenGoods.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 21359.848, 6484.8823, 8294.267
+    Rotation: 0, 0, 0.8901179
+- MutagenObjectType: PlacedObject
+  FormKey: 000844:BetterSkystoneCastle-StolenGoods.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000842:BetterSkystoneCastle-StolenGoods.esp
+  Scale: 0.013
+  EnableParent:
+    Reference: 000843:BetterSkystoneCastle-StolenGoods.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 21210.018, 6519.8022, 8317.356
+    Rotation: 0, 0, 5.497787
+- MutagenObjectType: PlacedObject
+  FormKey: 000848:BetterSkystoneCastle-StolenGoods.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000846:BetterSkystoneCastle-StolenGoods.esp
+  Scale: 1.7
+  EnableParent:
+    Reference: 000847:BetterSkystoneCastle-StolenGoods.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 21186.15, 6665.884, 8294.36
+    Rotation: 0, 0, 3.822271
+- MutagenObjectType: PlacedObject
+  FormKey: 00084C:BetterSkystoneCastle-StolenGoods.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 00084A:BetterSkystoneCastle-StolenGoods.esp
+  Scale: 3.4
+  EnableParent:
+    Reference: 00084B:BetterSkystoneCastle-StolenGoods.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 21298.06, 6544.9, 8248.889
+    Rotation: 0, 0, 3.9269907
+- MutagenObjectType: PlacedObject
+  FormKey: 000850:BetterSkystoneCastle-StolenGoods.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 00084E:BetterSkystoneCastle-StolenGoods.esp
+  Scale: 1.35
+  EnableParent:
+    Reference: 00084F:BetterSkystoneCastle-StolenGoods.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 21242.9, 6600.06, 8243.498
+    Rotation: 0, 0, 3.9269907
+- MutagenObjectType: PlacedObject
+  FormKey: 000854:BetterSkystoneCastle-StolenGoods.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000852:BetterSkystoneCastle-StolenGoods.esp
+  EnableParent:
+    Reference: 000853:BetterSkystoneCastle-StolenGoods.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 21141.629, 6748.0796, 8269.757
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000858:BetterSkystoneCastle-StolenGoods.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000856:BetterSkystoneCastle-StolenGoods.esp
+  Scale: 0.75
+  EnableParent:
+    Reference: 000857:BetterSkystoneCastle-StolenGoods.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 21063.97, 6792.336, 8294.24
+    Rotation: 0, 0, 4.7822022
+- MutagenObjectType: PlacedObject
+  FormKey: 00085C:BetterSkystoneCastle-StolenGoods.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 00085A:BetterSkystoneCastle-StolenGoods.esp
+  Scale: 1.45
+  EnableParent:
+    Reference: 00085B:BetterSkystoneCastle-StolenGoods.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 21066, 6905, 8293.157
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000860:BetterSkystoneCastle-StolenGoods.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 00085E:BetterSkystoneCastle-StolenGoods.esp
+  Scale: 1.2
+  EnableParent:
+    Reference: 00085F:BetterSkystoneCastle-StolenGoods.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 21140.996, 6997.8037, 8269.938
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000864:BetterSkystoneCastle-StolenGoods.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000862:BetterSkystoneCastle-StolenGoods.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 000863:BetterSkystoneCastle-StolenGoods.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 21145.244, 6873.089, 8243.192
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000868:BetterSkystoneCastle-StolenGoods.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000866:BetterSkystoneCastle-StolenGoods.esp
+  Scale: 1.3
+  EnableParent:
+    Reference: 000867:BetterSkystoneCastle-StolenGoods.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 21178.56, 7088.67, 8270.0625
+    Rotation: 0, 0, 5.497787
+- MutagenObjectType: PlacedObject
+  FormKey: 00086C:BetterSkystoneCastle-StolenGoods.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 00086A:BetterSkystoneCastle-StolenGoods.esp
+  Scale: 1.35
+  EnableParent:
+    Reference: 00086B:BetterSkystoneCastle-StolenGoods.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 21160.19, 7177.835, 8307.395
+    Rotation: 0, 0, 5.4105206
+- MutagenObjectType: PlacedObject
+  FormKey: 000870:BetterSkystoneCastle-StolenGoods.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 00086E:BetterSkystoneCastle-StolenGoods.esp
+  Scale: 1.2
+  EnableParent:
+    Reference: 00086F:BetterSkystoneCastle-StolenGoods.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 21271.32, 7287.51, 8294.533
+    Rotation: 0, 0, 0.7853982
+- MutagenObjectType: PlacedObject
+  FormKey: 000874:BetterSkystoneCastle-StolenGoods.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000872:BetterSkystoneCastle-StolenGoods.esp
+  Scale: 0.95
+  EnableParent:
+    Reference: 000873:BetterSkystoneCastle-StolenGoods.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 21353.39, 7268.1533, 8269.807
+    Rotation: 0, 0, 5.497787
+- MutagenObjectType: PlacedObject
+  FormKey: 000878:BetterSkystoneCastle-StolenGoods.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000876:BetterSkystoneCastle-StolenGoods.esp
+  Scale: 0.3
+  EnableParent:
+    Reference: 000877:BetterSkystoneCastle-StolenGoods.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 21571.395, 6801.0015, 8237.981
+- MutagenObjectType: PlacedObject
+  FormKey: 00087C:BetterSkystoneCastle-StolenGoods.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 00087A:BetterSkystoneCastle-StolenGoods.esp
+  Scale: 0.31
+  EnableParent:
+    Reference: 00087B:BetterSkystoneCastle-StolenGoods.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 21516.994, 6909.117, 8238.509
+    Rotation: 0, 0, 2.0943952
+- MutagenObjectType: PlacedObject
+  FormKey: 000880:BetterSkystoneCastle-StolenGoods.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 00087E:BetterSkystoneCastle-StolenGoods.esp
+  Scale: 1.1
+  EnableParent:
+    Reference: 00087F:BetterSkystoneCastle-StolenGoods.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 21635.361, 6917.3506, 8238
+    Rotation: 0, 0, 4.1887903
+- MutagenObjectType: PlacedObject
+  FormKey: 000884:BetterSkystoneCastle-StolenGoods.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000882:BetterSkystoneCastle-StolenGoods.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 000883:BetterSkystoneCastle-StolenGoods.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 21285.68, 6965.71, 8440.429
+- MutagenObjectType: PlacedObject
+  FormKey: 000889:BetterSkystoneCastle-StolenGoods.esp
+  Base: 0F4B4B:Skyrim.esm
+  Placement:
+    Position: 21439, 6443, 8192
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 00088B:BetterSkystoneCastle-StolenGoods.esp
+  Base: 0F0100:BetterSkystoneCastle.esp
+  Scale: 1.05
+  EnableParent:
+    Reference: 021438:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 21571, 6801, 8238
+- MutagenObjectType: PlacedObject
+  FormKey: 00088C:BetterSkystoneCastle-StolenGoods.esp
+  Base: 0F0100:BetterSkystoneCastle.esp
+  Scale: 1.05
+  EnableParent:
+    Reference: 021438:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 21508.65, 6909, 8238
+    Rotation: 0, 0, 2.0943952
+- MutagenObjectType: PlacedObject
+  FormKey: 00088D:BetterSkystoneCastle-StolenGoods.esp
+  Base: 0F0100:BetterSkystoneCastle.esp
+  Scale: 1.05
+  EnableParent:
+    Reference: 021438:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 21633.35, 6909, 8238
+    Rotation: 0, 0, 4.1887903

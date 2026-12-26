@@ -43,7 +43,7 @@ Data:
     Location:
       Target:
         MutagenObjectType: LocationTarget
-        Link: 023326:BetterSkystoneCastle.esp
+        Link: 023325:BetterSkystoneCastle.esp
       Radius: 700
 - Key: 1
   Value:

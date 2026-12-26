@@ -1,0 +1,26 @@
+FormKey: 000901:BetterSkystoneCastle-BadGremlins.esp
+EditorID: BSC_BGC_1abgfishbowl012
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 000833:BGCollectables.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-BadGremlins.esp
+ObjectBounds:
+  First: -16, -16, -1
+  Second: 16, 16, 36
+Name:
+  TargetLanguage: English
+  Value: Fishbowl 4
+Model:
+  File: BGfindFishys\BGfishbowl01fish12Fin.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

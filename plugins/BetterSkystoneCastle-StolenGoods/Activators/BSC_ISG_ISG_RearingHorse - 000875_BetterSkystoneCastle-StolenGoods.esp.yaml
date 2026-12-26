@@ -1,0 +1,26 @@
+FormKey: 000875:BetterSkystoneCastle-StolenGoods.esp
+EditorID: BSC_ISG_ISG_RearingHorse
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 01F38B:ImmersiveStolenGoods.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-StolenGoods.esp
+ObjectBounds:
+  First: -90, -83, 0
+  Second: 88, 83, 253
+Name:
+  TargetLanguage: English
+  Value: Rearing Horse Sculpture
+Model:
+  File: ImmersiveStolenGoods\StatueHorse.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

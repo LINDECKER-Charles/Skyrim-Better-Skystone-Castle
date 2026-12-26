@@ -1,0 +1,32 @@
+FormKey: 00084E:BetterSkystoneCastle-StolenGoods.esp
+EditorID: BSC_ISG_ISG_RarePearlsSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 00AF69:ImmersiveStolenGoods.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-StolenGoods.esp
+ObjectBounds:
+  First: -14, -18, -1
+  Second: 14, 18, 26
+Name:
+  TargetLanguage: English
+  Value: Rare Pearls
+Model:
+  File: ImmersiveStolenGoods\ClamPearls.nif
+  AlternateTextures:
+  - Name: Clam
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: Pearls
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

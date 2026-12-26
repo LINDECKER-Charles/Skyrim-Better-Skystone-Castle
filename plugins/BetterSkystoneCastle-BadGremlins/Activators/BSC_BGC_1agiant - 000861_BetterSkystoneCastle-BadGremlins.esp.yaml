@@ -1,0 +1,26 @@
+FormKey: 000861:BetterSkystoneCastle-BadGremlins.esp
+EditorID: BSC_BGC_1agiant
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 00080F:BGCollectables.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-BadGremlins.esp
+ObjectBounds:
+  First: -13, -13, -1
+  Second: 13, 13, 31
+Name:
+  TargetLanguage: English
+  Value: Giant in a Jar
+Model:
+  File: JarHunt\Fgiantinjar1.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

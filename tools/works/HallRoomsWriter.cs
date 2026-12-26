@@ -76,11 +76,11 @@ sealed class HallRoomsWriter
         var doorways = Doorways.ToDictionary(d => d.Key, d => Marker("doorway:" + d.Key, DoorwaysFirst + (uint)IndexOf(plan.ClosingDoorways, d), HallRooms.DoorwayStart + string.Join('_', d.Rooms)));
         var pairs = new Dictionary<(string Room, FormKey Layer), FormKey>();
         var names = parts.Where(p => keys.Find(p.Value.Name) != null).ToDictionary(p => keys.Find(p.Value.Name).Value, p => p.Key);
-        var arches = Doorways.SelectMany(d => (d.Pieces ?? []).SelectMany(p => new[] { (Key: p, Doorway: d), (Key: p + ":above", Doorway: d) })).ToDictionary(p => p.Key, p => p.Doorway.Key);
+        var ofDoorways = parts.Keys.Select(p => (Key: p, Doorway: Doorways.FirstOrDefault(d => d.Has(p))?.Key)).Where(p => p.Doorway != null).ToDictionary(p => p.Key, p => p.Doorway);
         var count = (Rooms: 0, Pairs: 0, Doorways: 0);
         foreach (var piece in cell.Persistent.Concat(cell.Temporary).OfType<PlacedObject>().Where(p => p.Placement != null && !IsMarker(p)).ToList())
         {
-            if (names.TryGetValue(piece.FormKey, out string part) && arches.TryGetValue(part, out string doorway))
+            if (names.TryGetValue(piece.FormKey, out string part) && ofDoorways.TryGetValue(part, out string doorway))
             {
                 if (piece.EnableParent != null) throw new InvalidOperationException($"hall: {part} is a part of a doorway, and something else shows or hides it");
                 piece.EnableParent = PluginBuilder.Follow(doorways[doorway]);

@@ -1,0 +1,26 @@
+FormKey: 000815:BetterSkystoneCastle-StolenGoods.esp
+EditorID: BSC_ISG_ISG_DunmeriSkoomaPipe
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 00AF6D:ImmersiveStolenGoods.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-StolenGoods.esp
+ObjectBounds:
+  First: -27, -22, 0
+  Second: 26, 14, 77
+Name:
+  TargetLanguage: English
+  Value: Dunmeri Skooma Pipe
+Model:
+  File: ImmersiveStolenGoods\Waterpipe.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

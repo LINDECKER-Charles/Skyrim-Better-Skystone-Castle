@@ -1,0 +1,26 @@
+FormKey: 000881:BetterSkystoneCastle-StolenGoods.esp
+EditorID: BSC_ISG_ISG_Windchimes
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 01F3AC:ImmersiveStolenGoods.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-StolenGoods.esp
+ObjectBounds:
+  First: -6, -6, -21
+  Second: 6, 6, 33
+Name:
+  TargetLanguage: English
+  Value: Argonian Windchimes
+Model:
+  File: ImmersiveStolenGoods\windChimes.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

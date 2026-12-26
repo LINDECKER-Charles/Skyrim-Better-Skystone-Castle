@@ -1,0 +1,26 @@
+FormKey: 0008E1:BetterSkystoneCastle-BadGremlins.esp
+EditorID: BSC_BGC_aBGtrophyHead08
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 000822:BGCollectables.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-BadGremlins.esp
+ObjectBounds:
+  First: -16, -16, -1
+  Second: 16, 16, 31
+Name:
+  TargetLanguage: English
+  Value: Khajiit
+Model:
+  File: BGtrophyHeads\BGtrophyKhaj.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

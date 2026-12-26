@@ -1,0 +1,26 @@
+FormKey: 0008D9:BetterSkystoneCastle-BadGremlins.esp
+EditorID: BSC_BGC_aBGtrophyHead06
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 000820:BGCollectables.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-BadGremlins.esp
+ObjectBounds:
+  First: -16, -16, -1
+  Second: 16, 16, 29
+Name:
+  TargetLanguage: English
+  Value: Dark Elf
+Model:
+  File: BGtrophyHeads\BGtrophyDark.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

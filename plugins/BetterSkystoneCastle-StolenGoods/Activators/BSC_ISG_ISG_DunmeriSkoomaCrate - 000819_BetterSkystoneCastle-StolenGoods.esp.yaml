@@ -1,0 +1,26 @@
+FormKey: 000819:BetterSkystoneCastle-StolenGoods.esp
+EditorID: BSC_ISG_ISG_DunmeriSkoomaCrate
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 00AF70:ImmersiveStolenGoods.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-StolenGoods.esp
+ObjectBounds:
+  First: -16, -8, 0
+  Second: 16, 9, 13
+Name:
+  TargetLanguage: English
+  Value: Dunmeri Skooma Crate
+Model:
+  File: ImmersiveStolenGoods\SmallCrateSkooma.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

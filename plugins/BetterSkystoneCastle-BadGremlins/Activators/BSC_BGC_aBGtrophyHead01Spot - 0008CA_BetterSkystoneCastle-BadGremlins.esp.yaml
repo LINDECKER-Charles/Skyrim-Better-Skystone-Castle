@@ -1,0 +1,50 @@
+FormKey: 0008CA:BetterSkystoneCastle-BadGremlins.esp
+EditorID: BSC_BGC_aBGtrophyHead01Spot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 00081C:BGCollectables.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-BadGremlins.esp
+ObjectBounds:
+  First: -16, -16, -1
+  Second: 16, 16, 29
+Name:
+  TargetLanguage: English
+  Value: Orc
+Model:
+  File: BGtrophyHeads\BGtrophyOrc.nif
+  AlternateTextures:
+  - Name: Jar04
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: Cork04_1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: Cork04_2
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: Dirt04_3
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 4
+  - Name: wing02:0
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 5
+  - Name: Jar04_4
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 6
+  - Name: Cork04
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 7
+  - Name: Dirt04
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 8
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

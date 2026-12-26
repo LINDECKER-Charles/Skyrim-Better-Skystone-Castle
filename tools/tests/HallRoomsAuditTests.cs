@@ -289,6 +289,21 @@ public class HallRoomsAuditTests
         Finds("courtWest: its arch does not follow it");
     }
 
+    /// <summary>The panel above an arch, the lid and the sides of a passage: they would stand behind the wall that closes it, or be seen from the next room.</summary>
+    [Fact]
+    public void What_completes_an_arch_follows_its_doorway()
+    {
+        var lids = GalleryWriter.Room.Read().Pieces.Where(p => p.Key.Contains(":lid") || p.Key.Contains(":side") || p.Key.EndsWith(":above", StringComparison.Ordinal)).ToList();
+        int count = 0;
+        foreach (var doorway in hall.Plan.ClosingDoorways)
+            foreach (var piece in lids.Where(p => doorway.Has(p.Key)))
+            {
+                Assert.Equal(hall.Placed($"BSC_HallDoorway_{string.Join('_', doorway.Rooms)}").FormKey, hall.Piece("gallery:" + piece.Key).EnableParent?.Reference.FormKey);
+                count++;
+            }
+        Assert.True(count >= 16, $"{count} pieces");
+    }
+
     [Fact]
     public void A_wall_that_people_walk_into()
     {

@@ -1,0 +1,26 @@
+FormKey: 000861:BetterSkystoneCastle-StolenGoods.esp
+EditorID: BSC_ISG_ISG_IndrikHorn
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 01F3B0:ImmersiveStolenGoods.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-StolenGoods.esp
+ObjectBounds:
+  First: -11, -12, -1
+  Second: 11, 11, 19
+Name:
+  TargetLanguage: English
+  Value: Powdered Indrik Horn
+Model:
+  File: ImmersiveStolenGoods\AlchBag_Green°.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

@@ -1,0 +1,35 @@
+FormKey: 00085E:BetterSkystoneCastle-StolenGoods.esp
+EditorID: BSC_ISG_ISG_ValenwoodLampSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 01F395:ImmersiveStolenGoods.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-StolenGoods.esp
+ObjectBounds:
+  First: -10, -8, 0
+  Second: 10, 8, 45
+Name:
+  TargetLanguage: English
+  Value: Valenwood Lamp
+Model:
+  File: ImmersiveStolenGoods\Lamp_Elven.nif
+  AlternateTextures:
+  - Name: Upper
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: Bottom
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: Metal
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

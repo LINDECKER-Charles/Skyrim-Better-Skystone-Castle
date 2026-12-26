@@ -1,0 +1,51 @@
+FormKey: 00082E:BetterSkystoneCastle-StolenGoods.esp
+EditorID: BSC_ISG_ISG_AuthorSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 01F3AE:ImmersiveStolenGoods.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-StolenGoods.esp
+ObjectBounds:
+  First: -13, -13, -3
+  Second: 13, 13, 31
+Name:
+  TargetLanguage: English
+  Value: Author's Belongings
+Model:
+  File: ImmersiveStolenGoods\DeskJar.nif
+  AlternateTextures:
+  - Name: Cork
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: Warp
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: Quill01
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: Note01
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 4
+  - Name: Note02
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 5
+  - Name: Scroll
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 6
+  - Name: Inkwell
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 7
+  - Name: Scroll02
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 8
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

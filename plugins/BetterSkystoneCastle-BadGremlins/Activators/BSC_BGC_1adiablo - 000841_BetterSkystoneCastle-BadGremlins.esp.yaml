@@ -1,0 +1,26 @@
+FormKey: 000841:BetterSkystoneCastle-BadGremlins.esp
+EditorID: BSC_BGC_1adiablo
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 00080A:BGCollectables.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-BadGremlins.esp
+ObjectBounds:
+  First: -13, -13, -1
+  Second: 13, 19, 31
+Name:
+  TargetLanguage: English
+  Value: Olbaid
+Model:
+  File: JarHunt\FinalGLOfire21olbaid5c2.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

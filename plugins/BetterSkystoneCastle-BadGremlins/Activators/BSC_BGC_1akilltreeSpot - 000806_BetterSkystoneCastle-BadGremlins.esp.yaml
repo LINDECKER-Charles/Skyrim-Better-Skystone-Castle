@@ -1,0 +1,65 @@
+FormKey: 000806:BetterSkystoneCastle-BadGremlins.esp
+EditorID: BSC_BGC_1akilltreeSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 000801:BGCollectables.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-BadGremlins.esp
+ObjectBounds:
+  First: -13, -13, -1
+  Second: 13, 13, 31
+Name:
+  TargetLanguage: English
+  Value: Killer Tree
+Model:
+  File: JarHunt\realJARmonstertree02341.nif
+  AlternateTextures:
+  - Name: Dirt04
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: Cork04
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: Warp04
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: Plane05_1
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 4
+  - Name: Plane05
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 5
+  - Name: Bee04
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 6
+  - Name: FacingRoot04_2
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 7
+  - Name: :34
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 8
+  - Name: :39
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 9
+  - Name: :43
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 10
+  - Name: :47
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 11
+  - Name: :51
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 12
+  - Name: :55
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 13
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

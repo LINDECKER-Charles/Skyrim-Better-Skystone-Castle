@@ -1,0 +1,56 @@
+FormKey: 000802:BetterSkystoneCastle-BadGremlins.esp
+EditorID: BSC_BGC_1acrabSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 000800:BGCollectables.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-BadGremlins.esp
+ObjectBounds:
+  First: -13, -13, -1
+  Second: 13, 21, 31
+Name:
+  TargetLanguage: English
+  Value: Mudcrab in a Jar
+Model:
+  File: JarHunt\F1W939crabr.nif
+  AlternateTextures:
+  - Name: Dirt
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: Cork
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: Warp
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: Plane01
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 4
+  - Name: FacingRoot:25
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 5
+  - Name: INV
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 6
+  - Name: FacingRoot:33
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 7
+  - Name: :37
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 8
+  - Name: :46
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 9
+  - Name: :49
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 10
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

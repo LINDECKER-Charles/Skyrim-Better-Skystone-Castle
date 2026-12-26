@@ -1,0 +1,26 @@
+FormKey: 000839:BetterSkystoneCastle-StolenGoods.esp
+EditorID: BSC_ISG_ISG_CollectionDocuments
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 042AF0:ImmersiveStolenGoods.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-StolenGoods.esp
+ObjectBounds:
+  First: -31, -20, -1
+  Second: 31, 18, 29
+Name:
+  TargetLanguage: English
+  Value: Collection of Documents
+Model:
+  File: ImmersiveStolenGoods\BasketBooks.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

@@ -1,0 +1,26 @@
+FormKey: 0008A9:BetterSkystoneCastle-BadGremlins.esp
+EditorID: BSC_BGC_1aspiderfeast
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 000818:BGCollectables.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-BadGremlins.esp
+ObjectBounds:
+  First: -13, -13, -1
+  Second: 13, 13, 31
+Name:
+  TargetLanguage: English
+  Value: Spiders Feast
+Model:
+  File: JarHunt\spidersfeast5.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

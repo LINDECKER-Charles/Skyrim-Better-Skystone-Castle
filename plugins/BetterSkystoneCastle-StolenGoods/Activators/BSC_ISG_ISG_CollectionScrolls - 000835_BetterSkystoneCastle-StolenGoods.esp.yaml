@@ -1,0 +1,26 @@
+FormKey: 000835:BetterSkystoneCastle-StolenGoods.esp
+EditorID: BSC_ISG_ISG_CollectionScrolls
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 01F3A7:ImmersiveStolenGoods.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-StolenGoods.esp
+ObjectBounds:
+  First: -24, -18, -1
+  Second: 24, 12, 43
+Name:
+  TargetLanguage: English
+  Value: Collection of Scrolls
+Model:
+  File: ImmersiveStolenGoods\ScrollsChest01.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take
