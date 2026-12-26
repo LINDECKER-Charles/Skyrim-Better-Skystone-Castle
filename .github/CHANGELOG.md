@@ -25,6 +25,12 @@ A pre-release that goes over the Deep Armory with a fine comb, after its author'
   landing and of the bridge: they are closed.
 - **Banners hang free of the walls.** Fifteen in the Deep Armory went through a wall, a pillar, a board or a suit of armor, and two that no one could see are gone. The banner over the door of the Great Library was
   inside the wall. In the Collection Hall, those of the exhibition ran through the cornice, and hang smaller under their arch.
+- **Deep Armory: thirty-six weapon boards were hollow** when seen from the side: they have a back and sides now. So has the wall around the stained glass of the Dark Brotherhood, which was a sheet cut short
+  above and below.
+- **Deep Armory: what stood inside something else is out of it:** the Longhammer in a pillar, a statue of Dibella between two shelves, chairs in a platform, books in a lectern, a table of enchanted weapons in the
+  workbench beside it. The skull of the dragon is back on its neck.
+- **Deep Armory: ten unique items changed places**, such as the Dawnguard rune axe, which hung in the chapel of Auriel. An item that you already placed moves with its place.
+- **Deep Armory: the two lower stairs are lit.** No lamp reached the middle of one and the top of the other.
 
 ## [0.4.1] - 2026-12-26
 
