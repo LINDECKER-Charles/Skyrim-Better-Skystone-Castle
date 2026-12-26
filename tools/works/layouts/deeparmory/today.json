@@ -125,6 +125,8 @@
     {"key": "companions:lantern", "base": "0C215E:Skyrim.esm", "at": [368.0, 190.0, 63.0]},
     {"key": "companions:wolf:head", "base": "0D9288:Skyrim.esm", "at": [-768.0, 207.0, 236.0]},
     {"key": "companions:moon:head", "base": "0D9289:Skyrim.esm", "at": [768.0, 207.0, 236.0]},
+    {"key": "companions:dummy", "base": "0AAA37:Skyrim.esm", "at": [-850.0, -205.0, 0.0], "turn": [0, 0, 300]},
+    {"key": "companions:shield:witch", "base": "077287:Skyrim.esm", "at": [979.0, -27.0, 215.0]},
     {"key": "cities:sign:whiterun", "base": "0DEE46:Skyrim.esm", "at": [446.7, -1307.0, 255.0], "scale": 0.9},
     {"key": "cities:sign:whiterun:rod", "base": "01ED86:Skyrim.esm", "at": [446.7, -1307.0, 255.0], "scale": 0.837},
     {"key": "cities:hold:riften", "base": "0D2039:Skyrim.esm", "at": [1147.0, -1613.0, 228.0], "scale": 0.7},
