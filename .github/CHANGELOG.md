@@ -7,23 +7,33 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-26
+
+A pre-release that answers the first session played with 0.3.0, and opens three more collections. All of it was checked outside the game only.
+
 ### Added
 
-- The installer ends on a page of thanks with the banner of the mod. Its one box is ticked and cannot be unticked.
-
-## [0.3.1] - 2026-12-25
-
-A pre-release that answers the first session played with 0.3.0. The fixes were checked outside the game only.
+- **Fill the empty shelves beside the Dining Hall with your spare books.** The *Bookshelf Register*, on the lectern of that library, puts the spare books of the Great Library on its 80 shelves, one copy
+  of each title first, and sends them back when you ask. The books you put there yourself stay where they are when it fills. See [books](../docs/BOOKS.md#the-shelves-beside-the-dining-hall).
+- **Three more collections**, each with its own patch, chest and register: [BadGremlins Collection](../docs/mods/badgremlins-collection.md) (78 pieces, two rooms), [Immersive Stolen
+  Goods](../docs/mods/immersive-stolen-goods.md) (33 pieces) and [100 Demon Skulls](../docs/mods/100-demon-skulls.md) (a tower of four floors). They stand in a new west wing of the Collection Hall. See
+  [the west wing](../docs/mods/hall-wing.md).
+- The installer ticks the patches of the mods it finds. It ends on a page of thanks with the banner of the mod, whose one box is ticked and cannot be unticked.
 
 ### Changed
 
+- **The rooms of the Collection Hall now show only when their mod's patch is installed; the others are walled off.** What you dropped in a room that closes, and any follower waiting there, comes to the
+  entrance. **Empty a collection's chest before removing its patch: what is inside goes with it.** See [rooms of the hall](../docs/mods/hall-rooms.md).
 - **Meals are served at once.** A dish that is ordered from the order book or from a waitress is on the table right away, and no longer half an hour later. The rest stays: three hours
   on the table, eight hours between two orders, the same prices.
 - **The sorting shows end without the chime.** Once the last of the goods has faded, a crate falls shut at the sorting cart, and a book closes at the registers and at the book
   return. See [crafting wing](../docs/CRAFTING-WING.md#what-shows-while-it-sorts).
+- The guests of the castle visit the rooms of the collections that show, an hour in each.
+- The suit of honour of the Collection Hall stands in the middle of the exhibition, with what it wears.
 
 ### Fixed
 
+- Items on display in the former Display Hall can no longer be lost if the move to the new hall is interrupted.
 - The waitress who took an order comes back with the plate while the player still sits at the table.
 - The register of the Great Library lies wholly on its desk and faces the chair, in existing saves too.
 - The large golden Skyshards of the Great Library no longer sink into the arches: each stands between its two candlesticks, to the right of the banner of its hold.
@@ -137,8 +147,8 @@ the stairs of the Great Library, the last visit to the Display Hall. The rest wa
   of the configuration menu, puts them right.
 - Without powerofthree's Papyrus Extender the glass of the empty places is an opaque pale stone.
 
-[Unreleased]: https://github.com/LINDECKER-Charles/Skyrim-Better-Skystone-Castle/compare/v0.3.1...HEAD
-[0.3.1]: https://github.com/LINDECKER-Charles/Skyrim-Better-Skystone-Castle/compare/v0.3.0...v0.3.1
+[Unreleased]: https://github.com/LINDECKER-Charles/Skyrim-Better-Skystone-Castle/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/LINDECKER-Charles/Skyrim-Better-Skystone-Castle/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/LINDECKER-Charles/Skyrim-Better-Skystone-Castle/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/LINDECKER-Charles/Skyrim-Better-Skystone-Castle/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/LINDECKER-Charles/Skyrim-Better-Skystone-Castle/releases/tag/v0.1.0

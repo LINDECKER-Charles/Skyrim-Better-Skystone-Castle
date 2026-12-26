@@ -6,12 +6,12 @@
 | Nexus | SSE 159426 - https://www.nexusmods.com/skyrimspecialedition/mods/159426 |
 | Version | 1.1 (2025-09-17), main file |
 | Permissions | Upload not allowed; conversion allowed with credit; modification, asset use, forks and AI use require permission; no use in sold mods or for Donation Points. No author's note, no file credit (read on the page 2026-12-25); [ledger](../nexus/permissions.md) |
-| Role | Required master of `BetterSkystoneCastle-DemonSkulls.esp` only (in development, not published) |
+| Role | Required master of `BetterSkystoneCastle-DemonSkulls.esp` only |
 | What we use | The FormKeys, names, mesh path and texture sets of its skulls, in display records of our own. Nothing of its files is shipped: models and textures are read from the installed game and mod |
-| Patch strategy | [Collection patch](collections.md), prefix `BSC_DSK_` (in development, not published) |
+| Patch strategy | [Collection patch](collections.md), prefix `BSC_DSK_` |
 | Compatibility | Needs `DW_Skulls.esp`. Not light. A compacted (ESL-ified) copy renumbers the records and does not fit the patch |
 | Credit text | dwelker91: 100 Demon Skulls |
-| Status | in development, not published |
+| Status | integrated, not tested in game yet |
 
 ## On display
 
