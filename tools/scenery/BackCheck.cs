@@ -86,16 +86,18 @@ sealed class BackCheck
         return inside.Value.Select(i => i.Eye).Where(e => Vector3.Distance(e, at) < Far && Vector3.Dot(e - at, normal) > 0.05f * Vector3.Distance(e, at)).OrderBy(e => Vector3.DistanceSquared(e, at)).Any(e => IsClear(from, e));
     }
 
-    /// Only a face turned to the eye hides something from it: the others are not drawn.
+    /// Only a face turned to the eye hides something from it: the others are not drawn. One seen through, or with holes, hides nothing for sure: the look goes on,
+    /// for the roots of a plant may stand inside a slab.
     bool IsClear(Vector3 from, Vector3 eye)
     {
-        for (int passed = 0; passed < 6; passed++)
+        const int Leaves = 64;
+        for (int passed = 0; passed < Leaves; passed++)
         {
             float left = Vector3.Distance(from, eye);
             var way = (eye - from) / left;
             var hit = space.Cast(from, way, left);
             if (hit.Owner < 0) return true;
-            if (hit.IsBehind || (hit.Owner & 1) == 1) return room[hit.Owner / 2].IsSolid == false;
+            if ((hit.IsBehind || (hit.Owner & 1) == 1) && room[hit.Owner / 2].IsSolid) return false;
             from += way * (hit.Distance + 0.05f);
         }
         return false;

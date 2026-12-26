@@ -251,6 +251,9 @@ public class DefectCheckTests
         Assert.True(new BackCheck([floor], standing).IsSeen(new(50, 50, 0), Vector3.UnitZ));
         Assert.False(new BackCheck([floor, wall], standing).IsSeen(new(50, 50, 0), Vector3.UnitZ));
         Assert.False(new BackCheck([floor], standing).IsSeen(new(50, 50, 0), -Vector3.UnitZ));
+        var leaf = Stands(Board(look: new(HasHoles: true)), new(0, 0, 30), "000803:Ours.esp"); // Through its holes one sees the floor, but no further than the wall.
+        Assert.True(new BackCheck([floor, leaf], standing).IsSeen(new(50, 50, 0), Vector3.UnitZ));
+        Assert.False(new BackCheck([floor, leaf, wall], standing).IsSeen(new(50, 50, 0), Vector3.UnitZ));
     }
 
     [Fact]

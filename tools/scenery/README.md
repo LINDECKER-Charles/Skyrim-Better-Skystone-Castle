@@ -315,8 +315,8 @@ that mostly see backs and void are left out, and the line of the cell says how m
 The range of each texture is measured on every model of the archives, in a few seconds, then kept in `work/texture-scale.json` until the archives change.
 
 On eight rooms of the game (Dragonsreach, Jorrvaskr, the Blue Palace, Castle Dour, the hall of Volkihar, the Palace of the Kings, Sky Haven Temple, Mistveil Keep: 8,790 pieces),
-these limits leave 89 lines: 76 flickers, 7 stretches, 3 files that the game itself lacks, two backs and one stack. Five of the rooms have three lines or fewer; the hall of Volkihar,
-with its rubble and snow laid on the floors, has 39. Half of the flickers are one stone drawn in two places, where two pieces of a kit overlap. Going by their measures, the flickers are
+these limits leave 68 lines: 55 flickers, 7 stretches, 3 files that the game itself lacks, two backs and one stack. Five of the rooms have three lines or fewer; the hall of Volkihar,
+with its rubble and snow laid on the floors, has 37. Nearly half of the flickers are one stone drawn in two places, where two pieces of a kit overlap. Going by their measures, the flickers are
 real ones of the game: hay 0.00 units from its platform, rugs under the feet of the furniture.
 A line is a place to look at, not a proof: draw it before correcting it.
 
