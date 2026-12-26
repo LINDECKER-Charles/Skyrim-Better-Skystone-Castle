@@ -1,0 +1,68 @@
+FormKey: 00081E:BetterSkystoneCastle-BadGremlins.esp
+EditorID: BSC_BGC_1apegasusSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 000804:BGCollectables.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-BadGremlins.esp
+ObjectBounds:
+  First: -13, -13, -1
+  Second: 13, 13, 31
+Name:
+  TargetLanguage: English
+  Value: Pegasus
+Model:
+  File: JarHunt\F2WsmPegasus4Wea32jar.nif
+  AlternateTextures:
+  - Name: Dirt04
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: Cork04_1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: Warp04
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: Plane05
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 4
+  - Name: Dirt04_2
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 5
+  - Name: Dirt04_3
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 6
+  - Name: Dirt04_4
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 7
+  - Name: Warp04
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 8
+  - Name: FacingRoot04
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 9
+  - Name: Bee04
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 10
+  - Name: Bee04
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 11
+  - Name: FacingRoot04
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 12
+  - Name: wing03:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 13
+  - Name: wing03
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 14
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

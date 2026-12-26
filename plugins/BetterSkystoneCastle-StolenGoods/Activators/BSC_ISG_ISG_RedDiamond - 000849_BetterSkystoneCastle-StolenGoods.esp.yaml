@@ -1,0 +1,26 @@
+FormKey: 000849:BetterSkystoneCastle-StolenGoods.esp
+EditorID: BSC_ISG_ISG_RedDiamond
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 01F3A1:ImmersiveStolenGoods.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-StolenGoods.esp
+ObjectBounds:
+  First: -4, -4, -2
+  Second: 4, 4, 3
+Name:
+  TargetLanguage: English
+  Value: Redbelly Diamond
+Model:
+  File: ImmersiveStolenGoods\RedDiamond.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

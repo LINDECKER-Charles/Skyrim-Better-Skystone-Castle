@@ -1,0 +1,29 @@
+FormKey: 000852:BetterSkystoneCastle-StolenGoods.esp
+EditorID: BSC_ISG_ISG_ValenwoodVaseSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 01F39B:ImmersiveStolenGoods.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-StolenGoods.esp
+ObjectBounds:
+  First: -18, -19, 0
+  Second: 18, 20, 46
+Name:
+  TargetLanguage: English
+  Value: Valenwood Vase
+Model:
+  File: ImmersiveStolenGoods\mathys_repo_pottery_06.nif
+  AlternateTextures:
+  - Name: mathys_repo_pottery_06:7
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

@@ -1,0 +1,32 @@
+FormKey: 000891:BetterSkystoneCastle-DemonSkulls.esp
+EditorID: BSC_DSK_BoneHumanSkullFull_DW_037
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 001EAB:DW_Skulls.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-DemonSkulls.esp
+ObjectBounds:
+  First: -6, -9, -9
+  Second: 6, 9, 9
+Name:
+  TargetLanguage: English
+  Value: Demon Skull - 037
+Model:
+  File: Clutter\Bones\HumanSkullFull.nif
+  AlternateTextures:
+  - Name: Skull:0
+    NewTexture: 0018D8:DW_Skulls.esp
+    Index: 1
+  - Name: Jaw:0
+    NewTexture: 0018D8:DW_Skulls.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

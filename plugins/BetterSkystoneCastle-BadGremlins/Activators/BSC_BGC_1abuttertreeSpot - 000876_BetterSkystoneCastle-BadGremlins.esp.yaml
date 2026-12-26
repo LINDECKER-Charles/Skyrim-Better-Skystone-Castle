@@ -1,0 +1,101 @@
+FormKey: 000876:BetterSkystoneCastle-BadGremlins.esp
+EditorID: BSC_BGC_1abuttertreeSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 000811:BGCollectables.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-BadGremlins.esp
+ObjectBounds:
+  First: -13, -13, -1
+  Second: 13, 13, 31
+Name:
+  TargetLanguage: English
+  Value: Butterfly Tree
+Model:
+  File: JarHunt\Fbeam1base4treemonarchjar.nif
+  AlternateTextures:
+  - Name: Dirt03
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: Cork03
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: Plane04
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: Warp03
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 4
+  - Name: Bee03:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 5
+  - Name: wing01:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 6
+  - Name: wing:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 7
+  - Name: :46
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 8
+  - Name: :53
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 9
+  - Name: :59
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 10
+  - Name: :65
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 11
+  - Name: :72
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 12
+  - Name: :78
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 13
+  - Name: :82
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 14
+  - Name: :86
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 15
+  - Name: :89
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 16
+  - Name: :93
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 17
+  - Name: :98
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 18
+  - Name: :102
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 19
+  - Name: :106
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 20
+  - Name: :110
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 21
+  - Name: :113
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 22
+  - Name: :116
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 23
+  - Name: :121
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 24
+  - Name: :131
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 25
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

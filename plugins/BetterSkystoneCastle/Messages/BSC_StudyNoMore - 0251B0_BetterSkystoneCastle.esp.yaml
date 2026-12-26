@@ -1,0 +1,7 @@
+FormKey: 0251B0:BetterSkystoneCastle.esp
+EditorID: BSC_StudyNoMore
+Description:
+  TargetLanguage: English
+  Value: '%.0f books went up. There are no more spare ones.'
+INAM: 0x00000000
+DisplayTime: 2

@@ -1,0 +1,83 @@
+FormKey: 00083A:BetterSkystoneCastle-StolenGoods.esp
+EditorID: BSC_ISG_ISG_CollectionDocumentsSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 042AF0:ImmersiveStolenGoods.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-StolenGoods.esp
+ObjectBounds:
+  First: -31, -20, -1
+  Second: 31, 18, 29
+Name:
+  TargetLanguage: English
+  Value: Collection of Documents
+Model:
+  File: ImmersiveStolenGoods\BasketBooks.nif
+  AlternateTextures:
+  - Name: Basket06:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: book1paper
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: book1cover
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: book2cover
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: book2paper
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 4
+  - Name: book3cover
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 5
+  - Name: book3paper
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 6
+  - Name: scroll1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 7
+  - Name: scroll2
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 8
+  - Name: scroll3
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 9
+  - Name: scroll4
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 10
+  - Name: scroll5
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 11
+  - Name: scroll6
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 12
+  - Name: scroll7
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 13
+  - Name: paperroll_1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 14
+  - Name: paperroll
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 15
+  - Name: journalcover
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 16
+  - Name: journalpaper
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 17
+  - Name: journalbutton
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 18
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

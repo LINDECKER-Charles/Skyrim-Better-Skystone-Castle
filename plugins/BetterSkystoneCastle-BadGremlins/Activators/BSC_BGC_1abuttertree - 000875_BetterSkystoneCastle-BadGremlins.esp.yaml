@@ -1,0 +1,26 @@
+FormKey: 000875:BetterSkystoneCastle-BadGremlins.esp
+EditorID: BSC_BGC_1abuttertree
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 000811:BGCollectables.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-BadGremlins.esp
+ObjectBounds:
+  First: -13, -13, -1
+  Second: 13, 13, 31
+Name:
+  TargetLanguage: English
+  Value: Butterfly Tree
+Model:
+  File: JarHunt\Fbeam1base4treemonarchjar.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

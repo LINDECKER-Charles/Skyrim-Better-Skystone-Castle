@@ -1,0 +1,47 @@
+FormKey: 00081E:BetterSkystoneCastle-StolenGoods.esp
+EditorID: BSC_ISG_ISG_RarePoisonCollectionSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 00AF6C:ImmersiveStolenGoods.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-StolenGoods.esp
+ObjectBounds:
+  First: -11, -17, 0
+  Second: 11, 17, 25
+Name:
+  TargetLanguage: English
+  Value: Rare Poison Collection
+Model:
+  File: ImmersiveStolenGoods\PotionsBox01.nif
+  AlternateTextures:
+  - Name: Metal
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: Box
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: Corks
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: PoisonDamageHealth
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: PoisonDamageStamina
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 4
+  - Name: PoisonDamageMagicka
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 5
+  - Name: PoisonDamage
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 6
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

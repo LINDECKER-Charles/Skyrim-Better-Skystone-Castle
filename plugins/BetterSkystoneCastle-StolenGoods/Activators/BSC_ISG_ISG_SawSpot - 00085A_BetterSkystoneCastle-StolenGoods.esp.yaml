@@ -1,0 +1,35 @@
+FormKey: 00085A:BetterSkystoneCastle-StolenGoods.esp
+EditorID: BSC_ISG_ISG_SawSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 01F39D:ImmersiveStolenGoods.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-StolenGoods.esp
+ObjectBounds:
+  First: -32, -13, -3
+  Second: 32, 13, 3
+Name:
+  TargetLanguage: English
+  Value: Unique Lumberman's Saw
+Model:
+  File: ImmersiveStolenGoods\Saw02_CL.nif
+  AlternateTextures:
+  - Name: 2
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: 1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: 0:30
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

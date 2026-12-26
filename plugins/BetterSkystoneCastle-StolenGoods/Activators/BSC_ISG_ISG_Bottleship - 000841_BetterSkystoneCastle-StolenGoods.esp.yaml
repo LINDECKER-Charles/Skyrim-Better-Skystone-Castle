@@ -1,0 +1,26 @@
+FormKey: 000841:BetterSkystoneCastle-StolenGoods.esp
+EditorID: BSC_ISG_ISG_Bottleship
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 01F3A3:ImmersiveStolenGoods.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-StolenGoods.esp
+ObjectBounds:
+  First: -2089, -4406, -2162
+  Second: 2089, 3559, 2947
+Name:
+  TargetLanguage: English
+  Value: Katariah in a Bottle
+Model:
+  File: ImmersiveStolenGoods\BottledShipLargeKatariah02.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

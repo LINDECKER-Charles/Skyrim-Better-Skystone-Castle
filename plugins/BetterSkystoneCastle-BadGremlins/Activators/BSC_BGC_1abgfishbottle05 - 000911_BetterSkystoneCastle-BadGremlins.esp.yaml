@@ -1,0 +1,26 @@
+FormKey: 000911:BetterSkystoneCastle-BadGremlins.esp
+EditorID: BSC_BGC_1abgfishbottle05
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 00082B:BGCollectables.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-BadGremlins.esp
+ObjectBounds:
+  First: -5, -6, 0
+  Second: 6, 5, 27
+Name:
+  TargetLanguage: English
+  Value: Riverbetty
+Model:
+  File: BGfindFishys\BGriverbettybottle01Fin.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

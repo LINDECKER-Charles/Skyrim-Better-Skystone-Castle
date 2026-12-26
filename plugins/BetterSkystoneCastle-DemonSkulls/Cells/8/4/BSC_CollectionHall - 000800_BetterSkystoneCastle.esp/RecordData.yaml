@@ -1,0 +1,2794 @@
+FormKey: 000800:BetterSkystoneCastle.esp
+EditorID: BSC_CollectionHall
+Name:
+  TargetLanguage: English
+  Value: Skystone Collection Hall
+Flags:
+- IsInteriorCell
+Lighting:
+  AmbientColor: '#004A423A'
+  DirectionalColor: '#004D3E37'
+  FogNearColor: '#000E0D0C'
+  FogNear: 2500
+  FogFar: 9000
+  DirectionalFade: 1
+  FogPower: 0.8
+  AmbientColors:
+    DirectionalXPlus: '#004A423A'
+    DirectionalXMinus: '#004A423A'
+    DirectionalYPlus: '#004A423A'
+    DirectionalYMinus: '#004A423A'
+    DirectionalZPlus: '#00585046'
+    DirectionalZMinus: '#003A342E'
+    Specular: '#00000000'
+    Scale: 1
+  FogFarColor: '#001E1D1B'
+  FogMax: 0.5
+  LightFadeBegin: 6500
+  LightFadeEnd: 7500
+  Inherits:
+  - DirectionalColor
+  - DirectionalRotation
+  - DirectionalFade
+LightingTemplate: 06AB01:Skyrim.esm
+Location: 3EEDE1:SkystoneCastle.esp
+Owner: 000DB1:Skyrim.esm
+AcousticSpace: 0C5B6D:Skyrim.esm
+EncounterZone: 0F90B1:Skyrim.esm
+Music: 06D542:Skyrim.esm
+Persistent:
+- MutagenObjectType: PlacedObject
+  FormKey: 000800:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_DSK_Chest
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_CollectionVault
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Items
+        Object: 000991:BetterSkystoneCastle-DemonSkulls.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Pieces
+        Object: 000992:BetterSkystoneCastle-DemonSkulls.esp
+  Base: 000807:BetterSkystoneCastle.esp
+  Scale: 0.8
+  LinkedReferences:
+  - Reference: 000993:BetterSkystoneCastle-DemonSkulls.esp
+  Placement:
+    Position: 20930.9, 5628.8, 8192
+    Rotation: 0, 0, 2.3561945
+- MutagenObjectType: PlacedObject
+  FormKey: 000803:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000801:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 20768.26, 6473.09, 8291.278
+    Rotation: 0, 0, 3.9269907
+- MutagenObjectType: PlacedObject
+  FormKey: 000807:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000805:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 20802.21, 6439.15, 8291.278
+    Rotation: 0, 0, 3.9269907
+- MutagenObjectType: PlacedObject
+  FormKey: 00080B:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000809:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 20836.15, 6405.21, 8291.278
+    Rotation: 0, 0, 3.9269907
+- MutagenObjectType: PlacedObject
+  FormKey: 00080F:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00080D:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 20870.09, 6371.26, 8291.278
+    Rotation: 0, 0, 3.9269907
+- MutagenObjectType: PlacedObject
+  FormKey: 000813:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000811:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 20870.09, 5522.74, 8291.278
+    Rotation: 0, 0, 5.497787
+- MutagenObjectType: PlacedObject
+  FormKey: 000817:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000815:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 20836.15, 5488.79, 8291.278
+    Rotation: 0, 0, 5.497787
+- MutagenObjectType: PlacedObject
+  FormKey: 00081B:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000819:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 20802.21, 5454.85, 8291.278
+    Rotation: 0, 0, 5.497787
+- MutagenObjectType: PlacedObject
+  FormKey: 00081F:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00081D:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 20768.26, 5420.91, 8291.278
+    Rotation: 0, 0, 5.497787
+- MutagenObjectType: PlacedObject
+  FormKey: 000823:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000821:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 20416, 5275, 8291.278
+- MutagenObjectType: PlacedObject
+  FormKey: 000827:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000825:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 20368, 5275, 8291.278
+- MutagenObjectType: PlacedObject
+  FormKey: 00082B:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000829:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 20320, 5275, 8291.278
+- MutagenObjectType: PlacedObject
+  FormKey: 00082F:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00082D:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 20272, 5275, 8291.278
+- MutagenObjectType: PlacedObject
+  FormKey: 000833:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000831:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 19672, 5875, 8291.278
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000837:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000835:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 19672, 5923, 8291.278
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 00083B:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000839:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 19672, 5971, 8291.278
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 00083F:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00083D:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 19672, 6019, 8291.278
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000843:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000841:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 19817.91, 6371.26, 8291.278
+    Rotation: 0, 0, 2.3561945
+- MutagenObjectType: PlacedObject
+  FormKey: 000847:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000845:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 19851.85, 6405.21, 8291.278
+    Rotation: 0, 0, 2.3561945
+- MutagenObjectType: PlacedObject
+  FormKey: 00084B:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000849:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 19885.79, 6439.15, 8291.278
+    Rotation: 0, 0, 2.3561945
+- MutagenObjectType: PlacedObject
+  FormKey: 00084F:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00084D:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 19919.74, 6473.09, 8291.278
+    Rotation: 0, 0, 2.3561945
+- MutagenObjectType: PlacedObject
+  FormKey: 000853:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000851:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 20272, 6619, 8291.278
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 000857:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000855:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 20320, 6619, 8291.278
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 00085B:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000859:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 20368, 6619, 8291.278
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 00085F:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00085D:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 20416, 6619, 8291.278
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 000863:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000861:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 20272, 6619, 8631.278
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 000867:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000865:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 20320, 6619, 8631.278
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 00086B:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000869:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 20368, 6619, 8631.278
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 00086F:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00086D:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 20416, 6619, 8631.278
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 000873:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000871:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 20768.26, 6473.09, 8631.278
+    Rotation: 0, 0, 3.9269907
+- MutagenObjectType: PlacedObject
+  FormKey: 000877:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000875:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 20802.21, 6439.15, 8631.278
+    Rotation: 0, 0, 3.9269907
+- MutagenObjectType: PlacedObject
+  FormKey: 00087B:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000879:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 20836.15, 6405.21, 8631.278
+    Rotation: 0, 0, 3.9269907
+- MutagenObjectType: PlacedObject
+  FormKey: 00087F:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00087D:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 20870.09, 6371.26, 8631.278
+    Rotation: 0, 0, 3.9269907
+- MutagenObjectType: PlacedObject
+  FormKey: 000883:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000881:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 20870.09, 5522.74, 8631.278
+    Rotation: 0, 0, 5.497787
+- MutagenObjectType: PlacedObject
+  FormKey: 000887:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000885:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 20836.15, 5488.79, 8631.278
+    Rotation: 0, 0, 5.497787
+- MutagenObjectType: PlacedObject
+  FormKey: 00088B:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000889:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 20802.21, 5454.85, 8631.278
+    Rotation: 0, 0, 5.497787
+- MutagenObjectType: PlacedObject
+  FormKey: 00088F:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00088D:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 20768.26, 5420.91, 8631.278
+    Rotation: 0, 0, 5.497787
+- MutagenObjectType: PlacedObject
+  FormKey: 000893:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000891:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 19919.74, 5420.91, 8631.278
+    Rotation: 0, 0, 0.7853982
+- MutagenObjectType: PlacedObject
+  FormKey: 000897:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000895:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 19885.79, 5454.85, 8631.278
+    Rotation: 0, 0, 0.7853982
+- MutagenObjectType: PlacedObject
+  FormKey: 00089B:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000899:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 19851.85, 5488.79, 8631.278
+    Rotation: 0, 0, 0.7853982
+- MutagenObjectType: PlacedObject
+  FormKey: 00089F:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00089D:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 19817.91, 5522.74, 8631.278
+    Rotation: 0, 0, 0.7853982
+- MutagenObjectType: PlacedObject
+  FormKey: 0008A3:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 0008A1:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 19817.91, 6371.26, 8631.278
+    Rotation: 0, 0, 2.3561945
+- MutagenObjectType: PlacedObject
+  FormKey: 0008A7:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 0008A5:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 19851.85, 6405.21, 8631.278
+    Rotation: 0, 0, 2.3561945
+- MutagenObjectType: PlacedObject
+  FormKey: 0008AB:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 0008A9:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 19885.79, 6439.15, 8631.278
+    Rotation: 0, 0, 2.3561945
+- MutagenObjectType: PlacedObject
+  FormKey: 0008AF:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 0008AD:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 19919.74, 6473.09, 8631.278
+    Rotation: 0, 0, 2.3561945
+- MutagenObjectType: PlacedObject
+  FormKey: 0008B3:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 0008B1:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 20870.09, 5522.74, 8971.278
+    Rotation: 0, 0, 5.497787
+- MutagenObjectType: PlacedObject
+  FormKey: 0008B7:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 0008B5:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 20836.15, 5488.79, 8971.278
+    Rotation: 0, 0, 5.497787
+- MutagenObjectType: PlacedObject
+  FormKey: 0008BB:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 0008B9:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 20802.21, 5454.85, 8971.278
+    Rotation: 0, 0, 5.497787
+- MutagenObjectType: PlacedObject
+  FormKey: 0008BF:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 0008BD:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 20768.26, 5420.91, 8971.278
+    Rotation: 0, 0, 5.497787
+- MutagenObjectType: PlacedObject
+  FormKey: 0008C3:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 0008C1:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 20416, 5275, 8971.278
+- MutagenObjectType: PlacedObject
+  FormKey: 0008C7:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 0008C5:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 20368, 5275, 8971.278
+- MutagenObjectType: PlacedObject
+  FormKey: 0008CB:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 0008C9:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 20320, 5275, 8971.278
+- MutagenObjectType: PlacedObject
+  FormKey: 0008CF:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 0008CD:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 20272, 5275, 8971.278
+- MutagenObjectType: PlacedObject
+  FormKey: 0008D3:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 0008D1:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 19919.74, 5420.91, 8971.278
+    Rotation: 0, 0, 0.7853982
+- MutagenObjectType: PlacedObject
+  FormKey: 0008D7:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 0008D5:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 19885.79, 5454.85, 8971.278
+    Rotation: 0, 0, 0.7853982
+- MutagenObjectType: PlacedObject
+  FormKey: 0008DB:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 0008D9:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 19851.85, 5488.79, 8971.278
+    Rotation: 0, 0, 0.7853982
+- MutagenObjectType: PlacedObject
+  FormKey: 0008DF:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 0008DD:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 19817.91, 5522.74, 8971.278
+    Rotation: 0, 0, 0.7853982
+- MutagenObjectType: PlacedObject
+  FormKey: 0008E3:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 0008E1:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 19672, 5875, 8971.278
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0008E7:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 0008E5:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 19672, 5923, 8971.278
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0008EB:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 0008E9:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 19672, 5971, 8971.278
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0008EF:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 0008ED:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 19672, 6019, 8971.278
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0008F3:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 0008F1:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 19817.91, 6371.26, 8971.278
+    Rotation: 0, 0, 2.3561945
+- MutagenObjectType: PlacedObject
+  FormKey: 0008F7:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 0008F5:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 19851.85, 6405.21, 8971.278
+    Rotation: 0, 0, 2.3561945
+- MutagenObjectType: PlacedObject
+  FormKey: 0008FB:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 0008F9:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 19885.79, 6439.15, 8971.278
+    Rotation: 0, 0, 2.3561945
+- MutagenObjectType: PlacedObject
+  FormKey: 0008FF:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 0008FD:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 19919.74, 6473.09, 8971.278
+    Rotation: 0, 0, 2.3561945
+- MutagenObjectType: PlacedObject
+  FormKey: 000903:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000901:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 20272, 6619, 8971.278
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 000907:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000905:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 20320, 6619, 8971.278
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 00090B:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000909:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 20368, 6619, 8971.278
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 00090F:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00090D:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 20416, 6619, 8971.278
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 000913:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000911:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 20768.26, 6473.09, 8971.278
+    Rotation: 0, 0, 3.9269907
+- MutagenObjectType: PlacedObject
+  FormKey: 000917:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000915:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 20802.21, 6439.15, 8971.278
+    Rotation: 0, 0, 3.9269907
+- MutagenObjectType: PlacedObject
+  FormKey: 00091B:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000919:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 20836.15, 6405.21, 8971.278
+    Rotation: 0, 0, 3.9269907
+- MutagenObjectType: PlacedObject
+  FormKey: 00091F:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00091D:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 20870.09, 6371.26, 8971.278
+    Rotation: 0, 0, 3.9269907
+- MutagenObjectType: PlacedObject
+  FormKey: 000923:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000921:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 19919.74, 5420.91, 9311.278
+    Rotation: 0, 0, 0.7853982
+- MutagenObjectType: PlacedObject
+  FormKey: 000927:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000925:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 19885.79, 5454.85, 9311.278
+    Rotation: 0, 0, 0.7853982
+- MutagenObjectType: PlacedObject
+  FormKey: 00092B:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000929:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 19851.85, 5488.79, 9311.278
+    Rotation: 0, 0, 0.7853982
+- MutagenObjectType: PlacedObject
+  FormKey: 00092F:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00092D:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 19817.91, 5522.74, 9311.278
+    Rotation: 0, 0, 0.7853982
+- MutagenObjectType: PlacedObject
+  FormKey: 000933:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000931:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 19672, 5875, 9311.278
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000937:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000935:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 19672, 5923, 9311.278
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 00093B:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000939:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 19672, 5971, 9311.278
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 00093F:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00093D:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 19672, 6019, 9311.278
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000943:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000941:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 19817.91, 6371.26, 9311.278
+    Rotation: 0, 0, 2.3561945
+- MutagenObjectType: PlacedObject
+  FormKey: 000947:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000945:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 19851.85, 6405.21, 9311.278
+    Rotation: 0, 0, 2.3561945
+- MutagenObjectType: PlacedObject
+  FormKey: 00094B:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000949:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 19885.79, 6439.15, 9311.278
+    Rotation: 0, 0, 2.3561945
+- MutagenObjectType: PlacedObject
+  FormKey: 00094F:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00094D:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 19919.74, 6473.09, 9311.278
+    Rotation: 0, 0, 2.3561945
+- MutagenObjectType: PlacedObject
+  FormKey: 000953:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000951:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 20272, 6619, 9311.278
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 000957:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000955:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 20320, 6619, 9311.278
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 00095B:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000959:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 20368, 6619, 9311.278
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 00095F:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00095D:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 20416, 6619, 9311.278
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 000963:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000961:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 20768.26, 6473.09, 9311.278
+    Rotation: 0, 0, 3.9269907
+- MutagenObjectType: PlacedObject
+  FormKey: 000967:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000965:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 20802.21, 6439.15, 9311.278
+    Rotation: 0, 0, 3.9269907
+- MutagenObjectType: PlacedObject
+  FormKey: 00096B:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000969:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 20836.15, 6405.21, 9311.278
+    Rotation: 0, 0, 3.9269907
+- MutagenObjectType: PlacedObject
+  FormKey: 00096F:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00096D:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 20870.09, 6371.26, 9311.278
+    Rotation: 0, 0, 3.9269907
+- MutagenObjectType: PlacedObject
+  FormKey: 000973:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000971:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 20994, 6019, 9311.278
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000977:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000975:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 20994, 5971, 9311.278
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 00097B:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000979:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 20994, 5923, 9311.278
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 00097F:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00097D:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 20994, 5875, 9311.278
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000983:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000981:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 20870.09, 5522.74, 9311.278
+    Rotation: 0, 0, 5.497787
+- MutagenObjectType: PlacedObject
+  FormKey: 000987:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000985:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 20836.15, 5488.79, 9311.278
+    Rotation: 0, 0, 5.497787
+- MutagenObjectType: PlacedObject
+  FormKey: 00098B:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000989:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 20802.21, 5454.85, 9311.278
+    Rotation: 0, 0, 5.497787
+- MutagenObjectType: PlacedObject
+  FormKey: 00098F:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 00098D:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  Placement:
+    Position: 20768.26, 5420.91, 9311.278
+    Rotation: 0, 0, 5.497787
+- MutagenObjectType: PlacedObject
+  FormKey: 000993:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_DSK_ChestSpot
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Scale: 0.8
+  Placement:
+    Position: 20930.9, 5628.8, 8192
+    Rotation: 0, 0, 2.3561945
+- MutagenObjectType: PlacedObject
+  FormKey: 000995:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_DSK_Register
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_CollectionLedger
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Menu
+        Object: 000801:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: NothingToStoreMessage
+        Object: 000803:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: ReturnedMessage
+        Object: 000804:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: StoredMessage
+        Object: 000802:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Vault
+        Object: 000800:BetterSkystoneCastle-DemonSkulls.esp
+  Base: 000808:BetterSkystoneCastle.esp
+  Scale: 0.95
+  Placement:
+    Position: 20616.29, 5391.87, 8290.92
+    Rotation: 0.3711348, 0.34792006, 2.4221516
+Temporary:
+- MutagenObjectType: PlacedObject
+  FormKey: 000804:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000802:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 000803:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 20768.26, 6473.09, 8291.278
+    Rotation: 0, 0, 3.9269907
+- MutagenObjectType: PlacedObject
+  FormKey: 000808:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000806:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 000807:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 20802.21, 6439.15, 8291.278
+    Rotation: 0, 0, 3.9269907
+- MutagenObjectType: PlacedObject
+  FormKey: 00080C:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 00080A:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 00080B:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 20836.15, 6405.21, 8291.278
+    Rotation: 0, 0, 3.9269907
+- MutagenObjectType: PlacedObject
+  FormKey: 000810:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 00080E:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 00080F:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 20870.09, 6371.26, 8291.278
+    Rotation: 0, 0, 3.9269907
+- MutagenObjectType: PlacedObject
+  FormKey: 000814:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000812:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 000813:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 20870.09, 5522.74, 8291.278
+    Rotation: 0, 0, 5.497787
+- MutagenObjectType: PlacedObject
+  FormKey: 000818:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000816:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 000817:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 20836.15, 5488.79, 8291.278
+    Rotation: 0, 0, 5.497787
+- MutagenObjectType: PlacedObject
+  FormKey: 00081C:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 00081A:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 00081B:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 20802.21, 5454.85, 8291.278
+    Rotation: 0, 0, 5.497787
+- MutagenObjectType: PlacedObject
+  FormKey: 000820:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 00081E:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 00081F:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 20768.26, 5420.91, 8291.278
+    Rotation: 0, 0, 5.497787
+- MutagenObjectType: PlacedObject
+  FormKey: 000824:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000822:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 000823:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 20416, 5275, 8291.278
+- MutagenObjectType: PlacedObject
+  FormKey: 000828:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000826:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 000827:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 20368, 5275, 8291.278
+- MutagenObjectType: PlacedObject
+  FormKey: 00082C:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 00082A:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 00082B:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 20320, 5275, 8291.278
+- MutagenObjectType: PlacedObject
+  FormKey: 000830:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 00082E:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 00082F:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 20272, 5275, 8291.278
+- MutagenObjectType: PlacedObject
+  FormKey: 000834:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000832:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 000833:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 19672, 5875, 8291.278
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000838:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000836:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 000837:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 19672, 5923, 8291.278
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 00083C:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 00083A:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 00083B:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 19672, 5971, 8291.278
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000840:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 00083E:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 00083F:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 19672, 6019, 8291.278
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000844:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000842:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 000843:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 19817.91, 6371.26, 8291.278
+    Rotation: 0, 0, 2.3561945
+- MutagenObjectType: PlacedObject
+  FormKey: 000848:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000846:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 000847:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 19851.85, 6405.21, 8291.278
+    Rotation: 0, 0, 2.3561945
+- MutagenObjectType: PlacedObject
+  FormKey: 00084C:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 00084A:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 00084B:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 19885.79, 6439.15, 8291.278
+    Rotation: 0, 0, 2.3561945
+- MutagenObjectType: PlacedObject
+  FormKey: 000850:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 00084E:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 00084F:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 19919.74, 6473.09, 8291.278
+    Rotation: 0, 0, 2.3561945
+- MutagenObjectType: PlacedObject
+  FormKey: 000854:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000852:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 000853:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 20272, 6619, 8291.278
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 000858:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000856:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 000857:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 20320, 6619, 8291.278
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 00085C:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 00085A:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 00085B:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 20368, 6619, 8291.278
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 000860:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 00085E:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 00085F:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 20416, 6619, 8291.278
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 000864:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000862:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 000863:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 20272, 6619, 8631.278
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 000868:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000866:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 000867:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 20320, 6619, 8631.278
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 00086C:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 00086A:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 00086B:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 20368, 6619, 8631.278
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 000870:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 00086E:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 00086F:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 20416, 6619, 8631.278
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 000874:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000872:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 000873:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 20768.26, 6473.09, 8631.278
+    Rotation: 0, 0, 3.9269907
+- MutagenObjectType: PlacedObject
+  FormKey: 000878:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000876:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 000877:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 20802.21, 6439.15, 8631.278
+    Rotation: 0, 0, 3.9269907
+- MutagenObjectType: PlacedObject
+  FormKey: 00087C:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 00087A:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 00087B:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 20836.15, 6405.21, 8631.278
+    Rotation: 0, 0, 3.9269907
+- MutagenObjectType: PlacedObject
+  FormKey: 000880:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 00087E:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 00087F:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 20870.09, 6371.26, 8631.278
+    Rotation: 0, 0, 3.9269907
+- MutagenObjectType: PlacedObject
+  FormKey: 000884:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000882:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 000883:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 20870.09, 5522.74, 8631.278
+    Rotation: 0, 0, 5.497787
+- MutagenObjectType: PlacedObject
+  FormKey: 000888:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000886:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 000887:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 20836.15, 5488.79, 8631.278
+    Rotation: 0, 0, 5.497787
+- MutagenObjectType: PlacedObject
+  FormKey: 00088C:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 00088A:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 00088B:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 20802.21, 5454.85, 8631.278
+    Rotation: 0, 0, 5.497787
+- MutagenObjectType: PlacedObject
+  FormKey: 000890:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 00088E:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 00088F:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 20768.26, 5420.91, 8631.278
+    Rotation: 0, 0, 5.497787
+- MutagenObjectType: PlacedObject
+  FormKey: 000894:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000892:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 000893:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 19919.74, 5420.91, 8631.278
+    Rotation: 0, 0, 0.7853982
+- MutagenObjectType: PlacedObject
+  FormKey: 000898:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000896:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 000897:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 19885.79, 5454.85, 8631.278
+    Rotation: 0, 0, 0.7853982
+- MutagenObjectType: PlacedObject
+  FormKey: 00089C:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 00089A:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 00089B:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 19851.85, 5488.79, 8631.278
+    Rotation: 0, 0, 0.7853982
+- MutagenObjectType: PlacedObject
+  FormKey: 0008A0:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 00089E:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 00089F:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 19817.91, 5522.74, 8631.278
+    Rotation: 0, 0, 0.7853982
+- MutagenObjectType: PlacedObject
+  FormKey: 0008A4:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 0008A2:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 0008A3:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 19817.91, 6371.26, 8631.278
+    Rotation: 0, 0, 2.3561945
+- MutagenObjectType: PlacedObject
+  FormKey: 0008A8:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 0008A6:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 0008A7:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 19851.85, 6405.21, 8631.278
+    Rotation: 0, 0, 2.3561945
+- MutagenObjectType: PlacedObject
+  FormKey: 0008AC:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 0008AA:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 0008AB:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 19885.79, 6439.15, 8631.278
+    Rotation: 0, 0, 2.3561945
+- MutagenObjectType: PlacedObject
+  FormKey: 0008B0:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 0008AE:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 0008AF:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 19919.74, 6473.09, 8631.278
+    Rotation: 0, 0, 2.3561945
+- MutagenObjectType: PlacedObject
+  FormKey: 0008B4:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 0008B2:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 0008B3:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 20870.09, 5522.74, 8971.278
+    Rotation: 0, 0, 5.497787
+- MutagenObjectType: PlacedObject
+  FormKey: 0008B8:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 0008B6:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 0008B7:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 20836.15, 5488.79, 8971.278
+    Rotation: 0, 0, 5.497787
+- MutagenObjectType: PlacedObject
+  FormKey: 0008BC:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 0008BA:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 0008BB:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 20802.21, 5454.85, 8971.278
+    Rotation: 0, 0, 5.497787
+- MutagenObjectType: PlacedObject
+  FormKey: 0008C0:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 0008BE:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 0008BF:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 20768.26, 5420.91, 8971.278
+    Rotation: 0, 0, 5.497787
+- MutagenObjectType: PlacedObject
+  FormKey: 0008C4:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 0008C2:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 0008C3:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 20416, 5275, 8971.278
+- MutagenObjectType: PlacedObject
+  FormKey: 0008C8:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 0008C6:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 0008C7:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 20368, 5275, 8971.278
+- MutagenObjectType: PlacedObject
+  FormKey: 0008CC:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 0008CA:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 0008CB:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 20320, 5275, 8971.278
+- MutagenObjectType: PlacedObject
+  FormKey: 0008D0:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 0008CE:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 0008CF:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 20272, 5275, 8971.278
+- MutagenObjectType: PlacedObject
+  FormKey: 0008D4:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 0008D2:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 0008D3:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 19919.74, 5420.91, 8971.278
+    Rotation: 0, 0, 0.7853982
+- MutagenObjectType: PlacedObject
+  FormKey: 0008D8:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 0008D6:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 0008D7:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 19885.79, 5454.85, 8971.278
+    Rotation: 0, 0, 0.7853982
+- MutagenObjectType: PlacedObject
+  FormKey: 0008DC:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 0008DA:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 0008DB:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 19851.85, 5488.79, 8971.278
+    Rotation: 0, 0, 0.7853982
+- MutagenObjectType: PlacedObject
+  FormKey: 0008E0:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 0008DE:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 0008DF:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 19817.91, 5522.74, 8971.278
+    Rotation: 0, 0, 0.7853982
+- MutagenObjectType: PlacedObject
+  FormKey: 0008E4:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 0008E2:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 0008E3:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 19672, 5875, 8971.278
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0008E8:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 0008E6:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 0008E7:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 19672, 5923, 8971.278
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0008EC:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 0008EA:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 0008EB:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 19672, 5971, 8971.278
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0008F0:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 0008EE:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 0008EF:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 19672, 6019, 8971.278
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 0008F4:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 0008F2:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 0008F3:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 19817.91, 6371.26, 8971.278
+    Rotation: 0, 0, 2.3561945
+- MutagenObjectType: PlacedObject
+  FormKey: 0008F8:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 0008F6:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 0008F7:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 19851.85, 6405.21, 8971.278
+    Rotation: 0, 0, 2.3561945
+- MutagenObjectType: PlacedObject
+  FormKey: 0008FC:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 0008FA:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 0008FB:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 19885.79, 6439.15, 8971.278
+    Rotation: 0, 0, 2.3561945
+- MutagenObjectType: PlacedObject
+  FormKey: 000900:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 0008FE:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 0008FF:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 19919.74, 6473.09, 8971.278
+    Rotation: 0, 0, 2.3561945
+- MutagenObjectType: PlacedObject
+  FormKey: 000904:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000902:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 000903:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 20272, 6619, 8971.278
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 000908:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000906:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 000907:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 20320, 6619, 8971.278
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 00090C:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 00090A:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 00090B:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 20368, 6619, 8971.278
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 000910:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 00090E:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 00090F:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 20416, 6619, 8971.278
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 000914:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000912:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 000913:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 20768.26, 6473.09, 8971.278
+    Rotation: 0, 0, 3.9269907
+- MutagenObjectType: PlacedObject
+  FormKey: 000918:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000916:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 000917:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 20802.21, 6439.15, 8971.278
+    Rotation: 0, 0, 3.9269907
+- MutagenObjectType: PlacedObject
+  FormKey: 00091C:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 00091A:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 00091B:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 20836.15, 6405.21, 8971.278
+    Rotation: 0, 0, 3.9269907
+- MutagenObjectType: PlacedObject
+  FormKey: 000920:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 00091E:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 00091F:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 20870.09, 6371.26, 8971.278
+    Rotation: 0, 0, 3.9269907
+- MutagenObjectType: PlacedObject
+  FormKey: 000924:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000922:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 000923:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 19919.74, 5420.91, 9311.278
+    Rotation: 0, 0, 0.7853982
+- MutagenObjectType: PlacedObject
+  FormKey: 000928:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000926:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 000927:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 19885.79, 5454.85, 9311.278
+    Rotation: 0, 0, 0.7853982
+- MutagenObjectType: PlacedObject
+  FormKey: 00092C:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 00092A:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 00092B:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 19851.85, 5488.79, 9311.278
+    Rotation: 0, 0, 0.7853982
+- MutagenObjectType: PlacedObject
+  FormKey: 000930:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 00092E:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 00092F:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 19817.91, 5522.74, 9311.278
+    Rotation: 0, 0, 0.7853982
+- MutagenObjectType: PlacedObject
+  FormKey: 000934:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000932:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 000933:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 19672, 5875, 9311.278
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000938:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000936:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 000937:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 19672, 5923, 9311.278
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 00093C:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 00093A:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 00093B:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 19672, 5971, 9311.278
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000940:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 00093E:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 00093F:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 19672, 6019, 9311.278
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000944:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000942:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 000943:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 19817.91, 6371.26, 9311.278
+    Rotation: 0, 0, 2.3561945
+- MutagenObjectType: PlacedObject
+  FormKey: 000948:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000946:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 000947:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 19851.85, 6405.21, 9311.278
+    Rotation: 0, 0, 2.3561945
+- MutagenObjectType: PlacedObject
+  FormKey: 00094C:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 00094A:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 00094B:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 19885.79, 6439.15, 9311.278
+    Rotation: 0, 0, 2.3561945
+- MutagenObjectType: PlacedObject
+  FormKey: 000950:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 00094E:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 00094F:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 19919.74, 6473.09, 9311.278
+    Rotation: 0, 0, 2.3561945
+- MutagenObjectType: PlacedObject
+  FormKey: 000954:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000952:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 000953:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 20272, 6619, 9311.278
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 000958:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000956:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 000957:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 20320, 6619, 9311.278
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 00095C:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 00095A:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 00095B:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 20368, 6619, 9311.278
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 000960:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 00095E:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 00095F:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 20416, 6619, 9311.278
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 000964:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000962:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 000963:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 20768.26, 6473.09, 9311.278
+    Rotation: 0, 0, 3.9269907
+- MutagenObjectType: PlacedObject
+  FormKey: 000968:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000966:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 000967:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 20802.21, 6439.15, 9311.278
+    Rotation: 0, 0, 3.9269907
+- MutagenObjectType: PlacedObject
+  FormKey: 00096C:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 00096A:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 00096B:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 20836.15, 6405.21, 9311.278
+    Rotation: 0, 0, 3.9269907
+- MutagenObjectType: PlacedObject
+  FormKey: 000970:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 00096E:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 00096F:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 20870.09, 6371.26, 9311.278
+    Rotation: 0, 0, 3.9269907
+- MutagenObjectType: PlacedObject
+  FormKey: 000974:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000972:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 000973:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 20994, 6019, 9311.278
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000978:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000976:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 000977:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 20994, 5971, 9311.278
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 00097C:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 00097A:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 00097B:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 20994, 5923, 9311.278
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000980:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 00097E:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 00097F:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 20994, 5875, 9311.278
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000984:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000982:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 000983:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 20870.09, 5522.74, 9311.278
+    Rotation: 0, 0, 5.497787
+- MutagenObjectType: PlacedObject
+  FormKey: 000988:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000986:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 000987:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 20836.15, 5488.79, 9311.278
+    Rotation: 0, 0, 5.497787
+- MutagenObjectType: PlacedObject
+  FormKey: 00098C:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 00098A:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 00098B:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 20802.21, 5454.85, 9311.278
+    Rotation: 0, 0, 5.497787
+- MutagenObjectType: PlacedObject
+  FormKey: 000990:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 00098E:BetterSkystoneCastle-DemonSkulls.esp
+  Scale: 1.6
+  EnableParent:
+    Reference: 00098F:BetterSkystoneCastle-DemonSkulls.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 20768.26, 5420.91, 9311.278
+    Rotation: 0, 0, 5.497787
+- MutagenObjectType: PlacedObject
+  FormKey: 000994:BetterSkystoneCastle-DemonSkulls.esp
+  Base: 0F4B4B:Skyrim.esm
+  Placement:
+    Position: 20619.77, 5388.3896, 8192
+    Rotation: 0, 0, 2.3561945

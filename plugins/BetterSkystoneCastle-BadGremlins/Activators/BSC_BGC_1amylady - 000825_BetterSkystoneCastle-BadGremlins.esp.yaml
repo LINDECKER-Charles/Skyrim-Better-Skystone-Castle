@@ -1,0 +1,26 @@
+FormKey: 000825:BetterSkystoneCastle-BadGremlins.esp
+EditorID: BSC_BGC_1amylady
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 000806:BGCollectables.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-BadGremlins.esp
+ObjectBounds:
+  First: -13, -13, -1
+  Second: 13, 13, 31
+Name:
+  TargetLanguage: English
+  Value: Mistress of the Dead
+Model:
+  File: JarHunt\mylady3a42jar.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

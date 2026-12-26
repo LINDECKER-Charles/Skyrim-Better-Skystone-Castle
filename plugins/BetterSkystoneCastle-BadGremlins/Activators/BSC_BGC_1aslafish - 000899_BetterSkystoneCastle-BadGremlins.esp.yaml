@@ -1,0 +1,26 @@
+FormKey: 000899:BetterSkystoneCastle-BadGremlins.esp
+EditorID: BSC_BGC_1aslafish
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 000817:BGCollectables.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-BadGremlins.esp
+ObjectBounds:
+  First: -13, -13, -1
+  Second: 13, 13, 31
+Name:
+  TargetLanguage: English
+  Value: Slaughterfish in a Jar
+Model:
+  File: JarHunt\slafshjar321.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

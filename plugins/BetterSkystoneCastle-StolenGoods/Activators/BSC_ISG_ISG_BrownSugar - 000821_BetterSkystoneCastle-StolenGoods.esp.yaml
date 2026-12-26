@@ -1,0 +1,26 @@
+FormKey: 000821:BetterSkystoneCastle-StolenGoods.esp
+EditorID: BSC_ISG_ISG_BrownSugar
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 01F38F:ImmersiveStolenGoods.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-StolenGoods.esp
+ObjectBounds:
+  First: -6, -6, 0
+  Second: 6, 6, 16
+Name:
+  TargetLanguage: English
+  Value: Brown Sugar
+Model:
+  File: ImmersiveStolenGoods\sugarpot_CL.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

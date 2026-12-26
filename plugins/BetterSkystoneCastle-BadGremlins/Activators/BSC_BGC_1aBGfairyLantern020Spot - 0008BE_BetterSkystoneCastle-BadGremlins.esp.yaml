@@ -1,0 +1,56 @@
+FormKey: 0008BE:BetterSkystoneCastle-BadGremlins.esp
+EditorID: BSC_BGC_1aBGfairyLantern020Spot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 00084A:BGCollectables.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-BadGremlins.esp
+ObjectBounds:
+  First: -10, -9, -2
+  Second: 10, 9, 42
+Name:
+  TargetLanguage: English
+  Value: Fairy 13
+Model:
+  File: BGcapturedFairies\BGlanternFairy020FIN.nif
+  AlternateTextures:
+  - Name: CandleLanternWithCandle:11
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: BSLightingShaderPropertyFloatController
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: start_5
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 6
+  - Name: CandleLanternWithCandle:7
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 7
+  - Name: BSLightingShaderProperty
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 8
+  - Name: start
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 9
+  - Name: end
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 10
+  - Name: SpecialIdle
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 11
+  - Name: CandleLanternWithCandle:11
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 12
+  - Name: BadGremlinFairyLantern2up
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 13
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

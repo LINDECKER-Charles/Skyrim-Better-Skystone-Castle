@@ -1,0 +1,26 @@
+FormKey: 000831:BetterSkystoneCastle-StolenGoods.esp
+EditorID: BSC_ISG_ISG_OldTomeOfShalidor
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 00AF6E:ImmersiveStolenGoods.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-StolenGoods.esp
+ObjectBounds:
+  First: -16, -11, 0
+  Second: 17, 11, 14
+Name:
+  TargetLanguage: English
+  Value: Old Tome of Shalidor
+Model:
+  File: ImmersiveStolenGoods\FolioBig.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

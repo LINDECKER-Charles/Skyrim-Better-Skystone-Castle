@@ -1,0 +1,26 @@
+FormKey: 000859:BetterSkystoneCastle-BadGremlins.esp
+EditorID: BSC_BGC_1aship1
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 00080D:BGCollectables.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-BadGremlins.esp
+ObjectBounds:
+  First: -13, -13, -22
+  Second: 13, 21, 31
+Name:
+  TargetLanguage: English
+  Value: Ship 1
+Model:
+  File: JarHunt\FS2shipbottle41.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

@@ -1,0 +1,89 @@
+FormKey: 000846:BetterSkystoneCastle-StolenGoods.esp
+EditorID: BSC_ISG_ISG_GemboxSmallSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 01F39F:ImmersiveStolenGoods.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-StolenGoods.esp
+ObjectBounds:
+  First: -10, -7, 0
+  Second: 10, 15, 18
+Name:
+  TargetLanguage: English
+  Value: Small Box of Gems
+Model:
+  File: ImmersiveStolenGoods\JewelBox02.nif
+  AlternateTextures:
+  - Name: Box
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: Coin01:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: Coin01:001
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: Coin01:002
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: Coin01:003
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 4
+  - Name: Coin01:004
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 5
+  - Name: Coin01:005
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 6
+  - Name: RubyBottom:1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 7
+  - Name: EmeraldTop:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 8
+  - Name: GarnetTop:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 9
+  - Name: AmethystTop:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 10
+  - Name: DiamondTop:002
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 11
+  - Name: DiamondTop:1
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 12
+  - Name: DiamondBottom:001
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 13
+  - Name: DiamondBottom:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 14
+  - Name: SapphireTop
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 15
+  - Name: GarnetBottom01
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 16
+  - Name: EmeraldBottom01
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 17
+  - Name: RubyTop
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 18
+  - Name: AmethystBottom01
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 19
+  - Name: SapphireBottom:1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 20
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

@@ -1190,6 +1190,166 @@ Persistent:
   Placement:
     Position: -3584, -1536, 0
     Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 0251A7:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_StudyHand1
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_ShelfHand
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: -2816, -418, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 0251A8:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_StudyHand2
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_ShelfHand
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: -2816, -418, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 0251A9:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_StudyHand3
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_ShelfHand
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: -2816, -418, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 0251AA:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_StudyHand4
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_ShelfHand
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: -2816, -418, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 0251AB:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_StudyHand5
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_ShelfHand
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: -2816, -418, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 0251AC:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_StudyHand6
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_ShelfHand
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: -2816, -418, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 0251AD:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_StudyHand7
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_ShelfHand
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: -2816, -418, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 0251AE:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_StudyHand8
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_ShelfHand
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: -2816, -418, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 0251B8:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_StudyRegisterRef
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_StudyRegister
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: BusyMessage
+        Object: 0251BB:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Menu
+        Object: 0251B9:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: NotBuiltMessage
+        Object: 0251BA:BetterSkystoneCastle.esp
+  Base: 0251B7:BetterSkystoneCastle.esp
+  Scale: 0.95
+  Placement:
+    Position: -2816, -422.922, 98.92
+    Rotation: -0.503126, 0, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 0F0370:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_StudyShelvesRef
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_StudyShelves
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: AlreadyFullMessage
+        Object: 0251B3:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: BackLeftMessage
+        Object: 0251B6:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: BackMessage
+        Object: 0251B4:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: FullMessage
+        Object: 0251AF:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: LeftMessage
+        Object: 0251B1:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: NoMoreMessage
+        Object: 0251B0:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: NoneMessage
+        Object: 0251B2:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: NothingBackMessage
+        Object: 0251B5:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptIntProperty
+        Name: Places
+        Data: 880
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: -2816, -418, 0
 - MutagenObjectType: PlacedNpc
   FormKey: 6C4100:SkystoneCastle.esp
   MajorRecordFlagsRaw: 3072
@@ -7794,6 +7954,19 @@ Temporary:
     Unknown: 0x000000
   Placement:
     Position: 2861, -2692, 64.5
+- MutagenObjectType: PlacedObject
+  FormKey: 0251BD:BetterSkystoneCastle.esp
+  EditorID: BSC_StudyRegisterStandRef
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_RegisterStand
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Register
+        Object: 0251B8:BetterSkystoneCastle.esp
+  Base: 0251BC:BetterSkystoneCastle.esp
+  Placement:
+    Position: -2816, -418, 0
 - MutagenObjectType: PlacedObject
   FormKey: 03008C:BetterSkystoneCastle.esp
   Base: 059A93:Skyrim.esm
@@ -18869,7 +19042,7 @@ Temporary:
     Unknown: 0x000000
   Placement:
     Position: 1647, -3343, 150
-    Rotation: 0, 0, 1.5707964
+    Rotation: 0, 0, 4.712389
 - MutagenObjectType: PlacedObject
   FormKey: 041644:BetterSkystoneCastle.esp
   Base: 052B5B:Skyrim.esm
@@ -18925,7 +19098,7 @@ Temporary:
     Unknown: 0x000000
   Placement:
     Position: 2160, -2195, 150
-    Rotation: 0, 0, 1.5707964
+    Rotation: 0, 0, 4.712389
 - MutagenObjectType: PlacedObject
   FormKey: 04164B:BetterSkystoneCastle.esp
   Base: 052B5B:Skyrim.esm

@@ -1,0 +1,38 @@
+FormKey: 00087E:BetterSkystoneCastle-StolenGoods.esp
+EditorID: BSC_ISG_ISG_NocturnalsRavenSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 005E64:ImmersiveStolenGoods.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-StolenGoods.esp
+ObjectBounds:
+  First: -34, -22, 0
+  Second: 23, 32, 60
+Name:
+  TargetLanguage: English
+  Value: Nocturnal's Raven
+Model:
+  File: ImmersiveStolenGoods\StatueRavenEbony.nif
+  AlternateTextures:
+  - Name: Eye02
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: Eye01
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: Statue
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: Base
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

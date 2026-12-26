@@ -1,0 +1,29 @@
+FormKey: 00087A:BetterSkystoneCastle-StolenGoods.esp
+EditorID: BSC_ISG_ISG_CopperDeerSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 01F385:ImmersiveStolenGoods.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-StolenGoods.esp
+ObjectBounds:
+  First: -74, -73, -2
+  Second: 102, 27, 238
+Name:
+  TargetLanguage: English
+  Value: Copper Deer Sculpture
+Model:
+  File: ImmersiveStolenGoods\Statue_Deer.nif
+  AlternateTextures:
+  - Name: deer
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

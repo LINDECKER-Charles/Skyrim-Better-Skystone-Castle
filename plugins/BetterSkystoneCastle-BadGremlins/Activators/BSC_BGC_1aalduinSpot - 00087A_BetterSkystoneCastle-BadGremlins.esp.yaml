@@ -1,0 +1,53 @@
+FormKey: 00087A:BetterSkystoneCastle-BadGremlins.esp
+EditorID: BSC_BGC_1aalduinSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 000812:BGCollectables.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-BadGremlins.esp
+ObjectBounds:
+  First: -13, -13, -1
+  Second: 13, 13, 31
+Name:
+  TargetLanguage: English
+  Value: Alduin
+Model:
+  File: JarHunt\Fnobill2dirt1alduinjar33.nif
+  AlternateTextures:
+  - Name: Dirt02
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: Cork02
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: Plane03
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: Warp02
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 4
+  - Name: BSX
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 5
+  - Name: Dirt02
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 6
+  - Name: Jar02
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 7
+  - Name: Cork02
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 8
+  - Name: Bee02
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 9
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

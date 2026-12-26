@@ -1,0 +1,86 @@
+FormKey: 000842:BetterSkystoneCastle-StolenGoods.esp
+EditorID: BSC_ISG_ISG_BottleshipSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 01F3A3:ImmersiveStolenGoods.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-StolenGoods.esp
+ObjectBounds:
+  First: -2089, -4406, -2162
+  Second: 2089, 3559, 2947
+Name:
+  TargetLanguage: English
+  Value: Katariah in a Bottle
+Model:
+  File: ImmersiveStolenGoods\BottledShipLargeKatariah02.nif
+  AlternateTextures:
+  - Name: Window:23
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: Window:25
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: Alpha:14
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: Alpha:22
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: Alpha:31
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 4
+  - Name: FigureHead02:20
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 5
+  - Name: FigureHead02:23
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 6
+  - Name: Rudder
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 7
+  - Name: ShipLargeKatariah02:13
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 8
+  - Name: ShipLargeKatariah02:16
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 9
+  - Name: ShipLargeKatariah02:21
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 10
+  - Name: ShipLargeKatariah02:23
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 11
+  - Name: ShipLargeKatariah02:34
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 12
+  - Name: ShipLargeKatariah02:15 - BackMast01:15 - FrontMast:15 - Dragon:15 - BackMast:15 - MidMast:15 - L2_Stairs:15 - L1_Details:15
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 13
+  - Name: Dragon:18 - L1_Details:18
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 14
+  - Name: BackMast01:6 - Ropes:6 - FrontMast:6 - BackMast:6 - MidMast:6 - L2_Stairs:6 - L1_Details:6
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 15
+  - Name: Warp
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 17
+  - Name: Cork
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 18
+  - Name: BaseLegs
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 19
+  - Name: BaseCover
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 20
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

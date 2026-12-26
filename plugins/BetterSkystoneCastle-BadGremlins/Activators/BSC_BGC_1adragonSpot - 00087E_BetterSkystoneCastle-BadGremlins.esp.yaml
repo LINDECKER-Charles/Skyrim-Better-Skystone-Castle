@@ -1,0 +1,80 @@
+FormKey: 00087E:BetterSkystoneCastle-BadGremlins.esp
+EditorID: BSC_BGC_1adragonSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 000813:BGCollectables.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-BadGremlins.esp
+ObjectBounds:
+  First: -13, -13, -1
+  Second: 13, 13, 31
+Name:
+  TargetLanguage: English
+  Value: Dragon in a Jar
+Model:
+  File: JarHunt\finalHice8476dragjar.nif
+  AlternateTextures:
+  - Name: Dirt
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: Cork
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: Warp
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: Plane01
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 4
+  - Name: :31
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 5
+  - Name: :37
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 6
+  - Name: :40
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 7
+  - Name: :43
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 8
+  - Name: :47
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 9
+  - Name: :53
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 10
+  - Name: :56
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 11
+  - Name: :59
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 12
+  - Name: :62
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 13
+  - Name: :65
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 14
+  - Name: NiTextKeyED001
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 15
+  - Name: start -name HoverLoop -GlobalRatio 100 -GlobalCompressFloats true -GlobalDontCompress false  -loop
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 16
+  - Name: end
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 17
+  - Name: 'start -name FlightLoop -loop '
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 18
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

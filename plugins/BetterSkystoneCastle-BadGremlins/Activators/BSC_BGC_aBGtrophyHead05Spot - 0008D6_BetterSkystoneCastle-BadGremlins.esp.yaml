@@ -1,0 +1,47 @@
+FormKey: 0008D6:BetterSkystoneCastle-BadGremlins.esp
+EditorID: BSC_BGC_aBGtrophyHead05Spot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 00081F:BGCollectables.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-BadGremlins.esp
+ObjectBounds:
+  First: -16, -16, -1
+  Second: 16, 16, 28
+Name:
+  TargetLanguage: English
+  Value: Wood Elf
+Model:
+  File: BGtrophyHeads\BGtrophyWood.nif
+  AlternateTextures:
+  - Name: Jar04
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: Cork04_1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: Cork04
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: Dirt04_2
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 4
+  - Name: wing02:0
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 5
+  - Name: Dirt04_3
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 6
+  - Name: Dirt04
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 7
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

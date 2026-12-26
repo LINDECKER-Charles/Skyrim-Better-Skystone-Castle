@@ -1,0 +1,44 @@
+FormKey: 00089A:BetterSkystoneCastle-BadGremlins.esp
+EditorID: BSC_BGC_1aslafishSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 000817:BGCollectables.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-BadGremlins.esp
+ObjectBounds:
+  First: -13, -13, -1
+  Second: 13, 13, 31
+Name:
+  TargetLanguage: English
+  Value: Slaughterfish in a Jar
+Model:
+  File: JarHunt\slafshjar321.nif
+  AlternateTextures:
+  - Name: Dirt04
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: Cork04
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: Warp04
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: Plane05
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 4
+  - Name: Dirt04
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 5
+  - Name: Jar04
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 6
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

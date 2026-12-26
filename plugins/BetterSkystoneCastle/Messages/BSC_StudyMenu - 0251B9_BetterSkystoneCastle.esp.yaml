@@ -1,0 +1,30 @@
+FormKey: 0251B9:BetterSkystoneCastle.esp
+EditorID: BSC_StudyMenu
+Description:
+  TargetLanguage: English
+  Value: >-
+    Spare books in the Great Library: %.0f
+
+    Free places on these shelves: %.0f
+
+
+    Fill the shelves: the spare books go up, one of each title first. Yours stay where they are.
+
+
+    Send them all back: every book of these shelves joins the spare ones, those that you put there yourself too.
+Name:
+  TargetLanguage: English
+  Value: Bookshelf Register
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Fill the shelves
+- Text:
+    TargetLanguage: English
+    Value: Send them all back
+- Text:
+    TargetLanguage: English
+    Value: Leave

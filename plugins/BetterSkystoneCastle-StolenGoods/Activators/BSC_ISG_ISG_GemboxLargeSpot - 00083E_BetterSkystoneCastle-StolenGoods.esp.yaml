@@ -1,0 +1,125 @@
+FormKey: 00083E:BetterSkystoneCastle-StolenGoods.esp
+EditorID: BSC_ISG_ISG_GemboxLargeSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 01F393:ImmersiveStolenGoods.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-StolenGoods.esp
+ObjectBounds:
+  First: -15, -12, 0
+  Second: 15, 10, 26
+Name:
+  TargetLanguage: English
+  Value: Large Box of Gems
+Model:
+  File: ImmersiveStolenGoods\JewelBox01.nif
+  AlternateTextures:
+  - Name: end
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: Open
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: Open
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: start
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: start
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 4
+  - Name: end
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 5
+  - Name: Open
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 6
+  - Name: end
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 7
+  - Name: Open
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 8
+  - Name: end
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 9
+  - Name: Open
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 10
+  - Name: end
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 11
+  - Name: Open
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 12
+  - Name: Open
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 13
+  - Name: start
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 14
+  - Name: end
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 15
+  - Name: Open
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 16
+  - Name: end
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 17
+  - Name: Close
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 18
+  - Name: Bottom:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 19
+  - Name: Top:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 20
+  - Name: NiTransformController_1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 21
+  - Name: NiTransformController_2
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 22
+  - Name: NiTransformController_3
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 23
+  - Name: NiTransformController_4
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 24
+  - Name: NiTransformController_5
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 25
+  - Name: NiTransformController_6
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 26
+  - Name: NiTransformController_7
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 27
+  - Name: NiTransformController_8
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 28
+  - Name: NiTransformController_9
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 29
+  - Name: NiTransformController_10
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 30
+  - Name: NiTransformController_11
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 31
+  - Name: NiTransformController_12
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 32
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

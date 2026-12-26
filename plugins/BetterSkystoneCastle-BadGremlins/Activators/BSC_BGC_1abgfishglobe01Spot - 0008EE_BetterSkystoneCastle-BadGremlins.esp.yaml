@@ -1,0 +1,56 @@
+FormKey: 0008EE:BetterSkystoneCastle-BadGremlins.esp
+EditorID: BSC_BGC_1abgfishglobe01Spot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 00082C:BGCollectables.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-BadGremlins.esp
+ObjectBounds:
+  First: -13, -13, 0
+  Second: 13, 13, 29
+Name:
+  TargetLanguage: English
+  Value: Jellyfish
+Model:
+  File: BGfindFishys\BGjellyglobe01Fin.nif
+  AlternateTextures:
+  - Name: Dirt04
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: Cork04
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: Cork04_1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: MothLunarInJar:20
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 4
+  - Name: :28
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 5
+  - Name: Jar04
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 6
+  - Name: Warp04
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 7
+  - Name: :39
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 8
+  - Name: :43
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 9
+  - Name: InvMarker04
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 10
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

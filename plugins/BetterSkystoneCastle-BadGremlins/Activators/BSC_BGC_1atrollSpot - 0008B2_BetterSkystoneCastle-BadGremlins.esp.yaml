@@ -1,0 +1,62 @@
+FormKey: 0008B2:BetterSkystoneCastle-BadGremlins.esp
+EditorID: BSC_BGC_1atrollSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 00081A:BGCollectables.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-BadGremlins.esp
+ObjectBounds:
+  First: -13, -14, -1
+  Second: 13, 13, 31
+Name:
+  TargetLanguage: English
+  Value: Troll Jar
+Model:
+  File: JarHunt\F4sno231base1trolljar1.nif
+  AlternateTextures:
+  - Name: Dirt04
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: Cork04
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: Warp04
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: Plane05
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 4
+  - Name: :24
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 5
+  - Name: :28
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 6
+  - Name: :35
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 7
+  - Name: :40
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 8
+  - Name: :45
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 9
+  - Name: :54
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 10
+  - Name: :67
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 11
+  - Name: :79
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 12
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

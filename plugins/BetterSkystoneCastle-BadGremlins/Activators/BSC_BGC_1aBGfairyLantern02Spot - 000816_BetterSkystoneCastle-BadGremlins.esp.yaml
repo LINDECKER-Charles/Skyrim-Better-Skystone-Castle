@@ -1,0 +1,57 @@
+FormKey: 000816:BetterSkystoneCastle-BadGremlins.esp
+EditorID: BSC_BGC_1aBGfairyLantern02Spot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 000838:BGCollectables.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-BadGremlins.esp
+ObjectBounds:
+  First: -10, -9, 0
+  Second: 10, 16, 32
+Name:
+  TargetLanguage: English
+  Value: Fairy 02
+Model:
+  File: BGcapturedFairies\BGlanternFairy02FIN.nif
+  AlternateTextures:
+  - Name: Dirt04
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 4
+  - Name: Jar04_1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 5
+  - Name: Jar04_2
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 6
+  - Name: Jar04_3
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 7
+  - Name: Jar04_4
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 8
+  - Name: Warp04
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 9
+  - Name: Cork04
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 10
+  - Name: Jar04
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 11
+  - Name: Jar04
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 12
+  - Name: Cork04
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 13
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

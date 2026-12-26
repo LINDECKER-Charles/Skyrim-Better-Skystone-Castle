@@ -1,0 +1,26 @@
+FormKey: 00080D:BetterSkystoneCastle-StolenGoods.esp
+EditorID: BSC_ISG_ISG_RareSoulgem
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 01F389:ImmersiveStolenGoods.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-StolenGoods.esp
+ObjectBounds:
+  First: -14, -17, -1
+  Second: 31, 16, 39
+Name:
+  TargetLanguage: English
+  Value: Rare Soulgem
+Model:
+  File: ImmersiveStolenGoods\Crystal.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

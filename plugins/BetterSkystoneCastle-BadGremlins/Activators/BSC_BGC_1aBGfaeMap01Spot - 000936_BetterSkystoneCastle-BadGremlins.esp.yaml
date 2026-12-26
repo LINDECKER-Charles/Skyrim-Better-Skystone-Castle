@@ -1,0 +1,110 @@
+FormKey: 000936:BetterSkystoneCastle-BadGremlins.esp
+EditorID: BSC_BGC_1aBGfaeMap01Spot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 00084D:BGCollectables.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-BadGremlins.esp
+ObjectBounds:
+  First: -45, -40, -1
+  Second: 45, 40, 33
+Name:
+  TargetLanguage: English
+  Value: Fairy Map
+Model:
+  File: BGcapturedFairies\BGaFairyMap01FIN.nif
+  AlternateTextures:
+  - Name: Chosen02
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: Chosen07
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: Chosen08
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: Chosen13
+    NewTexture: 000898:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: Chosen01_1
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 4
+  - Name: Chosen01_2
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 5
+  - Name: Chosen01_3
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 6
+  - Name: Chosen01_4
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 7
+  - Name: Chosen01_5
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 8
+  - Name: Chosen01_6
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 9
+  - Name: Chosen01_7
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 10
+  - Name: Chosen01_8
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 11
+  - Name: Chosen01_9
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 12
+  - Name: Chosen01_10
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 13
+  - Name: Chosen01_11
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 14
+  - Name: Chosen01_12
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 15
+  - Name: Chosen01_13
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 16
+  - Name: Chosen01_14
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 17
+  - Name: Chosen01_15
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 18
+  - Name: Chosen01_16
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 19
+  - Name: Chosen01_17
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 20
+  - Name: Chosen01_18
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 21
+  - Name: Chosen01_19
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 22
+  - Name: Chosen01_20
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 23
+  - Name: Chosen01_21
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 24
+  - Name: Chosen01
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 25
+  - Name: Chosen05:7
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 26
+  - Name: Chosen05:11
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 27
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

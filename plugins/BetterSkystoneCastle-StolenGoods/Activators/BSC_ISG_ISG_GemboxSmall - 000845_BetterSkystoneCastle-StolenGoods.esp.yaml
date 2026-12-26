@@ -1,0 +1,26 @@
+FormKey: 000845:BetterSkystoneCastle-StolenGoods.esp
+EditorID: BSC_ISG_ISG_GemboxSmall
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 01F39F:ImmersiveStolenGoods.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-StolenGoods.esp
+ObjectBounds:
+  First: -10, -7, 0
+  Second: 10, 15, 18
+Name:
+  TargetLanguage: English
+  Value: Small Box of Gems
+Model:
+  File: ImmersiveStolenGoods\JewelBox02.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

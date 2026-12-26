@@ -1,0 +1,47 @@
+FormKey: 000802:BetterSkystoneCastle-StolenGoods.esp
+EditorID: BSC_ISG_ISG_CollectionSoulgemsSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 01F391:ImmersiveStolenGoods.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-StolenGoods.esp
+ObjectBounds:
+  First: -18, -16, 3
+  Second: 26, 11, 41
+Name:
+  TargetLanguage: English
+  Value: Collection of Souls
+Model:
+  File: ImmersiveStolenGoods\soulgemchest.nif
+  AlternateTextures:
+  - Name: Chest
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: SoulGemHreater
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+  - Name: SoulGemGrand
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 2
+  - Name: SoulGemBlack
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 3
+  - Name: SoulGemCommon
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 4
+  - Name: SoulGemLesser
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 5
+  - Name: SoulGemPetty
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 6
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

@@ -1,0 +1,26 @@
+FormKey: 000855:BetterSkystoneCastle-StolenGoods.esp
+EditorID: BSC_ISG_ISG_KhajiitVase
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 01F3B4:ImmersiveStolenGoods.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-StolenGoods.esp
+ObjectBounds:
+  First: -22, -23, -1
+  Second: 24, 18, 74
+Name:
+  TargetLanguage: English
+  Value: Khajiit Vase
+Model:
+  File: ImmersiveStolenGoods\mathys_repo_pottery_10.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

@@ -1,0 +1,32 @@
+FormKey: 000812:BetterSkystoneCastle-StolenGoods.esp
+EditorID: BSC_ISG_ISG_SummersetHourglassSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 00AF6F:ImmersiveStolenGoods.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-StolenGoods.esp
+ObjectBounds:
+  First: -15, -13, -1
+  Second: 15, 13, 46
+Name:
+  TargetLanguage: English
+  Value: Summerset Hourglass
+Model:
+  File: ImmersiveStolenGoods\Hourglass.nif
+  AlternateTextures:
+  - Name: hourglass
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: glass
+    NewTexture: 000897:BetterSkystoneCastle.esp
+    Index: 1
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place
