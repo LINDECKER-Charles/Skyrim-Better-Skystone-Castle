@@ -208,6 +208,18 @@ public sealed class CollectionWriterTests : IDisposable
         Assert.Empty(made.Problems());
     }
 
+    /// <summary>So does its register, that lies on a lectern without a script.</summary>
+    [Fact]
+    public void A_register_that_moved_leads_to_its_new_place()
+    {
+        var made = Write(Skulls, l => l with { Lectern = l.Lectern with { Moved = true } });
+        var register = made.Patch.EnumerateMajorRecords<PlacedObject>().Single(p => p.EditorID == "BSC_DSK_Register");
+        Assert.Contains(register.VirtualMachineAdapter.Scripts, s => s.Name == "BSC_Fixture");
+        Assert.Contains(register.VirtualMachineAdapter.Scripts, s => s.Name == "BSC_CollectionLedger");
+        Assert.Equal(register.Placement.Position, made.Resolve(register.LinkedReferences.Single().Reference.FormKey).Placement.Position);
+        Assert.Empty(made.Problems());
+    }
+
     [Fact]
     public void The_pedestals_follow_the_walls_of_the_hall()
     {

@@ -91,6 +91,7 @@ static class CollectionWriter
             var register = plugin.Place(cell, "register", Named<IActivatorGetter>(Exhibits.Register), position, rotation, scale, name + "Register", persistent: true);
             register.VirtualMachineAdapter = Scripts.Attach("BSC_CollectionLedger", Scripts.Of("Vault", vault), Scripts.Of("Menu", Say("Menu")), Scripts.Of("StoredMessage", Say("Stored")),
                 Scripts.Of("NothingToStoreMessage", Say("Nothing")), Scripts.Of("ReturnedMessage", Say("Returned")));
+            if (layout.Lectern.Moved) plugin.Fix(cell, register, "fixture:register");
         }
 
         /// The pedestals follow the walls of the hall: see Supports.

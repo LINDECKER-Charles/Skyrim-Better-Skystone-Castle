@@ -1,7 +1,7 @@
 {
   "patch": "BadGremlins", "tag": "BGC", "title": "BadGremlins Collection",
   "chest": {"at": [-1777.0, -2741.0, 0], "turn": 0},
-  "lectern": {"at": [-1513.0, -2741.0, 0], "turn": 0},
+  "lectern": {"at": [-1520.0, -2785.0, 0], "turn": 135, "moved": true},
   "supports": [
     {"key": "gremlinsJars:1:l:40", "base": "0F0101:BetterSkystoneCastle.esp", "at": [-1334.72, -2758.19, 40.0], "turn": [0.0, 0.0, 45.0], "scale": 0.9},
     {"key": "gremlinsJars:1:l:80", "base": "0F0101:BetterSkystoneCastle.esp", "at": [-1334.72, -2758.19, 80.0], "turn": [0.0, 0.0, 45.0], "scale": 0.9},

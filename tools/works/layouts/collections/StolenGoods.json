@@ -1,7 +1,7 @@
 {
   "patch": "StolenGoods", "tag": "ISG", "title": "Immersive Stolen Goods",
   "chest": {"at": [-2873.0, -1749.0, 0], "turn": 180},
-  "lectern": {"at": [-3137.0, -1749.0, 0], "turn": 180},
+  "lectern": {"at": [-3130.0, -1705.0, 0], "turn": 315, "moved": true},
   "supports": [
     {"key": "plinth0", "base": "0F0100:BetterSkystoneCastle.esp", "at": [-3005.0, -1391.0, 46.0], "scale": 1.05},
     {"key": "plinth1", "base": "0F0100:BetterSkystoneCastle.esp", "at": [-3067.35, -1283.0, 46.0], "turn": [0.0, 0.0, 120.0], "scale": 1.05},

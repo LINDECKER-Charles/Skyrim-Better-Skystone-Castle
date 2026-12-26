@@ -201,6 +201,7 @@
   "acti:piece:001EEA": 2445,
   "chest": 2048,
   "chestspot": 2451,
+  "fixture:register": 2454,
   "flst:Items": 2449,
   "flst:Pieces": 2450,
   "ref:000D62": 2051,

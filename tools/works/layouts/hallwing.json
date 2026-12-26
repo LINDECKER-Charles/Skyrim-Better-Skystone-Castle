@@ -689,14 +689,14 @@
     {"key": "skullTower:bowl3", "base": "05F227:Skyrim.esm", "at": [-4702.0, -2125.0, 0.0], "turn": [0.0, 0.0, 90.0], "scale": 1.1},
     {"key": "skullTower:bowlfire3", "base": "0CD823:Skyrim.esm", "at": [-4702.0, -2125.0, 22.0], "scale": 0.55},
     {"key": "skullTower:bowl3:light", "base": "08E7A0:Skyrim.esm", "at": [-4702.0, -2125.0, 95.0], "radius": 20, "fade": 0.35},
-    {"key": "skullTower:cage0:bones", "base": "0AF5FB:Skyrim.esm", "at": [-3972.77, -1980.94, 459.4], "turn": [-90.0, 0.0, 115.0]},
-    {"key": "skullTower:cage0:skull", "base": "0AF5FD:Skyrim.esm", "at": [-3983.64, -2008.97, 458.7], "turn": [0.0, 0.0, 175.0]},
-    {"key": "skullTower:cage1:bones", "base": "0AF5FB:Skyrim.esm", "at": [-4496.06, -2495.77, 799.4], "turn": [-90.0, 0.0, 25.0]},
-    {"key": "skullTower:cage1:skull", "base": "0AF5FD:Skyrim.esm", "at": [-4468.03, -2506.64, 798.7], "turn": [0.0, 0.0, 85.0]},
-    {"key": "skullTower:cage2:bones", "base": "0AF5FB:Skyrim.esm", "at": [-3938.43, -2022.34, 949.4], "turn": [-90.0, 0.0, 50.0]},
-    {"key": "skullTower:cage2:skull", "base": "0AF5FD:Skyrim.esm", "at": [-3920.68, -2046.61, 948.7], "turn": [0.0, 0.0, 170.0]},
-    {"key": "skullTower:cage3:bones", "base": "0AF5FB:Skyrim.esm", "at": [-4522.94, -2464.23, 269.4], "turn": [-90.0, 0.0, 205.0]},
-    {"key": "skullTower:cage3:skull", "base": "0AF5FD:Skyrim.esm", "at": [-4550.97, -2453.36, 268.7], "turn": [0.0, 0.0, 265.0]}
+    {"key": "skullTower:cage0:ribs", "base": "meshes\\clutter\\bones\\humanribcagefull.nif", "at": [-3972.77, -1980.94, 459.4], "turn": [-90.0, 0.0, 115.0]},
+    {"key": "skullTower:cage0:head", "base": "0C49EF:Skyrim.esm", "at": [-3983.64, -2008.97, 458.7], "turn": [0.0, 0.0, 175.0]},
+    {"key": "skullTower:cage1:ribs", "base": "meshes\\clutter\\bones\\humanribcagefull.nif", "at": [-4496.06, -2495.77, 799.4], "turn": [-90.0, 0.0, 25.0]},
+    {"key": "skullTower:cage1:head", "base": "0C49EF:Skyrim.esm", "at": [-4468.03, -2506.64, 798.7], "turn": [0.0, 0.0, 85.0]},
+    {"key": "skullTower:cage2:ribs", "base": "meshes\\clutter\\bones\\humanribcagefull.nif", "at": [-3938.43, -2022.34, 949.4], "turn": [-90.0, 0.0, 50.0]},
+    {"key": "skullTower:cage2:head", "base": "0C49EF:Skyrim.esm", "at": [-3920.68, -2046.61, 948.7], "turn": [0.0, 0.0, 170.0]},
+    {"key": "skullTower:cage3:ribs", "base": "meshes\\clutter\\bones\\humanribcagefull.nif", "at": [-4522.94, -2464.23, 269.4], "turn": [-90.0, 0.0, 205.0]},
+    {"key": "skullTower:cage3:head", "base": "0C49EF:Skyrim.esm", "at": [-4550.97, -2453.36, 268.7], "turn": [0.0, 0.0, 265.0]}
   ],
   "walls": [
   ]

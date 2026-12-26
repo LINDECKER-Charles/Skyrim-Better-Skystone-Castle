@@ -22,7 +22,8 @@ sealed record CollectionLayout(string Patch, string Tag, string Title, Collectio
 
     /// <param name="At">From the origin of the layout.</param>
     /// <param name="Turn">In degrees, clockwise.</param>
-    public sealed record Foot(float[] At, float Turn = 0);
+    /// <param name="Moved">An earlier version had what stands there elsewhere: a save keeps it there without this.</param>
+    public sealed record Foot(float[] At, float Turn = 0, bool Moved = false);
 
     /// <param name="Item">FormID of the item in its mod, six digits.</param>
     /// <param name="At">Where the middle of its foot rests: the top of the pedestal. The writer works out the place of its origin from what the model measures.</param>
