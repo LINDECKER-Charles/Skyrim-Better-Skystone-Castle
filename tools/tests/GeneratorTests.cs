@@ -556,13 +556,17 @@ public class DeepArmoryLayoutTests
         Assert.Equal(shaft.Bays.Select(b => b.Section).Distinct().Order(StringComparer.Ordinal), shaft.Desks.Select(d => d.Section).Order(StringComparer.Ordinal));
     }
 
+    /// <summary>What "moved" says at least since the room became a shaft, which moved everything. A later version that moves a bay again raises its own number.</summary>
+    const int Shaft = 2;
+
     /// <summary>A save keeps a marker, too, where it first met it: whatever stands elsewhere than in the version before takes one that this version never had.</summary>
     [Fact]
     public void What_moved_follows_a_marker_that_no_save_knows()
     {
-        var markers = shaft.Chests.Where(c => c.Moved > 1).Select(c => DeepArmoryWriter.MarkerOf("deep:fixture:" + c.Key, c.Moved)).Concat(shaft.Coffers.Select(c => DeepArmoryWriter.MarkerOf("unique:chestspot:" + c.Stratum, c.Moved)))
-            .Concat(shaft.Bays.Select(b => DeepArmoryWriter.MarkerOf("unique:fixture:" + b.Key, b.Moved))).ToList();
-        Assert.All(markers, m => Assert.EndsWith(":2", m));
+        var markers = shaft.Chests.Where(c => c.Moved > 1).Select(c => (Key: "deep:fixture:" + c.Key, c.Moved)).Concat(shaft.Coffers.Select(c => (Key: "unique:chestspot:" + c.Stratum, c.Moved)))
+            .Concat(shaft.Bays.Select(b => (Key: "unique:fixture:" + b.Key, b.Moved))).ToList();
+        Assert.All(markers, m => Assert.True(m.Moved >= Shaft, $"{m.Key}: {m.Moved}"));
+        Assert.All(markers, m => Assert.Equal($"{m.Key}:{m.Moved}", DeepArmoryWriter.MarkerOf(m.Key, m.Moved)));
         Assert.Equal(["unique:fixture:x", "unique:fixture:x", "unique:fixture:x:2"], new[] { 0, 1, 2 }.Select(n => DeepArmoryWriter.MarkerOf("unique:fixture:x", n)));
     }
 }
