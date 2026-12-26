@@ -58,7 +58,7 @@ void lies the last storey, never the void of the world.
 | The chests of the collection | `coffers` in `deeparmory.json` |
 | Registers of the sections | `SectionRegisterWriter`, `BSC_SectionRegister`, `Lectern` for how the book lies |
 | Records | `DeepArmoryWriter`, `ArmoryMoveWriter`, `ShaftMoveWriter`, and `DisplayWriter` for the mannequins, of [`tools/works`](../tools/works/README.md) |
-| Architecture and furniture | Pieces of the game and of Skystone Castle, by their record. Ours, in `assets/meshes/BSC/Deep`: the shelves, which show what they hold, the vault of the kit without its floor, over the shaft, and the wall of the snow elves cut under its floor, for it would hang from the ceiling of the dragons |
+| Architecture and furniture | Pieces of the game and of Skystone Castle, by their record. Ours, in `assets/meshes/BSC/Deep`: the shelves, which show what they hold, the vault of the kit without its floor, over the shaft, and the wall of the snow elves cut under its floor, for it would hang from the ceiling of the dragons; the board behind the hung weapons, closed at its ends, for that of the game is hollow and shows it from the side; and the stained glass of the Brotherhood with its stone carried on to the floor and the ceiling |
 | Replica Workbench | `tools/works/layouts/replicas.json`, `ReplicaWriter` |
 | Door in the armory | Room `ArmoryWorkshop` of `tools/works/layouts/rooms.json` |
 
@@ -76,8 +76,9 @@ persistent. A unit test keeps a lamp within reach of everything the player uses,
 
 ## Limits
 
-- Lights: the game draws a limited number of lights on one piece of wall, and this room has 76 lamps. **7 at most reach any piece wider than 200 units**, measured from each lamp to the triangles of the models; `tools/scenery.ps1` refuses an eighth. Five
-  pieces are at that limit: the walls `upper:w:3`, `lower:w:1` and `lower:w:3`, the slab `gallery2:w:3`, and the arch of the Princes `arch:hall`. No lamp may be added around them, nor reach further.
+- Lights: the game draws a limited number of lights on one piece of wall, and this room has 78 lamps. **7 at most reach any piece wider than 200 units**, measured from each lamp to the triangles of the models; `tools/scenery.ps1` refuses an eighth. Six
+  pieces are at that limit: the walls `upper:e:0`, `upper:w:3`, `lower:w:1` and `lower:w:3`, the slab `gallery2:w:3`, and the arch of the Princes `arch:hall`. No lamp may be added around them, nor reach further.
+  `light:stairs:second` and `light:stairs:third` light the two lower flights. The first stops just short of `upper:w:3`: 30 units more would make it the eighth lamp there.
   To brighten a dark corner, raise `fade`, the strength of a lamp, before its radius.
 - Triangles: 1,314,599 with every item on display. `tools/scenery.ps1` refuses a room above 1,450,000. The game hides nothing that stands behind a wall here, so a view costs what it points
   at: 756,000 triangles from the entrance, 182,000 over the rail straight down the shaft, and 1,266,000 in 3,794 shapes at worst, from the far end of the nave towards the dragon. The room of
