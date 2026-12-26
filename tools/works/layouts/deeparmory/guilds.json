@@ -27,6 +27,7 @@
     {"key": "college:study:flag", "base": "109676:Skyrim.esm", "at": [-1223, -539, -95], "turn": [0, 0, 180], "scale": 0.6},
     {"key": "college:study:flag:rod", "base": "01ED86:Skyrim.esm", "at": [-1223, -539, -95], "turn": [0, 0, 180], "scale": 0.558},
     {"key": "college:orb:3", "base": "Magic\\LightSpellStaticLight.nif", "at": [-1062, -539, -165], "turn": [0, 0, 0], "scale": 0.6, "moves": true},
+    {"key": "light:stairs:second", "base": "088238:Skyrim.esm", "at": [-240.0, -745.0, -440.0], "radius": 24, "fade": 0.6},
     {"key": "thieves:nocturnal", "base": "10E8B0:Skyrim.esm", "at": [0.0, 143.0, -360], "scale": 0.98},
     {"key": "thieves:key:plinth", "base": "0B11CE:Skyrim.esm", "at": [0, 15, -360], "turn": [1.6, 0, 0], "scale": 1.0},
     {"key": "thieves:nightingale:plinth", "base": "0028A6:Dawnguard.esm", "at": [-215, 163, -344], "scale": 0.5},

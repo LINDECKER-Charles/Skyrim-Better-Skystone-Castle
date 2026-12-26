@@ -78,6 +78,7 @@
     {"key": "night:dawnguard:arms:1:board:0", "base": "BSC\\Deep\\WeaponBoard.nif", "at": [996.5, -1201.0, -686], "turn": [0, 0, 90], "scale": 0.605},
     {"key": "dawnguard:flag:1", "base": "0043E1:Dawnguard.esm", "at": [989.7, -1127.0, -450], "scale": 0.62},
     {"key": "dawnguard:flag:1:rod", "base": "01ED86:Skyrim.esm", "at": [989.7, -1127.0, -450], "scale": 0.577},
+    {"key": "light:stairs:third", "base": "088238:Skyrim.esm", "at": [270.0, -765.0, -850.0], "fade": 0.5},
     {"key": "light:dawnguard:2", "base": "02EE00:Skyrim.esm", "at": [852.0, -1051.0, -530], "radius": 124, "fade": 0.3},
     {"key": "chapel:arch", "base": "BSC\\Deep\\ChapelWall.nif", "at": [982.0, -539.0, -696], "turn": [0, 0, 90], "scale": 0.6},
     {"key": "chapel:sun:0", "base": "01AAF1:Dawnguard.esm", "at": [912.0, -449.0, -720], "turn": [0, 0, 90], "scale": 0.6},
