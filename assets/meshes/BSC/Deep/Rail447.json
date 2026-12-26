@@ -1,0 +1,10 @@
+{
+  "parts": [
+    {"mesh": "dlc01/dungeons/castle/platforms/casplatrail512", "at": [-63.8571, 0, 0], "own": true, "within": [72.0179, -10, -1, 503.9821, 10, 90], "stretch": [0.9978, 1, 1]},
+    {"mesh": "dlc01/dungeons/castle/platforms/casplatrail512", "at": [-63.8571, 0, 6], "turn": [180, 0, 0], "own": true, "within": [64, -10, 5.9, 512, 10, 6.02], "stretch": [0.9978, 1.72, 1]}
+  ],
+  "collision": [
+    [0, -10, 0, 447, 10, 64]
+  ],
+  "material": "Stone"
+}

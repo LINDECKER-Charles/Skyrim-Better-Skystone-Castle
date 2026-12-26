@@ -1,0 +1,10 @@
+{
+  "parts": [
+    {"mesh": "dlc01/dungeons/castle/platforms/casplatfree01", "at": [-102.41, 59.3333, 0], "own": true, "within": [0, -260, -80, 256, -102.4, 5], "stretch": [0.8001, 0.5794, 1]},
+    {"mesh": "dlc01/dungeons/castle/platforms/casplatfree01", "at": [-102.41, -59.3333, 0], "own": true, "within": [0, 102.4, -80, 256, 260, 5], "stretch": [0.8001, 0.5794, 1]}
+  ],
+  "collision": [
+    [-102.4, -113.0, -75, 102.4, 89.0, 0]
+  ],
+  "material": "Stone"
+}

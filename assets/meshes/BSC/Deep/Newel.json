@@ -1,0 +1,9 @@
+{
+  "parts": [
+    {"mesh": "dlc01/dungeons/castle/platforms/casplatrailpost01", "at": [0, 0, 0], "own": true, "stretch": [1.15, 1.15, 1.3]}
+  ],
+  "collision": [
+    [-11.5, -11.5, 0, 11.5, 11.5, 104]
+  ],
+  "material": "Stone"
+}
