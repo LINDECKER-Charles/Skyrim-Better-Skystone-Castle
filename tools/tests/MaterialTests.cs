@@ -246,7 +246,8 @@ public sealed class MaterialTests : IDisposable
         {
             var skin = GameSkin.Tiled(@"textures\BSC\Stone", new(mini.Library().Recipe("Stone"), mini.Manifest.Read), folder);
             var open = File.OpenRead(Directory.GetFiles(folder, "*.dds", SearchOption.AllDirectories)[0]);
-            _ = Task.Run(async () => { await Task.Delay(300); closed = true; open.Dispose(); });
+            // A thread of its own: with every test at work, the shared ones may come back seconds later.
+            new Thread(() => { Thread.Sleep(300); closed = true; open.Dispose(); }) { IsBackground = true }.Start();
             return skin;
         }, mini.Data);
         Assert.True(closed);
