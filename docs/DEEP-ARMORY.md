@@ -66,7 +66,7 @@ A **bay** is a free volume for the slots: `kind` (`wall`, `case`, `shelf`, `nich
 height), what it `holds`, and `spots` when the places are fixed. On a stand with a sloping top, `lean` gives the slope and the piece leans with it; `scale` makes the piece smaller than elsewhere. Its back lies on +Y before it is turned: a slot faces -Y. The dressing never enters that volume.
 
 `moved`, on a bay or on a container, counts how many times it changed place since a version was published: what stands there gets a marker and `BSC_Fixture`, for a save keeps the place of a
-persistent reference. A save keeps a marker, too, where it first met it: **raise the number each time a version moves it again**, so that it follows a marker that no save knows.
+persistent reference, and of the glass cast of a piece, which its script holds still. The cast is linked to the marker of its piece and goes there by itself (`BSC_CollectionSpot`). A save keeps a marker, too, where it first met it: **raise the number each time a version moves it again**, so that it follows a marker that no save knows.
 
 `BSC_SectionDeepArmoryRef` is `0F0005`. A save keeps the list of sections of `BSC_Works` as it was, so this one is in the list
 `BSC_LaterPurchases`, `0F000B`, which scripts look up by FormID: never renumber either.
