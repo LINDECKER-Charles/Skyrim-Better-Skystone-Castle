@@ -301,14 +301,15 @@ the rule, the reference, the model with the number and name of the shape, the pl
 
 | Rule | Refuses | Limits |
 |---|---|---|
-| `flicker` | Two faces in one plane, turned the same way, in different textures, where someone sees them. Decals and what is seen through are left out | At most 0.05 units apart, over 150 square units. The game lays its table cloths 0.08 above their tables |
+| `flicker` | Two faces in one plane, turned the same way, where someone sees them: in different textures, or in one texture whose drawings do not fall on each other. Two shapes of one model in one texture, decals and what is seen through are left out | At most 0.05 units apart, over 150 square units. The game lays its table cloths 0.08 above their tables |
+| `stacked` | A block of architecture (`Room` in `models/`) sunk into another one of the same model, with faces a hair apart, where someone sees both at their joint: slabs piled up to fill a hole. Rocks, snow and rubble are left out | 20 % of its surface; past 6 units, two faces make a step |
 | `stretch` | A texture drawn larger, smaller or longer than the game draws it | 1.7 times out of the range that nine shapes of the game in ten keep, or 3 times longer one way; on 900 square units at least. A model of the game in its own textures is only judged by its scale: past 1.6, or under 0.6 when that draws it 3 times too small. A texture of ours needs 1.5 texels per unit. Rocks, bones, earth and plain black are left out |
 | `skin` | A file that is nowhere, a shape of ours or a texture set without normal map, a cube map or a glow that the set and the shader do not both have, a shape of ours without normals, without tangents, or that its vertex colours turn black | None |
 | `back` | The back of a one-sided face, which the game does not draw | 80 square degrees from one place, seen from 4 places at least |
 | `void` | A look that meets nothing, not even the sky, water or a beam | The same |
 | `facets` | A round shape that our build draws, lit face by face | Half of its sides that turn by 6 to 32 degrees, 12 at least |
 
-`back`, `void` and `flicker` look from up to 220 places where the player can stand, walking from the doors. When the walk leaks out of the walls, the places
+`back`, `void`, `flicker` and `stacked` look from up to 220 places where the player can stand, walking from the doors. When the walk leaks out of the walls, the places
 that mostly see backs and void are left out, and the line of the cell says how many. Outside, nobody walks: `back` and `void` say nothing there.
 
 The range of each texture is measured on every model of the archives, in a few seconds, then kept in `work/texture-scale.json` until the archives change.
