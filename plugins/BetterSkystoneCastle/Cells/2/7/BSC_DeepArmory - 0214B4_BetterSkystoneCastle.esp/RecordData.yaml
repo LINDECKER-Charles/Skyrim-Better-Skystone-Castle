@@ -41816,6 +41816,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025644:BetterSkystoneCastle.esp
   Placement:
     Position: 8960, 8336.155, -253.63298
     Rotation: 0, 0, 3.1415927
@@ -41830,6 +41832,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025645:BetterSkystoneCastle.esp
   Placement:
     Position: 8320.893, 5898.4756, -922.0499
     Rotation: 1.5707964, -8.742278E-08, 0
@@ -41844,6 +41848,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025646:BetterSkystoneCastle.esp
   Placement:
     Position: 8884, 8337, -282.76056
     Rotation: 0, 0, 3.1415927
@@ -41859,6 +41865,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025647:BetterSkystoneCastle.esp
   Placement:
     Position: 9368.946, 6628.385, 52.125202
     Rotation: 0, 0, -1.5707963
@@ -41873,6 +41881,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025648:BetterSkystoneCastle.esp
   Placement:
     Position: 8058.8276, 8385.798, -201.56058
     Rotation: -1.5707964, 0, 3.1415927
@@ -41887,6 +41897,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025649:BetterSkystoneCastle.esp
   Placement:
     Position: 7898.8105, 8382.759, -235.00659
     Rotation: -1.5707964, 0, 0
@@ -41901,6 +41913,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 02564A:BetterSkystoneCastle.esp
   Placement:
     Position: 9036, 8337, -282.76056
     Rotation: 0, 0, 3.1415927
@@ -41915,6 +41929,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 02564B:BetterSkystoneCastle.esp
   Placement:
     Position: 6964.273, 6521.0186, -235.04541
     Rotation: -1.5707964, -1.5707964, 0
@@ -41929,6 +41945,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 02564C:BetterSkystoneCastle.esp
   Placement:
     Position: 6998.7295, 6742, -345.5653
     Rotation: 0, 0, 1.5707964
@@ -41943,6 +41961,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 02564D:BetterSkystoneCastle.esp
   Placement:
     Position: 7977, 8352.901, -343.62595
     Rotation: 0, 0, 3.1415927
@@ -41957,6 +41977,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 02564E:BetterSkystoneCastle.esp
   Placement:
     Position: 7977, 8352.901, -343.62595
     Rotation: 0, 0, 3.1415927
@@ -41971,6 +41993,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 02564F:BetterSkystoneCastle.esp
   Placement:
     Position: 7977, 8352.901, -343.62595
     Rotation: 0, 0, 3.1415927
@@ -41985,6 +42009,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025650:BetterSkystoneCastle.esp
   Placement:
     Position: 7977, 8352.901, -343.62595
     Rotation: 0, 0, 3.1415927
@@ -41999,6 +42025,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025651:BetterSkystoneCastle.esp
   Placement:
     Position: 9366.734, 7468.4185, -227.95007
     Rotation: 1.5707964, -8.742278E-08, 3.1415927
@@ -42014,6 +42042,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025652:BetterSkystoneCastle.esp
   Placement:
     Position: 9111.95, 8057, -258.726
     Rotation: 0, 0, 1.5707964
@@ -42028,6 +42058,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025653:BetterSkystoneCastle.esp
   Placement:
     Position: 9066.694, 7219.331, 176.97717
     Rotation: -1.5707964, 1.5707964, 0
@@ -42042,6 +42074,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025654:BetterSkystoneCastle.esp
   Placement:
     Position: 9332.023, 7668.889, -312.239
     Rotation: 0, 0, -3.1415925
@@ -42056,6 +42090,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025655:BetterSkystoneCastle.esp
   Placement:
     Position: 9064.7295, 7317.3975, 52.867214
     Rotation: 0, 0, -3.1415925
@@ -42070,6 +42106,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025656:BetterSkystoneCastle.esp
   Placement:
     Position: 8060.8926, 5898.4756, -922.0499
     Rotation: 1.5707964, -8.742278E-08, 0
@@ -42084,6 +42122,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025657:BetterSkystoneCastle.esp
   Placement:
     Position: 9066.694, 7187.372, 176.97717
     Rotation: -1.5707964, 1.5707964, 0
@@ -42098,6 +42138,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025658:BetterSkystoneCastle.esp
   Placement:
     Position: 7227.6562, 6113.962, 130.64673
     Rotation: -1.5707964, -1.5707964, 0
@@ -42112,6 +42154,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025659:BetterSkystoneCastle.esp
   Placement:
     Position: 7060, 7500.032, -314.7778
     Rotation: 0, 0, 8.742278E-08
@@ -42126,6 +42170,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 02565A:BetterSkystoneCastle.esp
   Placement:
     Position: 9064.027, 7330.263, 169.83919
     Rotation: -1.5707964, 1.5707964, 0
@@ -42141,6 +42187,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 02565B:BetterSkystoneCastle.esp
   Placement:
     Position: 9111.048, 8261.718, -312.02887
     Rotation: 0, 0, -1.5707963
@@ -42155,6 +42203,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 02565C:BetterSkystoneCastle.esp
   Placement:
     Position: 9059.009, 6073.4697, 49.204742
     Rotation: 0, 0, -3.1415925
@@ -42169,6 +42219,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 02565D:BetterSkystoneCastle.esp
   Placement:
     Position: 9111.961, 8009.644, -312.0182
     Rotation: 0, 0, -1.5707963
@@ -42183,6 +42235,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 02565E:BetterSkystoneCastle.esp
   Placement:
     Position: 9049.394, 7264.3022, 53.435074
     Rotation: 0, 0, -3.1415925
@@ -42197,6 +42251,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 02565F:BetterSkystoneCastle.esp
   Placement:
     Position: 9349.298, 6487.181, 51.62415
     Rotation: 0, 0, 8.742278E-08
@@ -42211,6 +42267,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025660:BetterSkystoneCastle.esp
   Placement:
     Position: 9111.95, 8238.451, -254.29109
     Rotation: 0, 0, -1.5707963
@@ -42225,6 +42283,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025661:BetterSkystoneCastle.esp
   Placement:
     Position: 9111.95, 8212.019, -305.27612
     Rotation: 0, 0, 1.5707964
@@ -42240,6 +42300,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025662:BetterSkystoneCastle.esp
   Placement:
     Position: 7034.9546, 7806.1, -317.0722
     Rotation: 0, 0, 3.1415927
@@ -42254,6 +42316,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025663:BetterSkystoneCastle.esp
   Placement:
     Position: 9066.891, 6202, 130
     Rotation: -1.5707964, -1.5707964, 0
@@ -42268,6 +42332,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025664:BetterSkystoneCastle.esp
   Placement:
     Position: 9111.95, 8084.943, -311.62643
     Rotation: 0, 0, -3.1415925
@@ -42282,6 +42348,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025665:BetterSkystoneCastle.esp
   Placement:
     Position: 8804, 8339.718, -293.5
     Rotation: 0, 0, 3.1415927
@@ -42296,6 +42364,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025666:BetterSkystoneCastle.esp
   Placement:
     Position: 9067.087, 7097.249, 165.95642
     Rotation: 1.5707964, 1.5707964, 0
@@ -42310,6 +42380,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025667:BetterSkystoneCastle.esp
   Placement:
     Position: 7444.605, 5896.1094, -520.5664
     Rotation: -1.5707964, 8.742278E-08, 0
@@ -42324,6 +42396,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025668:BetterSkystoneCastle.esp
   Placement:
     Position: 9099.403, 6863.546, -292.80313
     Rotation: 0, 0, -1.5707963
@@ -42338,6 +42412,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025669:BetterSkystoneCastle.esp
   Placement:
     Position: 9261.266, 7481.6465, -193.1229
     Rotation: 1.5707964, -8.742278E-08, 0
@@ -42352,6 +42428,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 02566A:BetterSkystoneCastle.esp
   Placement:
     Position: 9128.783, 7080, -343.96887
     Rotation: 0, 0, -1.5707963
@@ -42366,6 +42444,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 02566B:BetterSkystoneCastle.esp
   Placement:
     Position: 9128.783, 7080, -343.96887
     Rotation: 0, 0, -1.5707963
@@ -42380,6 +42460,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 02566C:BetterSkystoneCastle.esp
   Placement:
     Position: 9128.783, 7080, -343.96887
     Rotation: 0, 0, -1.5707963
@@ -42394,6 +42476,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 02566D:BetterSkystoneCastle.esp
   Placement:
     Position: 9128.783, 7080, -343.96887
     Rotation: 0, 0, -1.5707963
@@ -42408,6 +42492,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 02566E:BetterSkystoneCastle.esp
   Placement:
     Position: 6998.7295, 6742, -345.5653
     Rotation: 0, 0, 1.5707964
@@ -42422,6 +42508,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 02566F:BetterSkystoneCastle.esp
   Placement:
     Position: 7256.198, 8075, -342.93497
     Rotation: 0, 0, 1.5707964
@@ -42436,6 +42524,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025670:BetterSkystoneCastle.esp
   Placement:
     Position: 7256.198, 8075, -342.93497
     Rotation: 0, 0, 1.5707964
@@ -42450,6 +42540,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025671:BetterSkystoneCastle.esp
   Placement:
     Position: 7256.198, 8075, -342.93497
     Rotation: 0, 0, 1.5707964
@@ -42464,6 +42556,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025672:BetterSkystoneCastle.esp
   Placement:
     Position: 7256.198, 8075, -342.93497
     Rotation: 0, 0, 1.5707964
@@ -42478,6 +42572,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025673:BetterSkystoneCastle.esp
   Placement:
     Position: 9128.198, 6958, -342.4131
     Rotation: 0, 0, -1.5707963
@@ -42492,6 +42588,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025674:BetterSkystoneCastle.esp
   Placement:
     Position: 9128.198, 6958, -342.4131
     Rotation: 0, 0, -1.5707963
@@ -42506,6 +42604,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025675:BetterSkystoneCastle.esp
   Placement:
     Position: 9128.198, 6958, -342.4131
     Rotation: 0, 0, -1.5707963
@@ -42520,6 +42620,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025676:BetterSkystoneCastle.esp
   Placement:
     Position: 9128.198, 6958, -342.4131
     Rotation: 0, 0, -1.5707963
@@ -42534,6 +42636,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025677:BetterSkystoneCastle.esp
   Placement:
     Position: 9383.992, 6751, -345.89893
     Rotation: 0, 0, -1.5707963
@@ -42548,6 +42652,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025678:BetterSkystoneCastle.esp
   Placement:
     Position: 7256.13, 5997, 16.101059
     Rotation: 0, 0, 1.5707964
@@ -42562,6 +42668,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025679:BetterSkystoneCastle.esp
   Placement:
     Position: 7314, 8352.802, -342.93497
     Rotation: 0, 0, 3.1415927
@@ -42576,6 +42684,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 02567A:BetterSkystoneCastle.esp
   Placement:
     Position: 7314, 8352.802, -342.93497
     Rotation: 0, 0, 3.1415927
@@ -42590,6 +42700,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 02567B:BetterSkystoneCastle.esp
   Placement:
     Position: 7314, 8352.802, -342.93497
     Rotation: 0, 0, 3.1415927
@@ -42604,6 +42716,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 02567C:BetterSkystoneCastle.esp
   Placement:
     Position: 7314, 8352.802, -342.93497
     Rotation: 0, 0, 3.1415927
@@ -42618,6 +42732,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 02567D:BetterSkystoneCastle.esp
   Placement:
     Position: 9301.107, 7776.594, 16.7388
     Rotation: 0, 0, 3.1415927
@@ -42632,6 +42748,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 02567E:BetterSkystoneCastle.esp
   Placement:
     Position: 9301.107, 7776.594, 16.7388
     Rotation: 0, 0, 3.1415927
@@ -42646,6 +42764,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 02567F:BetterSkystoneCastle.esp
   Placement:
     Position: 9301.107, 7776.594, 16.7388
     Rotation: 0, 0, 3.1415927
@@ -42660,6 +42780,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025680:BetterSkystoneCastle.esp
   Placement:
     Position: 9301.107, 7776.594, 16.7388
     Rotation: 0, 0, 3.1415927
@@ -42674,6 +42796,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025681:BetterSkystoneCastle.esp
   Placement:
     Position: 9128.783, 7202, -343.96887
     Rotation: 0, 0, -1.5707963
@@ -42688,6 +42812,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025682:BetterSkystoneCastle.esp
   Placement:
     Position: 9128.783, 7202, -343.96887
     Rotation: 0, 0, -1.5707963
@@ -42702,6 +42828,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025683:BetterSkystoneCastle.esp
   Placement:
     Position: 9128.783, 7202, -343.96887
     Rotation: 0, 0, -1.5707963
@@ -42716,6 +42844,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025684:BetterSkystoneCastle.esp
   Placement:
     Position: 9128.783, 7202, -343.96887
     Rotation: 0, 0, -1.5707963
@@ -42730,6 +42860,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025685:BetterSkystoneCastle.esp
   Placement:
     Position: 9097, 7417, -293.5
     Rotation: 0, 0, -1.5707963
@@ -42744,6 +42876,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025686:BetterSkystoneCastle.esp
   Placement:
     Position: 9279.723, 6779.45, -291.14
     Rotation: 0, 0, 1.5707964
@@ -42758,6 +42892,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025687:BetterSkystoneCastle.esp
   Placement:
     Position: 6999.2793, 7642.443, -311.07315
     Rotation: 0, 0, 1.1924881E-08
@@ -42773,6 +42909,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025688:BetterSkystoneCastle.esp
   Placement:
     Position: 9053.5, 5952.2075, 100.22778
     Rotation: 0, 0, -1.5707963
@@ -42787,6 +42925,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025689:BetterSkystoneCastle.esp
   Placement:
     Position: 9039.889, 6021.962, 50.228237
     Rotation: 0, 0, -3.1415925
@@ -42801,6 +42941,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 02568A:BetterSkystoneCastle.esp
   Placement:
     Position: 9067.426, 7157.6787, 177.05545
     Rotation: -1.5707964, 1.5707964, 0
@@ -42815,6 +42957,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 02568B:BetterSkystoneCastle.esp
   Placement:
     Position: 7225.753, 7006.9883, -212.69153
     Rotation: -1.5707964, -1.5707964, 0
@@ -42829,6 +42973,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 02568C:BetterSkystoneCastle.esp
   Placement:
     Position: 9287.273, 6481.1865, -321.60083
     Rotation: 0, 0, 8.742278E-08
@@ -42843,6 +42989,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 02568D:BetterSkystoneCastle.esp
   Placement:
     Position: 9053.5, 6005.115, 103.86867
     Rotation: 0, 0, -1.5707963
@@ -42858,6 +43006,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 02568E:BetterSkystoneCastle.esp
   Placement:
     Position: 9112.667, 8307.726, -259.99994
     Rotation: 0, 0, -1.5707963
@@ -42872,6 +43022,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 02568F:BetterSkystoneCastle.esp
   Placement:
     Position: 9066.821, 6283.7827, 106.813385
     Rotation: -1.5707964, 1.5707964, 0
@@ -42886,6 +43038,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025690:BetterSkystoneCastle.esp
   Placement:
     Position: 7931.037, 5897.3735, -999.719
     Rotation: 1.5707964, -8.742278E-08, 3.1415927
@@ -42900,6 +43054,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025691:BetterSkystoneCastle.esp
   Placement:
     Position: 9266.408, 7546.3823, 85.762276
     Rotation: 1.5707964, -8.742278E-08, 3.1415927
@@ -42915,6 +43071,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025692:BetterSkystoneCastle.esp
   Placement:
     Position: 6997.802, 7702.273, -311.08456
     Rotation: 0, 0, 1.5707964
@@ -42929,6 +43087,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025693:BetterSkystoneCastle.esp
   Placement:
     Position: 7484, 5907.4, 58.134827
     Rotation: 0, 0, 8.742278E-08
@@ -42943,6 +43103,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025694:BetterSkystoneCastle.esp
   Placement:
     Position: 9399.695, 7572.9985, 41.787857
     Rotation: 0, 0, -1.5707963
@@ -42957,6 +43119,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025695:BetterSkystoneCastle.esp
   Placement:
     Position: 8998.547, 5909.5, 52.047977
     Rotation: 0, 0, 8.742278E-08
@@ -42971,6 +43135,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025696:BetterSkystoneCastle.esp
   Placement:
     Position: 8957.773, 5909.5, 52.047977
     Rotation: 0, 0, 8.742278E-08
@@ -42985,6 +43151,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025697:BetterSkystoneCastle.esp
   Placement:
     Position: 8917, 5909.5, 52.047977
     Rotation: 0, 0, 8.742278E-08
@@ -42999,6 +43167,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025698:BetterSkystoneCastle.esp
   Placement:
     Position: 8876.227, 5909.5, 52.047977
     Rotation: 0, 0, 8.742278E-08
@@ -43013,6 +43183,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025699:BetterSkystoneCastle.esp
   Placement:
     Position: 8835.453, 5909.5, 52.047977
     Rotation: 0, 0, 8.742278E-08
@@ -43027,6 +43199,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 02569A:BetterSkystoneCastle.esp
   Placement:
     Position: 9270.305, 6777.1294, -311.97684
     Rotation: 0, 0, 3.1415927
@@ -43042,6 +43216,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 02569B:BetterSkystoneCastle.esp
   Placement:
     Position: 9072.102, 7404.8403, 41.582474
     Rotation: 0, 0, -1.5707963
@@ -43056,6 +43232,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 02569C:BetterSkystoneCastle.esp
   Placement:
     Position: 7216.8335, 7269.984, -570.77167
     Rotation: 1.5707964, -1.5707964, 0
@@ -43070,6 +43248,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 02569D:BetterSkystoneCastle.esp
   Placement:
     Position: 6988.1, 7653, -257.6776
     Rotation: 0, 0, 1.5707964
@@ -43084,6 +43264,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 02569E:BetterSkystoneCastle.esp
   Placement:
     Position: 9058.572, 5959.211, 47.98857
     Rotation: 0, 0, -1.5707963
@@ -43099,6 +43281,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 02569F:BetterSkystoneCastle.esp
   Placement:
     Position: 9308.235, 6479.829, -285.28458
     Rotation: 0, 0, 8.742278E-08
@@ -43114,6 +43298,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0256A0:BetterSkystoneCastle.esp
   Placement:
     Position: 9308.695, 6779.8374, -325.08456
     Rotation: 0, 0, 3.1415927
@@ -43128,6 +43314,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0256A1:BetterSkystoneCastle.esp
   Placement:
     Position: 9053.442, 6088.587, 103.03989
     Rotation: 0, 0, -3.1415925
@@ -43142,6 +43330,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0256A2:BetterSkystoneCastle.esp
   Placement:
     Position: 9293.085, 7541.3945, 99.549515
     Rotation: 1.5707964, -8.742278E-08, 3.1415927
@@ -43156,6 +43346,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0256A3:BetterSkystoneCastle.esp
   Placement:
     Position: 9386, 7765, 41.31244
     Rotation: 0, 0, -1.5707963
@@ -43170,6 +43362,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0256A4:BetterSkystoneCastle.esp
   Placement:
     Position: 6998.1895, 7577.115, -311.13278
     Rotation: 0, 0, 1.1924881E-08
@@ -43184,6 +43378,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0256A5:BetterSkystoneCastle.esp
   Placement:
     Position: 9111.789, 8324.291, -311.56177
     Rotation: -1.9106855E-15, -4.371139E-08, 1.5707964
@@ -43198,6 +43394,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0256A6:BetterSkystoneCastle.esp
   Placement:
     Position: 9039.53, 7259.9473, 52.89727
     Rotation: 0, 0, -3.1415925
@@ -43213,6 +43411,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0256A7:BetterSkystoneCastle.esp
   Placement:
     Position: 9064.75, 7182.9985, 52.915436
     Rotation: 0, 0, -1.5707963
@@ -43227,6 +43427,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0256A8:BetterSkystoneCastle.esp
   Placement:
     Position: 7225.753, 7034.884, -212.69153
     Rotation: -1.5707964, -1.5707964, 0
@@ -43241,6 +43443,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0256A9:BetterSkystoneCastle.esp
   Placement:
     Position: 9064.027, 7291.6084, 169.83919
     Rotation: -1.5707964, 1.5707964, 0
@@ -43256,6 +43460,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0256AA:BetterSkystoneCastle.esp
   Placement:
     Position: 9324, 6771.0205, 43.615437
     Rotation: 0, 0, 3.1415927
@@ -43270,6 +43476,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0256AB:BetterSkystoneCastle.esp
   Placement:
     Position: 9066.62, 7037.258, 120.86163
     Rotation: -1.5707964, 1.5707964, 0
@@ -43284,6 +43492,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0256AC:BetterSkystoneCastle.esp
   Placement:
     Position: 9298.538, 6487, 51.62415
     Rotation: 0, 0, 8.742278E-08
@@ -43298,6 +43508,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0256AD:BetterSkystoneCastle.esp
   Placement:
     Position: 9064.812, 6972.175, 130.87381
     Rotation: -1.5707964, 1.5707964, 0
@@ -43312,6 +43524,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0256AE:BetterSkystoneCastle.esp
   Placement:
     Position: 9064.7295, 7247.3955, 52.867214
     Rotation: 0, 0, -3.1415925
@@ -43327,6 +43541,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0256AF:BetterSkystoneCastle.esp
   Placement:
     Position: 9265.766, 6479.829, -285.28458
     Rotation: 0, 0, 8.742278E-08
@@ -43342,6 +43558,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0256B0:BetterSkystoneCastle.esp
   Placement:
     Position: 7085.0454, 7806.1, -317.0722
     Rotation: 0, 0, 3.1415927
@@ -43356,6 +43574,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0256B1:BetterSkystoneCastle.esp
   Placement:
     Position: 8192, 5928.543, -1063.542
     Rotation: 0, 0, 8.742278E-08
@@ -43370,6 +43590,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0256B2:BetterSkystoneCastle.esp
   Placement:
     Position: 8192, 5928.543, -1063.542
     Rotation: 0, 0, 8.742278E-08
@@ -43384,6 +43606,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0256B3:BetterSkystoneCastle.esp
   Placement:
     Position: 8192, 5928.543, -1063.542
     Rotation: 0, 0, 8.742278E-08
@@ -43398,6 +43622,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0256B4:BetterSkystoneCastle.esp
   Placement:
     Position: 8192, 5928.543, -1063.542
     Rotation: 0, 0, 8.742278E-08
@@ -43412,6 +43638,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0256B5:BetterSkystoneCastle.esp
   Placement:
     Position: 7932, 5895.9297, -900.7857
     Rotation: -1.5707964, 8.742278E-08, 0
@@ -43426,6 +43654,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0256B6:BetterSkystoneCastle.esp
   Placement:
     Position: 7424, 8353.654, 16.851053
     Rotation: 0, 0, 3.1415927
@@ -43440,6 +43670,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0256B7:BetterSkystoneCastle.esp
   Placement:
     Position: 7424, 8353.654, 16.851053
     Rotation: 0, 0, 3.1415927
@@ -43454,6 +43686,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0256B8:BetterSkystoneCastle.esp
   Placement:
     Position: 7424, 8353.654, 16.851053
     Rotation: 0, 0, 3.1415927
@@ -43468,6 +43702,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0256B9:BetterSkystoneCastle.esp
   Placement:
     Position: 7424, 8353.654, 16.851053
     Rotation: 0, 0, 3.1415927
@@ -43482,6 +43718,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0256BA:BetterSkystoneCastle.esp
   Placement:
     Position: 7256.13, 6237, 16.22925
     Rotation: 0, 0, 1.5707964
@@ -43496,6 +43734,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0256BB:BetterSkystoneCastle.esp
   Placement:
     Position: 7256.13, 6237, 16.22925
     Rotation: 0, 0, 1.5707964
@@ -43510,6 +43750,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0256BC:BetterSkystoneCastle.esp
   Placement:
     Position: 7256.13, 6237, 16.22925
     Rotation: 0, 0, 1.5707964
@@ -43524,6 +43766,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0256BD:BetterSkystoneCastle.esp
   Placement:
     Position: 7256.13, 6237, 16.22925
     Rotation: 0, 0, 1.5707964
@@ -43538,6 +43782,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0256BE:BetterSkystoneCastle.esp
   Placement:
     Position: 7255.868, 7261.042, 16.739243
     Rotation: 0, 0, 1.5707964
@@ -43552,6 +43798,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0256BF:BetterSkystoneCastle.esp
   Placement:
     Position: 7255.868, 7261.042, 16.739243
     Rotation: 0, 0, 1.5707964
@@ -43566,6 +43814,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0256C0:BetterSkystoneCastle.esp
   Placement:
     Position: 7255.868, 7261.042, 16.739243
     Rotation: 0, 0, 1.5707964
@@ -43580,6 +43830,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0256C1:BetterSkystoneCastle.esp
   Placement:
     Position: 7255.868, 7261.042, 16.739243
     Rotation: 0, 0, 1.5707964
@@ -43594,6 +43846,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0256C2:BetterSkystoneCastle.esp
   Placement:
     Position: 7534, 8352.802, -342.93497
     Rotation: 0, 0, 3.1415927
@@ -43608,6 +43862,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0256C3:BetterSkystoneCastle.esp
   Placement:
     Position: 7534, 8352.802, -342.93497
     Rotation: 0, 0, 3.1415927
@@ -43622,6 +43878,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0256C4:BetterSkystoneCastle.esp
   Placement:
     Position: 7534, 8352.802, -342.93497
     Rotation: 0, 0, 3.1415927
@@ -43636,6 +43894,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0256C5:BetterSkystoneCastle.esp
   Placement:
     Position: 7534, 8352.802, -342.93497
     Rotation: 0, 0, 3.1415927
@@ -43650,6 +43910,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0256C6:BetterSkystoneCastle.esp
   Placement:
     Position: 7256.577, 7021, 16.7694
     Rotation: 0, 0, 1.5707964
@@ -43664,6 +43926,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0256C7:BetterSkystoneCastle.esp
   Placement:
     Position: 7256.577, 7021, 16.7694
     Rotation: 0, 0, 1.5707964
@@ -43678,6 +43942,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0256C8:BetterSkystoneCastle.esp
   Placement:
     Position: 7256.577, 7021, 16.7694
     Rotation: 0, 0, 1.5707964
@@ -43692,6 +43958,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0256C9:BetterSkystoneCastle.esp
   Placement:
     Position: 9386.03, 6507, -345.51053
     Rotation: 0, 0, -1.5707963
@@ -43706,6 +43974,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0256CA:BetterSkystoneCastle.esp
   Placement:
     Position: 9386.03, 6507, -345.51053
     Rotation: 0, 0, -1.5707963
@@ -43720,6 +43990,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0256CB:BetterSkystoneCastle.esp
   Placement:
     Position: 9386.03, 6507, -345.51053
     Rotation: 0, 0, -1.5707963
@@ -43734,6 +44006,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0256CC:BetterSkystoneCastle.esp
   Placement:
     Position: 9128.783, 7324, -343.96887
     Rotation: 0, 0, -1.5707963
@@ -43748,6 +44022,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0256CD:BetterSkystoneCastle.esp
   Placement:
     Position: 9128.783, 7324, -343.96887
     Rotation: 0, 0, -1.5707963
@@ -43762,6 +44038,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0256CE:BetterSkystoneCastle.esp
   Placement:
     Position: 9128.783, 7324, -343.96887
     Rotation: 0, 0, -1.5707963
@@ -43776,6 +44054,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0256CF:BetterSkystoneCastle.esp
   Placement:
     Position: 9128.783, 7324, -343.96887
     Rotation: 0, 0, -1.5707963
@@ -43790,6 +44070,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0256E2:BetterSkystoneCastle.esp
   Placement:
     Position: 7219.4697, 6628.994, -568.91113
     Rotation: 1.5707964, -1.5707964, 0
@@ -43804,6 +44086,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0256E3:BetterSkystoneCastle.esp
   Placement:
     Position: 9129.205, 7651.116, -1025.5691
     Rotation: 0, 0, -1.5707963
@@ -43818,6 +44102,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0256E4:BetterSkystoneCastle.esp
   Placement:
     Position: 7055, 6629, 62.71369
     Rotation: 0, 0, 1.5707964
@@ -43832,6 +44118,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0256E5:BetterSkystoneCastle.esp
   Placement:
     Position: 8381.478, 8380.793, 141.6589
     Rotation: 1.5707964, 0, 3.1415927
@@ -43847,6 +44135,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0256E6:BetterSkystoneCastle.esp
   Placement:
     Position: 7357.1597, 8327.102, -657.41754
     Rotation: 0, 0, 3.1415927
@@ -43861,6 +44151,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0256E7:BetterSkystoneCastle.esp
   Placement:
     Position: 7491, 8322.051, -657.72754
     Rotation: 0, 0, 3.1415927
@@ -43875,6 +44167,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0256E8:BetterSkystoneCastle.esp
   Placement:
     Position: 8002.2007, 8386.068, 146.82552
     Rotation: -1.5707964, 0, 0
@@ -43889,6 +44183,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0256E9:BetterSkystoneCastle.esp
   Placement:
     Position: 7272.5054, 7831.3535, -545.6229
     Rotation: -1.5707964, 0, 3.1415927
@@ -43903,6 +44199,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0256EA:BetterSkystoneCastle.esp
   Placement:
     Position: 7234.4014, 7799.7876, -633.3095
     Rotation: 0, 0, 1.5707964
@@ -43917,6 +44215,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0256EB:BetterSkystoneCastle.esp
   Placement:
     Position: 7343.7295, 7505.945, -633.34314
     Rotation: 0, 0, -1.5707963
@@ -43931,6 +44231,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0256EC:BetterSkystoneCastle.esp
   Placement:
     Position: 7258.2754, 7799.7876, -633.3095
     Rotation: 0, 0, 1.5707964
@@ -43945,6 +44247,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0256ED:BetterSkystoneCastle.esp
   Placement:
     Position: 7310.4224, 7506.033, -633.3246
     Rotation: 0, 0, -1.5707963
@@ -43959,6 +44263,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0256EE:BetterSkystoneCastle.esp
   Placement:
     Position: 7276.951, 7505.945, -633.34314
     Rotation: 0, 0, -1.5707963
@@ -43973,6 +44279,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0256EF:BetterSkystoneCastle.esp
   Placement:
     Position: 7282.149, 7799.7876, -633.3095
     Rotation: 0, 0, 1.5707964
@@ -43987,6 +44295,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0256F0:BetterSkystoneCastle.esp
   Placement:
     Position: 7306.023, 7799.7876, -633.3095
     Rotation: 0, 0, 1.5707964
@@ -44001,6 +44311,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0256F1:BetterSkystoneCastle.esp
   Placement:
     Position: 7330.3076, 7799.7876, -633.3095
     Rotation: 0, 0, 1.5707964
@@ -44015,6 +44327,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0256F2:BetterSkystoneCastle.esp
   Placement:
     Position: 7353.702, 7799.7876, -633.3095
     Rotation: 0, 0, 1.5707964
@@ -44029,6 +44343,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0256F3:BetterSkystoneCastle.esp
   Placement:
     Position: 7243.5625, 7505.945, -633.34314
     Rotation: 0, 0, -1.5707963
@@ -44043,6 +44359,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0256F4:BetterSkystoneCastle.esp
   Placement:
     Position: 7291.0386, 6462.399, -589.94586
     Rotation: 1.5707964, -8.742278E-08, 3.1415927
@@ -44057,6 +44375,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0256F5:BetterSkystoneCastle.esp
   Placement:
     Position: 7322.063, 6795.327, -561.3085
     Rotation: -1.5707964, 0, 3.1415927
@@ -44071,6 +44391,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0256F6:BetterSkystoneCastle.esp
   Placement:
     Position: 7284.4873, 6794.3926, -591.9625
     Rotation: -1.5707964, 0, 0
@@ -44085,6 +44407,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0256F7:BetterSkystoneCastle.esp
   Placement:
     Position: 7348.824, 6464.172, -599.14526
     Rotation: 1.5707964, -8.742278E-08, 3.1415927
@@ -44099,6 +44423,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0256F8:BetterSkystoneCastle.esp
   Placement:
     Position: 7217.1685, 7144.8965, -571.6521
     Rotation: 1.5707964, -1.5707964, 0
@@ -44113,6 +44439,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0256F9:BetterSkystoneCastle.esp
   Placement:
     Position: 7219.1074, 7212.3506, -599.9625
     Rotation: -1.5707964, -1.5707964, 0
@@ -44127,6 +44455,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0256FA:BetterSkystoneCastle.esp
   Placement:
     Position: 7360.9263, 6795.327, -561.3085
     Rotation: -1.5707964, 0, 3.1415927
@@ -44141,6 +44471,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0256FB:BetterSkystoneCastle.esp
   Placement:
     Position: 7218.253, 7332.936, -592.6915
     Rotation: -1.5707964, -1.5707964, 0
@@ -44155,6 +44487,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0256FC:BetterSkystoneCastle.esp
   Placement:
     Position: 7213.4087, 8055.3325, -636.60803
     Rotation: 0, 0, 1.5707964
@@ -44169,6 +44503,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0256FD:BetterSkystoneCastle.esp
   Placement:
     Position: 9349, 7653, 62.58273
     Rotation: 0, 0, -1.5707963
@@ -44183,6 +44519,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0256FE:BetterSkystoneCastle.esp
   Placement:
     Position: 7293.767, 7471.1685, -544.1521
     Rotation: 1.5707964, -8.742278E-08, 0
@@ -44197,6 +44535,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0256FF:BetterSkystoneCastle.esp
   Placement:
     Position: 9329.371, 7540.6685, 131.34793
     Rotation: 1.5707964, -8.742278E-08, 0
@@ -44211,6 +44551,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025700:BetterSkystoneCastle.esp
   Placement:
     Position: 7331.274, 7831.3535, -545.6229
     Rotation: -1.5707964, 0, 3.1415927
@@ -44225,6 +44567,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025701:BetterSkystoneCastle.esp
   Placement:
     Position: 7221.419, 7082.128, -579.4003
     Rotation: -1.5707964, -1.5707964, 0
@@ -44239,6 +44583,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025702:BetterSkystoneCastle.esp
   Placement:
     Position: 6979.7783, 7653, -274.43103
     Rotation: 0, 0, 1.5707964
@@ -44253,6 +44599,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025703:BetterSkystoneCastle.esp
   Placement:
     Position: 9151.035, 6629, -1063.5198
     Rotation: 0, 0, -1.5707963
@@ -44267,6 +44615,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025704:BetterSkystoneCastle.esp
   Placement:
     Position: 9151.035, 6629, -1063.5198
     Rotation: 0, 0, -1.5707963
@@ -44281,6 +44631,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025705:BetterSkystoneCastle.esp
   Placement:
     Position: 9151.035, 6629, -1063.5198
     Rotation: 0, 0, -1.5707963
@@ -44295,6 +44647,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025706:BetterSkystoneCastle.esp
   Placement:
     Position: 9151.035, 6629, -1063.5198
     Rotation: 0, 0, -1.5707963
@@ -44310,6 +44664,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025707:BetterSkystoneCastle.esp
   Placement:
     Position: 9181.713, 6479.0005, -987.8845
     Rotation: 0, 0, -1.5707963
@@ -44325,6 +44681,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025708:BetterSkystoneCastle.esp
   Placement:
     Position: 9168.868, 6478.8223, -987.8845
     Rotation: 0, 0, -1.5707963
@@ -44339,6 +44697,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025709:BetterSkystoneCastle.esp
   Placement:
     Position: 7251.6714, 6865, -710.8628
     Rotation: 0, 0, 1.5707964
@@ -44353,6 +44713,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 02570A:BetterSkystoneCastle.esp
   Placement:
     Position: 7251.6714, 6865, -710.8628
     Rotation: 0, 0, 1.5707964
@@ -44367,6 +44729,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 02570B:BetterSkystoneCastle.esp
   Placement:
     Position: 7251.6714, 6865, -710.8628
     Rotation: 0, 0, 1.5707964
@@ -44381,6 +44745,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 02570C:BetterSkystoneCastle.esp
   Placement:
     Position: 7251.6714, 6865, -710.8628
     Rotation: 0, 0, 1.5707964
@@ -44395,6 +44761,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 02570D:BetterSkystoneCastle.esp
   Placement:
     Position: 7215.834, 8105.5728, -650.57214
     Rotation: 0, 0, 1.5707964
@@ -44409,6 +44777,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 02570E:BetterSkystoneCastle.esp
   Placement:
     Position: 7216.5, 8246, -636.6117
     Rotation: 0, 0, -1.5707964
@@ -44423,6 +44793,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 02570F:BetterSkystoneCastle.esp
   Placement:
     Position: 7216.5, 8288.073, -636.615
     Rotation: 0, 0, 1.5707964
@@ -44438,6 +44810,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025710:BetterSkystoneCastle.esp
   Placement:
     Position: 7194.5, 6966, -599.8075
     Rotation: -3.1415927, -1.5707964, 0
@@ -44452,6 +44826,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025711:BetterSkystoneCastle.esp
   Placement:
     Position: 7336.3525, 7471.055, -547.6548
     Rotation: 1.5707964, -8.742278E-08, 0
@@ -44467,6 +44843,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025712:BetterSkystoneCastle.esp
   Placement:
     Position: 6998.1685, 7734.4883, -311.08456
     Rotation: 0, 0, 1.5707964
@@ -44481,6 +44859,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025713:BetterSkystoneCastle.esp
   Placement:
     Position: 9175.339, 6479, -1028.7173
     Rotation: 0, 0, -1.5707963
@@ -44495,6 +44875,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025714:BetterSkystoneCastle.esp
   Placement:
     Position: 7250.561, 7471.3057, -585.6881
     Rotation: 1.5707964, -8.742278E-08, 3.1415927
@@ -44510,6 +44892,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025715:BetterSkystoneCastle.esp
   Placement:
     Position: 7074.8984, 7653.1597, -317.4175
     Rotation: 0, 0, 1.5707964
@@ -44524,6 +44908,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025716:BetterSkystoneCastle.esp
   Placement:
     Position: 7214.915, 8151.6543, -648.04004
     Rotation: 0, 0, 1.5707964
@@ -44538,6 +44924,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025717:BetterSkystoneCastle.esp
   Placement:
     Position: 7214.915, 8188.8267, -648.04004
     Rotation: 0, 0, 1.5707964
@@ -44552,6 +44940,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025718:BetterSkystoneCastle.esp
   Placement:
     Position: 7232.45, 8165, 49.17513
     Rotation: 0, 0, 1.5707964
@@ -44566,6 +44956,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 02571D:BetterSkystoneCastle.esp
   Placement:
     Position: 8407.021, 6016.1196, -652.04865
     Rotation: 0, 0, 8.742278E-08
@@ -44580,6 +44972,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 02571E:BetterSkystoneCastle.esp
   Placement:
     Position: 7217.639, 6117.0366, -562.8009
     Rotation: -1.5707964, 1.5707964, 0
@@ -44594,6 +44988,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 02571F:BetterSkystoneCastle.esp
   Placement:
     Position: 9148.823, 7648.6294, -629
     Rotation: -1.5707964, 1.5707964, 0
@@ -44608,6 +45004,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025720:BetterSkystoneCastle.esp
   Placement:
     Position: 9129.141, 7787, -553.31305
     Rotation: -1.5707964, -1.5707964, 0
@@ -44622,6 +45020,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025721:BetterSkystoneCastle.esp
   Placement:
     Position: 7423.9805, 8386.795, -227.94792
     Rotation: -1.5707964, 0, 3.1415927
@@ -44636,6 +45036,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025722:BetterSkystoneCastle.esp
   Placement:
     Position: 7224.2188, 7260.909, -213.15356
     Rotation: 1.5707964, -1.5707964, 0
@@ -44650,6 +45052,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025723:BetterSkystoneCastle.esp
   Placement:
     Position: 7256.7393, 6103.128, -659.7127
     Rotation: 0, 0, 1.1924881E-08
@@ -44664,6 +45068,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025724:BetterSkystoneCastle.esp
   Placement:
     Position: 7226.85, 6117, -653.4835
     Rotation: 0, 0, 1.5707964
@@ -44678,6 +45084,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025725:BetterSkystoneCastle.esp
   Placement:
     Position: 7152, 8584, -1152.7
     Rotation: 0, 0, 8.742278E-08
@@ -44692,6 +45100,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025726:BetterSkystoneCastle.esp
   Placement:
     Position: 9066.058, 7256.582, 177
     Rotation: -1.5707964, 1.5707964, 0
@@ -44706,6 +45116,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025727:BetterSkystoneCastle.esp
   Placement:
     Position: 7496.283, 5896.1816, -613.47876
     Rotation: 1.5707964, -8.742278E-08, 3.1415927
@@ -44720,6 +45132,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025728:BetterSkystoneCastle.esp
   Placement:
     Position: 9300.581, 7478.9473, -220
     Rotation: 1.5707964, -8.742278E-08, 3.1415927
@@ -44734,6 +45148,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025729:BetterSkystoneCastle.esp
   Placement:
     Position: 9167.5, 6074.1616, -668
     Rotation: 0, 0, -1.5707963
@@ -44748,6 +45164,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 02572A:BetterSkystoneCastle.esp
   Placement:
     Position: 9167.5, 5912, -661.30316
     Rotation: -1.5707964, 4.371139E-08, -1.5707964
@@ -44762,6 +45180,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 02572B:BetterSkystoneCastle.esp
   Placement:
     Position: 9167.5, 5943, -661.30316
     Rotation: -1.5707964, 4.371139E-08, -1.5707964
@@ -44776,6 +45196,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 02572C:BetterSkystoneCastle.esp
   Placement:
     Position: 9167.5, 5974, -661.30316
     Rotation: -1.5707964, 4.371139E-08, -1.5707964
@@ -44790,6 +45212,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 02572D:BetterSkystoneCastle.esp
   Placement:
     Position: 9167.5, 6005, -661.30316
     Rotation: -1.5707964, 4.371139E-08, -1.5707964
@@ -44804,6 +45228,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 02572E:BetterSkystoneCastle.esp
   Placement:
     Position: 9167.5, 6036, -661.30316
     Rotation: -1.5707964, 4.371139E-08, -1.5707964
@@ -44818,6 +45244,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 02572F:BetterSkystoneCastle.esp
   Placement:
     Position: 7614.1675, 5908.6025, -581.054
     Rotation: 1.5707964, -8.742278E-08, 3.1415927
@@ -44832,6 +45260,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025730:BetterSkystoneCastle.esp
   Placement:
     Position: 8013.778, 5976.12, -672.0703
     Rotation: 0, 0, 8.742278E-08
@@ -44846,6 +45276,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025731:BetterSkystoneCastle.esp
   Placement:
     Position: 7432.606, 5896.1816, -613.47876
     Rotation: 1.5707964, -8.742278E-08, 3.1415927
@@ -44860,6 +45292,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025732:BetterSkystoneCastle.esp
   Placement:
     Position: 9150.898, 7448, -702.9583
     Rotation: 0, 0, -1.5707963
@@ -44874,6 +45308,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025733:BetterSkystoneCastle.esp
   Placement:
     Position: 9150.898, 7448, -702.9583
     Rotation: 0, 0, -1.5707963
@@ -44888,6 +45324,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025734:BetterSkystoneCastle.esp
   Placement:
     Position: 9150.898, 7448, -702.9583
     Rotation: 0, 0, -1.5707963
@@ -44902,6 +45340,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025735:BetterSkystoneCastle.esp
   Placement:
     Position: 7256.198, 8225, -342.93497
     Rotation: 0, 0, 1.5707964
@@ -44916,6 +45356,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025736:BetterSkystoneCastle.esp
   Placement:
     Position: 7256.198, 8225, -342.93497
     Rotation: 0, 0, 1.5707964
@@ -44930,6 +45372,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025737:BetterSkystoneCastle.esp
   Placement:
     Position: 7256.198, 8225, -342.93497
     Rotation: 0, 0, 1.5707964
@@ -44944,6 +45388,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025738:BetterSkystoneCastle.esp
   Placement:
     Position: 7256.198, 8225, -342.93497
     Rotation: 0, 0, 1.5707964
@@ -44958,6 +45404,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025739:BetterSkystoneCastle.esp
   Placement:
     Position: 7510.6367, 5897.8325, -550.95984
     Rotation: 1.5707964, -8.742278E-08, 0
@@ -44972,6 +45420,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 02573A:BetterSkystoneCastle.esp
   Placement:
     Position: 9167.5, 6149.135, -665.6776
     Rotation: 0, 0, -1.5707963
@@ -44986,6 +45436,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 02573B:BetterSkystoneCastle.esp
   Placement:
     Position: 8511.881, 6022.114, -631.46313
     Rotation: 0, 0, 8.742278E-08
@@ -45000,6 +45452,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 02573C:BetterSkystoneCastle.esp
   Placement:
     Position: 9167.5, 6302.409, -666.08154
     Rotation: -1.9106855E-15, -4.371139E-08, 1.5707964
@@ -45014,6 +45468,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 02573D:BetterSkystoneCastle.esp
   Placement:
     Position: 9167.5, 6263.4766, -666.08154
     Rotation: -1.9106855E-15, -4.371139E-08, 1.5707964
@@ -45028,6 +45484,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 02573E:BetterSkystoneCastle.esp
   Placement:
     Position: 9167.5, 6224.544, -666.08154
     Rotation: -1.9106855E-15, -4.371139E-08, 1.5707964
@@ -45042,6 +45500,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 02573F:BetterSkystoneCastle.esp
   Placement:
     Position: 9167.5, 6185.6113, -666.08154
     Rotation: -1.9106855E-15, -4.371139E-08, 1.5707964
@@ -45056,6 +45516,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025740:BetterSkystoneCastle.esp
   Placement:
     Position: 6957, 8584, -1149.5
     Rotation: 0, 0, 8.742278E-08
@@ -45070,6 +45532,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025741:BetterSkystoneCastle.esp
   Placement:
     Position: 7938.6787, 5979.4453, -670.9985
     Rotation: 0, 0, 8.742278E-08
@@ -45084,6 +45548,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025742:BetterSkystoneCastle.esp
   Placement:
     Position: 7239.5894, 6103.128, -659.7127
     Rotation: 0, 0, 1.1924881E-08
@@ -45098,6 +45564,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025743:BetterSkystoneCastle.esp
   Placement:
     Position: 9178.023, 8205.599, -570.9651
     Rotation: 1.5707964, 1.5707964, 0
@@ -45112,6 +45580,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025744:BetterSkystoneCastle.esp
   Placement:
     Position: 7977.1416, 5973.9053, -597.20764
     Rotation: 1.3962634, -8.609462E-08, 1.5180806E-08
@@ -45126,6 +45596,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025745:BetterSkystoneCastle.esp
   Placement:
     Position: 9324, 7777.5913, -343.82684
     Rotation: 0, 0, 3.1415927
@@ -45140,6 +45612,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025746:BetterSkystoneCastle.esp
   Placement:
     Position: 9324, 7777.5913, -343.82684
     Rotation: 0, 0, 3.1415927
@@ -45154,6 +45628,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025747:BetterSkystoneCastle.esp
   Placement:
     Position: 9324, 7777.5913, -343.82684
     Rotation: 0, 0, 3.1415927
@@ -45168,6 +45644,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025748:BetterSkystoneCastle.esp
   Placement:
     Position: 9324, 7777.5913, -343.82684
     Rotation: 0, 0, 3.1415927
@@ -45182,6 +45660,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025749:BetterSkystoneCastle.esp
   Placement:
     Position: 7070.1646, 7653, 16.842701
     Rotation: 0, 0, 1.5707964
@@ -45196,6 +45676,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 02574A:BetterSkystoneCastle.esp
   Placement:
     Position: 7070.1646, 7653, 16.842701
     Rotation: 0, 0, 1.5707964
@@ -45210,6 +45692,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 02574B:BetterSkystoneCastle.esp
   Placement:
     Position: 7070.1646, 7653, 16.842701
     Rotation: 0, 0, 1.5707964
@@ -45224,6 +45708,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025752:BetterSkystoneCastle.esp
   Placement:
     Position: 9181.076, 7140.8057, -585.3985
     Rotation: -1.5707964, -1.5707964, 0
@@ -45238,6 +45724,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025753:BetterSkystoneCastle.esp
   Placement:
     Position: 9176.379, 8269.596, -517.0499
     Rotation: 1.5707964, 1.5707964, 0
@@ -45253,6 +45741,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025754:BetterSkystoneCastle.esp
   Placement:
     Position: 9161, 8295.003, -667.90533
     Rotation: 0, 0, 1.5707964
@@ -45268,6 +45758,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025755:BetterSkystoneCastle.esp
   Placement:
     Position: 9160.754, 8261.481, -668.01886
     Rotation: 0, 0, 1.5707964
@@ -45282,6 +45774,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025756:BetterSkystoneCastle.esp
   Placement:
     Position: 9166.94, 6606.7207, -656.49976
     Rotation: 0, 0, -1.5707963
@@ -45297,6 +45791,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025757:BetterSkystoneCastle.esp
   Placement:
     Position: 9161, 8233.809, -669.7722
     Rotation: 0, 0, -1.5707963
@@ -45312,6 +45808,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025758:BetterSkystoneCastle.esp
   Placement:
     Position: 9171.1875, 8189.7734, -668.5659
     Rotation: 0, 0, -1.5707963
@@ -45327,6 +45825,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025759:BetterSkystoneCastle.esp
   Placement:
     Position: 9171.235, 8162.091, -668.5659
     Rotation: 0, 0, -1.5707963
@@ -45341,6 +45841,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 02575A:BetterSkystoneCastle.esp
   Placement:
     Position: 9130.194, 7518.9434, -568.36707
     Rotation: -1.5707964, 1.5707964, 0
@@ -45355,6 +45857,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 02575B:BetterSkystoneCastle.esp
   Placement:
     Position: 9179.624, 7294.074, -586.3019
     Rotation: -1.5707964, 1.5707964, 0
@@ -45369,6 +45873,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 02575C:BetterSkystoneCastle.esp
   Placement:
     Position: 9180.247, 6991.064, -584.6915
     Rotation: -1.5707964, 1.5707964, 0
@@ -45383,6 +45889,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 02575D:BetterSkystoneCastle.esp
   Placement:
     Position: 9110.341, 8059, -703.9186
     Rotation: 0, 0, -1.5707963
@@ -45397,6 +45905,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 02575E:BetterSkystoneCastle.esp
   Placement:
     Position: 9167, 6551, -627.91187
     Rotation: 0, 0, -3.1415925
@@ -45411,6 +45921,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 02575F:BetterSkystoneCastle.esp
   Placement:
     Position: 9178.023, 8179.61, -570.9651
     Rotation: 1.5707964, 1.5707964, 0
@@ -45426,6 +45938,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025760:BetterSkystoneCastle.esp
   Placement:
     Position: 9165.017, 8328.453, -668.6493
     Rotation: 0, 0, -1.5707963
@@ -45441,6 +45955,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025761:BetterSkystoneCastle.esp
   Placement:
     Position: 9150.328, 8175.478, -669.46277
     Rotation: 0, 0, -1.5707963
@@ -45455,6 +45971,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025762:BetterSkystoneCastle.esp
   Placement:
     Position: 9167, 6495, -656.3876
     Rotation: 0, 0, -1.5707963
@@ -45469,6 +45987,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025763:BetterSkystoneCastle.esp
   Placement:
     Position: 9150.035, 6735.001, -703.3703
     Rotation: 0, 0, -1.5707963
@@ -45483,6 +46003,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025764:BetterSkystoneCastle.esp
   Placement:
     Position: 9150.035, 6735.001, -703.3703
     Rotation: 0, 0, -1.5707963
@@ -45497,6 +46019,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025765:BetterSkystoneCastle.esp
   Placement:
     Position: 9150.035, 6735.001, -703.3703
     Rotation: 0, 0, -1.5707963
@@ -45511,6 +46035,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025766:BetterSkystoneCastle.esp
   Placement:
     Position: 9150.035, 6735.001, -703.3703
     Rotation: 0, 0, -1.5707963
@@ -45525,6 +46051,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025767:BetterSkystoneCastle.esp
   Placement:
     Position: 9110.341, 8059, -703.9186
     Rotation: 0, 0, -1.5707963
@@ -45539,6 +46067,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025768:BetterSkystoneCastle.esp
   Placement:
     Position: 9110.341, 8059, -703.9186
     Rotation: 0, 0, -1.5707963
@@ -45553,6 +46083,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 02576D:BetterSkystoneCastle.esp
   Placement:
     Position: 9139.761, 6759, -1021.95215
     Rotation: 1.5707964, 1.5707964, 0
@@ -45567,6 +46099,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 02576E:BetterSkystoneCastle.esp
   Placement:
     Position: 7258.028, 7652.985, -998.318
     Rotation: 1.5707964, -1.5707964, 0
@@ -45581,6 +46115,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 02576F:BetterSkystoneCastle.esp
   Placement:
     Position: 9139.761, 7261, -1016.7522
     Rotation: 1.5707964, 1.5707964, 0
@@ -45596,6 +46132,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025770:BetterSkystoneCastle.esp
   Placement:
     Position: 8847.696, 5944.704, -603.8154
     Rotation: 0, 1.5707964, 0
@@ -45611,6 +46149,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025771:BetterSkystoneCastle.esp
   Placement:
     Position: 8981.696, 5932.704, -593.6154
     Rotation: 0, 1.5707964, 0
@@ -45626,6 +46166,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025772:BetterSkystoneCastle.esp
   Placement:
     Position: 9115.696, 5944.704, -603.8154
     Rotation: 0, 1.5707964, 0
@@ -45640,6 +46182,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025773:BetterSkystoneCastle.esp
   Placement:
     Position: 7334.5703, 8321.165, -964.2
     Rotation: 0, 0, 2.6354473
@@ -45654,6 +46198,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025774:BetterSkystoneCastle.esp
   Placement:
     Position: 7424, 8250.077, -998.6
     Rotation: 0, 0, 3.1415927
@@ -45668,6 +46214,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025775:BetterSkystoneCastle.esp
   Placement:
     Position: 7471.0312, 8343.27, -936.6
     Rotation: 0, 0, -2.740167
@@ -45682,6 +46230,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025776:BetterSkystoneCastle.esp
   Placement:
     Position: 7207.852, 6756.9834, -961.822
     Rotation: -1.5707964, -1.5707964, 0
@@ -45696,6 +46246,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025777:BetterSkystoneCastle.esp
   Placement:
     Position: 7205.072, 6497.61, -927.6157
     Rotation: 1.5707964, -1.5707964, 0
@@ -45710,6 +46262,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025778:BetterSkystoneCastle.esp
   Placement:
     Position: 7449.5513, 8353.316, -923.3
     Rotation: 0, 0, -2.8448868
@@ -45724,6 +46278,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025779:BetterSkystoneCastle.esp
   Placement:
     Position: 7492.53, 8333.465, -950.9
     Rotation: 0, 0, -2.6354473
@@ -45738,6 +46294,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 02577A:BetterSkystoneCastle.esp
   Placement:
     Position: 7512.837, 8320.479, -964.2
     Rotation: 0, 0, -2.5830872
@@ -45752,6 +46310,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 02577B:BetterSkystoneCastle.esp
   Placement:
     Position: 7354.872, 8333.162, -950.9
     Rotation: 0, 0, 2.6878068
@@ -45766,6 +46326,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 02577C:BetterSkystoneCastle.esp
   Placement:
     Position: 7396.453, 8359.54, -932.29724
     Rotation: 0, 0, 2.8099802
@@ -45780,6 +46342,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 02577D:BetterSkystoneCastle.esp
   Placement:
     Position: 7376.9688, 8343.27, -936.6
     Rotation: 0, 0, 2.740167
@@ -45794,6 +46358,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 02577E:BetterSkystoneCastle.esp
   Placement:
     Position: 7424, 8168.215, -1025.1973
     Rotation: 0, 0, 3.1415927
@@ -45808,6 +46374,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 02577F:BetterSkystoneCastle.esp
   Placement:
     Position: 9139.761, 7021, -1016.7522
     Rotation: 1.5707964, 1.5707964, 0
@@ -45822,6 +46390,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025780:BetterSkystoneCastle.esp
   Placement:
     Position: 7235.75, 6629, -1063.8823
     Rotation: 0, 0, 1.5707964
@@ -45836,6 +46406,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025781:BetterSkystoneCastle.esp
   Placement:
     Position: 7235.75, 6629, -1063.8823
     Rotation: 0, 0, 1.5707964
@@ -45850,6 +46422,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025782:BetterSkystoneCastle.esp
   Placement:
     Position: 7227.4243, 8874, -1131.7407
     Rotation: 4.371139E-08, 0, 0
@@ -45864,6 +46438,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025783:BetterSkystoneCastle.esp
   Placement:
     Position: 7601.5757, 8566, -1131.7407
     Rotation: -4.371139E-08, 3.821371E-15, -3.1415925
@@ -45878,6 +46454,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025784:BetterSkystoneCastle.esp
   Placement:
     Position: 7476.5757, 8566, -1131.7407
     Rotation: -4.371139E-08, 3.821371E-15, -3.1415925
@@ -45892,6 +46470,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025785:BetterSkystoneCastle.esp
   Placement:
     Position: 7602.4243, 8874, -1131.7407
     Rotation: 4.371139E-08, 0, 0
@@ -45906,6 +46486,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025786:BetterSkystoneCastle.esp
   Placement:
     Position: 7352.4243, 8874, -1131.7407
     Rotation: 4.371139E-08, 0, 0
@@ -45920,6 +46502,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025787:BetterSkystoneCastle.esp
   Placement:
     Position: 7351.5757, 8566, -1131.7407
     Rotation: -4.371139E-08, 3.821371E-15, -3.1415925
@@ -45934,6 +46518,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025788:BetterSkystoneCastle.esp
   Placement:
     Position: 7477.4243, 8874, -1131.7407
     Rotation: 4.371139E-08, 0, 0
@@ -45948,6 +46534,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025789:BetterSkystoneCastle.esp
   Placement:
     Position: 7203.113, 7270.92, -947.4076
     Rotation: -1.5707964, -1.5707964, 0
@@ -45962,6 +46550,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 02578A:BetterSkystoneCastle.esp
   Placement:
     Position: 7203.113, 7140.3125, -941.84344
     Rotation: -1.5707964, -1.5707964, 0
@@ -45976,6 +46566,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 02578B:BetterSkystoneCastle.esp
   Placement:
     Position: 7203.113, 7010.92, -947.4076
     Rotation: -1.5707964, -1.5707964, 0
@@ -45990,6 +46582,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 02578C:BetterSkystoneCastle.esp
   Placement:
     Position: 7235.75, 6629, -1063.8823
     Rotation: 0, 0, 1.5707964
@@ -46004,6 +46598,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 02578D:BetterSkystoneCastle.esp
   Placement:
     Position: 7235.75, 6629, -1063.8823
     Rotation: 0, 0, 1.5707964
@@ -46018,6 +46614,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 02578E:BetterSkystoneCastle.esp
   Placement:
     Position: 7202.6504, 7522.1245, -933.3871
     Rotation: 1.5707964, -1.5707964, 0
@@ -46032,6 +46630,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 02578F:BetterSkystoneCastle.esp
   Placement:
     Position: 7202.6504, 7782.1245, -933.3871
     Rotation: 1.5707964, -1.5707964, 0
@@ -46046,6 +46646,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025793:BetterSkystoneCastle.esp
   Placement:
     Position: 6888, 9744, -1125.9633
     Rotation: 0, 0, 1.1924881E-08
@@ -46060,6 +46662,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025794:BetterSkystoneCastle.esp
   Placement:
     Position: 7037, 9880, -1131.1632
     Rotation: 0, 0, 1.5707964
@@ -46074,6 +46678,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025795:BetterSkystoneCastle.esp
   Placement:
     Position: 8192, 10375.495, -1001.1602
     Rotation: -1.5707964, 0, 3.1415927
@@ -46088,6 +46694,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025796:BetterSkystoneCastle.esp
   Placement:
     Position: 7422.0723, 9633.71, -1086.9797
     Rotation: 1.5707964, 0.001745375, 0
@@ -46102,6 +46710,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025797:BetterSkystoneCastle.esp
   Placement:
     Position: 7385.7505, 9822.48, -1135.7128
     Rotation: -1.5707964, 0, 3.1415927
@@ -46116,6 +46726,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025798:BetterSkystoneCastle.esp
   Placement:
     Position: 9465.861, 9745.498, -1099.9229
     Rotation: -1.5707964, 1.5707964, 0
@@ -46130,6 +46742,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 025799:BetterSkystoneCastle.esp
   Placement:
     Position: 9449.877, 9229.008, -1145.6812
     Rotation: 0, 0, -1.5707963
@@ -46144,6 +46758,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 02579A:BetterSkystoneCastle.esp
   Placement:
     Position: 9639.527, 8719.994, -1107.5999
     Rotation: 1.5707964, 1.5707964, 0
@@ -46158,6 +46774,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 02579B:BetterSkystoneCastle.esp
   Placement:
     Position: 8406.8955, 10272.904, -1136.1396
     Rotation: 0, 0, 3.1415927
@@ -46172,6 +46790,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 02579C:BetterSkystoneCastle.esp
   Placement:
     Position: 6811, 8720.425, -1104.8407
     Rotation: 5.2125306E-16, 4.371139E-08, -1.5707964
@@ -46187,6 +46807,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 02579D:BetterSkystoneCastle.esp
   Placement:
     Position: 8755, 9608, -1154.2018
     Rotation: 0, 0, 8.742278E-08
@@ -46202,6 +46824,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 02579E:BetterSkystoneCastle.esp
   Placement:
     Position: 7313.971, 9088.008, -1143.0597
     Rotation: 0, 0, 8.742278E-08
@@ -46216,6 +46840,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 02579F:BetterSkystoneCastle.esp
   Placement:
     Position: 8959.328, 9373.116, -1074.534
     Rotation: -1.5707964, 0, 0
@@ -46230,6 +46856,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0257A0:BetterSkystoneCastle.esp
   Placement:
     Position: 8960, 9558.262, -1104.236
     Rotation: 1.5707964, -8.742278E-08, 0
@@ -46245,6 +46873,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0257A1:BetterSkystoneCastle.esp
   Placement:
     Position: 8192, 8207.83, -282.88647
     Rotation: 2.846632, -1.5707964, 0
@@ -46259,6 +46889,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0257A2:BetterSkystoneCastle.esp
   Placement:
     Position: 6817.625, 9219.519, -1129.4896
     Rotation: -1.5707964, -1.5690358, 0
@@ -46273,6 +46905,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0257A3:BetterSkystoneCastle.esp
   Placement:
     Position: 7423.9, 9358.708, -1108.824
     Rotation: 1.5707964, 0, 3.1415927
@@ -46287,6 +46921,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0257A4:BetterSkystoneCastle.esp
   Placement:
     Position: 8810.09, 9926.578, -1070.4886
     Rotation: -1.5707964, 0, 0
@@ -46301,6 +46937,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0257A5:BetterSkystoneCastle.esp
   Placement:
     Position: 8960.093, 9092.088, -1089.2135
     Rotation: 1.5707964, -8.742278E-08, 3.1415927
@@ -46315,6 +46953,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0257A6:BetterSkystoneCastle.esp
   Placement:
     Position: 7211.95, 9894, -1141.6182
     Rotation: 4.371139E-08, 0, 0
@@ -46329,6 +46969,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0257A7:BetterSkystoneCastle.esp
   Placement:
     Position: 9657.568, 9092.02, -1069.0356
     Rotation: -1.5707964, 1.5707964, 0
@@ -46343,6 +46985,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0257A8:BetterSkystoneCastle.esp
   Placement:
     Position: 7597.6978, 9878.88, -1154.3488
     Rotation: 0, 0, 1.5707964
@@ -46357,6 +47001,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0257A9:BetterSkystoneCastle.esp
   Placement:
     Position: 7229.7983, 9382, -1139.6407
     Rotation: 4.371139E-08, 0, 0
@@ -46371,6 +47017,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0257AA:BetterSkystoneCastle.esp
   Placement:
     Position: 9112, 8165, 48.23259
     Rotation: 0, 0, -1.5707963
@@ -46385,6 +47033,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0257AB:BetterSkystoneCastle.esp
   Placement:
     Position: 8832.05, 8570.078, -1141.6182
     Rotation: -4.371139E-08, 3.821371E-15, -3.1415925
@@ -46399,6 +47049,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0257AC:BetterSkystoneCastle.esp
   Placement:
     Position: 8972.05, 8570.078, -1141.6182
     Rotation: -4.371139E-08, 3.821371E-15, -3.1415925
@@ -46413,6 +47065,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0257AD:BetterSkystoneCastle.esp
   Placement:
     Position: 9112.05, 8570.078, -1141.6182
     Rotation: -4.371139E-08, 3.821371E-15, -3.1415925
@@ -46427,6 +47081,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0257AE:BetterSkystoneCastle.esp
   Placement:
     Position: 9252.05, 8570.078, -1141.6182
     Rotation: -4.371139E-08, 3.821371E-15, -3.1415925
@@ -46442,6 +47098,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0257AF:BetterSkystoneCastle.esp
   Placement:
     Position: 8960, 8381.535, 52.915436
     Rotation: 0, 0, 3.1415927
@@ -46457,6 +47115,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0257B0:BetterSkystoneCastle.esp
   Placement:
     Position: 8905.647, 8364.24, 52.915436
     Rotation: 0, 0, 3.1415927
@@ -46472,6 +47132,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0257B1:BetterSkystoneCastle.esp
   Placement:
     Position: 8960, 8364.24, 52.915436
     Rotation: 0, 0, 3.1415927
@@ -46487,6 +47149,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0257B2:BetterSkystoneCastle.esp
   Placement:
     Position: 9014.352, 8364.24, 52.915436
     Rotation: 0, 0, 3.1415927
@@ -46501,6 +47165,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0257B3:BetterSkystoneCastle.esp
   Placement:
     Position: 8960.003, 8876.304, -1175.8248
     Rotation: 0, 0, 3.1415927
@@ -46515,6 +47181,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0257B4:BetterSkystoneCastle.esp
   Placement:
     Position: 8960.003, 8876.304, -1175.8248
     Rotation: 0, 0, 3.1415927
@@ -46529,6 +47197,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0257B5:BetterSkystoneCastle.esp
   Placement:
     Position: 8960.003, 8876.304, -1175.8248
     Rotation: 0, 0, 3.1415927
@@ -48695,12 +49365,16 @@ Temporary:
   FormKey: 0253D2:BetterSkystoneCastle.esp
   Base: 02EE05:Skyrim.esm
   Radius: 230
+  LightData:
+    FadeOffset: 0.8
   Placement:
     Position: 8232, 7012, -470
 - MutagenObjectType: PlacedObject
   FormKey: 0253D3:BetterSkystoneCastle.esp
   Base: 088252:Skyrim.esm
   Radius: 384
+  LightData:
+    FadeOffset: 0.8
   Placement:
     Position: 8212, 7042, -900
 - MutagenObjectType: PlacedObject

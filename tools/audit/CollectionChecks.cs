@@ -106,6 +106,8 @@ static class CollectionChecks
 
         var (at, from) = (spot.Placement, piece.Placement);
         if ((at.Position - from.Position).Magnitude > 0.01f || at.Rotation != from.Rotation || (spot.Scale ?? 1) != (piece.Scale ?? 1)) report.Problem($"{where}: {spot} is not where its piece is");
+        // Both are frozen by their scripts, and a save keeps the place of either.
+        if (WayBack.Of(plugins, piece)?.FormKey is { } marker && WayBack.Of(plugins, spot)?.FormKey != marker) report.Problem($"{where}: {spot} stays where a save has it, while its piece goes to {marker}");
         if (!IsCastOf(plugins, cast, shown)) report.Problem($"{where}: {spot} is not a cast of its piece");
     }
 

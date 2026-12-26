@@ -1,0 +1,28 @@
+[
+  {
+    "why": "Where BSC_ArmoryMove brings what stays of the Deep Armory from before its two storeys: read once, on the first arrival. Each of these pieces also follows a marker of its own, which is right.",
+    "what": [
+      "022360:BetterSkystoneCastle.esp",
+      "022361:BetterSkystoneCastle.esp",
+      "022362:BetterSkystoneCastle.esp",
+      "022363:BetterSkystoneCastle.esp",
+      "022364:BetterSkystoneCastle.esp",
+      "022366:BetterSkystoneCastle.esp",
+      "022367:BetterSkystoneCastle.esp",
+      "022368:BetterSkystoneCastle.esp",
+      "022369:BetterSkystoneCastle.esp",
+      "02236A:BetterSkystoneCastle.esp",
+      "02236B:BetterSkystoneCastle.esp",
+      "02236C:BetterSkystoneCastle.esp",
+      "02236D:BetterSkystoneCastle.esp",
+      "02236E:BetterSkystoneCastle.esp",
+      "02236F:BetterSkystoneCastle.esp"
+    ]
+  },
+  {
+    "why": "Where a guest of the castle stands an hour before the suit of honour: in a save of 0.3.0 he may stand 762 units west of it, where 0.3.0 had it.",
+    "what": [
+      "023312:BetterSkystoneCastle.esp"
+    ]
+  }
+]

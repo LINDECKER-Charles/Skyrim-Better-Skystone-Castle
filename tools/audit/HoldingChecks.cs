@@ -10,15 +10,10 @@ namespace CastleAudit;
 /// still be made anew: a script takes the content out first, and <see cref="Published.Exception"/> says which one and which test proves it.</summary>
 static class HoldingChecks
 {
-    const string Script = "BSC_CollectionVault";
-
     /// <summary>The rules that a script may make good. Nothing excuses the others: no script opens a holder that is gone.</summary>
     public const string Hidden = "hidden", Follows = "follows", Moved = "moved", OutOfReach = "out of reach", Unlisted = "unlisted", Named = "named", Floor = "floor";
 
     public static readonly IReadOnlySet<string> Excused = new HashSet<string> { Hidden, Follows, Moved, OutOfReach, Unlisted, Named, Floor };
-
-    /// <summary>Scripts that bring a reference to the marker that it is linked to, as it loads.</summary>
-    static readonly string[] ComeBack = ["BSC_Fixture", "BSC_LibraryChest", Script, "MannequinActivatorSCRIPT"];
 
     /// Units: what BSC_Fixture and the chests let pass.
     const float Near = 1;
@@ -129,14 +124,9 @@ static class HoldingChecks
             + (draft ? "a draft without its navigation meshes: who walks where is only judged once they are written"
                 : $"{now.Holders.Values.Count(h => h.Within == null && !h.Hidden)} holders in sight stand where no mesh says that people walk: nothing here tells whether he still reaches those"));
 
-        bool ComesBack(string key, Holdings.Holder holder)
-        {
-            if (plugins.Links.TryResolve<IPlacedGetter>(FormKey.Factory(key), out var piece) is false) return false;
-            var link = piece switch { IPlacedObjectGetter o => o.LinkedReferences, IPlacedNpcGetter n => n.LinkedReferences, _ => [] };
-            if (link.FirstOrDefault(l => l.KeywordOrReference.IsNull) is not { } to || !plugins.Links.TryResolve<IPlacedObjectGetter>(to.Reference.FormKey, out var spot)) return false;
-            if (Apart([spot.Placement.Position.X, spot.Placement.Position.Y, spot.Placement.Position.Z], holder.At) > Near) return false;
-            return holder.Kind == "MannequinActivatorSCRIPT" || (piece as IPlacedObjectGetter)?.VirtualMachineAdapter?.Scripts.Any(s => ComeBack.Any(b => plugins.Sources.Extends(s.Name, b))) == true;
-        }
+        bool ComesBack(string key, Holdings.Holder holder) =>
+            plugins.Links.TryResolve<IPlacedGetter>(FormKey.Factory(key), out var piece) && WayBack.Of(plugins, piece) is { } spot
+            && Apart([spot.Placement.Position.X, spot.Placement.Position.Y, spot.Placement.Position.Z], holder.At) <= Near;
 
         bool IsDeletedByUs(string key) => plugins.Ours.SelectMany(m => m.EnumerateMajorRecords<ICellGetter>()).SelectMany(c => c.Persistent.Concat(c.Temporary)).Any(p => p.IsDeleted && p.FormKey.ToString() == key);
 

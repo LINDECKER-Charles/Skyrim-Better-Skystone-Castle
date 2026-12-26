@@ -17,6 +17,8 @@ sealed class ScriptSources
     readonly Dictionary<string, HashSet<string>> events = new(StringComparer.OrdinalIgnoreCase);
     readonly Dictionary<string, Dictionary<string, string>> literals = new(StringComparer.OrdinalIgnoreCase);
 
+    readonly HashSet<string> freezing = new(StringComparer.OrdinalIgnoreCase);
+
     /// <param name="folder">scripts/Source of the repository, which has the sources of the plugins too.</param>
     public ScriptSources(string folder)
     {
@@ -40,6 +42,7 @@ sealed class ScriptSources
                 .ToDictionary(m => m.Groups[1].Value, m => m.Groups[2].Value, StringComparer.OrdinalIgnoreCase);
             events[header.Groups[1].Value] = Regex.Matches(text, @"^\s*event\s+(\w+)", Options).Select(m => m.Groups[1].Value).ToHashSet(StringComparer.OrdinalIgnoreCase);
             own[header.Groups[1].Value] = InMain(text);
+            if (Regex.IsMatch(text, @"^[^;\r\n]*(?:\bBSC_Hall\.Freeze\(Self\)|(?<![\w.])SetMotionType\()", Options)) freezing.Add(header.Groups[1].Value);
             foreach (Match body in Regex.Matches(text, @"^[^;\r\n]*\bfunction\s+(\w+)\s*\([^\n]*\n(.*?)^\s*endfunction", Options | RegexOptions.Singleline))
                 ownIn[Named(header.Groups[1].Value, body.Groups[1].Value)] = InMain(body.Groups[2].Value);
             lookups.AddRange(Regex.Matches(text, @"GetFormFromFile\(0x([0-9a-f]+),\s*""([^""]+)""\)", Options)
@@ -104,6 +107,9 @@ sealed class ScriptSources
 
     /// <summary>True when the script, or one it extends, has a handler for the event, in any state.</summary>
     public bool Handles(string script, string name) => Line(script).Where(Knows).Any(s => events[s].Contains(name));
+
+    /// <summary>True when the script, or one it extends, holds its reference still: Havok then tells the save where it is.</summary>
+    public bool Freezes(string script) => Line(script).Any(freezing.Contains);
 
     public bool Extends(string script, string type) => Line(script).Contains(type, StringComparer.OrdinalIgnoreCase);
 

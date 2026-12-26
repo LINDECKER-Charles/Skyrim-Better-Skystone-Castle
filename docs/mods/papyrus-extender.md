@@ -71,7 +71,7 @@ Then `ToggleChildNode` hides what cannot turn to glass (next section).
 The order holds only if two glazings never overlap on one place: `SetShaderType` waits for the next frame, and a second run whose step 2
 comes after the first run's step 3 turns a cleared shape back to plain, which then ends as visible glass. `OnLoad` and `OnCellAttach` both
 ask for it, so `BSC_CollectionSpot` runs one pass at a time: a request during a pass is taken by that pass, which glazes again only for a 3D
-it has not glazed yet.
+it has not glazed yet. A cast that has a marker goes there first: moving it may make its 3D anew, so it is held still and glazed in the next pass.
 
 The empty filter makes the glass independent of the alternate textures: neither a mesh replacer, nor another order of the shapes, nor a
 retexture of the soul gem can leave an original texture showing. Trade-offs:

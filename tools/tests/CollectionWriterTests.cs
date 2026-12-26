@@ -205,7 +205,14 @@ public sealed class CollectionWriterTests : IDisposable
         var (piece, _) = made.Place(made.Mod.Items[0]);
         Assert.Contains(piece.VirtualMachineAdapter.Scripts, s => s.Name == "BSC_Fixture");
         Assert.Equal(piece.Placement.Position, made.Resolve(piece.LinkedReferences.Single().Reference.FormKey).Placement.Position);
+        var cast = made.Patch.EnumerateMajorRecords<PlacedObject>().Single(p => p.EnableParent?.Reference.FormKey == piece.FormKey);
+        Assert.Equal(piece.LinkedReferences.Single().Reference.FormKey, cast.LinkedReferences.Single().Reference.FormKey);
         Assert.Empty(made.Problems());
+
+        // A patch made by hand: the works tell the cast, once.
+        cast.LinkedReferences.Clear();
+        Assert.Equal((1, 0), (Exhibits.LeadAll(made.Patch), Exhibits.LeadAll(made.Patch)));
+        Assert.Equal(piece.LinkedReferences.Single().Reference.FormKey, cast.LinkedReferences.Single().Reference.FormKey);
     }
 
     /// <summary>So does its register, that lies on a lectern without a script.</summary>

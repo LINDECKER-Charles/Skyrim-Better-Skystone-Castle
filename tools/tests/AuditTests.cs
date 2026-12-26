@@ -220,6 +220,25 @@ public class AuditTests
         Finds("must be persistent and start hidden");
     }
 
+    /// <summary>The fault of 0.4.0: the piece goes to its new place, its cast stays in the wall.</summary>
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void A_cast_that_does_not_follow_the_marker_of_its_piece(bool elsewhere)
+    {
+        castle.Builder.Fix(castle.Hall, castle.Piece, "audit:piece:spot");
+        if (elsewhere) Exhibits.Link(castle.Spot, castle.Builder.Fix(castle.Hall, castle.Builder.Place(castle.Hall, "audit:other", castle.Bin.FormKey, MiniCastle.Here, default, persistent: true), "audit:other:spot"));
+        Finds("stays where a save has it, while its piece goes to");
+    }
+
+    [Fact]
+    public void A_cast_that_follows_the_marker_of_its_piece()
+    {
+        castle.Builder.Fix(castle.Hall, castle.Piece, "audit:piece:spot");
+        Assert.True(Exhibits.Lead(castle.Spot, castle.Piece));
+        Assert.DoesNotContain(themed.Problems(), p => p.Contains("stays where a save has it"));
+    }
+
     [Fact]
     public void A_piece_without_its_spot()
     {

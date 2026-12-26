@@ -67,6 +67,7 @@ mod is left alone. Logs are in `work\test\logs`.
 7. Write what this version lets the player store, from the plugins of the release with their masters beside them, and commit it: every later version is compared with it.
    `dotnet tools/audit/bin/Release/net9.0/audit.dll --holdings <folder> scripts/Source > tools/audit/published/0.1.0.json`, from Git Bash: Windows PowerShell would write another
    encoding. This file is never changed afterwards, nor taken away: a save may come from any version.
+   The same with `--places`, into `tools/audit/published/places/0.1.0.json`, for [what a save keeps in place](#what-a-save-keeps-in-place): it only says what no earlier file says.
 
 A new patch needs its lines in the installer: `release tests` fails until it has them.
 
@@ -80,6 +81,25 @@ A save finds by its FormID whatever he put something in. The audit compares the 
 - a script that is gone from its record, or one of its properties that changes: a save keeps the former value. What is new goes on a new reference, or into the FormList that the property names;
 - a container or a stand of the castle that we take out of sight, move or delete, even one that no earlier version touched;
 - a room that is gone, resets, loses its last door, or whose former floor is out of reach: he may have laid something there.
+
+### What a save keeps in place
+
+A reference that moves from one version to the next does not always move in a save. Read in five saves of one player, made with 0.3.0 and 0.4.0 on 2026-12-25 and 2026-12-26:
+
+| Kept where the save met it | Read from the plugin again as its cell loads |
+|---|---|
+| Whatever is persistent. The save tells its place whenever the player saved in that room, and often later | Temporary walls, furniture, lights, activators, plants |
+| What a script holds still (`BSC_Hall.Freeze`): the glass casts, which are temporary. The save marks them as moved by Havok | |
+| What the player could carry, once it fell or was pushed | |
+
+In 0.4.0 the Deep Armory was made anew: its pieces followed a marker, their 335 glass casts did not, and stood in the walls where 0.3.0 had them. So did 13 casts of Skyrim's Unique Treasures, a few
+units off. `tools/audit/published/places` says where each published version had all of this, and the audit refuses what moved or turned since any of them, unless:
+
+- it is linked, without a keyword, to an `XMarkerHeading` at its new place, **that no published version had elsewhere**: a save keeps the marker too, so a second move needs a second marker;
+- the marker is turned as the reference is: a script that goes there takes its angle too, in every game;
+- and its script goes there: `BSC_Fixture` or `BSC_FixtureBody` on the reference, or `BSC_CollectionSpot`, `BSC_CollectionVault`, `BSC_LibraryChest` by themselves. The last two do not see a turn.
+
+An `XMarker` is only on or off and may move. A movable static that Havok pushes is not seen: nothing in the plugin tells it from the others. `accepted.json` lists what harms nothing where it is, and why.
 
 To make this comparison alone, on a folder that has the built plugins and their masters: `dotnet tools/audit/bin/Release/net9.0/audit.dll --stored <folder> scripts/Source`.
 

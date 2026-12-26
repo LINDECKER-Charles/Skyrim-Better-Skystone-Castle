@@ -8,8 +8,9 @@ static class Audit
     /// <param name="themes">What the decoration themes must be; the game's, with nothing pending, when not given.</param>
     /// <param name="losses">What the quests take back; the game's, when not given.</param>
     /// <param name="published">What the published versions let the player store; not compared, when not given.</param>
+    /// <param name="places">Where they had what a save can keep in place; not compared, when not given.</param>
     /// <param name="draft">The plugins are a draft of the works, which tools/supports.ps1 has not followed yet.</param>
-    public static Report Run(PluginSet plugins, IReadOnlyList<(string Item, string Bin)> sorted, ThemeRules themes = null, bool draft = false, IReadOnlyList<ReplicaChecks.Loss> losses = null, Published published = null)
+    public static Report Run(PluginSet plugins, IReadOnlyList<(string Item, string Bin)> sorted, ThemeRules themes = null, bool draft = false, IReadOnlyList<ReplicaChecks.Loss> losses = null, Published published = null, Places places = null)
     {
         themes = (themes ?? ThemeRules.Game) with { Draft = draft };
         var report = new Report();
@@ -52,6 +53,7 @@ static class Audit
         Check("displays", DisplayChecks.Run);
         Check("fixtures", FixtureChecks.Run);
         if (published != null) Check("things of the player since the published versions", (p, r) => HoldingChecks.Run(p, published, r, draft));
+        if (places != null) Check("places since the published versions", (p, r) => PlaceChecks.Run(p, places, r));
         Check("counters", CounterChecks.Run);
         Check("outside", ExteriorChecks.Run);
         Check("vendors", VendorChecks.Run);

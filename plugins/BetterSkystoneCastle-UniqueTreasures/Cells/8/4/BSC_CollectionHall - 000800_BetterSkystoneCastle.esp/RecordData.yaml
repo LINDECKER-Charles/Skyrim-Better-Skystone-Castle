@@ -3588,6 +3588,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 000F51:BetterSkystoneCastle-UniqueTreasures.esp
   Placement:
     Position: 24094.318, 11965.775, 8408.672
     Rotation: -1.5707964, -0.7853983, 0
@@ -3895,6 +3897,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 000F45:BetterSkystoneCastle-UniqueTreasures.esp
   Placement:
     Position: 23810.955, 11286, 8488.336
     Rotation: 0.715585, -1.5707964, 0
@@ -3909,6 +3913,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 000F46:BetterSkystoneCastle-UniqueTreasures.esp
   Placement:
     Position: 23810.955, 11368, 8488.336
     Rotation: 0.715585, -1.5707964, 0
@@ -3923,6 +3929,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 000F47:BetterSkystoneCastle-UniqueTreasures.esp
   Placement:
     Position: 23810.955, 11450, 8488.336
     Rotation: 0.715585, -1.5707964, 0
@@ -3937,6 +3945,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 000F48:BetterSkystoneCastle-UniqueTreasures.esp
   Placement:
     Position: 23810.955, 11286, 8426.336
     Rotation: 0.715585, -1.5707964, 0
@@ -3951,6 +3961,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 000F49:BetterSkystoneCastle-UniqueTreasures.esp
   Placement:
     Position: 23810.955, 11368, 8426.336
     Rotation: 0.715585, -1.5707964, 0
@@ -3965,6 +3977,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 000F4A:BetterSkystoneCastle-UniqueTreasures.esp
   Placement:
     Position: 23810.955, 11450, 8426.336
     Rotation: 0.715585, -1.5707964, 0
@@ -3979,6 +3993,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 000F4B:BetterSkystoneCastle-UniqueTreasures.esp
   Placement:
     Position: 25341.045, 11450, 8488.336
     Rotation: 2.4260077, 1.5707964, 0
@@ -3993,6 +4009,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 000F4C:BetterSkystoneCastle-UniqueTreasures.esp
   Placement:
     Position: 25341.045, 11368, 8488.336
     Rotation: 2.4260077, 1.5707964, 0
@@ -4007,6 +4025,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 000F4D:BetterSkystoneCastle-UniqueTreasures.esp
   Placement:
     Position: 25341.045, 11286, 8488.336
     Rotation: 2.4260077, 1.5707964, 0
@@ -4021,6 +4041,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 000F4E:BetterSkystoneCastle-UniqueTreasures.esp
   Placement:
     Position: 25341.045, 11450, 8426.336
     Rotation: 2.4260077, 1.5707964, 0
@@ -4035,6 +4057,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 000F4F:BetterSkystoneCastle-UniqueTreasures.esp
   Placement:
     Position: 25341.045, 11368, 8426.336
     Rotation: 2.4260077, 1.5707964, 0
@@ -4481,6 +4505,8 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 000F50:BetterSkystoneCastle-UniqueTreasures.esp
   Placement:
     Position: 25337.129, 11286.006, 8425.671
     Rotation: -0.7853982, -1.5707964, 0

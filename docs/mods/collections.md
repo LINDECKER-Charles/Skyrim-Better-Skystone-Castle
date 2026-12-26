@@ -106,7 +106,7 @@ The first patches were made in the Creation Kit. From 0.4.0 on, a new one is wri
 
 `at` is where the middle of the foot of a piece rests, the top of its pedestal: the writer works out the rest from the size of the model. With `"hangs": true`, it is where the middle of its top hangs from.
 Every item of the mod has one place, or the works refuse the file. The FormIDs are kept in `tools/works/formkeys/patches/<Patch>.json`, so the order of the pieces may change. A piece that a published version had elsewhere takes
-`"moved": true`: a save would keep it there. So does the `lectern`, for its register. The chest is always `000800`. `tools/works.ps1 -Replace` writes the patch again, and what was done to it in the Creation Kit is lost.
+`"moved": true`: a save would keep it there. Its cast follows the same marker. The `lectern` takes it too, for its register. The chest is always `000800`. `tools/works.ps1 -Replace` writes the patch again, and what was done to it in the Creation Kit is lost.
 
 A cast wears `BSC_CastStone` on its solid shapes and its gems, and `BSC_CastClear` on what goes: plants and insects cut out by their texture, additive glows, and the shapes that no script turns to glass, which it hides by name
 too. The wall of a jar, a globe or a bottle, an additive shape with a black diffuse, keeps its own look. Coloured water and bubbles are glows: nothing in a model tells one from the other. A skull wears the textures of its own item, for a hundred of them are one model: the audit rule `collections` refuses a piece that does not look

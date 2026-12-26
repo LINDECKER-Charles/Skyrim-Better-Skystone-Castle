@@ -1,4 +1,5 @@
 using System.Numerics;
+using Mutagen.Bethesda;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Skyrim;
 using Noggog;
@@ -57,8 +58,32 @@ static class Exhibits
         var placed = plugin.Place(cell, key, cast, piece.Placement.Position, piece.Placement.Rotation, piece.Scale ?? 1);
         placed.MajorRecordFlagsRaw |= HeldInPlace;
         placed.EnableParent = PluginBuilder.Follow(piece.FormKey, opposite: true);
+        Lead(placed, piece);
         return placed;
     }
+
+    /// <summary>A piece that moved since a version was published has a marker, that <c>BSC_Fixture</c> brings it to. Its cast goes there too, by <c>BSC_CollectionSpot</c>: a save keeps the
+    /// place of whatever a script froze.</summary>
+    /// <param name="piece">With its marker, if it needs one.</param>
+    /// <returns>Whether the cast had to be told.</returns>
+    public static bool Lead(PlacedObject cast, PlacedObject piece)
+    {
+        if (MarkerOf(piece) is not { } marker || MarkerOf(cast) == marker) return false;
+        cast.LinkedReferences.RemoveAll(l => l.KeywordOrReference.IsNull);
+        Link(cast, marker);
+        return true;
+    }
+
+    /// <summary>The same for a patch that no layout writes.</summary>
+    /// <returns>How many of its casts had to be told.</returns>
+    public static int LeadAll(ISkyrimMod patch)
+    {
+        var placed = patch.EnumerateMajorRecords<PlacedObject>().ToDictionary(p => p.FormKey);
+        var casts = patch.Activators.Where(a => a.VirtualMachineAdapter?.Scripts.Any(s => s.Name == "BSC_CollectionSpot") == true).Select(a => a.FormKey).ToHashSet();
+        return placed.Values.Count(p => casts.Contains(p.Base.FormKey) && p.EnableParent != null && placed.TryGetValue(p.EnableParent.Reference.FormKey, out var piece) && Lead(p, piece));
+    }
+
+    static FormKey? MarkerOf(PlacedObject placed) => placed.LinkedReferences.FirstOrDefault(l => l.KeywordOrReference.IsNull)?.Reference.FormKey;
 
     /// <summary>Name of a marker of <see cref="Hide"/>: a save keeps the lists of the marker that it first met, so new lists come on a new marker.</summary>
     /// <param name="key">What comes before the sum of the lists.</param>
@@ -83,10 +108,12 @@ static class Exhibits
     }
 
     /// <summary>What GetLinkedRef answers: a link without a keyword.</summary>
-    public static void Link(PlacedObject from, PlacedObject to)
+    public static void Link(PlacedObject from, PlacedObject to) => Link(from, to.FormKey);
+
+    static void Link(PlacedObject from, FormKey to)
     {
         var link = new LinkedReferences();
-        link.Reference.SetTo(to.FormKey);
+        link.Reference.SetTo(to);
         from.LinkedReferences.Add(link);
     }
 }

@@ -13,10 +13,12 @@ A pre-release that puts right what its author saw on his first visit to 0.4.0. C
 
 ### Fixed
 
-- **In a save made with 0.3.0 or before, the glass shapes of the pieces you miss stayed where the former Deep Armory had them**: in the walls, in mid-air, or nowhere to be seen, while their new places looked empty. They
-  now go to their places by themselves as you come in. The pieces you own were not concerned.
-- In the west wing of the Collection Hall, the lecterns of Immersive Stolen Goods and of BadGremlins Collection turned their back to the entrance, and the one of 100 Demon Skulls stood sideways at the far end. Each now
-  shows its register to whoever comes in, in existing saves too.
+- **Deep Armory: the glass casts of the pieces you have not found stand in their new places.** In a game begun with 0.3.0 or earlier they had stayed where the former room had them: in the walls, or in
+  mid-air, with whole sections left empty. They go to their places when you walk in. The pieces on display and what is in your chests were never concerned. Thirteen casts of the Skyrim's Unique
+  Treasures room, a few inches off, do the same.
+- The glass cast of the Shield of Solitude no longer shows a square plate behind the shield.
+- In the west wing of the Collection Hall, the lecterns of Immersive Stolen Goods and of BadGremlins Collection turned their back to the entrance, and the one of 100 Demon Skulls stood sideways at the far
+  end. Each now shows its register to whoever comes in, in existing saves too.
 - In the tower of the skulls, a skull no longer falls out of its cage down to the ground floor.
 
 ## [0.4.0] - 2026-12-26

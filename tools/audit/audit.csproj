@@ -12,6 +12,7 @@
     <Compile Remove="states\**" />
     <None Remove="states\**" />
     <EmbeddedResource Include="published\*.json" LogicalName="published/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="published\places\*.json" LogicalName="places/%(Filename)%(Extension)" />
     <PackageReference Include="Mutagen.Bethesda.Skyrim" Version="0.54.4" />
     <!-- The decoration themes: what the castle's decoration is (CastleDecor), where (Zones), and the numbers of the FormID blocks. -->
     <ProjectReference Include="..\works\works.csproj" />
