@@ -135,7 +135,7 @@ For weaker computers the castle can show fewer small things. There are four leve
 - From level 2 on, the few things to pick among Lazz's clutter go with it: two deathbells, two snowberry bushes and two sacks of flour. A copy would give its ingredient
   twice. The beds of the Terraced Gardens are not concerned.
 
-What there is to draw in the heaviest theme with every element bought, in references / shapes / thousands of triangles. Measured on 2026-12-24; every
+What there is to draw in the heaviest theme with every element bought, in references / shapes / thousands of triangles. Measured on 2026-12-24, the Deep Armory on 2026-12-26; every
 replay moves it a little, `tools/scenery.ps1 -Levels` prints it for the plugin at hand.
 
 | Cell | Level 0 | Level 1 | Level 2 | Level 3 | Shapes, triangles saved at level 3 |
