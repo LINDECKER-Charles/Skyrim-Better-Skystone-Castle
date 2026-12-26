@@ -43,7 +43,7 @@
     {"key": "dwemer:counter", "base": "068764:Skyrim.esm", "at": [-964.0, -2075.0, -720], "scale": 0.9},
     {"key": "dwemer:sphere", "base": "015BD8:HearthFires.esm", "at": [-870.0, -1955.0, -720], "turn": [0, 0, 180], "scale": 0.9},
     {"key": "dwemer:centurion", "base": "0EC19C:Skyrim.esm", "at": [-0.0, -2147.0, -720], "scale": 0.92, "turn": [0, 0, 180]},
-    {"key": "dwemer:centurion:cloth", "base": "0F0896:Skyrim.esm", "at": [0.0, -2238.0, -590], "turn": [90, 0, 0], "scale": 0.95},
+    {"key": "dwemer:centurion:cloth", "base": "01ED36:Skyrim.esm", "at": [0.0, -2238.0, -590], "turn": [90, 0, 0], "scale": 0.95},
     {"key": "dwemer:centurion:lamp:0", "base": "0E72CB:Skyrim.esm", "at": [-128.0, -2241.0, -530], "turn": [0, 0, 90], "scale": 0.6},
     {"key": "dwemer:centurion:lamp:1", "base": "0E72CB:Skyrim.esm", "at": [128.0, -2241.0, -530], "turn": [0, 0, 90], "scale": 0.6},
     {"key": "dwemer:spider", "base": "07E00B:Skyrim.esm", "at": [-420.0, -2172.0, -694.5], "turn": [0, 0, 20], "scale": 0.9},
