@@ -17,8 +17,9 @@ Skystone Castle SE ([`ARCHITECTURE.md`](ARCHITECTURE.md#1-legal-boundary-a-patch
 - [x] 0.1.0, on GitHub only: the castle as it stands, with the menu that follows its progress ([changelog](../.github/CHANGELOG.md))
 - [x] 0.2.0, on GitHub only: four levels of detail for slower computers
 - [x] 0.3.0, on GitHub only: one register that places everything in each museum, a spell that sends one companion to bed, golden Skyshards, levels of prices, something to see while the castle sorts
-- [x] 0.3.1, on GitHub only: meals served at once, books and registers that lie wholly on their tables, golden Skyshards out of the arches, a quieter end to the sorting shows
-- [ ] Next: room markers and portals in the Collection Hall, so that the game stops drawing the rooms out of sight. Two rooms are tried in game first
+- [x] 0.4.0, on GitHub only: three more collections in a west wing, rooms that show only with their mod, the shelves beside the Dining Hall filled with spare books, meals served at once
+- [ ] Next: the Deep Armory as a shaft of four storeys, sorted by theme, with a nave for the Daedric Princes
+- [ ] Later: room markers in the rest of the Collection Hall, once the portal of the west wing has been tried in game
 - [ ] Nexus page, with pictures taken in game ([checklist](nexus/go-public-checklist.md))
 
 ## M1 - Utility core

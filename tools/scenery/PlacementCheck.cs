@@ -234,6 +234,7 @@ sealed class PlacementCheck
     /// <param name="sunk">How deep the piece may be inside what holds it: a chain goes a long way into a vault.</param>
     float Gap(int index, Piece piece, Vector3 side, float share, float sunk)
     {
+        if (piece.Body.Count == 0) return 0; // A trigger shows nothing: nothing can be missing behind it.
         float edge = piece.Body.Max(p => Vector3.Dot(p, side));
         float depth = edge - piece.Body.Min(p => Vector3.Dot(p, side));
         float inside = float.IsInfinity(sunk) ? depth : Math.Clamp(depth / 2, 1, sunk);
