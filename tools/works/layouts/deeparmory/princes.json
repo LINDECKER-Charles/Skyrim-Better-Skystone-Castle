@@ -36,7 +36,7 @@
     {"key": "mora:sallow-regent:stand", "base": "026C98:Dragonborn.esm", "at": [-590.0, 682.0, -1202], "scale": 0.7},
     {"key": "light:princes:mora:books", "base": "090007:Skyrim.esm", "at": [-790.0, 528.0, -972.0], "radius": 74},
     {"key": "mora:lexicon:plinth", "base": "00A8F0:HearthFires.esm", "at": [-1235.0, 392.0, -1155.7], "turn": [0, 0, 180], "scale": 0.9},
-    {"key": "mora:stack:0", "base": "039735:Dragonborn.esm", "at": [-1180, 720, -1197], "turn": [0, 0, 350]},
+    {"key": "mora:stack:0", "base": "039735:Dragonborn.esm", "at": [-1398, 728, -1197], "turn": [0, 0, 350]},
     {"key": "mora:stack:1", "base": "039731:Dragonborn.esm", "at": [-1138, 384, -1197], "turn": [0, 0, 220]},
     {"key": "mora:stack:2", "base": "039732:Dragonborn.esm", "at": [-1432, 384, -1197], "turn": [0, 0, 200]},
     {"key": "dagon:altar", "base": "0BA1BA:Skyrim.esm", "at": [1428.0, 528.0, -1202], "turn": [0, 0, 90], "scale": 0.9},
