@@ -292,6 +292,19 @@ public class SceneryProgressTests
         Assert.Contains(Judge().Problems, p => p.Contains("floats"));
     }
 
+    /// The registers of an earlier room are put away with their lectern, which still names them.
+    [Theory]
+    [InlineData(true, false, 0)]
+    [InlineData(false, false, 1)]
+    [InlineData(true, true, 1)] // Something brings the lectern back.
+    public void A_register_put_away_with_its_lectern_is_not_judged(bool isAway, bool isNamed, int found)
+    {
+        var book = room.Place(vase, new(200, 0, 40), disabled: true);
+        var lectern = room.Place(PluginBuilder.Marker, Vector3.Zero, disabled: isAway, scripts: Scripts.Attach("BSC_RegisterStand", Scripts.Of("Register", book)));
+        if (isNamed) room.Place(PluginBuilder.Marker, Vector3.Zero, scripts: Scripts.Attach("BSC_Contract", Scripts.Of("Marker", lectern)));
+        Assert.Equal(found, Judge().Problems.Count(p => p.Contains("floats") && p.Contains(book.ToString())));
+    }
+
     /// A record of a version that came out is never deleted, only hidden: nothing brings it back.
     [Fact]
     public void What_nothing_brings_back_is_not_judged()
