@@ -24,13 +24,17 @@ Function Prepare()
 	Int Glazed = -1
 	While Requested
 		Requested = False
-		BSC_Hall.Freeze(Self)
-		Int Load = Shown
-		ObjectReference Plain = Game.GetFormFromFile(0x0F0054, BSC_Hall.PluginName()) as ObjectReference
-		ObjectReference Glass = Game.GetFormFromFile(0x0F0055, BSC_Hall.PluginName()) as ObjectReference
-		If Glazed != Load && BSC_Glass.GlazeWith(Self, Plain, Glass)
-			HideShapes()
-			Glazed = Load
+		If ReturnToSpot()
+			Requested = True
+		Else
+			BSC_Hall.Freeze(Self)
+			Int Load = Shown
+			ObjectReference Plain = Game.GetFormFromFile(0x0F0054, BSC_Hall.PluginName()) as ObjectReference
+			ObjectReference Glass = Game.GetFormFromFile(0x0F0055, BSC_Hall.PluginName()) as ObjectReference
+			If Glazed != Load && BSC_Glass.GlazeWith(Self, Plain, Glass)
+				HideShapes()
+				Glazed = Load
+			EndIf
 		EndIf
 	EndWhile
 	Glazing = False

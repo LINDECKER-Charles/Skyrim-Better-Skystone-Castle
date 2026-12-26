@@ -13,6 +13,10 @@ Int Loads
 Bool Preparing
 Bool Asked
 
+; The marker it was last held against, and how many times it was moved since the player came in.
+ObjectReference Reached
+Int Returns
+
 Event OnLoad()
 	Loads += 1
 	Prepare()
@@ -20,6 +24,7 @@ EndEvent
 
 ; OnLoad may not fire again when the player comes back to a cell still held in memory.
 Event OnCellAttach()
+	Returns = 0
 	Prepare()
 EndEvent
 
@@ -34,14 +39,39 @@ Function Prepare()
 	Int Glazed = -1
 	While Asked
 		Asked = False
-		BSC_Hall.Freeze(Self)
-		Int Load = Loads
-		If Glazed != Load && BSC_Glass.Glaze(Self)
-			HideShapes()
-			Glazed = Load
+		If ReturnToSpot()
+			Asked = True
+		Else
+			BSC_Hall.Freeze(Self)
+			Int Load = Loads
+			If Glazed != Load && BSC_Glass.Glaze(Self)
+				HideShapes()
+				Glazed = Load
+			EndIf
 		EndIf
 	EndWhile
 	Preparing = False
+EndFunction
+
+; A save keeps what was frozen where an earlier version had it. The linked marker, the one of its piece, is where the installed version wants both.
+; True when it was moved: the game makes its 3D anew, so it is neither frozen nor glass any more.
+; The angle is only read against a marker that it does not know yet, and nothing moves it for ever: one that the game would not let stand
+; there stays where it is until the next visit.
+Bool Function ReturnToSpot()
+	ObjectReference Spot = GetLinkedRef()
+	If !Spot || Returns >= 3
+		Return False
+	EndIf
+	Bool Away = GetDistance(Spot) > 1.0
+	If !Away && Spot != Reached
+		Away = BSC_Fixture.IsTurned(Self, Spot)
+	EndIf
+	Reached = Spot
+	If Away
+		Returns += 1
+		MoveTo(Spot)
+	EndIf
+	Return Away
 EndFunction
 
 ; What cannot turn to glass. The list of the collection hangs on the marker of its chest, not on a property: a save made before it holds
