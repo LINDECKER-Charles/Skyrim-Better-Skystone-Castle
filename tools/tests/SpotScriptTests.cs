@@ -86,6 +86,19 @@ public sealed class SpotScriptTests
         Assert.Equal((2, 90.0), (game.Moves, game.Angle));
     }
 
+    /// <summary>It drops as long as nothing holds it: one of the player's had sunk by four units. It is held before anything else is asked.</summary>
+    [Theory, MemberData(nameof(Reloads))]
+    public void It_does_not_fall_once_it_is_there(string script, Reload reload)
+    {
+        foreach (bool attachedFirst in new[] { true, false })
+        {
+            var game = new Room(script) { Away = 1411, Drop = 4, Reloads = reload };
+            game.Enter(attachedFirst);
+            Assert.Equal((0, 1), (game.Away, game.Moves));
+            Assert.True(game.IsHeld && game.IsGlass);
+        }
+    }
+
     /// <summary>An angle that the game reads back otherwise, and a place that it would not let it have: neither is tried for ever, and the cast is still held and in glass.</summary>
     [Theory, MemberData(nameof(Reloads))]
     public void Nothing_moves_it_for_ever(string script, Reload reload)
@@ -96,10 +109,10 @@ public sealed class SpotScriptTests
         Assert.Equal(1, turning.Moves);
         Assert.True(turning.IsHeld && turning.IsGlass);
 
-        var falling = new Room(script) { Away = 1411, Falls = 4, Reloads = reload };
-        falling.Enter(attachedFirst: false);
-        Assert.InRange(falling.Moves, 1, 6);
-        Assert.True(falling.IsHeld && falling.IsGlass);
+        var refused = new Room(script) { Away = 1411, Lands = 4, Reloads = reload };
+        refused.Enter();
+        Assert.Equal((4, 1), (refused.Away, refused.Moves));
+        Assert.True(refused.IsHeld && refused.IsGlass);
     }
 
     /// <summary>The game runs so many instructions of all scripts together in each frame, and a menu waits behind them: 335 casts are at it at once in the Deep Armory. What the marker adds must stay
@@ -150,8 +163,11 @@ public sealed class SpotScriptTests
         public bool IsShown { get; set; } = true;
         public bool KeepsItsAngle { get; init; }
 
-        /// How far it falls before it is held.
-        public double Falls { get; init; }
+        /// How far from its marker the game puts it.
+        public double Lands { get; init; }
+
+        /// How far it falls while the scripts ask for something and nothing holds it.
+        public double Drop { get; init; }
         public Reload Reloads { get; init; }
         public int Moves { get; private set; }
         public int Glazings { get; private set; }
@@ -204,7 +220,7 @@ public sealed class SpotScriptTests
         {
             Assert.Same(marker, to);
             Assert.True(++Moves < 20, "it is moved for ever");
-            Away = Falls;
+            Away = Lands;
             if (!KeepsItsAngle) Angle = Wanted;
             if (!hasModel) return;
             (IsHeld, IsGlass) = (false, false);
@@ -246,7 +262,9 @@ public sealed class SpotScriptTests
                 case (Chest, "GetLinkedRef"): return null;
                 case (Papyrus.Instance, "Is3DLoaded"): return hasModel;
                 case (Papyrus.Instance, "GetLinkedRef"): return HasMarker ? marker : null;
-                case (Papyrus.Instance, "GetDistance"): return Away;
+                case (Papyrus.Instance, "GetDistance"):
+                    if (hasModel && !IsHeld) Away += Drop;
+                    return Away;
                 case (Papyrus.Instance, "GetAngleZ"): return Angle;
                 case (_, "GetAngleZ") when target == marker: return Wanted;
                 case (Papyrus.Library { Name: "BSC_Hall" }, "PluginName"): return "BetterSkystoneCastle.esp";

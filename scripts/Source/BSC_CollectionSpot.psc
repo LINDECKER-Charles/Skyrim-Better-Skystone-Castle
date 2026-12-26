@@ -13,9 +13,9 @@ Int Loads
 Bool Preparing
 Bool Asked
 
-; The marker it was last held against, and how many times it was moved since the player came in.
+; The marker it was last held against, and whether it was moved since the player came in.
 ObjectReference Reached
-Int Returns
+Bool Returned
 
 Event OnLoad()
 	Loads += 1
@@ -24,7 +24,7 @@ EndEvent
 
 ; OnLoad may not fire again when the player comes back to a cell still held in memory.
 Event OnCellAttach()
-	Returns = 0
+	Returned = False
 	Prepare()
 EndEvent
 
@@ -39,10 +39,10 @@ Function Prepare()
 	Int Glazed = -1
 	While Asked
 		Asked = False
+		BSC_Hall.Freeze(Self)
 		If ReturnToSpot()
 			Asked = True
 		Else
-			BSC_Hall.Freeze(Self)
 			Int Load = Loads
 			If Glazed != Load && BSC_Glass.Glaze(Self)
 				HideShapes()
@@ -54,12 +54,12 @@ Function Prepare()
 EndFunction
 
 ; A save keeps what was frozen where an earlier version had it. The linked marker, the one of its piece, is where the installed version wants both.
-; True when it was moved: the game makes its 3D anew, so it is neither frozen nor glass any more.
-; The angle is only read against a marker that it does not know yet, and nothing moves it for ever: one that the game would not let stand
-; there stays where it is until the next visit.
+; True when it was moved: the game may make its 3D anew, so the next pass holds it first, before it falls, then glazes it.
+; Once in a visit: one that the game would not let stand there stays where it is until the next one. The angle is only read against a
+; marker that it does not know yet.
 Bool Function ReturnToSpot()
 	ObjectReference Spot = GetLinkedRef()
-	If !Spot || Returns >= 3
+	If !Spot || Returned
 		Return False
 	EndIf
 	Bool Away = GetDistance(Spot) > 1.0
@@ -68,7 +68,7 @@ Bool Function ReturnToSpot()
 	EndIf
 	Reached = Spot
 	If Away
-		Returns += 1
+		Returned = True
 		MoveTo(Spot)
 	EndIf
 	Return Away
