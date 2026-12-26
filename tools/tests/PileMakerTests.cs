@@ -501,6 +501,13 @@ public class StandModelsTests
         Assert.Null(models.WhyNot(GameFiles.ModelPath("clutter/quest/vine.nif")));
     }
 
+    /// <summary>A model that the Deep Armory places has a line, which is all that a stand asks for: the showroom keeps what it showed.</summary>
+    [Theory]
+    [InlineData("armor/orcish/orcishshield.nif")]
+    [InlineData("clutter/bones/deerskullhornsstatic.nif")]
+    public void A_piece_known_for_the_armory_alone_is_not_for_sale(string model) =>
+        Assert.Equal("not a thing to sell", MiniModels.Of((model, [.. Solid.Box(new(-9, -9, 0), new(9, 9, 60))], new Review(Mount.Stands))).WhyNot(GameFiles.ModelPath(model)));
+
     [Fact]
     public void A_missing_model_is_no_glass() => Assert.Null(With().CastOf("none.nif"));
 }

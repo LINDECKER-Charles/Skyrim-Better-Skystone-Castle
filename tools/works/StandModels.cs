@@ -20,8 +20,9 @@ sealed record StandModels(MeshReader Meshes, Reviews Reviews, Func<string, IRead
     /// <summary>End of the file of a lit lamp: the game names the same one put out without it.</summary>
     const string Lit = "on.nif";
 
-    /// <summary>Things of a quest that the castle holds and that nobody would buy: the sick vine of Peryite among the flowers.</summary>
-    static readonly string[] Unfit = ["da13vinegiantcluster01.nif"];
+    /// <summary>Things of a quest that the castle holds and that nobody would buy: the sick vine of Peryite among the flowers. And two pieces of the Deep Armory that a
+    /// stand of the showroom would take for its own, a shield whose picture goes coarse at the size of a stand, and a skull with antlers.</summary>
+    static readonly string[] Unfit = ["da13vinegiantcluster01.nif", "orcishshield.nif", "deerskullhornsstatic.nif"];
 
     readonly Dictionary<string, Cast> casts = new();
 
