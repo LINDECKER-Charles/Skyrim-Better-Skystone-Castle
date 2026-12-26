@@ -1,0 +1,28 @@
+FormKey: 02582E:BetterSkystoneCastle.esp
+EditorID: BSC_Section_dragons_Menu
+Description:
+  TargetLanguage: English
+  Value: >-
+    What I carry for this part of the armory finds its place by itself, one of each piece.
+
+
+    What I wear, my favorites and what a quest still needs stay with me.
+Name:
+  TargetLanguage: English
+  Value: Dragons, Priests and Blades
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Place everything I carry
+- Text:
+    TargetLanguage: English
+    Value: Take everything back
+- Text:
+    TargetLanguage: English
+    Value: How far this section is
+- Text:
+    TargetLanguage: English
+    Value: Leave

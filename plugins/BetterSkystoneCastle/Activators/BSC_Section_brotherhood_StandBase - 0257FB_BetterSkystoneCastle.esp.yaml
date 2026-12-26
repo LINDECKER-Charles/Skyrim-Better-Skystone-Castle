@@ -1,0 +1,13 @@
+FormKey: 0257FB:BetterSkystoneCastle.esp
+EditorID: BSC_Section_brotherhood_StandBase
+ObjectBounds:
+  First: -41, -30, 0
+  Second: 41, 13, 114
+Name:
+  TargetLanguage: English
+  Value: The Dark Brotherhood and the Morag Tong
+Model:
+  File: Furniture\Noble\NobleLectern01.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Consult

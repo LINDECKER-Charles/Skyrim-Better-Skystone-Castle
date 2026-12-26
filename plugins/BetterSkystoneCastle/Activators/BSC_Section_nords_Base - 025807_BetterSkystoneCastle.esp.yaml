@@ -1,0 +1,13 @@
+FormKey: 025807:BetterSkystoneCastle.esp
+EditorID: BSC_Section_nords_Base
+ObjectBounds:
+  First: -31, -20, -3
+  Second: 31, 20, 3
+Name:
+  TargetLanguage: English
+  Value: The Ancient Nords
+Model:
+  File: Clutter\Quest\TGRBusinessLedger.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Consult

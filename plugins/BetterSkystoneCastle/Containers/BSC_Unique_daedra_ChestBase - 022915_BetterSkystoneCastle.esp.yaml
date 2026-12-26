@@ -1,12 +1,12 @@
 FormKey: 022915:BetterSkystoneCastle.esp
 EditorID: BSC_Unique_daedra_ChestBase
 ObjectBounds:
-  First: -48, -23, 0
-  Second: 48, 26, 49
+  First: -42, -18, 0
+  Second: 42, 18, 78
 Name:
   TargetLanguage: English
   Value: 'Collection Chest: Princes of Oblivion'
 Model:
-  File: Clutter\Upperclass\UpperChest01.nif
+  File: BSC\Containers\Spoils.nif
 OpenSound: 03C86D:Skyrim.esm
 CloseSound: 03C870:Skyrim.esm

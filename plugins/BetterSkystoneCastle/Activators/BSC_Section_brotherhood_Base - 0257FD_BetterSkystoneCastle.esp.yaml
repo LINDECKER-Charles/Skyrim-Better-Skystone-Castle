@@ -1,0 +1,13 @@
+FormKey: 0257FD:BetterSkystoneCastle.esp
+EditorID: BSC_Section_brotherhood_Base
+ObjectBounds:
+  First: -31, -20, -3
+  Second: 31, 20, 3
+Name:
+  TargetLanguage: English
+  Value: The Dark Brotherhood and the Morag Tong
+Model:
+  File: Clutter\Quest\TGRBusinessLedger.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Consult

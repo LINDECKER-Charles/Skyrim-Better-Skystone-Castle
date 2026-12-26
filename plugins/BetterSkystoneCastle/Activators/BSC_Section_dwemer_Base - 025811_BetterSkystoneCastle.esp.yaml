@@ -1,0 +1,13 @@
+FormKey: 025811:BetterSkystoneCastle.esp
+EditorID: BSC_Section_dwemer_Base
+ObjectBounds:
+  First: -31, -20, -3
+  Second: 31, 20, 3
+Name:
+  TargetLanguage: English
+  Value: The Dwemer and the Deep
+Model:
+  File: Clutter\Quest\TGRBusinessLedger.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Consult

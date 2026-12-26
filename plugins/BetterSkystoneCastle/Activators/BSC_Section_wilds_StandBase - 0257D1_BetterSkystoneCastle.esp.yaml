@@ -1,0 +1,13 @@
+FormKey: 0257D1:BetterSkystoneCastle.esp
+EditorID: BSC_Section_wilds_StandBase
+ObjectBounds:
+  First: -41, -30, 0
+  Second: 41, 13, 114
+Name:
+  TargetLanguage: English
+  Value: Hunters, Hags and Forsworn
+Model:
+  File: Furniture\Noble\NobleLectern01.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Consult

@@ -1,0 +1,6 @@
+FormKey: 025493:BetterSkystoneCastle.esp
+EditorID: BSC_Moving_LightSpellStaticLight
+Model:
+  File: Magic\LightSpellStaticLight.nif
+Flags:
+- OnLocalMap
