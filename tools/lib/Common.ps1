@@ -240,13 +240,12 @@ function Get-DrawnCollections {
 # Masters of our plugins, read from their text. The masters of the game always count: third-party plugins need them too. A collection that
 # tools/works has not written yet names its mod in what was measured of it.
 function Get-MasterNames {
-    param([Parameter(Mandatory)] [string] $PluginsDir)
+    param([Parameter(Mandatory)] [string] $PluginsDir, [string] $WorksDir = (Join-Path (Get-RepoRoot) 'tools\works'))
 
     $own = @(Get-ChildItem -LiteralPath $PluginsDir -Directory | ForEach-Object { $_.Name + '.esp' })
     $listed = @(Get-ChildItem -LiteralPath $PluginsDir -Directory | ForEach-Object { Join-Path $_.FullName 'RecordData.yaml' } |
             ForEach-Object { Select-String -LiteralPath $_ -Pattern '^\s*- Master: (.+?)\s*$' } | ForEach-Object { $_.Matches[0].Groups[1].Value })
-    $works = Join-Path (Get-RepoRoot) 'tools\works'
-    $drawn = @(Get-DrawnCollections -WorksDir $works | ForEach-Object { (Get-Content -LiteralPath (Join-Path $works "layouts\collectibles\$_.json") -Raw -Encoding UTF8 | ConvertFrom-Json).plugin })
+    $drawn = @(Get-DrawnCollections -WorksDir $WorksDir | ForEach-Object { (Get-Content -LiteralPath (Join-Path $WorksDir "layouts\collectibles\$_.json") -Raw -Encoding UTF8 | ConvertFrom-Json).plugin })
     @('Skyrim.esm', 'Update.esm', 'Dawnguard.esm', 'HearthFires.esm', 'Dragonborn.esm') + $listed + $drawn | Where-Object { $own -notcontains $_ } | Select-Object -Unique
 }
 
