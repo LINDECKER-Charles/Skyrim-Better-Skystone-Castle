@@ -414,6 +414,50 @@ public sealed class ContainersTests : IDisposable
         Assert.Contains("within", Assert.Throws<InvalidOperationException>(() => Recipe.Load(file)).Message);
     }
 
+    /// Along its own axes first: turned by a quarter, what is longer runs along y.
+    [Fact]
+    public void A_piece_is_stretched_then_turned()
+    {
+        var (low, high) = Built(new Part("table", P(0, 0, 5), P(0, 0, 90), Own: true, Stretch: [1.5f, 1, 0.5f]));
+        AssertNear(new(-20, -75, 5), low);
+        AssertNear(new(20, 75, 25), high);
+    }
+
+    /// A railing along a stair: what stands upright still does, and what lay flat is lit as the slope that it became.
+    [Fact]
+    public void A_sloped_piece_climbs_and_keeps_its_upright_sides()
+    {
+        using var nif = Read(Written(new([new Part("table", P(0, 0, 100), P(0, 0, 90), Own: true, Slope: [0, 0.5f])])));
+        var shape = Assert.Single(nif.GetShapes());
+        // Turned, it is 40 wide and 100 long.
+        var corners = Corners(nif, shape);
+        Assert.All(corners, c => Assert.Contains(c.Z - 100 - 0.5f * c.Y, new[] { 0f, 40f }, new Near()));
+        Assert.All(corners, c => Assert.Equal(20, MathF.Abs(c.X), 2));
+        var square = Vector3.Normalize(new(0, -0.5f, 1));
+        Assert.All(nif.GetNormalsForShape(shape), n => AssertNear(square, new(n.x, n.y, n.z)));
+        // Its faces still look outwards: nothing was turned over.
+        var middle = corners.Aggregate(Vector3.Zero, (sum, c) => sum + c) / corners.Count;
+        Assert.All(corners.Chunk(3), t => Assert.True(Vector3.Dot(Vector3.Cross(t[1] - t[0], t[2] - t[0]), (t[0] + t[1] + t[2]) / 3 - middle) > 0));
+    }
+
+    sealed class Near : IEqualityComparer<float>
+    {
+        public bool Equals(float one, float other) => MathF.Abs(one - other) < 0.02f;
+        public int GetHashCode(float value) => 0;
+    }
+
+    [Theory]
+    [InlineData("\"stretch\": [1, 2]", "stretch")]
+    [InlineData("\"stretch\": [1, 0, 1]", "stretch")]
+    [InlineData("\"stretch\": [1, -1, 1]", "stretch")]
+    [InlineData("\"slope\": [1]", "slope")]
+    public void A_faulty_stretch_or_slope_is_refused(string field, string named)
+    {
+        string file = Path.Combine(folder, "bent.json");
+        File.WriteAllText(file, $$"""{ "parts": [{ "mesh": "table", "at": [0, 0, 0], {{field}} }] }""");
+        Assert.Contains(named, Assert.Throws<InvalidOperationException>(() => Recipe.Load(file)).Message);
+    }
+
     [Fact]
     public void Flats_of_the_same_texture_make_one_shape()
     {
