@@ -94,7 +94,7 @@
     {"key": "light:brotherhood:3", "base": "02EE05:Skyrim.esm", "at": [1062, -485, -165], "radius": 94},
     {"key": "brotherhood:door", "base": "10D18A:Skyrim.esm", "at": [1237, -1563, -360], "turn": [0, 0, 0], "scale": 0.92},
     {"key": "brotherhood:rug:1", "base": "0B7E40:Skyrim.esm", "at": [1075, -1563, -358.7], "turn": [0, 0, 0], "scale": 0.95},
-    {"key": "brotherhood:rug:3", "base": "0B7E40:Skyrim.esm", "at": [1054, -539, -358.7], "turn": [0, 0, 0], "scale": 0.8},
+    {"key": "brotherhood:rug:3", "base": "0B7E40:Skyrim.esm", "at": [1072, -539, -358.7], "turn": [0, 0, 90], "scale": 0.66},
     {"key": "brotherhood:chandelier", "base": "05AD5B:Skyrim.esm", "at": [1090, -1563, -126], "turn": [0, 0, 0], "scale": 1.0},
     {"key": "brotherhood:candle", "base": "0368B2:Skyrim.esm", "at": [935, -1051, -344], "turn": [0, 0, 0], "scale": 1.0},
     {"key": "brotherhood:lantern", "base": "039BB9:Dragonborn.esm", "at": [1062, -440, -82], "turn": [0, 0, 0], "scale": 1.0}
