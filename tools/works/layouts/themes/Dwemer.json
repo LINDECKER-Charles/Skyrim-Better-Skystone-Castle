@@ -1760,7 +1760,7 @@
       "key": "Courtyard",
       "title": "Gate of the Deep Elves",
       "price": 6000,
-      "text": "A brass wheel turns over the gate between two steam centurions, the faces of centurions look down from the walls, braziers and lanterns line the way, and the statue of the fountain comes back.",
+      "text": "A brass wheel turns over the gate between two steam centurions, the faces of centurions look down from the walls, braziers and lanterns line the way, and the goddess of the hot spring comes back.",
       "castle": ["Statuary@*"],
       "pieces": [
         {"key": "gateGreat", "base": "dlc02\\dungeons\\dwemer\\clutter\\dweplatformgear01.nif", "at": [-12110.0, -23478.0, -4810.0], "turn": [90.0, 0.0, 0.0], "scale": 0.42, "cell": "Tamriel", "moves": true},

@@ -30,8 +30,10 @@ sealed class MeshReader
     public static Mesh Read(byte[] bytes)
     {
         using var nif = new NifFile(new vectoruchar(bytes));
-        var parts = nif.GetShapes().Where(s => IsShown(nif, s)).Select(s => ReadPart(nif, s)).Where(p => p != null).ToList();
-        var (collision, layers) = CollisionReader.Read(bytes, nif);
+        var blocks = new NifBlocks(bytes);
+        var cloth = new ClothReader(blocks);
+        var parts = nif.GetShapes().Where(s => IsShown(nif, s)).Select(s => ReadPart(nif, s, cloth)).Where(p => p != null).ToList();
+        var (collision, layers) = CollisionReader.Read(blocks, nif);
         return new(parts, collision, layers);
     }
 
@@ -54,7 +56,7 @@ sealed class MeshReader
         return true;
     }
 
-    static MeshPart ReadPart(NifFile nif, NiShape shape)
+    static MeshPart ReadPart(NifFile nif, NiShape shape, ClothReader cloth)
     {
         var triangles = new vectorTriangle();
         shape.GetTriangles(triangles);
@@ -62,7 +64,10 @@ sealed class MeshReader
         if (points == null || points.Count == 0 || triangles.Count == 0) return null;
 
         var place = Place(nif, shape);
-        var placed = points.Select(p => place.ApplyTransform(p)).Select(p => new System.Numerics.Vector3(p.x, p.y, p.z)).ToArray();
+        // The bones of a cloth say where it hangs. A shape whose bones never move, a suit or a pelt, is drawn as the file keeps it.
+        var poses = cloth.Poses((int)nif.GetHeader().GetBlockID(shape));
+        if (poses != null && poses[0].Length != points.Count) throw new InvalidOperationException($"{shape.name?.get()}: its cloth has {poses[0].Length} points, and its shape {points.Count}");
+        var placed = poses?[0] ?? points.Select(p => place.ApplyTransform(p)).Select(p => new System.Numerics.Vector3(p.x, p.y, p.z)).ToArray();
         var uvs = nif.GetUvsForShape(shape);
         var order = triangles.SelectMany(t => new[] { (int)t.p1, t.p2, t.p3 }).ToArray();
         var tints = Tints(nif, shape);
@@ -70,7 +75,8 @@ sealed class MeshReader
         return new(shape.name?.get() ?? "", order.Select(i => placed[i]).ToArray(),
             order.Select(i => uvs != null && i < uvs.Count ? new System.Numerics.Vector2(uvs[i].u, uvs[i].v) : default).ToArray(),
             order.Select(i => tints != null && i < tints.Count ? new System.Numerics.Vector3(tints[i].r, tints[i].g, tints[i].b) : System.Numerics.Vector3.One).ToArray(),
-            TexturePath(nif.GetTexturePathByIndex(shape, 0)), alpha != null && (alpha.flags & Tested) != 0, IsGlow(alpha), IsLeaf(nif, shape));
+            TexturePath(nif.GetTexturePathByIndex(shape, 0)), alpha != null && (alpha.flags & Tested) != 0, IsGlow(alpha), IsLeaf(nif, shape),
+            poses?.Select(p => order.Select(i => p[i]).ToArray()).ToList());
     }
 
     /// <summary>Colours of the points of a shape. Null when it has none.</summary>

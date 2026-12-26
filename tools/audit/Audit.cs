@@ -56,6 +56,7 @@ static class Audit
         if (places != null) Check("places since the published versions", (p, r) => PlaceChecks.Run(p, places, r));
         Check("counters", CounterChecks.Run);
         Check("outside", ExteriorChecks.Run);
+        Check("water", WaterChecks.Run);
         Check("vendors", VendorChecks.Run);
         Check("Skyshard Arcanaeum", ArcanaeumChecks.Run);
         Check("Skyshard map", SkyMapChecks.Run);

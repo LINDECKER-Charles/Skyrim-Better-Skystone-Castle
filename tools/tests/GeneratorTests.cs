@@ -517,20 +517,57 @@ public class DeepArmoryLayoutTests
     public void A_kind_of_chest_has_one_name_and_one_model() =>
         Assert.All(shaft.Chests.Concat(shaft.Retired.Chests).GroupBy(c => c.Kind), kind => Assert.Single(kind.Select(c => (c.Name, c.Model, string.Join(' ', c.Bounds))).Distinct()));
 
-    /// <summary>Every step along the edge of the shaft, on each storey, is behind an invisible wall or a pillar, but for the head of a stair and where a slab goes on over the void. And each of these walls
-    /// stands on a railing.</summary>
+    /// <summary>Every step along the edge of the shaft, on each storey, along the slabs that go over it and along both sides of a stair, is behind an invisible wall or a pillar, but for the head
+    /// and the foot of a stair and where a slab goes on over the void. And each of these walls stands on a railing.</summary>
     [Fact]
     public void Nobody_falls_down_the_shaft()
     {
         var plan = ArmoryPlan.Read();
         var pillars = shaft.Pieces.Where(p => p.Key.StartsWith("pillar:")).Select(p => p.Position).ToList();
         var slabs = shaft.Pieces.Where(p => p.Key.StartsWith("landing:") || p.Key.StartsWith("bridge:")).ToList();
-        var open = plan.Voids.SelectMany(v => EdgeOf(v).Where(at => !shaft.Walls.Any(w => Beside(w, at)) && !pillars.Any(p => MathF.Abs(p.X - at.X) < Pillar && MathF.Abs(p.Y - at.Y) < Pillar)
-            && !slabs.Any(s => MathF.Abs(s.At[2] - at.Z) < 4 && MathF.Max(MathF.Abs(s.At[0] - at.X), MathF.Abs(s.At[1] - at.Y)) <= SlabSizes[s.Base] / 2 * s.Scale) && !plan.Flights.Any(f => f.At[2] == at.Z && MathF.Abs(at.Y - f.At[1]) < Step && MathF.Abs(at.X - f.At[0]) <= f.Wide / 2)));
+        var open = plan.Voids.SelectMany(EdgeOf).Where(at => !slabs.Any(s => Holds(s, at))).Concat(slabs.SelectMany(OverTheVoid)).Where(at => !IsGuarded(at) && !plan.Flights.Any(f => IsEndOf(f, at)));
         Assert.Empty(open.Select(at => $"{at}"));
+        Assert.Empty(plan.Flights.SelectMany(SidesOf).Where(at => !IsGuarded(at)).Select(at => $"{at}"));
 
-        var rails = shaft.Pieces.Where(p => RailLengths.ContainsKey(p.Base)).Select(p => (p.Position, End: p.Position + Geometry.Rotated(new P3Float(RailLengths[p.Base] * p.Scale, 0, 0), p.Rotation))).ToList();
-        Assert.Empty(shaft.Walls.Where(w => !rails.Any(r => MathF.Abs(r.Position.Z - (w.At[2] - w.Size[2] / 2)) < 2 && Beside(w, (r.Position + r.End) * .5f))).Select(w => w.Key));
+        var rails = shaft.Pieces.SelectMany(RailingsOf).ToList();
+        Assert.Empty(shaft.Walls.Where(w => !rails.Any(r => MathF.Abs(r.Z - (w.At[2] - w.Size[2] / 2)) < 2 && Beside(w, r))).Select(w => w.Key));
+
+        bool IsGuarded(P3Float at) => shaft.Walls.Any(w => Beside(w, at)) || pillars.Any(p => MathF.Abs(p.X - at.X) < Pillar && MathF.Abs(p.Y - at.Y) < Pillar);
+
+        // Where the edge of a slab has nothing before it: no floor of the storey, and no other slab.
+        IEnumerable<P3Float> OverTheVoid(Layout.Piece slab)
+        {
+            var (x, y) = (SlabSizes[slab.Base].X / 2 * slab.Scale, SlabSizes[slab.Base].Y / 2 * slab.Scale);
+            for (float along = -1; along <= 1; along += Step / 256)
+                foreach (var out_ in new P3Float[] { new(along * x, y + 1, 0), new(along * x, -y - 1, 0), new(x + 1, along * y, 0), new(-x - 1, along * y, 0) })
+                {
+                    var at = slab.Position + out_;
+                    bool isVoid = plan.Voids.Any(v => at.Z > v.Box[2] + 4 && at.Z < v.Box[5] + 4 && at.X > v.Box[0] && at.X < v.Box[3] && at.Y > v.Box[1] && at.Y < v.Box[4]);
+                    if (isVoid && !slabs.Any(s => Holds(s, at))) yield return at;
+                }
+        }
+
+        bool Holds(Layout.Piece slab, P3Float at) => MathF.Abs(slab.At[2] - at.Z) < 4 && MathF.Abs(slab.At[0] - at.X) <= SlabSizes[slab.Base].X / 2 * slab.Scale && MathF.Abs(slab.At[1] - at.Y) <= SlabSizes[slab.Base].Y / 2 * slab.Scale;
+
+        // The head of a stair, or its foot, which stands a run further and a rise lower.
+        static bool IsEndOf(ArmoryPlan.Flight f, P3Float at)
+        {
+            float foot = f.At[1] + (f.Heading == 0 ? f.Run : -f.Run);
+            return MathF.Abs(at.X - f.At[0]) <= f.Wide / 2 && (MathF.Abs(at.Z - f.At[2]) < 4 && MathF.Abs(at.Y - f.At[1]) <= Step || MathF.Abs(at.Z - f.At[2] + f.Rise) < 4 && MathF.Abs(at.Y - foot) <= Step);
+        }
+
+        static IEnumerable<P3Float> SidesOf(ArmoryPlan.Flight f)
+        {
+            for (float t = 0; t <= f.Run; t += Step) foreach (float side in new[] { -.5f, .5f }) yield return new(f.At[0] + side * f.Wide, f.At[1] + (f.Heading == 0 ? t : -t), f.At[2] - f.Rise * t / f.Run + 40);
+        }
+
+        // Foot of the railing in the middle of each length that a wall may stand on. The one of a stair climbs: a wall stands on each quarter of it, from its lower end.
+        static IEnumerable<P3Float> RailingsOf(Layout.Piece p)
+        {
+            if (LengthOf(p.Base) is { } length) yield return p.Position + Geometry.Rotated(new P3Float(length * p.Scale / 2, 0, 0), p.Rotation);
+            if (!p.Base.EndsWith(@"\FlightRail.nif")) yield break;
+            for (int i = 0; i < 4; i++) yield return p.Position + Geometry.Rotated(new P3Float(0, 375 * (i + .5f) / 4, 0), p.Rotation) + new P3Float(0, 0, 18 + 342 * i / 4f);
+        }
 
         // From one wall of pillars to the next: the last void ends at the wall of the room.
         IEnumerable<P3Float> EdgeOf(ArmoryPlan.Void hole)
@@ -544,9 +581,10 @@ public class DeepArmoryLayoutTests
         static bool Beside(Layout.Box wall, P3Float at) => MathF.Abs(at.X - wall.At[0]) <= wall.Size[0] / 2 + Step && MathF.Abs(at.Y - wall.At[1]) <= wall.Size[1] / 2 + Step && MathF.Abs(at.Z - wall.At[2]) <= wall.Size[2] / 2 + 2;
     }
 
-    static readonly Dictionary<string, float> SlabSizes = new() { ["0028A5:Dawnguard.esm"] = 512, ["0028A6:Dawnguard.esm"] = 256 };
+    static readonly Dictionary<string, (float X, float Y)> SlabSizes = new() { [@"BSC\Deep\BridgeSlab.nif"] = (256, 256), [@"BSC\Deep\BridgeEnd.nif"] = (256, 256), [@"BSC\Deep\LandingSlab.nif"] = (367, 352) };
 
-    static readonly Dictionary<string, float> RailLengths = new() { ["007C59:Dawnguard.esm"] = 64, ["007C5A:Dawnguard.esm"] = 128, ["007C5B:Dawnguard.esm"] = 256, ["007C5C:Dawnguard.esm"] = 512 };
+    /// How long a level railing is, as the name of its model says (<c>Rail382</c>). Null for anything else, the post alone too.
+    static float? LengthOf(string model) => System.Text.RegularExpressions.Regex.Match(model, @"\\Rail(\d+)\.nif$") is { Success: true } named ? float.Parse(named.Groups[1].Value, System.Globalization.CultureInfo.InvariantCulture) : null;
 
     [Fact]
     public void A_bay_has_a_kind_a_size_and_a_section_with_a_register()

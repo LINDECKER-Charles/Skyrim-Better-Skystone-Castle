@@ -494,9 +494,11 @@ sealed partial class MeshWriter
         return new(q.X, q.Y, q.Z);
     }
 
+    /// A direction square to a face stays square to it, also when the piece is stretched or sloped.
     static nifly.Vector3 Turned(nifly.Vector3 n, Matrix4x4 place)
     {
-        var q = Vector3.Normalize(Vector3.TransformNormal(new(n.x, n.y, n.z), place));
+        if (!Matrix4x4.Invert(place with { M41 = 0, M42 = 0, M43 = 0 }, out var back)) throw new InvalidOperationException("a piece without thickness has no normals");
+        var q = Vector3.Normalize(Vector3.TransformNormal(new(n.x, n.y, n.z), Matrix4x4.Transpose(back)));
         return new(q.X, q.Y, q.Z);
     }
 

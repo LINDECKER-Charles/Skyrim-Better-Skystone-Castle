@@ -37,16 +37,51 @@ public class DefectCheckTests
         Assert.Contains("lie in one plane over 5000 square units", found.Text);
     }
 
+    /// Two slabs of one stone: its joints jump from one place to the other. Within one model, it is as its author drew it.
+    [Fact]
+    public void One_texture_drawn_in_two_places_flickers()
+    {
+        var floor = Stands(Board(), Vector3.Zero);
+        Assert.Equal(5000, Assert.Single(Flickers(floor, Stands(Board(), new(50, 0, 0), id: "000802:Ours.esp"))).Size, 1f);
+        Assert.Equal(10000, Assert.Single(Flickers(floor, Stands(Board(repeat: 100), Vector3.Zero, id: "000802:Ours.esp"))).Size, 1f);
+        Assert.Empty(Flickers(floor, Stands(Board(), new(50, 0, 0))));
+    }
+
     [Fact]
     public void What_comes_near_a_flicker()
     {
         var floor = Stands(Board(), Vector3.Zero);
         Assert.Empty(Flickers(floor, Stands(Board(Stone), new(0, 0, 0.08f)))); // A cloth on a table of the game.
-        Assert.Empty(Flickers(floor, Stands(Board(), new(50, 0, 0)))); // One texture: nobody sees which is drawn.
+        Assert.Empty(Flickers(floor, Stands(Board(), Vector3.Zero, id: "000802:Ours.esp"))); // The same drawing: nobody sees which is drawn.
+        Assert.Empty(Flickers(Stands(Board(repeat: 50), Vector3.Zero), Stands(Board(repeat: 50), new(50, 0, 0), id: "000802:Ours.esp"))); // One whole repeat further: the same again.
         Assert.Empty(Flickers(floor, Stands(Board(Stone), new(100, 0, 0)))); // Side by side.
         Assert.Empty(Flickers(floor, Stands(Board(Stone), new(0, 100, 0), turn: MathF.PI))); // Back to back.
         Assert.Empty(Flickers(floor, Stands(Board(Stone, look: new(IsDecal: true)), Vector3.Zero)));
         Assert.Empty(FlickerCheck.Find([floor, Stands(Board(Stone), Vector3.Zero)], (_, _) => false));
+    }
+
+    static Piece Slab(string id, Vector3 at, string model = @"meshes\slab.nif") => new(id, "Slab", model, MiniModels.MeshOf(Solid.Box(new(0, 0, -20), new(100, 100, 0)).ToArray()), at, Matrix4x4.Identity, 1, true, false, false);
+
+    static IReadOnlyList<Defect> Stacked(Vector3 second, string model = @"meshes\slab.nif", bool isArchitecture = true, bool isSeen = true) =>
+        StackCheck.Find([Slab("000801:Ours.esp", Vector3.Zero), Slab("000802:Ours.esp", second, model)], _ => isArchitecture, (_, _) => isSeen).ToList();
+
+    /// A slab laid half into its neighbour, a little higher so that no two faces share a plane.
+    [Fact]
+    public void Slabs_sunk_into_one_another_are_refused() => Assert.Contains("% of it inside Slab [", Assert.Single(Stacked(new(40, 0, -3))).Text);
+
+    [Fact]
+    public void Slabs_a_hair_apart_are_refused() => Assert.Single(Stacked(new(40, 0, -0.7f)));
+
+    [Fact]
+    public void What_comes_near_a_stack()
+    {
+        Assert.Empty(Stacked(new(100, 0, 0))); // Side by side.
+        Assert.Empty(Stacked(new(90, 0, -3))); // A joint: a tenth of it.
+        Assert.Empty(Stacked(new(40, 0, 20))); // One on the other.
+        Assert.Empty(Stacked(new(20, 0, 9))); // A platform that rises out of a floor by a step.
+        Assert.Empty(Stacked(new(40, 0, -3), @"meshes\pillar.nif")); // A pillar goes through a floor.
+        Assert.Empty(Stacked(new(40, 0, -3), isArchitecture: false)); // Two books in a heap.
+        Assert.Empty(Stacked(new(40, 0, -3), isSeen: false));
     }
 
     static IReadOnlyList<Defect> Stretched(Worn worn, (int, int)? size = null) => StretchCheck.Find([worn], Game, _ => size).ToList();
@@ -161,20 +196,40 @@ public class DefectCheckTests
         Assert.Empty(FacetCheck.Find([column with { Shape = column.Shape with { Name = "Gem:0" } }])); // Copied from the game, as it is there.
     }
 
-    /// Someone walks in a closed box of walls, seen from inside; one of its walls may look the other way, or be missing.
-    static IReadOnlyList<Defect> SeenIn(bool turned = false, bool open = false, LitShape.Finish look = null)
+    /// A closed box of walls that look inside.
+    static Vector3[] Walls()
     {
         var corners = Solid.Box(new(-400, -400, 0), new(400, 400, 300)).ToArray();
         // The faces of the box look outside or inside, one by one: all are turned to the middle.
         for (int i = 0; i < corners.Length; i += 3)
             if (Vector3.Dot(Vector3.Cross(corners[i + 1] - corners[i], corners[i + 2] - corners[i]), new Vector3(0, 0, 150) - corners[i]) < 0) (corners[i + 1], corners[i + 2]) = (corners[i + 2], corners[i + 1]);
+        return corners;
+    }
+
+    static LitShape Wall(IEnumerable<Vector3> points, LitShape.Finish finish = null) => new(0, "Wall", points.ToArray(), new Vector2[points.Count()], null, finish ?? new(), Slots(Wood, Relief));
+
+    /// Places all over the floor of the box.
+    static IEnumerable<Vector3> Walk() => Enumerable.Range(0, 25).Select(i => new Vector3(i % 5 * 128 - 256, i / 5 * 128 - 256, 0));
+
+    /// Someone walks in the box; one of its walls may look the other way, or be missing.
+    static IReadOnlyList<Defect> SeenIn(bool turned = false, bool open = false, LitShape.Finish look = null)
+    {
+        var corners = Walls();
         bool IsWall(int i) => corners[i].X > 399 && corners[i + 1].X > 399 && corners[i + 2].X > 399;
         var faces = Enumerable.Range(0, corners.Length / 3).Select(i => 3 * i).ToLookup(IsWall, i => corners[i..(i + 3)]);
-        LitShape Shape(IEnumerable<Vector3> points, LitShape.Finish finish) => new(0, "Wall", points.ToArray(), new Vector2[points.Count()], null, finish ?? new(), Slots(Wood, Relief));
-        var room = new List<Worn> { Stands(Shape(faces[false].SelectMany(f => f), null), Vector3.Zero) };
-        if (!open) room.Add(Stands(Shape(faces[true].SelectMany(f => turned ? f.Reverse() : f), look), Vector3.Zero, "000802:Ours.esp"));
-        var standing = Enumerable.Range(0, 25).Select(i => new Vector3(i % 5 * 128 - 256, i / 5 * 128 - 256, 0)).ToList();
-        return new BackCheck(room, standing).Find().ToList();
+        var room = new List<Worn> { Stands(Wall(faces[false].SelectMany(f => f)), Vector3.Zero) };
+        if (!open) room.Add(Stands(Wall(faces[true].SelectMany(f => turned ? f.Reverse() : f), look), Vector3.Zero, "000802:Ours.esp"));
+        return new BackCheck(room, Walk().ToList()).Find().ToList();
+    }
+
+    /// The walk goes through the leaf of the door that leads out: nobody stands there.
+    [Fact]
+    public void What_shows_only_from_outside_the_walls_is_not_seen()
+    {
+        var sight = new BackCheck([Stands(Wall(Walls()), Vector3.Zero)], [.. Walk(), new(900, 0, 0)]);
+        Assert.Equal(1, sight.LeftOut);
+        Assert.False(sight.IsSeen(new(500, 0, 100), Vector3.UnitX));
+        Assert.True(sight.IsSeen(new(0, 0, 0), Vector3.UnitZ));
     }
 
     [Fact]
@@ -196,6 +251,9 @@ public class DefectCheckTests
         Assert.True(new BackCheck([floor], standing).IsSeen(new(50, 50, 0), Vector3.UnitZ));
         Assert.False(new BackCheck([floor, wall], standing).IsSeen(new(50, 50, 0), Vector3.UnitZ));
         Assert.False(new BackCheck([floor], standing).IsSeen(new(50, 50, 0), -Vector3.UnitZ));
+        var leaf = Stands(Board(look: new(HasHoles: true)), new(0, 0, 30), "000803:Ours.esp"); // Through its holes one sees the floor, but no further than the wall.
+        Assert.True(new BackCheck([floor, leaf], standing).IsSeen(new(50, 50, 0), Vector3.UnitZ));
+        Assert.False(new BackCheck([floor, leaf, wall], standing).IsSeen(new(50, 50, 0), Vector3.UnitZ));
     }
 
     [Fact]

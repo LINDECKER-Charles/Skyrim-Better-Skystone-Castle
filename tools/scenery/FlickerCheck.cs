@@ -2,7 +2,8 @@ using System.Numerics;
 
 namespace CastleScenery;
 
-/// <summary>Two faces in one place, turned the same way, in different textures: the game draws one, then the other, as the camera moves.</summary>
+/// <summary>Two faces in one place, turned the same way, that do not show the same: the game draws one, then the other, as the camera moves. In one texture too: two slabs of
+/// one stone, a little apart, make its joints jump.</summary>
 static class FlickerCheck
 {
     /// Distance between the two faces, in units, up to which they fight for the same pixels. The game keeps its table cloths 0.08 above their tables; from
@@ -14,9 +15,21 @@ static class FlickerCheck
     const float Aligned = 0.9998f;
     /// Faces smaller than this are left out: they are never seen one by one, and there are hundreds of thousands of them.
     const float Speck = 2;
+    /// How far apart, as a share of one repeat, the drawings of two faces may be and still look the same: two units on a wall.
+    const float Shift = 0.01f;
     const float Box = 96;
 
-    readonly record struct Face(int Owner, Vector3 A, Vector3 B, Vector3 C, Vector3 Normal, Vector3 Low, Vector3 High);
+    readonly record struct Face(int Owner, Vector3 A, Vector3 B, Vector3 C, Vector3 Normal, Vector3 Low, Vector3 High, Vector2 AtA, Vector2 AtB, Vector2 AtC)
+    {
+        /// <summary>Where the texture is, at a point of the face.</summary>
+        public Vector2 TextureAt(Vector3 point)
+        {
+            var (along, aside, from) = (B - A, C - A, point - A);
+            float whole = Vector3.Dot(Vector3.Cross(along, aside), Normal);
+            float b = Vector3.Dot(Vector3.Cross(from, aside), Normal) / whole, c = Vector3.Dot(Vector3.Cross(along, from), Normal) / whole;
+            return AtA + (AtB - AtA) * b + (AtC - AtA) * c;
+        }
+    }
 
     /// <param name="isSeen">Whether someone in the room sees a point of a face that looks that way.</param>
     public static IEnumerable<Defect> Find(IReadOnlyList<Worn> room, Func<Vector3, Vector3, bool> isSeen)
@@ -27,14 +40,14 @@ static class FlickerCheck
             var look = room[owner].Shape.Look;
             // A decal is drawn over what it lies on. What is seen through and what is only light do not hide each other.
             if (look.IsEffect || look.IsDecal || look.IsBlended) continue;
-            var corners = room[owner].Corners;
+            var (corners, places) = (room[owner].Corners, room[owner].Shape.TextureAt);
             for (int i = 0; i + 2 < corners.Length; i += 3)
             {
                 var (a, b, c) = (corners[i], corners[i + 1], corners[i + 2]);
                 var across = Vector3.Cross(b - a, c - a);
                 float twice = across.Length();
                 if (twice < 2 * Speck) continue;
-                faces.Add(new(owner, a, b, c, across / twice, Vector3.Min(a, Vector3.Min(b, c)), Vector3.Max(a, Vector3.Max(b, c))));
+                faces.Add(new(owner, a, b, c, across / twice, Vector3.Min(a, Vector3.Min(b, c)), Vector3.Max(a, Vector3.Max(b, c)), places[i], places[i + 1], places[i + 2]));
             }
         }
         var boxes = new Dictionary<(int, int, int, int), List<int>>();
@@ -75,18 +88,23 @@ static class FlickerCheck
                     if (one.Owner == other.Owner) continue;
                     if (Vector3.Dot(one.Normal, other.Normal) < Aligned || MathF.Abs(Vector3.Dot(one.Normal, other.A - one.A)) > 4 * Apart) continue;
                     if (one.Low.X > other.High.X || other.Low.X > one.High.X || one.Low.Y > other.High.Y || other.Low.Y > one.High.Y || one.Low.Z - Apart > other.High.Z || other.Low.Z - Apart > one.High.Z) continue;
-                    if (IsSame(room[one.Owner], room[other.Owner])) continue;
+                    bool alike = IsSame(room[one.Owner], room[other.Owner]);
+                    // One model is as its author drew it.
+                    if (alike && room[one.Owner].Piece.Id == room[other.Owner].Piece.Id) continue;
                     var shared = Shared(one, other);
                     float area = Area(shared, one.Normal);
                     if (area < Speck) continue;
                     float gap = shared.Max(p => MathF.Abs(Vector3.Dot(other.Normal, p - other.A)));
-                    if (gap > Apart) continue;
+                    if (gap > Apart || alike && shared.All(p => IsRepeat(one.TextureAt(p) - other.TextureAt(p)))) continue;
                     yield return (held[i], held[j], area, gap, shared.Aggregate(Vector3.Zero, (s, p) => s + p) / shared.Count);
                 }
         }
     }
 
     static bool IsSame(Worn one, Worn other) => one.Shape.Slots[LitShape.Diffuse] == other.Shape.Slots[LitShape.Diffuse];
+
+    /// Nothing, or whole repeats of the texture: the two drawings lie on each other.
+    static bool IsRepeat(Vector2 apart) => MathF.Abs(apart.X - MathF.Round(apart.X)) < Shift && MathF.Abs(apart.Y - MathF.Round(apart.Y)) < Shift;
 
     static string File(Worn worn) => Path.GetFileNameWithoutExtension(worn.Shape.Slots[LitShape.Diffuse].Replace('\\', '/'));
 

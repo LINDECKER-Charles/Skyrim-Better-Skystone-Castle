@@ -32,7 +32,7 @@ sealed class PlacementCheck
     const string Rule = "placement", ThroughRule = "through";
 
     /// <summary>The rules of the rooms that a line of <c>accepted.json</c> may name.</summary>
-    public static readonly IReadOnlySet<string> Accepting = new HashSet<string> { ContactCheck.Rule, EdgeCheck.Rule, ThroughRule };
+    public static readonly IReadOnlySet<string> Accepting = new HashSet<string> { ContactCheck.Rule, EdgeCheck.Rule, ThroughRule, ClothCheck.Rule };
 
     readonly Reviews reviews;
     readonly IReadOnlyList<Piece> pieces;
@@ -93,6 +93,9 @@ sealed class PlacementCheck
         return new ContactCheck(pieces, reviews, space, hidden, isFixed).Find(asked).ToList();
     }
 
+    /// <summary>What the cloths of our plugins go through as they sway.</summary>
+    public ClothCheck Cloth => new(pieces, reviews, overlaps, hidden);
+
     /// <summary>How much higher or lower a piece may be than the one whose place it takes: the rugs of the themes lie a little above Lazz's.</summary>
     const float SamePlace = .5f;
 
@@ -136,8 +139,11 @@ sealed class PlacementCheck
         var review => Problem(index, pieces[index], review) ?? overlaps.Problem(index),
     };
 
-    /// <summary>Whether the ceiling or the wall that a piece is made for holds it.</summary>
-    bool IsHeld(int index) => reviews[pieces[index].Model] is var review && Gap(index, pieces[index], review, review.FrontAxis is { } axis ? pieces[index].Direction(axis) : null) == null;
+    /// <summary>Whether the ceiling, the wall or the rod that a piece is made for holds it.</summary>
+    bool IsHeld(int index) => reviews[pieces[index].Model] is var review && Gap(index, pieces[index], review, review.FrontAxis is { } axis ? pieces[index].Direction(axis) : null) == null || IsOnRod(index);
+
+    /// Whether a cloth goes over a rod that its wall holds: below the rod, a vault or a round pillar may well draw away from it.
+    bool IsOnRod(int index) => pieces[index].Mesh.Sway.Count > 0 && Enumerable.Range(0, pieces.Count).Any(i => !hidden.Contains(i) && Cloth.IsRodOf(pieces[i], pieces[index]) && IsHeld(i));
 
     /// <summary>Whether it is made for a wall or a ceiling, that holds it.</summary>
     bool IsHung(int index) => reviews[pieces[index].Model] is { Mount: Mount.Wall or Mount.Ceiling } && IsHeld(index);
@@ -147,7 +153,7 @@ sealed class PlacementCheck
         var front = review.FrontAxis is { } axis ? piece.Direction(axis) : (Vector3?)null;
         bool lies = review.Mount == Mount.Wall && front is { Z: > 0.9f };
         if (!lies && Lean(piece, review) is { } leans && !(review.Mount == Mount.Stands && FollowsSlope(index, piece, review))) return leans;
-        if (Gap(index, piece, review, front) is { } gap && !(review.Mount == Mount.Ceiling && held.Value.Contains(index)))
+        if (Gap(index, piece, review, front) is { } gap && !(review.Mount == Mount.Ceiling && held.Value.Contains(index)) && !IsOnRod(index))
             return $"{(review.Mount == Mount.Stands ? "floats" : "hangs in the air")}: {(float.IsInfinity(gap) ? "nothing" : $"{gap:0} units")} {review.Mount switch { Mount.Stands => "under it", Mount.Ceiling => "above it", Mount.Flat => "from its flat sides", _ => "behind it" }}";
         // A piece on a wall has its back to that wall, or it would hang in the air.
         return review.Mount is Mount.Stands or Mount.Ceiling && front is { } facing && InFront(index, piece, facing) is { } blocker

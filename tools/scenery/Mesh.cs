@@ -21,6 +21,9 @@ sealed record Mesh(IReadOnlyList<MeshPart> Parts, IReadOnlyList<Vector3> Collisi
     /// <summary>A plant that is nothing but leaves: they bend around what they meet, and hang over the pot that they grow in.</summary>
     public bool IsLeaves { get; } = Parts.Any(p => p.IsLeaf) && Parts.All(p => p.IsLeaf || p.IsGlow);
 
+    /// <summary>The corners of what sways in it, at each moment. Empty when nothing does.</summary>
+    public IReadOnlyList<Vector3[]> Sway { get; } = Parts.Where(p => p.Sway != null).SelectMany(p => p.Sway).ToList();
+
     /// <summary>Collision layers of the triangles, each one once.</summary>
     public IEnumerable<int> UsedLayers => Layers?.Distinct() ?? [];
 
@@ -32,4 +35,6 @@ sealed record Mesh(IReadOnlyList<MeshPart> Parts, IReadOnlyList<Vector3> Collisi
 /// <param name="Tint">Colour of each corner, that the texture is multiplied by. The game paints potions and gems this way.</param>
 /// <param name="Texture">Path of the colour texture, or an empty string.</param>
 /// <param name="IsLeaf">Moves in the wind, as the game draws leaves and grass.</param>
-sealed record MeshPart(string Name, Vector3[] Corners, Vector2[] TextureAt, Vector3[] Tint, string Texture, bool HasHoles, bool IsGlow, bool IsLeaf = false);
+/// <param name="Sway">The corners at each moment of the animation that its bones follow, a hung cloth; <paramref name="Corners"/> are those of the first one. Null for what stays still.</param>
+sealed record MeshPart(string Name, Vector3[] Corners, Vector2[] TextureAt, Vector3[] Tint, string Texture, bool HasHoles, bool IsGlow, bool IsLeaf = false,
+    IReadOnlyList<Vector3[]> Sway = null);
