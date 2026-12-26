@@ -121,7 +121,12 @@ try {
     Test-That 'the masters of our plugins are listed once, our own left out' {
         New-File 'masters/Main/RecordData.yaml' '  - Master: Skyrim.esm', '  - Master: Castle.esp' | Out-Null
         New-File 'masters/Main-Ducks/RecordData.yaml' '  - Master: Main.esp', '  - Master: Castle.esp', '  - Master: World of Ducky.esp' | Out-Null
-        Assert-Equal 'Skyrim.esm Update.esm Dawnguard.esm HearthFires.esm Dragonborn.esm Castle.esp World of Ducky.esp' @(Get-MasterNames -PluginsDir (Join-Path $sandbox 'masters'))
+        $works = Join-Path $sandbox 'works'
+        Assert-Equal 'Skyrim.esm Update.esm Dawnguard.esm HearthFires.esm Dragonborn.esm Castle.esp World of Ducky.esp' @(Get-MasterNames -PluginsDir (Join-Path $sandbox 'masters') -WorksDir $works)
+        # A collection that is drawn and not built yet names its mod.
+        New-File 'works/layouts/collections/Eggs.json' '{}' | Out-Null
+        New-File 'works/layouts/collectibles/Eggs.json' '{"plugin": "Eggs.esp"}' | Out-Null
+        Assert-Match 'World of Ducky\.esp Eggs\.esp$' (@(Get-MasterNames -PluginsDir (Join-Path $sandbox 'masters') -WorksDir $works) -join ' ')
     }
     $settings = [pscustomobject]@{ gamePath = Join-Path $sandbox 'game'; mo2ModsPath = Join-Path $sandbox 'mods' }
     New-File 'game/Data/Skyrim.esm' | Out-Null
