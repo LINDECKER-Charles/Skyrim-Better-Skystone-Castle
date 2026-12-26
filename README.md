@@ -2,14 +2,14 @@
 
 **English** | [Français](README.fr.md)
 
-![Status](https://img.shields.io/badge/status-0.3.1%20pre--release-orange) ![Game](https://img.shields.io/badge/Skyrim-SE%20%2F%20AE-blue) [![License](https://img.shields.io/badge/license-GPL--3.0--or--later-green)](LICENSE)
+![Status](https://img.shields.io/badge/status-0.4.0%20pre--release-orange) ![Game](https://img.shields.io/badge/Skyrim-SE%20%2F%20AE-blue) [![License](https://img.shields.io/badge/license-GPL--3.0--or--later-green)](LICENSE)
 
 An overhaul layer for **Skystone Castle SE** by Lazz: make it the most *useful* player home in Skyrim, not only a
 beautiful one. Merchants and services, a full crafting wing, linked storage with auto-sorting, collection and display
 rooms, and a curated aggregation of existing mods (each one required or patched, never bundled, always credited).
 
-> **[Download version 0.3.1](https://github.com/LINDECKER-Charles/Skyrim-Better-Skystone-Castle/releases)**, a pre-release. In it: the [Collection Hall](docs/mods/collections.md), a new room that displays
-> what you collected from six mods, the [Great Library](docs/GREAT-LIBRARY.md), three storeys of books around the war map where your Skyshards stand, and the [Crafting wing](docs/CRAFTING-WING.md): six rooms, a cart that
+> **[Download version 0.4.0](https://github.com/LINDECKER-Charles/Skyrim-Better-Skystone-Castle/releases)**, a pre-release. In it: the [Collection Hall](docs/mods/collections.md), a new room that displays
+> what you collected from nine mods, the [Great Library](docs/GREAT-LIBRARY.md), three storeys of books around the war map where your Skyshards stand, and the [Crafting wing](docs/CRAFTING-WING.md): six rooms, a cart that
 > sorts everything into their containers, and one merchant per room. The rest of the castle is [built piece by piece](docs/CASTLE-WORKS.md), for gold, and
 > [lived in](docs/HOUSEHOLD.md): people to hire, guests who pay rent, quarters for twenty followers, and a use for every room. Most of it has been played by its author only, some of it not at all: keep a save from before. See the [changelog](.github/CHANGELOG.md) and the [roadmap](docs/ROADMAP.md).
 
@@ -105,6 +105,9 @@ Copy-Item local.settings.example.json local.settings.json   # fill in your paths
 - **Golden Egg Treasure Hunt SSE** ([Nexus 19437](https://www.nexusmods.com/skyrimspecialedition/mods/19437)): Kahjiit Raj and fiskin1 (textures: Wyeko, struckdumb, super_chicken, bigsteve7743, Enchantedgal, Wandering Soul, kuschelirmel, Wisdoms_Pe, ttainted_sharben, Elder Scrolls Wiki).
 - **Additional Hearthfire Dolls** ([Nexus 46930](https://www.nexusmods.com/skyrimspecialedition/mods/46930)): Kelretu (with Ic0nic0de, sirjesto).
 - **Skyrim's Unique Treasures** ([Nexus 5261](https://www.nexusmods.com/skyrimspecialedition/mods/5261)): clintmich, Icecreamassassin and SirJesto (with Kettlewitch, RonnieMagnum, richardphat, clintster74, Bond123).
+- **BadGremlins Collection** ([Nexus 15092](https://www.nexusmods.com/skyrimspecialedition/mods/15092)): BadGremlin.
+- **Immersive Stolen Goods** ([Nexus 28431](https://www.nexusmods.com/skyrimspecialedition/mods/28431)): Skyward (with Oaristys, Tony67, CD PROJEKT RED, Elianora, Jokerine, mathy79, Stroti and Tamira, credited on its page).
+- **100 Demon Skulls** ([Nexus 159426](https://www.nexusmods.com/skyrimspecialedition/mods/159426)): dwelker91.
 - **Skyshards** ([Nexus 60748](https://www.nexusmods.com/skyrimspecialedition/mods/60748)): Deadmano.
 - **Diziet's Player Home Bath Undressing for SkyrimSE** ([Nexus 30265](https://www.nexusmods.com/skyrimspecialedition/mods/30265)): Diziet (?: from the name of the mod).
 - Works in the public domain, under CC0 or CC BY 4.0, that some of our models and textures come from: [credits](docs/CREDITS.md).

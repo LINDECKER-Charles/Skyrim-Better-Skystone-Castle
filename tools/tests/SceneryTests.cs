@@ -178,6 +178,15 @@ public partial class SceneryTests
     [Fact]
     public void A_model_that_nobody_has_looked_at_is_refused() => Assert.Contains("nobody has looked at", Placement(@"meshes\new.nif", new(0, 0, 0)));
 
+    /// <summary>The trigger of a shield plaque has a review, and no triangle at all.</summary>
+    [Fact]
+    public void A_piece_without_any_triangle_is_not_judged_against_a_wall()
+    {
+        var trigger = Piece(Painting, new(0, 0, 150)) with { Mesh = MiniModels.MeshOf([]) };
+        Assert.Empty(trigger.Body);
+        Assert.Empty(new PlacementCheck(Room().Append(trigger).ToList(), Seen).Problems());
+    }
+
     [Fact]
     public void Pieces_of_the_castle_are_not_judged() =>
         Assert.Empty(new PlacementCheck(Room().Append(Piece(Shelf, new(0, 0, 90)) with { IsOurs = false }).ToList(), Seen).Problems());
