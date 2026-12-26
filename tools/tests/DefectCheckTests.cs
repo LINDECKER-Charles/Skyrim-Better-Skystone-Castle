@@ -65,6 +65,19 @@ public class DefectCheckTests
     static IReadOnlyList<Defect> Stacked(Vector3 second, string model = @"meshes\slab.nif", bool isArchitecture = true, bool isSeen = true) =>
         StackCheck.Find([Slab("000801:Ours.esp", Vector3.Zero), Slab("000802:Ours.esp", second, model)], _ => isArchitecture, (_, _) => isSeen).ToList();
 
+    /// Our plugin lays some walls of the castle once more on the same spot. The castle has the defect without us; a piece of ours that meets the copy does not.
+    [Fact]
+    public void A_copy_on_the_spot_of_a_wall_of_the_castle_has_the_defects_of_the_castle()
+    {
+        Worn Of(string id, Vector3 at, bool isOurs) => Stands(Board(), at, id) is var worn ? worn with { Piece = worn.Piece with { IsOurs = isOurs } } : null;
+        Worn neighbour = Of("000801:Castle.esp", Vector3.Zero, false), original = Of("000802:Castle.esp", new(50, 0, 0), false), copy = Of("000803:Ours.esp", new(50, 0, 0), true), beside = Of("000804:Ours.esp", new(60, 0, 0), true);
+        IEnumerable<string> Ours(params Worn[] room) => Copies.Told(FlickerCheck.Find(room, (_, _) => true), room.Select(w => w.Piece).ToList()).Where(d => d.IsOurs).Select(d => d.Text);
+
+        Assert.Empty(Ours(neighbour, original, copy));
+        Assert.Single(Ours(neighbour, copy)); // The original is gone: the copy takes its place, and its defects.
+        Assert.Equal(3, Ours(neighbour, original, beside, copy).Count()); // Ten units aside, it is a piece like the others, against each of the three.
+    }
+
     /// A slab laid half into its neighbour, a little higher so that no two faces share a plane.
     [Fact]
     public void Slabs_sunk_into_one_another_are_refused() => Assert.Contains("% of it inside Slab [", Assert.Single(Stacked(new(40, 0, -3))).Text);
