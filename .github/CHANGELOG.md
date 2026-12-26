@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-26
+
+A pre-release that puts right what its author saw on his first visit to 0.4.0. Checked outside the game, on the saves of that visit.
+
+### Fixed
+
+- **In a save made with 0.3.0 or before, the glass shapes of the pieces you miss stayed where the former Deep Armory had them**: in the walls, in mid-air, or nowhere to be seen, while their new places looked empty. They
+  now go to their places by themselves as you come in. The pieces you own were not concerned.
+- In the west wing of the Collection Hall, the lecterns of Immersive Stolen Goods and of BadGremlins Collection turned their back to the entrance, and the one of 100 Demon Skulls stood sideways at the far end. Each now
+  shows its register to whoever comes in, in existing saves too.
+- In the tower of the skulls, a skull no longer falls out of its cage down to the ground floor.
+
 ## [0.4.0] - 2026-12-26
 
 A pre-release that answers the first session played with 0.3.0, builds the Deep Armory again by themes, and opens three more collections. All of it was checked outside the game only.
@@ -153,7 +165,8 @@ the stairs of the Great Library, the last visit to the Display Hall. The rest wa
   of the configuration menu, puts them right.
 - Without powerofthree's Papyrus Extender the glass of the empty places is an opaque pale stone.
 
-[Unreleased]: https://github.com/LINDECKER-Charles/Skyrim-Better-Skystone-Castle/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/LINDECKER-Charles/Skyrim-Better-Skystone-Castle/compare/v0.4.1...HEAD
+[0.4.1]: https://github.com/LINDECKER-Charles/Skyrim-Better-Skystone-Castle/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/LINDECKER-Charles/Skyrim-Better-Skystone-Castle/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/LINDECKER-Charles/Skyrim-Better-Skystone-Castle/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/LINDECKER-Charles/Skyrim-Better-Skystone-Castle/compare/v0.1.0...v0.2.0

@@ -2,13 +2,13 @@
 
 **English** | [Français](README.fr.md)
 
-![Status](https://img.shields.io/badge/status-0.4.0%20pre--release-orange) ![Game](https://img.shields.io/badge/Skyrim-SE%20%2F%20AE-blue) [![License](https://img.shields.io/badge/license-GPL--3.0--or--later-green)](LICENSE)
+![Status](https://img.shields.io/badge/status-0.4.1%20pre--release-orange) ![Game](https://img.shields.io/badge/Skyrim-SE%20%2F%20AE-blue) [![License](https://img.shields.io/badge/license-GPL--3.0--or--later-green)](LICENSE)
 
 An overhaul layer for **Skystone Castle SE** by Lazz: make it the most *useful* player home in Skyrim, not only a
 beautiful one. Merchants and services, a full crafting wing, linked storage with auto-sorting, collection and display
 rooms, and a curated aggregation of existing mods (each one required or patched, never bundled, always credited).
 
-> **[Download version 0.4.0](https://github.com/LINDECKER-Charles/Skyrim-Better-Skystone-Castle/releases)**, a pre-release. In it: the [Collection Hall](docs/mods/collections.md), a new room that displays
+> **[Download version 0.4.1](https://github.com/LINDECKER-Charles/Skyrim-Better-Skystone-Castle/releases)**, a pre-release. In it: the [Collection Hall](docs/mods/collections.md), a new room that displays
 > what you collected from nine mods, the [Great Library](docs/GREAT-LIBRARY.md), three storeys of books around the war map where your Skyshards stand, and the [Crafting wing](docs/CRAFTING-WING.md): six rooms, a cart that
 > sorts everything into their containers, and one merchant per room. The rest of the castle is [built piece by piece](docs/CASTLE-WORKS.md), for gold, and
 > [lived in](docs/HOUSEHOLD.md): people to hire, guests who pay rent, quarters for twenty followers, and a use for every room. Most of it has been played by its author only, some of it not at all: keep a save from before. See the [changelog](.github/CHANGELOG.md) and the [roadmap](docs/ROADMAP.md).

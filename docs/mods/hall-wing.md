@@ -30,6 +30,8 @@ and the wall of honour is back in the exhibition. The wall in place of the tower
 **The tower.** Its middle is (-4232, -2245), its walls at 700, the edge of the well at 460. The ground is one middle and one side laid eight times, so that no piece counts more than seven lamps. Each floor above is one ring sector laid eight times, with its railing and its bracket; `TowerRingGap` leaves 204 for a flight. The sector goes on to 778, under the wall above, and has an outer face: over the doorway, one looks at it from the gallery. Railings are 96 high and
 solid. A flight has 20 steps of 17 by 46 and is a slope for whoever walks. Under the first half of the lowest one the stone is full: nobody can crawl in and stay there. The vault is a crop of the one of the castle.
 
+**Nothing hangs loose.** The bones in the four cages of the tower are models that never move. In 0.4.0 they were objects one can push: a skull fell out of its cage, down to the ground floor.
+
 **Room for the corners.** A column of a corner stands on an octagonal foot that leaves 236 of a side along the wall. Crates, barrels, chests and lecterns go there, or in front of the foot, 430 from the middle at most. What hangs in a bay hangs on the back of its niche, or on the flat of its jambs, 150 from its middle.
 
 **What differs from the plan.** The pedestal of the hall is 145 long and 87 deep at 0.9, not 210 by 50: its rows are placed by the measured size. The vault of the tower starts at 1300 and ends near 1518, so that its ribs clear the heads on

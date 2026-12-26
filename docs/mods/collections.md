@@ -106,7 +106,7 @@ The first patches were made in the Creation Kit. From 0.4.0 on, a new one is wri
 
 `at` is where the middle of the foot of a piece rests, the top of its pedestal: the writer works out the rest from the size of the model. With `"hangs": true`, it is where the middle of its top hangs from.
 Every item of the mod has one place, or the works refuse the file. The FormIDs are kept in `tools/works/formkeys/patches/<Patch>.json`, so the order of the pieces may change. A piece that a published version had elsewhere takes
-`"moved": true`: a save would keep it there. The chest is always `000800`. `tools/works.ps1 -Replace` writes the patch again, and what was done to it in the Creation Kit is lost.
+`"moved": true`: a save would keep it there. So does the `lectern`, for its register. The chest is always `000800`. `tools/works.ps1 -Replace` writes the patch again, and what was done to it in the Creation Kit is lost.
 
 A cast wears `BSC_CastStone` on its solid shapes and its gems, and `BSC_CastClear` on what goes: plants and insects cut out by their texture, additive glows, and the shapes that no script turns to glass, which it hides by name
 too. The wall of a jar, a globe or a bottle, an additive shape with a black diffuse, keeps its own look. Coloured water and bubbles are glows: nothing in a model tells one from the other. A skull wears the textures of its own item, for a hundred of them are one model: the audit rule `collections` refuses a piece that does not look
@@ -173,6 +173,7 @@ over the groove. The audit rule `pedestals` finds a pair that is open.
 The register of a collection lies on `NobleLectern01`, at the place and turn that [`Lectern.Book`](../../tools/works/Lectern.cs) gives for it: the audit rule
 `registers on their lectern` refuses any other lectern under it. A register is persistent: once it moves, it needs a marker and `BSC_Fixture`, as the one of the Lovecraft
 library, which 0.3.0 had flat on the pointed top of a lectern of Apocrypha.
+Whoever comes into a room sees the book, never the back of the lectern nor its side: the audit rule `rooms of the hall` measures it from the doorway one comes through. In 0.4.0 two lecterns stood the other way round, and one sideways.
 
 Small pieces are shown larger than life, but only as far as
 their mesh allows: a coarse model stays close to its own size, so that its facets do not show. Every piece turns its front to the visitor.
@@ -204,7 +205,7 @@ no longer line up.
   game counts it twice, the entry misses without Papyrus Extender. Not seen in game.
 - A save made inside a previous hall loads outside the gallery: the player is brought back to the entrance. If they do
   not, type `coc BSC_CollectionHall` in the console.
-- The navigation mesh of the hall is written by [`tools/navmesh`](../../tools/navmesh/README.md), around the pieces of every patch. Not seen in game yet.
+- The navigation mesh of the hall is written by [`tools/navmesh`](../../tools/navmesh/README.md), around the pieces of every patch, in the west wing and its tower too. Guests were seen in its rooms in game.
 - Two patches target the ESL version of their mod (Golden Eggs, Skyshards); see their pages.
 - The Skyshard Arcanaeum has not been tested in game.
 - A Skyshard map holds 128 crystals at most (a Papyrus array).
