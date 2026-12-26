@@ -25,10 +25,12 @@ The look is the same with the three themes of decoration. The crates, the barrel
 Nothing in the wing opens: a barrel, the safe and the strongbox are mere scenery, for [no container may stand in a room that closes](hall-rooms.md#nobody-and-nothing-of-the-players-stays-behind-a-wall). The suit of honour is in the exhibition, which never does.
 
 **A room without its patch.** Its doorway is a wall like the one beside it: a sideboard under two candles for the jars and the Stolen Goods, a bench under a window for the fish, with two planters for the tower. With none of the three patches, the gallery is gone too
-and the wall of honour is back in the exhibition.
+and the wall of honour is back in the exhibition. The wall in place of the tower is 528 wide for a side of 420, and the last tile of the ceiling and the first two of the floor go on under it: its niche and those of the gallery are 46 deep, and one saw through the corners. At the other end, the first tile of the ceiling goes on into the doorway of the exhibition, with a column on each side of it.
 
-**The tower.** Its middle is (-4232, -2245), its walls at 700, the edge of the well at 460. The ground is one middle and one side laid eight times, so that no piece counts more than seven lamps. Each floor above is one ring sector laid eight times, with its railing and its bracket; `TowerRingGap` leaves 204 for a flight. Railings are 96 high and
+**The tower.** Its middle is (-4232, -2245), its walls at 700, the edge of the well at 460. The ground is one middle and one side laid eight times, so that no piece counts more than seven lamps. Each floor above is one ring sector laid eight times, with its railing and its bracket; `TowerRingGap` leaves 204 for a flight. The sector goes on to 778, under the wall above, and has an outer face: over the doorway, one looks at it from the gallery. Railings are 96 high and
 solid. A flight has 20 steps of 17 by 46 and is a slope for whoever walks. Under the first half of the lowest one the stone is full: nobody can crawl in and stay there. The vault is a crop of the one of the castle.
+
+**Room for the corners.** A column of a corner stands on an octagonal foot that leaves 236 of a side along the wall. Crates, barrels, chests and lecterns go there, or in front of the foot, 430 from the middle at most. What hangs in a bay hangs on the back of its niche, or on the flat of its jambs, 150 from its middle.
 
 **What differs from the plan.** The pedestal of the hall is 145 long and 87 deep at 0.9, not 210 by 50: its rows are placed by the measured size. The vault of the tower starts at 1300 and ends near 1518, so that its ribs clear the heads on
 the top floor. The hall gets room markers too, see below. *Katariah in a Bottle* is 42 by 80 by 51 on the shapes that show, at the 0.01 of its mod: it stands on a crate at 0.0125.
