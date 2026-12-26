@@ -76,7 +76,7 @@ persistent. A unit test keeps a lamp within reach of everything the player uses,
 
 ## Limits
 
-- Lights: the game draws a limited number of lights on one piece of wall, and this room has 75 lamps. **7 at most reach any piece wider than 200 units**, measured from each lamp to the triangles of the models. Five
+- Lights: the game draws a limited number of lights on one piece of wall, and this room has 76 lamps. **7 at most reach any piece wider than 200 units**, measured from each lamp to the triangles of the models; `tools/scenery.ps1` refuses an eighth. Five
   pieces are at that limit: the walls `upper:w:3`, `lower:w:1` and `lower:w:3`, the slab `gallery2:w:3`, and the arch of the Princes `arch:hall`. No lamp may be added around them, nor reach further.
   To brighten a dark corner, raise `fade`, the strength of a lamp, before its radius.
 - Triangles: 1,137,769 with every item on display. `tools/scenery.ps1` refuses a room above 1,450,000. From the balcony the camera sees down the whole shaft, where a floor used to hide half

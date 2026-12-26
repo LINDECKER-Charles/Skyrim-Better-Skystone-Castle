@@ -116,6 +116,13 @@ sealed class CellJudge(SceneReader reader, string cell, Reviews reviews, Collisi
     /// Without our second ones of some walls: they stand in the first ones, on purpose.
     IReadOnlyList<Piece> Read(ThemeState state) => reader.Read(cell, state, withBoxes: true).Where(p => !twins.Contains(p.Id)).ToList();
 
+    /// <summary>The lamps of the bare room on its large pieces. After <see cref="Problems"/>.</summary>
+    public LampCheck Lamps()
+    {
+        var bare = new ThemeState.Bare();
+        return new(cell, rooms[bare], [.. reader.Shown(cell, bare).Select(r => LampCheck.Lamp.Of(r, reader.BaseOf(r) as Mutagen.Bethesda.Skyrim.ILightGetter)).Where(l => l != null)]);
+    }
+
     /// <summary>Adds the budget of the cell for each theme. After <see cref="Problems"/>.</summary>
     /// <remarks>A room of ours has no castle to be compared with: only its triangles count, against <see cref="Budget.MostTrianglesInCell"/>. People
     /// are no pieces: the mannequins, and what they wear, come on top.</remarks>

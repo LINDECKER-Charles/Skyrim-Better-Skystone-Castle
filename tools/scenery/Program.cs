@@ -58,7 +58,13 @@ static class SceneryProgram
         foreach (var cell in reader.Cells.Where(c => c != skipped && (only == "*" || c == only)))
         {
             var judge = new CellJudge(reader, cell, reviews, layers, themesOnly ? reader.IsThemePiece : null, accepted);
-            var cellProblems = judge.Problems();
+            var cellProblems = judge.Problems().ToList();
+            if (cell != Outside.World)
+            {
+                var lamps = judge.Lamps();
+                Console.WriteLine(lamps.Line);
+                cellProblems.AddRange(lamps.Problems);
+            }
             foreach (var problem in cellProblems) Console.WriteLine($"PROBLEM {cell}: {problem}");
             foreach (string left in judge.LeftAsIs) Console.WriteLine($"ACCEPTED {cell}: {left}");
             Console.WriteLine($"{cell}: {judge.Known.Count} pieces of ours, {judge.Boxes} boxes of ours, theme pieces judged: {judge.ThemePieces}, pieces found by the player: {judge.ProgressPieces}, {cellProblems.Count} problem(s)");

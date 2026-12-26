@@ -111,6 +111,12 @@ are problems:
 | Radius of a light of the theme: its base's, plus its reference's | at most 1,024 |
 | One showroom set: everything that follows its marker | at most 600 references and 8 lights |
 
+### Lamps
+
+The game draws a limited number of lights on one piece: past it, a lamp goes out on that wall as the player walks. For each room, in `Bare`, `lamps <cell>:` gives
+the lamps, the most that reach one piece at least 200 wide, and how many pieces more than 7 reach, measured from the lamp to the triangles of the model. More than 7 is a
+problem in `BSC_DeepArmory`, that was built to this rule (`LampCheck.cs`); in the other rooms the line only tells.
+
 ### Dump
 
 `-Dump <folder> -State <state>` writes, instead of checking, one `<cell>.json` per cell: every reference that the state shows with a model,
