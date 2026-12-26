@@ -151,13 +151,20 @@ public class HallRoomsAuditTests
     /// The collection of the dolls, and what it places in the hall: a chest that shows what it holds, or a plain one.
     IReadOnlyList<string> WithChest(string patch, P3Float at, string script = "BSC_CollectionVault")
     {
-        var plugin = new SkyrimMod(ModKey.FromFileName($"BetterSkystoneCastle-{patch}.esp"), SkyrimRelease.SkyrimSE);
+        var plugin = PatchOf(patch);
         var box = new Container(new FormKey(plugin.ModKey, 0x801), SkyrimRelease.SkyrimSE) { EditorID = "BSC_TEST_ChestBase" };
         plugin.Containers.Add(box);
         var chest = new PlacedObject(new FormKey(plugin.ModKey, 0x800), SkyrimRelease.SkyrimSE) { EditorID = "BSC_TEST_Chest", Placement = new Placement { Position = at }, VirtualMachineAdapter = script == null ? null : Scripts.Attach(script) };
         chest.Base.SetTo(box);
+        return With(plugin, chest);
+    }
+
+    static SkyrimMod PatchOf(string patch) => new(ModKey.FromFileName($"BetterSkystoneCastle-{patch}.esp"), SkyrimRelease.SkyrimSE);
+
+    IReadOnlyList<string> With(SkyrimMod plugin, PlacedObject piece)
+    {
         var cell = MiniCastle.AddCell(plugin, new Cell(castle.Hall.FormKey, SkyrimRelease.SkyrimSE) { EditorID = castle.Hall.EditorID, Flags = castle.Hall.Flags });
-        cell.Persistent.Add(chest);
+        cell.Persistent.Add(piece);
         var small = castle.Set();
         var report = new Report();
         HallRoomsChecks.Run(new PluginSet(small.Masters, [.. small.Ours, plugin], small.Sources), report);
@@ -178,6 +185,29 @@ public class HallRoomsAuditTests
     [InlineData("HearthfireDolls", "west", null)]                  // shows nothing: no register gives back what is in it
     public void A_chest_that_a_wall_would_hide(string patch, string room, string script) =>
         Assert.Contains(WithChest(patch, hall.MiddleOf(room), script), p => p.Contains("a container of BetterSkystoneCastle-") && p.Contains($"stands in the room {room}"));
+
+    /// Beyond the middle of the room of the dolls, that people come into walking west.
+    IReadOnlyList<string> WithLectern(float turn)
+    {
+        var plugin = PatchOf("HearthfireDolls");
+        var lectern = new PlacedObject(new FormKey(plugin.ModKey, 0x800), SkyrimRelease.SkyrimSE) { Placement = new Placement { Position = hall.MiddleOf("west"), Rotation = new(0, 0, turn * MathF.PI / 180) } };
+        lectern.Base.SetTo(Lectern.Model);
+        return With(plugin, lectern);
+    }
+
+    [Theory]
+    [InlineData(270)]
+    [InlineData(200)]
+    [InlineData(340)]
+    public void A_lectern_that_shows_its_book_to_who_comes_in(float turn) => Assert.Empty(WithLectern(turn));
+
+    [Theory]
+    [InlineData(90)]
+    [InlineData(0.5f)]
+    [InlineData(179)]
+    [InlineData(359)]
+    [InlineData(185)]
+    public void A_lectern_that_hides_its_book_from_who_comes_in(float turn) => Assert.Contains(WithLectern(turn), p => p.Contains("does not show its book to whoever comes into the room west"));
 
     [Fact]
     public void A_chest_in_a_doorway_that_closes() => Assert.Contains(WithChest("HearthfireDolls", DeepPassage), p => p.Contains("stands in the doorway westNorth"));

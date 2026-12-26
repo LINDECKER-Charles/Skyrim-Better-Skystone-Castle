@@ -24,6 +24,9 @@ static class HallRoomsChecks
 
     const float SameSpot = .5f, SameTurn = .001f, SameScale = .001f;
 
+    /// <summary>Cosine between the way someone comes in and the way the reader of a lectern looks. Closest of those that read well: the Lovecraft library, 77 degrees.</summary>
+    const float Facing = .2f;
+
     static readonly HashSet<string> Tiles = ["0056EB:Dawnguard.esm", "0056EA:Dawnguard.esm", "00F3EF:Dawnguard.esm"];
     const float HalfTile = 256;
 
@@ -47,6 +50,7 @@ static class HallRoomsChecks
         CheckRooms(report, hall, plan, placed, reference.Placement.Position);
         CheckWalls(report, hall, plan, placed, reference.Placement.Position);
         CheckHolders(plugins, report, hall, plan, cell.FormKey, reference.Placement.Position);
+        CheckLecterns(plugins, report, plan, cell.FormKey, reference.Placement.Position);
         report.Note($"{hall.Rooms.Count} rooms and {hall.Doorways.Count} doorways of the hall may close, {hall.Pairs.Count} pairs of a layer and a room");
     }
 
@@ -121,6 +125,22 @@ static class HallRoomsChecks
                 if (where == null && plan[room].Patch is { } patch && plugin.ModKey.Name == PatchPrefix + patch && piece is IPlacedObjectGetter { VirtualMachineAdapter: { } adapter }
                     && adapter.Scripts.Any(s => plugins.Sources.Extends(s.Name, Vault))) continue;
                 report.Problem($"{piece}, a {kind} of {plugin.ModKey}, stands in {(where == null ? $"the room {room}" : $"the doorway {where}")}: what the player puts there would stay behind a wall");
+            }
+    }
+
+    /// <summary>Whoever comes into a room sees the book of its register, not the back of the lectern nor its side. The way in is the doorway from the room before it: one that leads round from another room is not looked at.</summary>
+    static void CheckLecterns(PluginSet plugins, Report report, HallPlan plan, FormKey cell, P3Float origin)
+    {
+        foreach (var plugin in plugins.Ours)
+            foreach (var lectern in plugin.EnumerateMajorRecords<ICellGetter>().Where(c => c.FormKey == cell).SelectMany(c => c.Persistent.Concat(c.Temporary)).OfType<IPlacedObjectGetter>()
+                .Where(p => p.Placement != null && !p.IsDeleted && p.Base.FormKey == Lectern.Model))
+            {
+                var at = lectern.Placement.Position - origin;
+                if (plan.RoomAt(at.X, at.Y) is not { } room || plan.Doorways.FirstOrDefault(d => d.Rooms.Contains(room) && d.Rooms.Contains(plan[room].Parent)) is not { } way) continue;
+                // The reader stands at -Y of the model, and looks the other way.
+                var (sin, cos) = MathF.SinCos(lectern.Placement.Rotation.Z);
+                float x = at.X - way.At[0], y = at.Y - way.At[1];
+                if (x * sin + y * cos < Facing * MathF.Sqrt(x * x + y * y)) report.Problem($"{lectern}, a lectern of {plugin.ModKey}, does not show its book to whoever comes into the room {room}");
             }
     }
 
