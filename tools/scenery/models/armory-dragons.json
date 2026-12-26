@@ -4,6 +4,5 @@
   "meshes\\clutter\\bones\\deerskullhornsstatic.nif": { "mount": "Stands", "front": "-X" },
   "meshes\\clutter\\ruins\\pillar\\ruinspuzzlepillar01.nif": { "mount": "Stands" },
   "meshes\\dlc01\\clutter\\torturepole01.nif": { "mount": "Stands", "front": "-Y" },
-  "meshes\\dlc02\\clutter\\ashpiles\\dlc2dunkolbjornashmound01.nif": { "mount": "Stands" },
   "meshes\\dlc02\\dungeons\\apocrypha\\animated\\banners\\apobanner01.nif": { "mount": "Wall", "front": "-X", "gap": 24 }
 }
