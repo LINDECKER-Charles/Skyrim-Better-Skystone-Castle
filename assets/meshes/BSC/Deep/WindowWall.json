@@ -1,0 +1,11 @@
+{
+  "parts": [
+    {"mesh": "clutter/dbhood/dbstainglassframe01", "at": [0, 0, 0], "own": true}
+  ],
+  "flats": [
+    {"corners": [[-5.55, 374.14, 178.85], [-5.55, -374.14, 178.85], [-5.55, -374.14, 222], [-5.55, 374.14, 222]], "texture": "dungeons/ridgedstone01", "offset": [0.5, 0.5]},
+    {"corners": [[-5.55, 374.14, -245], [-5.55, -374.14, -245], [-5.55, -374.14, -178.85], [-5.55, 374.14, -178.85]], "texture": "dungeons/ridgedstone01", "offset": [0.5, 0.5]}
+  ],
+  "collision": [[-7.5, -374, -245, 5.5, 374, 222]],
+  "material": "Stone"
+}
