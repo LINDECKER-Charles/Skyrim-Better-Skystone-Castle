@@ -25,6 +25,8 @@ sealed class ArmoryMoveWriter(PluginBuilder plugin, FormKeyStore keys, Cell cell
         foreach (var piece in retired) piece.MajorRecordFlagsRaw |= (int)PluginBuilder.DisabledFlag;
         var kind = new GoodsFactory(plugin).Chest("DeepMoved", "From the Former Armory", chest.Base, ChestBounds);
         var box = plugin.Place(cell, "deep:" + chest.Key, kind, origin + chest.Position, chest.Rotation, chest.Scale, "BSC_DeepArmoryMovedChest", persistent: true, disabled: true);
+        // It has been at the head of the stair: a save that filled it keeps it there.
+        plugin.Fix(cell, box, "deep:fixture:" + chest.Key);
 
         // Named after the piece, not after its rank: a save keeps a marker where it first met it, like any other reference.
         var places = kept.OfType<PlacedObject>().Where(p => IsPersistent(p) && p.Base.FormKey != PluginBuilder.Heading)

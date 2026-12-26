@@ -545,7 +545,7 @@
     {"key": "rail:31", "at": [0.0, -291.0, -590], "size": [914.0, 20, 260]},
     {"key": "rail:32", "at": [0.0, -531.0, -590], "size": [334.0, 20, 260]}
   ],
-  "moveChest": {"key": "moved", "base": "BSC\\Containers\\Spoils.nif", "at": [-320, -1855, 0]},
+  "moveChest": {"key": "moved", "base": "BSC\\Containers\\Spoils.nif", "at": [-460, -1862, 0], "turn": [0, 0, 310]},
   "retired": {
     "storage": [
       {"key": "1w:end:1", "base": "BSC\\Deep\\ShelfWeapons.nif", "at": [-3600, -1600, -2400]},

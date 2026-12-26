@@ -62,6 +62,16 @@ public class ArmoryMoveAuditTests
         Assert.Equal(6, List(ArmoryMoveWriter.RetiredName).Items.Count);
     }
 
+    /// <summary>A save that filled it keeps it where the version before had it.</summary>
+    [Fact]
+    public void The_chest_by_the_door_goes_to_its_marker()
+    {
+        var chest = Named("BSC_DeepArmoryMovedChest");
+        Assert.Contains(chest.VirtualMachineAdapter.Scripts, s => s.Name == "BSC_Fixture");
+        Assert.Equal(chest.Placement.Position, Of(Assert.Single(chest.LinkedReferences).Reference.FormKey).Placement.Position);
+        Assert.Empty(Problems(FixtureChecks.Run));
+    }
+
     [Fact]
     public void A_holder_out_of_sight_that_nobody_empties()
     {
