@@ -42,6 +42,7 @@ A pre-release that answers the first session played with 0.3.0, and opens three 
   the quills, the bowl of soul gems and the bread basket no longer hang over the edge.
 - A row of books, a bread basket and a pie in the crafting wing sit properly on their shelf or table, and the guest register in the Companions' hall fits on its table.
 - Books and bottles in the VIP Quarters stand wholly on their shelves.
+- Four passages between the rooms of the Collection Hall have a ceiling and sides between their arches: one saw outside the building when looking up.
 - In the Collection Hall, pieces no longer stand over the gap between two pedestals, the register of the Lovecraft library lies on a lectern of its size, the plates of the Elder
   Scrolls hang against the wall, and what stuck out of the cases and sideboards is back on its shelf.
 - In the Deep Armory, five relics rest on their slanted stands, the weapon, armor and clothing containers no longer run into each other or into the walls, two lamps came out of the

@@ -9,7 +9,7 @@
 | Role | Required master of `BetterSkystoneCastle-BadGremlins.esp` only |
 | What we use | The FormKeys, names and mesh paths of its collectibles, in display records of our own. Nothing of its files is shipped: the meshes are read from the installed mod |
 | Patch strategy | [Collection patch](collections.md), prefix `BSC_BGC_` |
-| Compatibility | Needs `BGCollectables.esp` from the optional file "MERGED ALL 4 BSA VERSION". The four separate files (Trophy Heads, Fishys, Jars, Fairies) are not supported and were not opened. The plugin has no Legacy of the Dragonborn master. Not light |
+| Compatibility | Needs `BGCollectables.esp` from the optional file "MERGED ALL 4 BSA VERSION". The four separate files (Trophy Heads, Fishys, Jars, Fairies) are not supported and were not opened. The plugin has no Legacy of the Dragonborn master. Not light, but its light copy fits as well: the 78 records that the patch names have the same FormIDs in both (compared 2026-12-26) |
 | Credit text | BadGremlin: BadGremlins Collection |
 | Status | integrated, not tested in game yet |
 
