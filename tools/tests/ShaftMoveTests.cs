@@ -181,12 +181,14 @@ public class ShaftMoveTests
         game.Visit();
         var laid = game.Things.Where(t => t.Name.StartsWith("sword", StringComparison.Ordinal)).Select(t => t.At).ToList();
         Assert.Equal(100, laid.Distinct().Count());
-        var solid = shaft.Pieces.Where(p => p.At[2] is > -20 and < 100 && !p.Key.StartsWith("landing") && !p.Key.StartsWith("balcony") && !p.Key.StartsWith("rail:")).Concat([shaft.Register.Lectern, shaft.Arrival, shaft.MoveChest])
+        var solid = shaft.Pieces.Where(p => p.At[2] is > -20 and < 100 && !p.Key.StartsWith("landing") && !p.Key.StartsWith("balcony") && !p.Key.StartsWith("rail:") && !p.Key.StartsWith("post:")).Concat([shaft.Register.Lectern, shaft.Arrival, shaft.MoveChest])
             .Concat(shaft.Coffers.Select(c => new Layout.Piece(c.Stratum, null, c.At))).Concat(shaft.Desks.Select(d => new Layout.Piece(d.Section, null, d.At))).Where(p => p.At[2] < 100 && p.At[2] > -20);
+        var posts = shaft.Pieces.Where(p => p.At[2] == 0 && p.Key.StartsWith("post:")).ToList();
         Assert.All(laid, at =>
         {
             Assert.DoesNotContain(ArmoryPlan.Read().Voids, v => v.Box[2] < 0 && v.Box[5] > 0 && at.X > v.Box[0] - 10 && at.X < v.Box[3] + 10 && at.Y > v.Box[1] - 10 && at.Y < v.Box[4] + 10);
             Assert.DoesNotContain(solid, p => Math.Abs(p.At[0] - at.X) < 60 && Math.Abs(p.At[1] - at.Y) < 60);
+            Assert.DoesNotContain(posts, p => Math.Abs(p.At[0] - at.X) < 16 && Math.Abs(p.At[1] - at.Y) < 16);
         });
     }
 

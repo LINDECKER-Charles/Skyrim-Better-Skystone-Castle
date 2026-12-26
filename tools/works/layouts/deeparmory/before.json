@@ -86,7 +86,7 @@
     {"key": "chapel:candle:0", "base": "0368B8:Skyrim.esm", "at": [918.0, -505.0, -720]},
     {"key": "chapel:candle:1", "base": "0368B8:Skyrim.esm", "at": [918.0, -573.0, -720]},
     {"key": "light:elves:chapel", "base": "088249:Skyrim.esm", "at": [885.0, -539.0, -530], "radius": 29, "fade": 0.6},
-    {"key": "dawnguard:falmer:plinth", "base": "0028A6:Dawnguard.esm", "at": [960.0, -744.0, -704], "turn": [0, 0, 90], "scale": 0.5},
+    {"key": "dawnguard:falmer:plinth", "base": "0028A6:Dawnguard.esm", "at": [957.0, -744.0, -704], "turn": [0, 0, 90], "scale": 0.5},
     {"key": "night:volkihar:shelf", "base": "007F5F:Dawnguard.esm", "at": [1000.0, 51.0, -670], "turn": [0, 0, 90], "scale": 0.584},
     {"key": "night:volkihar:arms:back", "base": "DLC01\\Dungeons\\Castle\\Animated\\MainGate\\CasExtMainTowerGate01.nif", "at": [995.0, 51.0, -710], "turn": [0, 0, 90], "scale": 0.62},
     {"key": "night:suit:volkihar:plinth:0", "base": "0028A6:Dawnguard.esm", "at": [974.0, -133.0, -704], "turn": [0, 0, 90], "scale": 0.5},
