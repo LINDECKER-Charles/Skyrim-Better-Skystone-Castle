@@ -20,5 +20,7 @@
   { "rule": "flicker", "pieces": ["SMarketStall02"], "cell": "Tamriel", "upTo": 673, "why": "The underside of the game's own stall, whose feet stand in the ground: nobody sees it" },
   { "rule": "stretch", "pieces": ["TreeVineMaple01", "LA_SS_PlanterSE01"], "cell": "BSC_Showroom", "upTo": 4, "why": "A maple as a young shoot, beside the planters or in one, a third of its size on a stand: small leaves, drawn and looked at" },
   { "rule": "edge", "pieces": ["BSC_Static_Imperial_shrinekynareth", "BSC_Static_Imperial_shrinebase"], "cell": "00SkystoneUnderkeep", "upTo": 6.4, "why": "The shrine of Kynareth on the base that the game made for all its shrines, at the same origin: it is wider than the base, and drawn so" },
-  { "rule": "through", "pieces": ["BSC_Pedestal01Bare", "HayMoundL01"], "cell": "BSC_CollectionHall", "upTo": 0.53, "why": "The pedestal of the golden egg in the middle of its nest: the hay is heaped around it" }
+  { "rule": "through", "pieces": ["BSC_Pedestal01Bare", "HayMoundL01"], "cell": "BSC_CollectionHall", "upTo": 0.53, "why": "The pedestal of the golden egg in the middle of its nest: the hay is heaped around it" },
+  { "rule": "through", "pieces": ["RuinsPuzzlePillarBase", "CasLgHall1EndCap01"], "cell": "BSC_DeepArmory", "upTo": 0.3, "why": "The round plinths of the two suits of the tomb, their back in the wall of the alcove: drawn and looked at, they read as built into it" },
+  { "rule": "edge", "pieces": ["BSC_Unique_KarstaagsSkull", "BSC_Unique_KarstaagsSkullSpot", "NorBookPedestal"], "cell": "BSC_DeepArmory", "upTo": 8.4, "why": "The skull of a giant on its pedestal: it leans back on the slope of the top, its jaw on the lower edge" }
 ]
