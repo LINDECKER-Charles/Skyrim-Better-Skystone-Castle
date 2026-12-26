@@ -63,6 +63,37 @@ public class HallPlanTests
         }
     }
 
+    /// <summary>The arch of the kit is splayed: its vault only covers the middle of its depth. Between two of them one saw the void, above and through the slit beside their jambs.</summary>
+    [Fact]
+    public void Nothing_is_open_between_two_arches_of_one_doorway()
+    {
+        const string Ceiling = "0056EA:Dawnguard.esm";
+        const float Vault = 64, Jamb = 104, HalfPanel = HallPlan.PanelWidth / 2, HalfNarrow = 117, HalfTile = 256;
+        int passages = 0;
+        foreach (var doorway in Plan.Doorways.Where(d => d.Pieces?.Count > 1))
+        {
+            var (sin, cos) = MathF.SinCos(doorway.Turn * MathF.PI / 180);
+            float Along(CastleWorks.Layout.Piece p) => (p.At[0] - doorway.At[0]) * sin + (p.At[1] - doorway.At[1]) * cos;
+            float Across(CastleWorks.Layout.Piece p) => (p.At[0] - doorway.At[0]) * cos - (p.At[1] - doorway.At[1]) * sin;
+            bool Covers(CastleWorks.Layout.Piece p, float half, float from, float to) => Along(p) - half * p.Scale <= from && Along(p) + half * p.Scale >= to;
+            var arches = doorway.Pieces.Select(k => Built.Single(p => p.Key == k)).OrderBy(Along).ToList();
+            var around = Built.Where(p => p.Base != HallPlan.Arch && doorway.Has(p.Key)).ToList();
+            foreach (var (one, next) in arches.Zip(arches.Skip(1)))
+            {
+                // A tile of a ceiling, never a panel on its edge: its foot has no face.
+                var lids = around.Where(p => p.Key.Contains(":lid") && p.Base == Ceiling && Covers(p, HalfTile, Along(one) + Vault * one.Scale, Along(next) - Vault * next.Scale)).OrderBy(Across).ToList();
+                float reached = -doorway.Width / 2;
+                foreach (var lid in lids.Where(l => Across(l) - HalfTile * l.Scale <= reached + 1)) reached = Across(lid) + HalfTile * lid.Scale;
+                Assert.True(reached >= doorway.Width / 2, $"{doorway.Key}: the void above, between {one.Key} and {next.Key}");
+                foreach (int side in new[] { -1, 1 })
+                    Assert.True(around.Any(p => p.Key.Contains(":side") && Across(p) * side > doorway.Width / 2 && Covers(p, p.Base == HallPlan.Panel ? HalfPanel : HalfNarrow, Along(one) + Jamb * one.Scale, Along(next) - Jamb * next.Scale)),
+                        $"{doorway.Key}: the void beside, between {one.Key} and {next.Key}");
+            }
+            passages++;
+        }
+        Assert.Equal(4, passages);
+    }
+
     [Fact]
     public void The_rooms_of_the_wing_only_ask_for_sizes_that_the_gallery_already_uses()
     {

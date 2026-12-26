@@ -95,6 +95,9 @@ sealed record HallPlan(IReadOnlyList<HallPlan.Entrance> Entrances, IReadOnlyList
             float east = x - At[0], north = y - At[1];
             return MathF.Abs(east * cos - north * sin) <= Width / 2 && MathF.Abs(east * sin + north * cos) <= Depth / 2;
         }
+
+        /// <summary>Whether a piece shows and hides with it: one of its arches, or what completes it and is named after it, as <c>nevault:lid</c>.</summary>
+        public bool Has(string piece) => Pieces != null && Pieces.Any(p => piece == p || piece.StartsWith(p + ":", StringComparison.Ordinal));
     }
 
     /// <summary>How the wall that closes a doorway looks from a room: as another one of that room.</summary>
