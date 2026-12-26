@@ -283,8 +283,10 @@ sealed class UniqueWriter
         hidden = GlassShapes.After(nodes, []).Opaque.Select(s => s.Name).Where(n => n.Length > 0).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
         var left = GlassShapes.After(nodes, hidden);
         if (left.Opaque.Count > 0) throw new InvalidOperationException($"{item.Key}: {path} cannot be glass, {string.Join(", ", left.Opaque.Select(s => $"'{s.Name}' ({s.Opaque})"))} would show");
-        var gone = hidden;
-        return Exhibits.Cast(path[@"meshes\".Length..], shapes.Select(s => (s, (FormKey?)Named(gone.Contains(s, StringComparer.OrdinalIgnoreCase) ? Exhibits.Clear : Exhibits.Stone))).ToList());
+        if (item.Unseen?.Except(shapes, StringComparer.OrdinalIgnoreCase).FirstOrDefault() is { } unknown) throw new InvalidOperationException($"{item.Key}: {path} has no shape {unknown}");
+        // What only wears the clear texture stays unseen through the glazing: BSC_Glass keeps it.
+        var gone = hidden.Concat(item.Unseen ?? []).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        return Exhibits.Cast(path[@"meshes\".Length..], shapes.Select(s => (s, (FormKey?)Named(gone.Contains(s) ? Exhibits.Clear : Exhibits.Stone))).ToList());
     }
 
     ObjectBounds BoundsOf(string path)
