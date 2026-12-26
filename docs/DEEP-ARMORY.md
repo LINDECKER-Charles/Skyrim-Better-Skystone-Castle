@@ -44,8 +44,8 @@ Architecture and decoration have new records throughout: a reference that once f
 
 ## Nobody falls
 
-Every edge of the shaft has a balustrade of the castle, and an invisible wall over it: at the door, the floor is 1,080 units below. The flights have the rails of the kit. Under the whole
-void lies the last storey, never the void of the world.
+Every edge of the shaft and of the slabs over it has a balustrade of the castle, and an invisible wall over it: at the door, the floor is 1,080 units below. Both sides of a flight have a raking
+balustrade, and four invisible walls that climb with it. Under the whole void lies the last storey, never the void of the world.
 
 ## How it is made
 
@@ -58,9 +58,26 @@ void lies the last storey, never the void of the world.
 | The chests of the collection | `coffers` in `deeparmory.json` |
 | Registers of the sections | `SectionRegisterWriter`, `BSC_SectionRegister`, `Lectern` for how the book lies |
 | Records | `DeepArmoryWriter`, `ArmoryMoveWriter`, `ShaftMoveWriter`, and `DisplayWriter` for the mannequins, of [`tools/works`](../tools/works/README.md) |
-| Architecture and furniture | Pieces of the game and of Skystone Castle, by their record. Ours, in `assets/meshes/BSC/Deep`: the shelves, which show what they hold, the vault of the kit without its floor, over the shaft, and the wall of the snow elves cut under its floor, for it would hang from the ceiling of the dragons |
+| Architecture and furniture | Pieces of the game and of Skystone Castle, by their record. Ours, in `assets/meshes/BSC/Deep`: the shelves, which show what they hold, the vault of the kit without its floor, over the shaft, the wall of the snow elves cut under its floor, for it would hang from the ceiling of the dragons, and the flights, balustrades and slabs below |
+| Flights, balustrades, posts, slabs | See [Stairs and balustrades](#stairs-and-balustrades) |
 | Replica Workbench | `tools/works/layouts/replicas.json`, `ReplicaWriter` |
 | Door in the armory | Room `ArmoryWorkshop` of `tools/works/layouts/rooms.json` |
+
+### Stairs and balustrades
+
+The kit has no stair of this height, no raking balustrade and no slab of these sizes, so recipes of `assets/meshes/BSC/Deep` cut them out of its pieces, stretched by little enough that the stone keeps
+its grain. The rule for all: pieces meet edge to edge, none is sunk into another, and no two faces share a plane.
+
+| Model | What it is |
+|---|---|
+| `Flight` | A whole flight, foot at the origin, climbing towards +Y: 19 treads over 375 units, 20 risers of 18, a string on each side and a slab of the kit, sloped, that closes it below. The last riser is the edge of the slab it leads to |
+| `FlightRail` | The balustrade of one side of a flight: six bays, sloped, with two upright posts. It goes at the same height as its flight, 132 units to the side |
+| `Newel` | The taller post at the foot and at the head of a flight, 12 units beyond it, which the level balustrades meet too |
+| `Rail66` to `Rail447` | Level bays between two posts, from the middle of the one to the middle of the other, as long as their name says. The post `CasPlatRailPost01` is a piece of its own, one per junction |
+| `BalconySlab`, `BridgeSlab`, `BalconyEndW`, `BalconyEndE`, `BridgeEnd`, `LandingSlab` | Cut out of the large slab of the kit, `casplatfree01`: the small one draws its stones half as large as the floors beside it. In a row, they are cut square where the next one goes on, and only the ends keep their rim. The drawing repeats every 204.8 units: a tile takes one repeat, and its two halves leave one out between them, so it goes on over every joint |
+
+A new length of balustrade is a new recipe: whole bays, between 0.95 and 1.1 times their length, but for the shortest ones. The flight collides as steps and strings, a balustrade as one low
+wall. A slab must collide 200 wide both ways at least, or `tools/navmesh` takes it for a thing that stands in the way: those of the balcony go on under the floor behind them.
 
 A **bay** is a free volume for the slots: `kind` (`wall`, `case`, `shelf`, `niche`, `pedestal`, `stand`), `section`, `size` along its own axes, `from` (its lowest
 height), what it `holds`, and `spots` when the places are fixed. On a stand with a sloping top, `lean` gives the slope and the piece leans with it; `scale` makes the piece smaller than elsewhere. Its back lies on +Y before it is turned: a slot faces -Y. The dressing never enters that volume.
@@ -79,7 +96,7 @@ persistent. A unit test keeps a lamp within reach of everything the player uses,
 - Lights: the game draws a limited number of lights on one piece of wall, and this room has 76 lamps. **7 at most reach any piece wider than 200 units**, measured from each lamp to the triangles of the models; `tools/scenery.ps1` refuses an eighth. Five
   pieces are at that limit: the walls `upper:w:3`, `lower:w:1` and `lower:w:3`, the slab `gallery2:w:3`, and the arch of the Princes `arch:hall`. No lamp may be added around them, nor reach further.
   To brighten a dark corner, raise `fade`, the strength of a lamp, before its radius.
-- Triangles: 1,314,599 with every item on display. `tools/scenery.ps1` refuses a room above 1,450,000. The game hides nothing that stands behind a wall here, so a view costs what it points
+- Triangles: 1,300,134 with every item on display. `tools/scenery.ps1` refuses a room above 1,450,000. The game hides nothing that stands behind a wall here, so a view costs what it points
   at: 756,000 triangles from the entrance, 182,000 over the rail straight down the shaft, and 1,266,000 in 3,794 shapes at worst, from the far end of the nave towards the dragon. The room of
   0.3 cost 705,000 in 1,506 shapes at worst, the Great Library 954,000 in 2,016. No frame rate was measured in the game.
 - The racks, mannequins and shelves belong to the player from the first visit. Whatever is left in them goes with the mod if it is removed.
