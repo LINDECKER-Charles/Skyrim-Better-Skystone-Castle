@@ -519,11 +519,23 @@ Persistent:
       - MutagenObjectType: ScriptObjectProperty
         Name: Vault
         Object: 000800:BetterSkystoneCastle-StolenGoods.esp
+    - Name: BSC_Fixture
   Base: 000808:BetterSkystoneCastle.esp
   Scale: 0.95
+  LinkedReferences:
+  - Reference: 00088E:BetterSkystoneCastle-StolenGoods.esp
   Placement:
-    Position: 21439, 6447.922, 8290.92
-    Rotation: 0.503126, -4.2152337E-08, -3.1415925
+    Position: 21449.48, 6483.5195, 8290.92
+    Rotation: -0.37113476, -0.34792012, -0.71944124
+- MutagenObjectType: PlacedObject
+  FormKey: 00088E:BetterSkystoneCastle-StolenGoods.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 21449.48, 6483.5195, 8290.92
+    Rotation: -0.37113476, -0.34792012, -0.71944124
 Temporary:
 - MutagenObjectType: PlacedObject
   FormKey: 000804:BetterSkystoneCastle-StolenGoods.esp
@@ -1021,8 +1033,8 @@ Temporary:
   FormKey: 000889:BetterSkystoneCastle-StolenGoods.esp
   Base: 0F4B4B:Skyrim.esm
   Placement:
-    Position: 21439, 6443, 8192
-    Rotation: 0, 0, 3.1415927
+    Position: 21446, 6487, 8192
+    Rotation: 0, 0, 5.497787
 - MutagenObjectType: PlacedObject
   FormKey: 00088B:BetterSkystoneCastle-StolenGoods.esp
   Base: 0F0100:BetterSkystoneCastle.esp

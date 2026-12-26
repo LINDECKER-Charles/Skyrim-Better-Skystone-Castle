@@ -177,7 +177,7 @@ MapInfos:
     ParentWorldspace: 00003C:Skyrim.esm
     ParentWorldspaceCoord: 5, 33
 - NavigationMesh: 021093:BetterSkystoneCastle.esp
-  Point: 23352.586, 7530.738, 8281.914
+  Point: 23348.512, 7528.477, 8281.747
   LinkedDoors:
   - Unknown: -460622861
     Door: 023625:BetterSkystoneCastle.esp

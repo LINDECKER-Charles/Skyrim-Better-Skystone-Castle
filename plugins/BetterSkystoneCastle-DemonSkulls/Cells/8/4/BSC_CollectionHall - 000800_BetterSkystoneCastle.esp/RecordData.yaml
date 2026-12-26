@@ -1288,11 +1288,23 @@ Persistent:
       - MutagenObjectType: ScriptObjectProperty
         Name: Vault
         Object: 000800:BetterSkystoneCastle-DemonSkulls.esp
+    - Name: BSC_Fixture
   Base: 000808:BetterSkystoneCastle.esp
   Scale: 0.95
+  LinkedReferences:
+  - Reference: 000996:BetterSkystoneCastle-DemonSkulls.esp
   Placement:
-    Position: 20616.29, 5391.87, 8290.92
-    Rotation: 0.3711348, 0.34792006, 2.4221516
+    Position: 20893.48, 5810.4805, 8290.92
+    Rotation: 0.37113482, -0.34792003, -2.4221516
+- MutagenObjectType: PlacedObject
+  FormKey: 000996:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 20893.48, 5810.4805, 8290.92
+    Rotation: 0.37113482, -0.34792003, -2.4221516
 Temporary:
 - MutagenObjectType: PlacedObject
   FormKey: 000804:BetterSkystoneCastle-DemonSkulls.esp
@@ -2790,5 +2802,5 @@ Temporary:
   FormKey: 000994:BetterSkystoneCastle-DemonSkulls.esp
   Base: 0F4B4B:Skyrim.esm
   Placement:
-    Position: 20619.77, 5388.3896, 8192
-    Rotation: 0, 0, 2.3561945
+    Position: 20890, 5807, 8192
+    Rotation: 0, 0, 3.9269907
