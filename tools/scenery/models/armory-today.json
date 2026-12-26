@@ -1,0 +1,5 @@
+{
+  "meshes\\architecture\\windhelm\\whfirebrazier01.nif": { "mount": "Stands" },
+  "meshes\\architecture\\windhelm\\whstormcloaksfancybanner01.nif": { "mount": "Wall", "front": "-X", "gap": 24 },
+  "meshes\\clutter\\hagraven\\hagravendeadgoatpole01.nif": { "mount": "Stands", "front": "+Y" }
+}
