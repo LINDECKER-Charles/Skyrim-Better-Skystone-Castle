@@ -234,6 +234,25 @@ public sealed class MaterialTests : IDisposable
         Assert.Equal(3, made);
     }
 
+    /// An antivirus reads what has just been written, and its folder cannot be renamed until it is done.
+    [Fact]
+    public void A_material_still_open_elsewhere_is_kept_a_moment_later()
+    {
+        Plain("Work/c.png", 10, 20, 30);
+        mini.Material("Stone", """{ "colour": "Work/c.png", "fallback": "stone" }""");
+        var store = new SkinStore(Path.Combine(mini.Folder, "store"));
+        Task reader = null;
+        store.Get(@"textures\BSC\Stone", mini.Library().Recipe("Stone"), ["a"], folder =>
+        {
+            var skin = GameSkin.Tiled(@"textures\BSC\Stone", new(mini.Library().Recipe("Stone"), mini.Manifest.Read), folder);
+            var open = File.OpenRead(Directory.GetFiles(folder, "*.dds", SearchOption.AllDirectories)[0]);
+            reader = Task.Run(async () => { await Task.Delay(300); open.Dispose(); });
+            return skin;
+        }, mini.Data);
+        Assert.True(reader.IsCompleted);
+        Assert.True(File.Exists(Built("Stone")));
+    }
+
     [Fact]
     public void A_picture_is_read_even_when_its_notes_are_damaged()
     {
