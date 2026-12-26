@@ -116,6 +116,7 @@
   "architecture\\whiterun\\wrinteriors\\wrtemple\\wrtempintpromarchnub01.nif": [-257, -18, -73, 256, 17, 192],
   "architecture\\whiterun\\wrinteriors\\wrwallshelf01.nif": [-74, -20, -17, 76, 21, 17],
   "architecture\\windhelm\\interiorkits\\wood\\whintwoodloghorizontalthinshort01.nif": [0, -8, -8, 129, 8, 8],
+  "architecture\\winterhold\\winterholdbannerpost01.nif": null,
   "clutter\\barrel01.nif": [-27, -28, 0, 27, 28, 80],
   "clutter\\barrel02.nif": [-27, -28, 0, 27, 28, 80],
   "clutter\\basket01.nif": [-8, -8, 3, 7, 8, 28],

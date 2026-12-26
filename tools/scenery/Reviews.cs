@@ -36,7 +36,9 @@ enum Mount
 /// <param name="Hangs">A wall piece that may hang from the ceiling too: moss.</param>
 /// <param name="Stacks">Stands on another one of its model, in the same place and turned the same way: a plinth whose foot is wider than its rim.</param>
 /// <param name="Ends">Both of its ends must touch something, not only one: a chain, a rib.</param>
-sealed record Review(Mount Mount, string Front = null, string Up = "+Z", float Lean = 12, float Gap = Review.UsualGap, bool Ends = false, bool Hangs = false, bool Stacks = false)
+/// <param name="Bears">A rod or a post that a cloth goes over: see <see cref="ClothCheck"/>.</param>
+/// <param name="Cloth">False for what sways and is no cloth: a mushroom, game on its hook. Any other model that sways is judged as one.</param>
+sealed record Review(Mount Mount, string Front = null, string Up = "+Z", float Lean = 12, float Gap = Review.UsualGap, bool Ends = false, bool Hangs = false, bool Stacks = false, bool Bears = false, bool Cloth = true)
 {
     public const float UsualGap = 16;
 

@@ -1,57 +1,33 @@
 using System.Numerics;
-using System.Text;
 using nifly;
 using Quaternion = System.Numerics.Quaternion;
 using Vector3 = System.Numerics.Vector3;
 
 namespace CastleScenery;
 
-/// <summary>Reads the collision of a model from its bytes: the library that reads the rest does not give access to these blocks.
+/// <summary>Reads the collision of a model, from its blocks.
 /// Shapes that are not known here are left out, and the model then counts as one the player walks through.</summary>
 sealed class CollisionReader
 {
     /// Game units per Havok unit.
     const float Scale = 69.99125f;
-    readonly byte[] bytes;
-    readonly string[] kinds;
-    readonly int[] starts;
+    readonly NifBlocks blocks;
 
-    CollisionReader(byte[] bytes)
-    {
-        this.bytes = bytes;
-        using var header = At((int)Array.IndexOf(bytes, (byte)'\n') + 1);
-        header.ReadUInt32(); // version
-        header.ReadByte(); // endianness
-        header.ReadUInt32(); // user version
-        kinds = new string[header.ReadUInt32()];
-        header.ReadUInt32(); // stream version
-        for (int i = 0; i < 3; i++) header.ReadBytes(header.ReadByte()); // author, export script and tool
-        var names = Enumerable.Range(0, header.ReadUInt16()).Select(_ => LongText(header)).ToArray();
-        for (int i = 0; i < kinds.Length; i++) kinds[i] = names[header.ReadUInt16() & 0x7FFF];
-        var sizes = kinds.Select(_ => (int)header.ReadUInt32()).ToArray();
-        uint texts = header.ReadUInt32();
-        header.ReadUInt32(); // longest text
-        for (uint i = 0; i < texts; i++) LongText(header);
-        Skip(header, 4); // groups
-
-        starts = new int[kinds.Length];
-        for (int i = 0, at = (int)header.BaseStream.Position; i < kinds.Length; at += sizes[i++]) starts[i] = at;
-    }
+    CollisionReader(NifBlocks blocks) => this.blocks = blocks;
 
     /// <returns>Corners, three per triangle, and the collision layer of each triangle.</returns>
-    public static (IReadOnlyList<Vector3> Corners, IReadOnlyList<int> Layers) Read(byte[] bytes, NifFile nif)
+    public static (IReadOnlyList<Vector3> Corners, IReadOnlyList<int> Layers) Read(NifBlocks blocks, NifFile nif)
     {
-        var reader = new CollisionReader(bytes);
+        var reader = new CollisionReader(blocks);
         var found = new List<Vector3>();
         var layers = new List<int>();
-        for (uint i = 0; i < reader.kinds.Length; i++)
+        foreach (int i in blocks.Of("bhkCollisionObject"))
         {
-            if (reader.kinds[i] != "bhkCollisionObject") continue;
-            using var block = reader.At(reader.starts[i]);
+            using var block = blocks.At(i);
             int owner = block.ReadInt32();
             block.ReadUInt16(); // flags
             int body = block.ReadInt32();
-            if (body < 0 || owner < 0 || !reader.kinds[body].StartsWith("bhkRigidBody")) continue;
+            if (body < 0 || owner < 0 || !blocks.Kinds[body].StartsWith("bhkRigidBody")) continue;
             var place = nif.GetHeader().GetBlockById((uint)owner) is NiAVObject item && nif.GetParentNode(item) != null ? MeshReader.Place(nif, item) : null;
             var corners = reader.Body(body).ToList();
             layers.AddRange(Enumerable.Repeat(reader.Layer(body), corners.Count / 3));
@@ -72,7 +48,7 @@ sealed class CollisionReader
     /// Collision layer of a rigid body: the first byte of its filter, right after its shape.
     int Layer(int id)
     {
-        using var block = At(starts[id]);
+        using var block = blocks.At(id);
         block.ReadInt32(); // shape
         return block.ReadByte();
     }
@@ -80,9 +56,9 @@ sealed class CollisionReader
     /// Triangles of a rigid body, in Havok units. Only the kind that ends with a T has a place of its own.
     IEnumerable<Vector3> Body(int id)
     {
-        using var block = At(starts[id]);
+        using var block = blocks.At(id);
         var shape = Shape(block.ReadInt32()).ToList();
-        if (kinds[id] != "bhkRigidBodyT") return shape;
+        if (blocks.Kinds[id] != "bhkRigidBodyT") return shape;
         block.BaseStream.Position += 48; // filter, broad phase, contact response
         var at = Point(block);
         block.ReadSingle();
@@ -93,9 +69,9 @@ sealed class CollisionReader
     /// Triangles of a shape, in Havok units.
     IEnumerable<Vector3> Shape(int id)
     {
-        if (id < 0 || id >= kinds.Length) return Array.Empty<Vector3>();
-        using var block = At(starts[id]);
-        switch (kinds[id])
+        if (id < 0 || id >= blocks.Kinds.Count) return Array.Empty<Vector3>();
+        using var block = blocks.At(id);
+        switch (blocks.Kinds[id])
         {
             case "bhkMoppBvTreeShape":
                 return Shape(block.ReadInt32()).ToList();
@@ -136,10 +112,10 @@ sealed class CollisionReader
 
     IEnumerable<Vector3> Compressed(int id)
     {
-        using var block = At(starts[id]);
+        using var block = blocks.At(id);
         block.BaseStream.Position += 20 + 32 + 2; // widths of the indices, error, bounds, kinds of welding and material
-        for (int i = 0; i < 3; i++) Skip(block, 4); // materials, by width
-        Skip(block, 8); // materials
+        for (int i = 0; i < 3; i++) NifBlocks.Skip(block, 4); // materials, by width
+        NifBlocks.Skip(block, 8); // materials
         block.ReadUInt32(); // named materials
         var moves = Enumerable.Range(0, (int)block.ReadUInt32()).Select(_ =>
         {
@@ -174,21 +150,6 @@ sealed class CollisionReader
             }
             for (; at + 2 < indices.Length; at += 3) for (int corner = 0; corner < 3; corner++) yield return points[indices[at + corner]];
         }
-    }
-
-    BinaryReader At(int position)
-    {
-        var reader = new BinaryReader(new MemoryStream(bytes, false));
-        reader.BaseStream.Position = position;
-        return reader;
-    }
-
-    static string LongText(BinaryReader reader) => Encoding.Latin1.GetString(reader.ReadBytes((int)reader.ReadUInt32()));
-
-    static void Skip(BinaryReader reader, int width)
-    {
-        uint count = reader.ReadUInt32(); // Read first: it moves the position too.
-        reader.BaseStream.Position += width * count;
     }
 
     static Vector3 Point(BinaryReader reader) => new(reader.ReadSingle(), reader.ReadSingle(), reader.ReadSingle());
