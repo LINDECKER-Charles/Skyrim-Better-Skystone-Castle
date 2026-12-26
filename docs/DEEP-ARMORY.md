@@ -76,7 +76,8 @@ persistent. A unit test keeps a lamp within reach of everything the player uses,
 
 ## Limits
 
-- Lights: the game draws a limited number of lights on one piece of wall, and this room has 64 lamps. To brighten a dark corner, raise `fade`, the strength of a lamp,
+- Lights: the game draws a limited number of lights on one piece of wall, and this room has 65 lamps. Measured on
+  the models, three large pieces of the shell meet 8 of them, and all the others 7 or fewer. To brighten a dark corner, raise `fade`, the strength of a lamp,
   before its radius.
 - Triangles: 1,137,769 with every item on display. `tools/scenery.ps1` refuses a room above 1,450,000. From the balcony the camera sees down the whole shaft, where a floor used to hide half
   of the room: what one view costs has not been measured again since the shaft, nor any frame rate in the game.
