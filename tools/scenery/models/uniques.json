@@ -203,7 +203,7 @@
   "meshes\\clutter\\skeletonkey\\skeletonkey.nif": { "mount": "Stands", "front": "+Y", "up": "+X" },
   "meshes\\clutter\\statues\\beestatue.nif": { "mount": "Stands", "front": "-Y" },
   "meshes\\clutter\\statues\\tg01dibellastatue.nif": { "mount": "Stands", "front": "+Y" },
-  "meshes\\clutter\\warhorns\\imperialwarhorn.nif": { "mount": "Flat", "front": "+Y" },
+  "meshes\\clutter\\warhorns\\imperialwarhorn.nif": { "mount": "Flat", "front": "+Y", "up": null },
   "meshes\\clutter\\windcallerhorn01.nif": { "mount": "Stands", "front": "+Y" },
   "meshes\\dlc01\\armor\\amuletsandrings\\vampireamulet01_gnd.nif": { "mount": "Stands", "up": null },
   "meshes\\dlc01\\armor\\amuletsandrings\\vampireamulet03_gnd.nif": { "mount": "Stands", "up": null },
