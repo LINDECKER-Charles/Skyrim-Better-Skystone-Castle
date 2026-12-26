@@ -7,7 +7,7 @@ namespace CastleScenery;
 /// the piece of another element floats there. The bare castle is sorted once; each element only adds its pieces and hides the fixtures it
 /// replaces. Then what only the player's progress shows, a book, a crystal, a contract: with everything found, then what is wrong there once more
 /// without the rest, since two such things may never show together. Reach is judged as a new game against the bare castle, then in each theme. Contact is
-/// judged with the placement, in the same states.
+/// judged with the placement, in the same states. A cloth is judged in every state, even one that is not among those asked for: what an element adds may stand in its way.
 /// </remarks>
 sealed class CellJudge(SceneReader reader, string cell, Reviews reviews, CollisionLayers layers, Func<Piece, bool> judged = null, Accepted leftAsIs = null)
 {
@@ -28,6 +28,9 @@ sealed class CellJudge(SceneReader reader, string cell, Reviews reviews, Collisi
 
     /// <summary>Our pieces judged that only the player's progress shows.</summary>
     public int ProgressPieces { get; private set; }
+
+    /// <summary>Our cloths that sway, all of them judged.</summary>
+    public HashSet<string> Cloths { get; } = new();
 
     public IReadOnlyList<string> Problems()
     {
@@ -60,13 +63,20 @@ sealed class CellJudge(SceneReader reader, string cell, Reviews reviews, Collisi
         var accepted = CheckOf(asBuilt).Accepted(replacing);
 
         var (touching, steady) = (new HashSet<string>(), new HashSet<string>());
-        foreach (var state in states) Take(Judge(CheckOf(rooms[state]), _ => true, Known, touching, steady));
+        foreach (var state in states)
+        {
+            Take(Judge(CheckOf(rooms[state]), _ => true, Known, touching, steady));
+            Sway(CheckOf(rooms[state]));
+        }
         var onBare = CheckOf(bare);
         foreach (var (element, own, room) in alone)
         {
-            Take(Judge(onBare.With(room), p => own.Contains(p.Parent), [], [], []));
+            var check = onBare.With(room);
+            Take(Judge(check, p => own.Contains(p.Parent), [], [], []));
+            Sway(check);
         }
 
+        if (everything.Count > 0) Sway(onBare.With(everything));
         Progress();
 
         var known = Known;
@@ -96,6 +106,12 @@ sealed class CellJudge(SceneReader reader, string cell, Reviews reviews, Collisi
             .. check.Contacts(touching, accepted, p => some(p) && IsJudged(p), IsFixed),
             .. judged == null ? [] : check.Defects(steady, accepted, p => some(p) && !IsJudged(p), onlyUnsteady: true),
         ];
+
+        void Sway(PlacementCheck check)
+        {
+            Cloths.UnionWith(check.Cloth.Cloths.Select(p => p.Id));
+            Take(check.Cloth.Find());
+        }
 
         void Take(IEnumerable<Defect> defects)
         {

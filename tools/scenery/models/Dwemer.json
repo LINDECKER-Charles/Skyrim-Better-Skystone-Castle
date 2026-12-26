@@ -12,7 +12,7 @@
   "meshes\\clutter\\blackreach\\blackreachcrystalm03.nif": { "mount": "Stands" },
   "meshes\\clutter\\blackreach\\blackreachcrystalm04.nif": { "mount": "Stands" },
   "meshes\\clutter\\blackreach\\blackreachcrystalpiles04.nif": { "mount": "Stands" },
-  "meshes\\clutter\\blackreach\\blackreachgiantmushanim04.nif": { "mount": "Stands" },
+  "meshes\\clutter\\blackreach\\blackreachgiantmushanim04.nif": { "mount": "Stands", "cloth": false },
   "meshes\\clutter\\blackreach\\blackreachgiantmushhoriz04.nif": { "mount": "Stands" },
   "meshes\\clutter\\blackreach\\blackreachgiantmushroom02.nif": { "mount": "Stands" },
   "meshes\\clutter\\blackreach\\blackreachgiantmushroom03.nif": { "mount": "Stands" },

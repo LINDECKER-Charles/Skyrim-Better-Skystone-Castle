@@ -169,6 +169,7 @@ night or glow, and trees as the game's models have them.
 | touches only *n* piece(s) that nothing holds either | Pieces that hold one another and nothing else |
 | its end towards *side* touches nothing | A chain or a rib, whose line has `"ends": true`, held by the other end alone. A rib that stands on its foot may rise free; a chain may not |
 | shows its back | Its front is against something while its back faces the room. A seat whose back is on the far side is no such thing: someone sits there to read the piece |
+| as it sways, goes through | A cloth that its own animation moves meets something other than its rod, at any moment. See [Cloths](#cloths) |
 | cut | Seen from the middle of a piece of a suit, more than a fifth of it is behind a wall, a rib or a stand |
 | sunk, covers | More than a fifth of it is inside another piece, or of a piece of the castle inside it |
 | out of reach | The player, walking from the doors of the room, never gets the piece under the crosshair. A room without a door passes only when nothing in it is to be used |
@@ -212,6 +213,22 @@ what it reaches over or meets: the same piece anywhere else is still refused.
   steeper than 45 degrees is a wall. How deep a piece may sink is the business of "sunk";
 - a light: a beam of dust, a glow or a flame, whose model has no other part;
 - a patch of grass or leaves, however wide.
+
+### Cloths
+
+Most banners of the game are carried by bones that their file animates. The points that such a file keeps are not where the game draws them: `genericbannerred01` is kept
+slanting some hundred units into the room, and hangs straight down from its origin, swaying from 26 units before it to 2 behind. `ClothReader` poses these shapes along their
+animation, at 41 moments of it. The first moment is the shape that all the checks and `-Sheet` see; `-Sheet` prints the room that the others take, `sways in`.
+
+Only what a model does by itself counts: its idle sequence, or what a node plays. A shape whose bones wait for the player or stay still is drawn as the file keeps it: a suit, a
+pelt, a creature, an open book, the soil of a garden.
+
+The check refuses a cloth of ours that a face cuts or hides from the front at any moment, by whatever share: the other checks forgive a fifth of a piece, which is a banner with a
+corner in its wall. It may go through the rod or the post it hangs from, a model whose line has `"bears": true`, when that stands within 12 units of its origin. Held by its
+wall, that rod holds the cloth too: a vault or a round pillar may draw away from it further down. The check is asked in
+every theme, with `-ThemesOnly` too, and the line of the cell says how many cloths it looked at. An animated cloth that cannot be read stops the check.
+
+In the rooms of the game, the origin of a banner is some 13 to 17 units before the wall behind it. Look for the moulding that crosses a wall, which comes out by 27 units.
 
 ### The crosshair
 
@@ -273,6 +290,8 @@ shows the gap behind it, and the eye lands that far behind its back. The way thr
 | `hangs` | `true` for a wall piece that may hang from the ceiling instead: moss |
 | `stacks` | `true` for a piece that stands on another one of its model, in the same place and turned the same way: a plinth whose foot is wider than the rim below it |
 | `ends` | `true` when both of its ends, along its longest side, must touch something: a chain, a rib |
+| `bears` | `true` for the rod or the post that a hung cloth goes over: see [Cloths](#cloths) |
+| `cloth` | `false` for what sways without being a cloth, a mushroom or game on its hook: any other model that sways is judged as one |
 
 Never guess a line: the check is only worth what was looked at.
 

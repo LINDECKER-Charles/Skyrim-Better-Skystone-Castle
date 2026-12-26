@@ -62,7 +62,7 @@
   "meshes\\clutter\\banners\\genericbannerred01.nif": { "mount": "Wall", "front": "-X", "gap": 24 },
   "meshes\\clutter\\civilwar\\civilwarbannerstorm01.nif": { "mount": "Wall", "front": "-X", "gap": 24 },
   "meshes\\clutter\\dbhood\\dbbanneranim01.nif": { "mount": "Wall", "front": "-X", "gap": 24 },
-  "meshes\\clutter\\skuldafn\\skuldafnbanneranchor02.nif": { "mount": "Wall", "front": "-X", "gap": 24 },
+  "meshes\\clutter\\skuldafn\\skuldafnbanneranchor02.nif": { "mount": "Wall", "front": "-X", "gap": 24, "bears": true },
   "meshes\\dlc01\\dungeons\\castle\\platforms\\casplatfreeshelf01.nif": { "mount": "Stands", "front": "-Y" },
   "meshes\\furniture\\noble\\nobletablethin01.nif": { "mount": "Stands" },
   "meshes\\dlc01\\dungeons\\castle\\platforms\\casplatcorout01.nif": { "mount": "Room" },
