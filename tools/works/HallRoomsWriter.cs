@@ -170,7 +170,7 @@ sealed class HallRoomsWriter
             foreach (string name in look.With ?? [])
                 foreach (var piece in Hung(name))
                 {
-                    var (at, rotation) = Regroup.Carry(piece.Position, piece.Rotation, like.Position, wall.Position, wall.Rotation.Z - like.Rotation.Z);
+                    var (at, rotation) = Regroup.Carry(piece.Position, piece.Rotation, FootOf(like), FootOf(wall), wall.Rotation.Z - like.Rotation.Z);
                     Behind(plugin.Place(cell, $"{DressKey}{doorway.Key}:{room}:{piece.Key}", plugin.BaseOf(piece), gallery.OriginInCell + at, rotation, piece.Scale));
                 }
         }
@@ -182,6 +182,13 @@ sealed class HallRoomsWriter
         {
             piece.EnableParent = PluginBuilder.Follow(marker, opposite: true);
             count++;
+        }
+
+        // Where the face of a panel meets the floor: two panels of another scale have only that in common.
+        static P3Float FootOf(Layout.Piece panel)
+        {
+            float scale = panel.Scale, half = HallPlan.PanelThickness / 2 * scale, turn = panel.Rotation.Z;
+            return panel.Position - new P3Float(MathF.Sin(turn) * half, MathF.Cos(turn) * half, HallPlan.PanelFoot * scale);
         }
 
         // The wall that was there before the doorway, and what hangs on it: they keep their numbers.
