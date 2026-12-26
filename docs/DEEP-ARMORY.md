@@ -79,6 +79,7 @@ persistent. A unit test keeps a lamp within reach of everything the player uses,
 - Lights: the game draws a limited number of lights on one piece of wall, and this room has 76 lamps. **7 at most reach any piece wider than 200 units**, measured from each lamp to the triangles of the models; `tools/scenery.ps1` refuses an eighth. Five
   pieces are at that limit: the walls `upper:w:3`, `lower:w:1` and `lower:w:3`, the slab `gallery2:w:3`, and the arch of the Princes `arch:hall`. No lamp may be added around them, nor reach further.
   To brighten a dark corner, raise `fade`, the strength of a lamp, before its radius.
-- Triangles: 1,137,769 with every item on display. `tools/scenery.ps1` refuses a room above 1,450,000. From the balcony the camera sees down the whole shaft, where a floor used to hide half
-  of the room: what one view costs has not been measured again since the shaft, nor any frame rate in the game.
+- Triangles: 1,314,599 with every item on display. `tools/scenery.ps1` refuses a room above 1,450,000. The game hides nothing that stands behind a wall here, so a view costs what it points
+  at: 756,000 triangles from the entrance, 182,000 over the rail straight down the shaft, and 1,266,000 in 3,794 shapes at worst, from the far end of the nave towards the dragon. The room of
+  0.3 cost 705,000 in 1,506 shapes at worst, the Great Library 954,000 in 2,016. No frame rate was measured in the game.
 - The racks, mannequins and shelves belong to the player from the first visit. Whatever is left in them goes with the mod if it is removed.

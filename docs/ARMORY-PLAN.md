@@ -108,14 +108,15 @@ It would only give what the twelve registers give already.
 
 ## Weight
 
-| | Present room | Plan, as drafted |
-|---|---|---|
-| Triangles | 1,020,054 | 1,140,393 |
-| Limit (`Budget.MostTrianglesInCell`) | 1,450,000 | 1,450,000 |
-| Models, and shapes to draw when all is in view | 925, 2,149 | 1,207, 3,102 |
-| Lamps, and most on one large piece | 27, 8 | 61, 8 |
+| | Room of 0.3 | Plan, as drafted | As built |
+|---|---|---|---|
+| Triangles | 1,020,054 | 1,140,393 | 1,328,260 |
+| Limit (`Budget.MostTrianglesInCell`) | 1,450,000 | 1,450,000 | 1,450,000 |
+| Models, and shapes to draw when all is in view | 925, 2,149 | 1,207, 3,102 | 1,878, 3,983 |
+| Worst single view, triangles and shapes | 705,119, 1,506 | not measured | 1,266,499, 3,794 |
+| Lamps, and most on one large piece | 27, 8 | 61, 8 | 76, 7 |
 
-Counted alike, on the models, with every item on display. The draft holds the shell, the supports, the signs and the lamps, not the last touches: **about 310,000 triangles are left for them**, so the limit holds.
+Counted alike, on the models, with every item on display (`tools/scenery.ps1` leaves a few pieces out and says 1,314,599). The draft held the shell, the supports, the signs and the lamps; the last touches took 188,000 triangles more, and the limit holds.
 What costs is the view: from the balcony the camera sees down the whole shaft, where today a floor hides half of the room. If a weak machine suffers, in this order:
 
 1. The levels of detail that the mod has: each section gives up its small dressing at levels 2 and 3. Nothing is lost for the shaft.
