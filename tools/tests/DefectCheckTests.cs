@@ -196,20 +196,40 @@ public class DefectCheckTests
         Assert.Empty(FacetCheck.Find([column with { Shape = column.Shape with { Name = "Gem:0" } }])); // Copied from the game, as it is there.
     }
 
-    /// Someone walks in a closed box of walls, seen from inside; one of its walls may look the other way, or be missing.
-    static IReadOnlyList<Defect> SeenIn(bool turned = false, bool open = false, LitShape.Finish look = null)
+    /// A closed box of walls that look inside.
+    static Vector3[] Walls()
     {
         var corners = Solid.Box(new(-400, -400, 0), new(400, 400, 300)).ToArray();
         // The faces of the box look outside or inside, one by one: all are turned to the middle.
         for (int i = 0; i < corners.Length; i += 3)
             if (Vector3.Dot(Vector3.Cross(corners[i + 1] - corners[i], corners[i + 2] - corners[i]), new Vector3(0, 0, 150) - corners[i]) < 0) (corners[i + 1], corners[i + 2]) = (corners[i + 2], corners[i + 1]);
+        return corners;
+    }
+
+    static LitShape Wall(IEnumerable<Vector3> points, LitShape.Finish finish = null) => new(0, "Wall", points.ToArray(), new Vector2[points.Count()], null, finish ?? new(), Slots(Wood, Relief));
+
+    /// Places all over the floor of the box.
+    static IEnumerable<Vector3> Walk() => Enumerable.Range(0, 25).Select(i => new Vector3(i % 5 * 128 - 256, i / 5 * 128 - 256, 0));
+
+    /// Someone walks in the box; one of its walls may look the other way, or be missing.
+    static IReadOnlyList<Defect> SeenIn(bool turned = false, bool open = false, LitShape.Finish look = null)
+    {
+        var corners = Walls();
         bool IsWall(int i) => corners[i].X > 399 && corners[i + 1].X > 399 && corners[i + 2].X > 399;
         var faces = Enumerable.Range(0, corners.Length / 3).Select(i => 3 * i).ToLookup(IsWall, i => corners[i..(i + 3)]);
-        LitShape Shape(IEnumerable<Vector3> points, LitShape.Finish finish) => new(0, "Wall", points.ToArray(), new Vector2[points.Count()], null, finish ?? new(), Slots(Wood, Relief));
-        var room = new List<Worn> { Stands(Shape(faces[false].SelectMany(f => f), null), Vector3.Zero) };
-        if (!open) room.Add(Stands(Shape(faces[true].SelectMany(f => turned ? f.Reverse() : f), look), Vector3.Zero, "000802:Ours.esp"));
-        var standing = Enumerable.Range(0, 25).Select(i => new Vector3(i % 5 * 128 - 256, i / 5 * 128 - 256, 0)).ToList();
-        return new BackCheck(room, standing).Find().ToList();
+        var room = new List<Worn> { Stands(Wall(faces[false].SelectMany(f => f)), Vector3.Zero) };
+        if (!open) room.Add(Stands(Wall(faces[true].SelectMany(f => turned ? f.Reverse() : f), look), Vector3.Zero, "000802:Ours.esp"));
+        return new BackCheck(room, Walk().ToList()).Find().ToList();
+    }
+
+    /// The walk goes through the leaf of the door that leads out: nobody stands there.
+    [Fact]
+    public void What_shows_only_from_outside_the_walls_is_not_seen()
+    {
+        var sight = new BackCheck([Stands(Wall(Walls()), Vector3.Zero)], [.. Walk(), new(900, 0, 0)]);
+        Assert.Equal(1, sight.LeftOut);
+        Assert.False(sight.IsSeen(new(500, 0, 100), Vector3.UnitX));
+        Assert.True(sight.IsSeen(new(0, 0, 0), Vector3.UnitZ));
     }
 
     [Fact]

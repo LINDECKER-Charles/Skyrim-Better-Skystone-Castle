@@ -29,6 +29,8 @@ sealed class BackCheck
     /// Sky, water, beams and mist: they close a hole as well as a wall does.
     readonly Space veils;
     readonly IReadOnlyList<Vector3> eyes;
+    /// What each place inside the walls sees of backs and of void.
+    readonly Lazy<IReadOnlyList<(Vector3 Eye, IReadOnlyList<(Vector3 Way, float Distance, int Owner)> Holes)>> inside;
 
     /// <param name="standing">Every place where people can stand.</param>
     public BackCheck(IReadOnlyList<Worn> room, IReadOnlyList<Vector3> standing)
@@ -38,12 +40,13 @@ sealed class BackCheck
         space = new(room.SelectMany((w, i) => w.Shape.Look.IsEffect ? [] : Split(w, i)));
         veils = new(room.Select((w, i) => (Owner: i, w)).Where(w => w.w.Shape.Look.IsEffect).Select(w => (w.Owner, (IReadOnlyList<Vector3>)w.w.Corners)));
         eyes = Spread(standing).Select(p => p + Vector3.UnitZ * Eyes).ToList();
+        inside = new(Inside);
     }
 
     public int Places => eyes.Count;
 
-    /// <summary>Places that <see cref="Find"/> left out: they are outside the walls.</summary>
-    public int LeftOut { get; private set; }
+    /// <summary>Places that nothing is looked at from: they are outside the walls.</summary>
+    public int LeftOut => eyes.Count - inside.Value.Count;
 
     static IEnumerable<(int, IReadOnlyList<Vector3>)> Split(Worn worn, int index)
     {
@@ -80,7 +83,7 @@ sealed class BackCheck
         const float Far = 3000, Off = FlickerCheck.Apart + 0.3f, Air = 24;
         var from = at + normal * Off;
         if (eyes.Count == 0) return float.IsInfinity(space.Cast(from, normal, Air).Distance);
-        return eyes.Where(e => Vector3.Distance(e, at) < Far && Vector3.Dot(e - at, normal) > 0.05f * Vector3.Distance(e, at)).OrderBy(e => Vector3.DistanceSquared(e, at)).Any(e => IsClear(from, e));
+        return inside.Value.Select(i => i.Eye).Where(e => Vector3.Distance(e, at) < Far && Vector3.Dot(e - at, normal) > 0.05f * Vector3.Distance(e, at)).OrderBy(e => Vector3.DistanceSquared(e, at)).Any(e => IsClear(from, e));
     }
 
     /// Only a face turned to the eye hides something from it: the others are not drawn.
@@ -98,16 +101,20 @@ sealed class BackCheck
         return false;
     }
 
-    public IEnumerable<Defect> Find()
+    IReadOnlyList<(Vector3, IReadOnlyList<(Vector3, float, int)>)> Inside()
     {
         var ways = Enumerable.Range(0, Looks).Select(Way).ToArray();
-        var seen = eyes.AsParallel().AsOrdered().Select(eye => ways.Select(way => (Eye: eye, Way: way, Hit: space.Cast(eye, way)))
-            .Where(s => s.Hit.Owner < 0 ? veils.Cast(eye, s.Way).Owner < 0 : (s.Hit.Owner & 1) == 0 && s.Hit.IsBehind && s.Hit.Distance > Near).ToList()).ToList();
-        var inside = seen.Where(s => s.Count <= Looks * Outside).ToList();
-        if (inside.Count < seen.Count * (1 - MostOutside)) inside = seen;
-        LeftOut = seen.Count - inside.Count;
-        var found = inside.SelectMany(s => s.GroupBy(s => s.Hit.Owner < 0 ? -1 : s.Hit.Owner / 2)
-            .Select(g => (Owner: g.Key, g.First().Eye, Part: g.Count() * WholeSphere / Looks, At: g.First().Eye + g.First().Way * (g.Key < 0 ? 1000 : g.First().Hit.Distance)))).ToList();
+        var seen = eyes.AsParallel().AsOrdered().Select(eye => (Eye: eye, Holes: (IReadOnlyList<(Vector3, float, int)>)ways.Select(way => (Way: way, Hit: space.Cast(eye, way)))
+            .Where(s => s.Hit.Owner < 0 ? veils.Cast(eye, s.Way).Owner < 0 : (s.Hit.Owner & 1) == 0 && s.Hit.IsBehind && s.Hit.Distance > Near)
+            .Select(s => (s.Way, s.Hit.Distance, s.Hit.Owner < 0 ? -1 : s.Hit.Owner / 2)).ToList())).ToList();
+        var kept = seen.Where(s => s.Holes.Count <= Looks * Outside).ToList();
+        return kept.Count < seen.Count * (1 - MostOutside) ? seen : kept;
+    }
+
+    public IEnumerable<Defect> Find()
+    {
+        var found = inside.Value.SelectMany(s => s.Holes.GroupBy(h => h.Owner)
+            .Select(g => (Owner: g.Key, s.Eye, Part: g.Count() * WholeSphere / Looks, At: s.Eye + g.First().Way * (g.Key < 0 ? 1000 : g.First().Distance)))).ToList();
         foreach (var same in found.GroupBy(f => f.Owner).OrderBy(g => g.Key))
         {
             var worst = same.MaxBy(s => s.Part);
