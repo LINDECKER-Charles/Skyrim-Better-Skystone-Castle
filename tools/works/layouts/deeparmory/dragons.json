@@ -55,7 +55,7 @@
     {"key": "light:dragons:horn", "base": "088252:Skyrim.esm", "at": [870.0, -539.0, -885.0], "radius": 124, "fade": 1.5},
     {"key": "dragons:bones:torso", "base": "031D61:Dragonborn.esm", "at": [20, -1200, -1002]},
     {"key": "dragons:bones:neck", "base": "031D5C:Dragonborn.esm", "at": [20, -995, -1066], "turn": [15, 0, 0]},
-    {"key": "dragons:bones:head", "base": "031D59:Dragonborn.esm", "at": [20, -815, -1044], "turn": [330, 0, 0]},
+    {"key": "dragons:bones:head", "base": "031D59:Dragonborn.esm", "at": [20, -848, -1044], "turn": [330, 0, 0]},
     {"key": "dragons:bones:tail", "base": "031D5D:Dragonborn.esm", "at": [20, -1665, -1028]},
     {"key": "dragons:bones:wing:l", "base": "031D62:Dragonborn.esm", "at": [-310, -1160, -864], "turn": [0, 0, 335]},
     {"key": "dragons:bones:wing:r", "base": "031D63:Dragonborn.esm", "at": [350, -1160, -870], "turn": [0, 0, 25]},
