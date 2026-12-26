@@ -61,7 +61,7 @@
     {"key": "scrolls:stone:blood", "base": "052570:Skyrim.esm", "at": [656.0, -2249.0, -720], "turn": [0, 0, 180], "scale": 0.62},
     {"key": "dawnguard:books:shelf", "base": "007F5F:Dawnguard.esm", "at": [1002.0, -1965.0, -668], "turn": [0, 0, 90], "scale": 0.5584},
     {"key": "dawnguard:paragons:shelf", "base": "007F5F:Dawnguard.esm", "at": [1002.0, -2195.0, -668], "turn": [0, 0, 90], "scale": 0.5584},
-    {"key": "light:dawnguard:0", "base": "088238:Skyrim.esm", "at": [852.0, -2075.0, -530], "radius": 124},
+    {"key": "light:dawnguard:0", "base": "088238:Skyrim.esm", "at": [852.0, -2170.0, -530], "radius": 124},
     {"key": "night:dawnguard:cabinet:0", "base": "0C29DD:Skyrim.esm", "at": [981.0, -1596.2, -720], "turn": [0, 0, 90]},
     {"key": "night:dawnguard:cabinet:1", "base": "0C29DD:Skyrim.esm", "at": [981.0, -1685.8, -720], "turn": [0, 0, 90]},
     {"key": "dawnguard:flag", "base": "0043E1:Dawnguard.esm", "at": [985.8, -1641.0, -440], "scale": 0.8},
@@ -90,7 +90,7 @@
     {"key": "volkihar:door", "base": "013DDC:Dawnguard.esm", "at": [769.0, 190.0, -712]},
     {"key": "volkihar:gargoyle:0", "base": "013B85:Dawnguard.esm", "at": [651.0, 169.0, -709.2], "turn": [0, 0, 180], "scale": 0.9},
     {"key": "volkihar:gargoyle:1", "base": "013B85:Dawnguard.esm", "at": [885.0, 169.0, -709.2], "turn": [0, 0, 180], "scale": 0.9},
-    {"key": "light:dawnguard:n", "base": "088238:Skyrim.esm", "at": [768.0, 55.0, -530], "radius": 124}
+    {"key": "light:dawnguard:n", "base": "088238:Skyrim.esm", "at": [768.0, 55.0, -530], "radius": 93}
   ],
   "bays": [
     {"key": "nord:suit:0", "kind": "stand", "section": "nords", "at": [-970.0, -1327.0, -710.8], "size": [84, 56, 170], "holds": ["deathbrand"], "turn": [0, 0, 270], "moved": 2},
