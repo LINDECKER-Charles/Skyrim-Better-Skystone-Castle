@@ -16,7 +16,7 @@ sealed record Assembly(IReadOnlyList<(Part Part, Matrix4x4 Place)> Placed, IRead
         foreach (var part in recipe.Parts ?? [])
         {
             var body = Body(part, meshes);
-            var turn = part.Pose * Matrix4x4.CreateScale(part.Scale);
+            var turn = part.Shape;
             var turned = body.Select(p => Vector3.Transform(p, turn)).ToList();
             var (low, high) = Solid.Bounds(turned);
             var move = new Vector3(part.At[0] - (low.X + high.X) / 2, part.At[1] - (low.Y + high.Y) / 2, 0);

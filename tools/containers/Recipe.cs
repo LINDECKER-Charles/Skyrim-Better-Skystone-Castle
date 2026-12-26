@@ -38,6 +38,8 @@ sealed record Recipe(IReadOnlyList<Part> Parts = null, IReadOnlyList<float[]> Co
             throw new InvalidOperationException($"{file}: \"detail\" is a share above 0, up to 1, and a part placed by its own origin needs its height: {odd.Mesh}");
         if (recipe.Parts.FirstOrDefault(p => p.Within != null && (!IsBox(p.Within) || !p.Own || p.Detail < 1 || p.Mannequin)) is { } uncut)
             throw new InvalidOperationException($"{file}: \"within\" needs six numbers, its lowest corner first, on a whole piece placed by its own origin, that is not a mannequin: {uncut.Mesh}");
+        if (recipe.Parts.FirstOrDefault(p => p.Stretch != null && (p.Stretch.Length != 3 || p.Stretch.Any(s => s <= 0)) || p.Slope is { Length: not 2 }) is { } bent)
+            throw new InvalidOperationException($"{file}: \"stretch\" is three numbers above zero, and \"slope\" two numbers: {bent.Mesh}");
         foreach (var part in recipe.Parts.Where(p => p.Glass != null))
         {
             part.Glass.Check(file);
@@ -174,12 +176,19 @@ sealed record Flight(float[][] Edges, float Depth)
 /// its own directions, and shapes a head after each face.</param>
 /// <param name="Glass">All of the model becomes one see-through shape, that shows as it is, without a script.</param>
 /// <param name="Within">Box of the model to keep, in its own coordinates: x, y, z of two opposite corners. All of it when left out.</param>
-sealed record Part(string Mesh, float[] At, float[] Turn = null, float Scale = 1, string[] Without = null, Dictionary<string, string> Skins = null, bool Own = false, float Detail = 1, bool Mannequin = false, float[] Within = null, GlassLook Glass = null)
+/// <param name="Stretch">Times it is longer along each of its own axes, before it is turned: a bay of railing as long as the way it closes.</param>
+/// <param name="Slope">How much it rises for each unit along x, and along y, once turned: a railing that follows a stair. What stood upright still does.</param>
+sealed record Part(string Mesh, float[] At, float[] Turn = null, float Scale = 1, string[] Without = null, Dictionary<string, string> Skins = null, bool Own = false, float Detail = 1, bool Mannequin = false, float[] Within = null, GlassLook Glass = null,
+    float[] Stretch = null, float[] Slope = null)
 {
     public string File => GameFiles.ModelPath(Mesh + ".nif");
 
     /// <summary>Same direction as the angles of a reference in the game: seen from above, z turns clockwise.</summary>
     [JsonIgnore] public Matrix4x4 Pose => Turned(Turn);
+
+    /// <summary>What becomes of the model before it goes to its place: stretched, turned, sized, then sloped.</summary>
+    [JsonIgnore] public Matrix4x4 Shape => (Stretch == null ? Matrix4x4.Identity : Matrix4x4.CreateScale(Stretch[0], Stretch[1], Stretch[2])) * Pose * Matrix4x4.CreateScale(Scale)
+        * (Slope == null ? Matrix4x4.Identity : Matrix4x4.Identity with { M13 = Slope[0], M23 = Slope[1] });
 
     /// <param name="turn">Degrees around x, then y, then z. Null: not turned.</param>
     public static Matrix4x4 Turned(float[] turn) => turn == null ? Matrix4x4.Identity

@@ -77,7 +77,7 @@
     {"key": "light:dragons:guardian", "base": "088252:Skyrim.esm", "at": [700.0, -70.0, -865.0], "radius": 88, "fade": 2},
     {"key": "dragons:masks:candle:w", "base": "0368B2:Skyrim.esm", "at": [-918.0, 115.0, -1080], "scale": 1.1},
     {"key": "dragons:masks:candle:e", "base": "0368B2:Skyrim.esm", "at": [-618.0, 115.0, -1080], "scale": 1.1},
-    {"key": "dragon:mural", "base": "02C5D1:Skyrim.esm", "at": [-1000.0, -27.0, -1014]},
+    {"key": "dragon:mural", "base": "02C5D1:Skyrim.esm", "at": [-997.0, -27.0, -1014]},
     {"key": "dragons:miraak:lantern:s", "base": "dlc02\\dungeons\\apocrypha\\clutter\\apolightpost01.nif", "at": [-950.0, -1852.0, -1080.0], "turn": [0.0, 0.0, 90.0], "scale": 0.8},
     {"key": "dragons:miraak:lantern:n", "base": "dlc02\\dungeons\\apocrypha\\clutter\\apolightpost01.nif", "at": [-950.0, -1279.0, -1080.0], "turn": [0.0, 0.0, 90.0], "scale": 0.8},
     {"key": "dragons:ahzidal:candle:s", "base": "clutter\\ruins\\ruinsfloorcandlelampmidon.nif", "at": [986.0, -1836.0, -1080.0], "turn": [0.0, 0.0, 90.0], "scale": 1.15},

@@ -1,0 +1,43 @@
+{
+  "parts": [
+    {"mesh": "dlc01/dungeons/castle/platforms/casplatstair01", "at": [0, 98.6842, 0.0], "own": true, "without": ["CasPlatStair01:1", "CasPlatStair01:2", "CasPlatStair01:9"], "within": [-192, -132, -1, 192, 89.6, 245], "stretch": [0.75, 0.771, 0.75]},
+    {"mesh": "dlc01/dungeons/castle/platforms/casplatstair01", "at": [144, 98.6842, 0.0], "own": true, "without": ["CasPlatStair01:1", "CasPlatStair01:5"], "within": [-193, -132, -1, -170, 89.6, 245], "stretch": [1.5, 0.771, 0.75]},
+    {"mesh": "dlc01/dungeons/castle/platforms/casplatstair01", "at": [-144, 98.6842, 0.0], "own": true, "without": ["CasPlatStair01:1", "CasPlatStair01:5"], "within": [170, -132, -1, 193, 89.6, 245], "stretch": [1.5, 0.771, 0.75]},
+    {"mesh": "dlc01/dungeons/castle/platforms/casplatstair01", "at": [0, 177.6316, 72.0], "own": true, "without": ["CasPlatStair01:1", "CasPlatStair01:2", "CasPlatStair01:9"], "within": [-192, -12.8, -1, 192, 38.4, 245], "stretch": [0.75, 0.771, 0.75]},
+    {"mesh": "dlc01/dungeons/castle/platforms/casplatstair01", "at": [144, 177.6316, 72.0], "own": true, "without": ["CasPlatStair01:1", "CasPlatStair01:5"], "within": [-193, -12.8, -1, -170, 38.4, 245], "stretch": [1.5, 0.771, 0.75]},
+    {"mesh": "dlc01/dungeons/castle/platforms/casplatstair01", "at": [-144, 177.6316, 72.0], "own": true, "without": ["CasPlatStair01:1", "CasPlatStair01:5"], "within": [170, -12.8, -1, 193, 38.4, 245], "stretch": [1.5, 0.771, 0.75]},
+    {"mesh": "dlc01/dungeons/castle/platforms/casplatstair01", "at": [0, 296.0526, 180.0], "own": true, "without": ["CasPlatStair01:1", "CasPlatStair01:2", "CasPlatStair01:9"], "within": [-192, -115.2, -1, 192, 102.35, 245], "stretch": [0.75, 0.771, 0.75]},
+    {"mesh": "dlc01/dungeons/castle/platforms/casplatstair01", "at": [144, 296.0526, 180.0], "own": true, "without": ["CasPlatStair01:1", "CasPlatStair01:5"], "within": [-193, -115.2, -1, -170, 108, 245], "stretch": [1.5, 0.771, 0.75]},
+    {"mesh": "dlc01/dungeons/castle/platforms/casplatstair01", "at": [-144, 296.0526, 180.0], "own": true, "without": ["CasPlatStair01:1", "CasPlatStair01:5"], "within": [170, -115.2, -1, 193, 108, 245], "stretch": [1.5, 0.771, 0.75]},
+    {"mesh": "dlc01/dungeons/castle/platforms/casplatstair01", "at": [144, 78.9474, -18.0], "own": true, "without": ["CasPlatStair01:1", "CasPlatStair01:5"], "within": [-193, -108, -1, -170, -102.4, 245], "stretch": [1.5, 0.771, 0.75]},
+    {"mesh": "dlc01/dungeons/castle/platforms/casplatstair01", "at": [-144, 78.9474, -18.0], "own": true, "without": ["CasPlatStair01:1", "CasPlatStair01:5"], "within": [170, -108, -1, 193, -102.4, 245], "stretch": [1.5, 0.771, 0.75]},
+    {"mesh": "dlc01/dungeons/castle/platforms/casplatstair01", "at": [0, 98.6842, -9], "own": true, "without": ["CasPlatStair01:1", "CasPlatStair01:2", "CasPlatStair01:9"], "within": [-192, -129, -1, 192, -127, 12], "stretch": [0.75, 0.771, 0.75]},
+    {"mesh": "dlc01/dungeons/castle/platforms/casplatfree01", "at": [0, 187.5, 171.0], "own": true, "without": ["CasPlatFree01:9"], "within": [-260, -245, -80, 260, 245, 5], "stretch": [0.5781, 0.7812, 0.5], "slope": [0, 0.912]}
+  ],
+  "collision": [
+    [-132, 0.0, -30.0, 132, 39.4737, 17.25],
+    [-132, 19.7368, -12.0, 132, 59.2105, 35.25],
+    [-132, 39.4737, 6.0, 132, 78.9474, 53.25],
+    [-132, 59.2105, 24.0, 132, 98.6842, 71.25],
+    [-132, 78.9474, 42.0, 132, 118.4211, 89.25],
+    [-132, 98.6842, 60.0, 132, 138.1579, 107.25],
+    [-132, 118.4211, 78.0, 132, 157.8947, 125.25],
+    [-132, 138.1579, 96.0, 132, 177.6316, 143.25],
+    [-132, 157.8947, 114.0, 132, 197.3684, 161.25],
+    [-132, 177.6316, 132.0, 132, 217.1053, 179.25],
+    [-132, 197.3684, 150.0, 132, 236.8421, 197.25],
+    [-132, 217.1053, 168.0, 132, 256.5789, 215.25],
+    [-132, 236.8421, 186.0, 132, 276.3158, 233.25],
+    [-132, 256.5789, 204.0, 132, 296.0526, 251.25],
+    [-132, 276.3158, 222.0, 132, 315.7895, 269.25],
+    [-132, 296.0526, 240.0, 132, 335.5263, 287.25],
+    [-132, 315.7895, 258.0, 132, 355.2632, 305.25],
+    [-132, 335.5263, 276.0, 132, 375.0, 323.25],
+    [-132, 355.2632, 294.0, 132, 375, 341.25]
+  ],
+  "ramps": [
+    {"from": [-132, 0, 18.0], "to": [-132, 375, 360], "width": 24, "depth": 40},
+    {"from": [132, 0, 18.0], "to": [132, 375, 360], "width": 24, "depth": 40}
+  ],
+  "material": "Stone"
+}

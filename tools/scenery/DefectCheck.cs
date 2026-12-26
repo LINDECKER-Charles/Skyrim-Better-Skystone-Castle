@@ -5,7 +5,7 @@ using Mutagen.Bethesda.Skyrim;
 namespace CastleScenery;
 
 /// <summary>Looks for the defects of texture that a player notices, in any room of the game or of ours, in a state of the decoration themes.</summary>
-sealed class DefectCheck(SceneReader reader, GameFiles files, TextureScale scale)
+sealed class DefectCheck(SceneReader reader, GameFiles files, TextureScale scale, Reviews reviews)
 {
     readonly ConcurrentDictionary<string, IReadOnlyList<LitShape>> models = new();
     readonly ConcurrentDictionary<string, (int, int)?> sizes = new();
@@ -19,7 +19,8 @@ sealed class DefectCheck(SceneReader reader, GameFiles files, TextureScale scale
         var arrivals = reader.Arrivals(cell).Concat(reader.ArrivalsByDoors(cell)).ToList();
         var standing = cell == Outside.World ? [] : new ReachCheck(pieces).Standing(arrivals);
         var sight = new BackCheck(room, standing);
-        var found = SkinCheck.Find(room, files.Has).Concat(FlickerCheck.Find(room, sight.IsSeen)).Concat(StretchCheck.Find(room, scale, SizeOf)).Concat(FacetCheck.Find(room)).Concat(sight.Find()).ToList();
+        var found = SkinCheck.Find(room, files.Has).Concat(FlickerCheck.Find(room, sight.IsSeen)).Concat(StretchCheck.Find(room, scale, SizeOf)).Concat(FacetCheck.Find(room)).Concat(sight.Find())
+            .Concat(StackCheck.Find(pieces, p => reviews[p.Model] is { Mount: Mount.Room }, sight.IsSeen)).ToList();
         return new(pieces.Count, room.Count, sight.Places, sight.LeftOut, found.OrderBy(d => d.Rule, StringComparer.Ordinal).ThenByDescending(d => d.Size).ToList());
     }
 

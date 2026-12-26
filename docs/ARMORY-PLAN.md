@@ -16,7 +16,7 @@ Its storeys, sections, voids and flights are in `tools/works/layouts/armoryplan.
 
 - Footprint 2048 x 2560 (alcoves: 2560 wide), then the rooms of the Princes: 3072 x 2300. The hall is one bay of 512 longer than that of 0.3, with two storeys more.
 - The void is 1000 wide and 1360 to 2050 long. From the balcony in front of the door one sees the skeleton at the bottom, and a corner of each storey.
-- Three straight flights of 360, two of the kit's stairs each, at three quarters: twenty steps of 18. At full size they are 24 high, more than `tools/navmesh` climbs (22): the great stair of the present room has no navigation mesh for that reason, so followers have no path down. Computed, not timed, from the door: storey -1 in 3 s, -2 in 6 s, -3 in 9 s, the farthest chapel
+- Three straight flights of 360, each one model of ours cut out of the kit's stair, at three quarters: twenty steps of 18. At full size they are 24 high, more than `tools/navmesh` climbs (22): the great stair of the present room has no navigation mesh for that reason, so followers have no path down. Computed, not timed, from the door: storey -1 in 3 s, -2 in 6 s, -3 in 9 s, the farthest chapel
   in about 17 s at a run (370 units a second, `NPC_Default_MT`); the present room takes about 9 s.
 - Rails on every edge, and an invisible box over each: jumping is no way down. Under the void is the floor of the last storey, never the void of the world.
 
@@ -58,7 +58,7 @@ A and B are drawings, not modelled: their numbers are estimates.
 - `ArmoryPlanTests`: no two places overlap, none leaves its section, stands over the void or in a stair, sections never overlap, a stair leads to each storey, each section has one register, each chest has a place.
 - The walk down holds in one piece, from the door to the feet of Meridia, on the floor that `tools/navmesh` computes. In the draft it stopped at the foot of the second flight: the last step ended 3 units before the slab, whose rim is 5 low, a drop of 22.7
   where the tool climbs 22. Each slab now reaches 8 under the last step, `StoreyCheck` refuses a storey with things to use that nobody can walk to, and slabs under the arch join the apse. Nobody walked there in the game.
-- The shell is made of pieces of the castle kit of Dawnguard and of two recipes of ours, which `tools/containers` builds: `VaultOverVoid`, the vault of the kit without its floor (`without`), and `ChapelWall`, the wall of the snow elves cut inside the slab that it stands on (`within`).
+- The shell is made of pieces of the castle kit of Dawnguard and of recipes of ours, which `tools/containers` builds: the flights, balustrades and slabs ([how](DEEP-ARMORY.md#stairs-and-balustrades)), `VaultOverVoid`, the vault of the kit without its floor (`without`), and `ChapelWall`, the wall of the snow elves cut inside the slab that it stands on (`within`).
 - **Not proven:** the look of each section, and followers on the stairs. Both are to be tried in the game.
 
 ## The rule
@@ -116,7 +116,7 @@ It would only give what the twelve registers give already.
 | Worst single view, triangles and shapes | 705,119, 1,506 | not measured | 1,266,499, 3,794 |
 | Lamps, and most on one large piece | 27, 8 | 61, 8 | 76, 7 |
 
-Counted alike, on the models, with every item on display. `tools/scenery.ps1`, whose limit it is, counts 1,314,599. The draft held the shell, the supports, the signs and the lamps; the last touches took 188,000 triangles more, and the limit holds.
+Counted alike, on the models, with every item on display. `tools/scenery.ps1`, whose limit it is, counts 1,300,134. The draft held the shell, the supports, the signs and the lamps; the last touches took 188,000 triangles more, and the limit holds.
 What costs is the view: from the balcony the camera sees down the whole shaft, where today a floor hides half of the room. If a weak machine suffers, in this order:
 
 1. The levels of detail that the mod has: each section gives up its small dressing at levels 2 and 3. Nothing is lost for the shaft.

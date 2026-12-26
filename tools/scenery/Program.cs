@@ -183,7 +183,7 @@ static class SceneryProgram
         var reader = new SceneReader(mods, new MeshReader(files)) { Rooms = rooms };
         var known = reader.Cells.ToHashSet();
         var states = state switch { "*" => reader.Judged, "Levels" => reader.Themes.Thinned.ToList(), _ => [ThemeState.Parse(state)] };
-        var check = new DefectCheck(reader, files, TextureScale.Read(files, cache));
+        var check = new DefectCheck(reader, files, TextureScale.Read(files, cache), Reviews.Load(Path.Combine(AppContext.BaseDirectory, "models.json")));
         var accepted = Accepted.Load(Path.Combine(AppContext.BaseDirectory, "accepted.json"));
         int total = 0;
         foreach (string cell in cells == "*" ? known : cells.Split(',').AsEnumerable())
