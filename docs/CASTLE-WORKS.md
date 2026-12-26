@@ -24,7 +24,7 @@ Not tested in game yet.
 | Stables | 3,000 | Carriage to the nine holds | Outside |
 | Gatehouse | 2,500 | Settle a bounty in any hold | Outside |
 | VIP Quarters | 6,000 | [Beds for twenty followers](HOUSEHOLD.md#vip-quarters), sent there from anywhere | East end of the armory, where the way to the pool was |
-| Deep Armory | 20,000 | [A museum on two storeys](DEEP-ARMORY.md) under the armory, for the unique items of the game | Back wall of the armory, left of the door of the crafting wing |
+| Deep Armory | 20,000 | [A museum around a shaft](DEEP-ARMORY.md) of four storeys under the armory, for the unique items of the game | Back wall of the armory, left of the door of the crafting wing |
 | Great Library | 15,000 | [Every book of Skyrim](GREAT-LIBRARY.md) on three storeys, around the map of the Skyshards | Back wall of the armory, right of the door of the crafting wing |
 | Kitchen Garden | 5,000 | Opens the [Terraced Gardens](TERRACED-GARDENS.md): thirteen bare beds to plant from the inventory, with real plants to pick | Elven door on the north side of the Garden |
 | Meadow Garden, Herb Gallery, Far Lands Gallery, Mushroom Grotto | 6,500, 8,000, 9,500, 12,000 | Nine or ten more beds each | On their building site in the Terraced Gardens |

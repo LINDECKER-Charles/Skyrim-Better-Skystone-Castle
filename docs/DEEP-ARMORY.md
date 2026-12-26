@@ -76,9 +76,8 @@ persistent. A unit test keeps a lamp within reach of everything the player uses,
 
 ## Limits
 
-- Lights: the game draws a limited number of lights on one piece of wall. No piece of this room meets more than 7 of its 26 lamps. To brighten a dark corner, raise
-  `fade`, the strength of a lamp, before its radius.
-- Triangles: 538,684 for the room, 472,824 for its 335 places, 1,011,508 in all, and at most 1,033,015 with a theme. `tools/scenery.ps1` refuses a room above 1,450,000.
-  In one field of view of 100 degrees, as if no wall hid anything, from a point every 100 units of the floor: at worst 993,481, in the south-east corner of
-  the gallery looking across the hall, and more than 900,000 from 33 points of 643. No frame rate was measured in the game.
+- Lights: the game draws a limited number of lights on one piece of wall, and this room has 64 lamps. To brighten a dark corner, raise `fade`, the strength of a lamp,
+  before its radius.
+- Triangles: 1,137,769 with every item on display. `tools/scenery.ps1` refuses a room above 1,450,000. From the balcony the camera sees down the whole shaft, where a floor used to hide half
+  of the room: what one view costs has not been measured again since the shaft, nor any frame rate in the game.
 - The racks, mannequins and shelves belong to the player from the first visit. Whatever is left in them goes with the mod if it is removed.
