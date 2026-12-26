@@ -1,0 +1,14 @@
+{
+  "parts": [
+    {"mesh": "architecture/windhelm/interiorkits/gray quarter/whintwoodwallkitwallshortgq01", "at": [0, 0, 0], "own": true}
+  ],
+  "flats": [
+    {"corners": [[64, -2.1, 23.3], [64, 1.5, 23.3], [64, 1.5, 256], [64, -2.1, 256]], "texture": "architecture/windhelm/whwoodboards02"},
+    {"corners": [[-64, 1.5, 23.3], [-64, -2.1, 23.3], [-64, -2.1, 256], [-64, 1.5, 256]], "texture": "architecture/windhelm/whwoodboards02"},
+    {"corners": [[64, -4.8, 0], [64, 4.2, 0], [64, 4.2, 23.3], [64, -4.8, 23.3]], "texture": "architecture/windhelm/whwoodbaseinterior01"},
+    {"corners": [[-64, 4.2, 0], [-64, -4.8, 0], [-64, -4.8, 23.3], [-64, 4.2, 23.3]], "texture": "architecture/windhelm/whwoodbaseinterior01"},
+    {"corners": [[-64, 4.2, 0], [64, 4.2, 0], [64, -4.8, 0], [-64, -4.8, 0]], "texture": "architecture/windhelm/whwoodbaseinterior01"}
+  ],
+  "collision": [[-64, -5, 0, 64, 4, 250], [-64, -8, 250, 64, 8, 266]],
+  "material": "Wood"
+}
