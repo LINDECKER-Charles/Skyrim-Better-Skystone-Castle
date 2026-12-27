@@ -50,6 +50,47 @@ public class ReplicaTests
             none.Select(c => (c.Data.Reference.FormKey, ((GetItemCountConditionData)c.Data).ItemOrList.Link.FormKey)));
     }
 
+    /// <summary>The original itself opens the recipe, on the player or on display, and so does what tells that he once had it. Only a replica closes it.</summary>
+    [Fact]
+    public void A_recipe_of_what_is_wanted_elsewhere_opens_with_the_original()
+    {
+        var conditions = SwordRecipe.Conditions.Cast<ConditionFloat>().ToList();
+        Assert.Equal((MiniCastle.OtherQuest, 10), conditions[0].Data is GetStageDoneConditionData told ? (told.Quest.Link.FormKey, told.Stage) : default);
+        Assert.Equal([true, true, true, true, false, false, false], conditions.Select(c => c.Flags.HasFlag(Condition.Flag.OR)));
+        var counts = conditions.Skip(1).Select(c => (c.Data.Reference.FormKey, ((GetItemCountConditionData)c.Data).ItemOrList.Link.FormKey, c.CompareOperator)).ToList();
+        var copy = new FormKey(main.ModKey, 0x0F0610);
+        Assert.Equal([(Player, MiniUniques.Sword, CompareOperator.GreaterThan), (Chest, MiniUniques.Sword, CompareOperator.GreaterThan), (Player, MiniUniques.MagicSword, CompareOperator.GreaterThan),
+            (Chest, MiniUniques.MagicSword, CompareOperator.GreaterThan), (Player, copy, CompareOperator.EqualTo), (Chest, copy, CompareOperator.EqualTo)], counts);
+        Assert.Equal(0x0F0690u, SwordRecipe.FormKey.ID);
+    }
+
+    ConstructibleObject SwordRecipe => main.ConstructibleObjects.Single(r => r.EditorID == "BSC_ReplicaRecipe_Sword");
+
+    [Fact]
+    public void A_replica_of_a_weapon_has_no_power()
+    {
+        var sword = main.Weapons.Single();
+        Assert.Equal(("Replica of the Sword", 5u, (ushort)4, true), (sword.Name.String, sword.BasicStats.Value, sword.BasicStats.Damage, sword.ObjectEffect.IsNull));
+    }
+
+    [Theory]
+    [InlineData(1, "BSC_ReplicaRecipe_Sword does not show to the player who carries Sword")]
+    [InlineData(4, "BSC_ReplicaRecipe_Sword does not show while MagicSword is on display")]
+    [InlineData(0, "BSC_ReplicaRecipe_Sword opens after nothing, and the original is had after OtherSearch 10")]
+    [InlineData(5, "BSC_ReplicaRecipe_Sword shows while the player carries BSC_Replica_Sword")]
+    public void A_recipe_that_forgets_who_has_the_original(int condition, string problem)
+    {
+        SwordRecipe.Conditions.RemoveAt(condition);
+        Finds(problem);
+    }
+
+    [Fact]
+    public void An_item_that_is_wanted_elsewhere_without_a_replica()
+    {
+        themed.Losses = [.. MiniReplicas.Losses, new("000813:Skyrim.esm", null, true)];
+        Finds("Duck is wanted elsewhere, and has no replica");
+    }
+
     [Fact]
     public void The_original_comes_before_its_replica() => Assert.Equal([MiniUniques.Rock, Copy.FormKey], List("BSC_UniqueRecords_Rock").Items.Select(i => i.FormKey));
 
@@ -97,7 +138,7 @@ public class ReplicaTests
 
     [Theory]
     [InlineData("goose", 0, "000801:Skyrim.esm", "goose is not a unique item")]
-    [InlineData("rock", 16, "00080E:Skyrim.esm", "no FormID is kept for number 16")]
+    [InlineData("rock", 128, "00080E:Skyrim.esm", "no FormID is kept for number 128")]
     [InlineData("rock", 0, "000813:Skyrim.esm", "rock would use up 000813:Skyrim.esm, a unique item")]
     [InlineData("duck", 0, "00080E:Skyrim.esm", "duck has a replica, and still does not count")]
     public void A_replica_that_cannot_be(string of, int number, string material, string refusal)
@@ -118,8 +159,10 @@ public class ReplicaTests
     public void Every_item_that_a_quest_takes_has_its_replica()
     {
         var catalogue = Uniques.Read();
-        var told = Replicas.Read().Items.SelectMany(r => r.Lost.SelectMany(l => l.Stages.Select(s => (catalogue.Items.Single(i => i.Key == r.Of).Shows, l.Quest, s)))).ToHashSet();
-        Assert.Equal(ReplicaChecks.Game.SelectMany(l => l.Stages.Select(s => (l.Item, l.Quest, s))).ToHashSet(), told);
+        var replicas = Replicas.Read().Items;
+        string Shown(Replicas.Item replica) => catalogue.Items.Single(i => i.Key == replica.Of).Shows;
+        Assert.Equal(ReplicaChecks.Game.SelectMany(l => l.Stages.Select(s => (l.Item, l.Quest, s))).ToHashSet(), replicas.SelectMany(r => r.Told.SelectMany(l => l.Stages.Select(s => (Shown(r), l.Quest, s)))).ToHashSet());
+        Assert.Equal(ReplicaChecks.Game.Select(l => (l.Item, l.Kept)).ToHashSet(), replicas.Select(r => (Shown(r), r.Elsewhere != null)).ToHashSet());
         Assert.DoesNotContain(catalogue.Items, i => i.Optional);
     }
 
@@ -136,7 +179,7 @@ public class ReplicaTests
     public void A_replica_of_what_the_player_keeps()
     {
         themed.Losses = [.. MiniReplicas.Losses.Where(l => l.Item != "000804:Skyrim.esm")];
-        Finds("Rock has a replica, and no quest takes it back");
+        Finds("Rock has a replica, and no quest takes it back nor does anything want it elsewhere");
     }
 
     [Fact]
@@ -293,26 +336,29 @@ public class ReplicaTests
     }
 }
 
-/// <summary>Three unique items in the <see cref="MiniCastle"/>: a rock and a crown that quests take back, and a duck that the player keeps.</summary>
+/// <summary>Four unique items in the <see cref="MiniCastle"/>: a rock and a crown that quests take back, a sword that a stone waits for, and a duck that the player keeps.</summary>
 static class MiniReplicas
 {
     static readonly StandModels Models = MiniModels.Of(("rock.nif", [.. Solid.Box(new(-6, -6, 0), new(6, 6, 9))], null), ("duck.nif", [.. Solid.Box(new(-8, -4, 0), new(8, 4, 12))], null),
-        ("crown.nif", [.. Solid.Box(new(-9, -10, 0), new(9, 10, 11))], null));
+        ("sword.nif", [.. Solid.Box(new(-5, -8, 0), new(5, 8, 20))], null), ("crown.nif", [.. Solid.Box(new(-7, -7, 0), new(7, 7, 11))], null));
 
     /// <summary>The rock may go in two ways, in two quests.</summary>
     public static readonly IReadOnlyList<ReplicaChecks.Loss> Losses =
-        [new("000804:Skyrim.esm", "00080B:Skyrim.esm", 20), new("000804:Skyrim.esm", "00080D:Skyrim.esm", 10, 20), new("000810:Skyrim.esm", "00080D:Skyrim.esm", 20)];
+        [new("000804:Skyrim.esm", "00080B:Skyrim.esm", 20), new("000804:Skyrim.esm", "00080D:Skyrim.esm", 10, 20), new("000810:Skyrim.esm", "00080D:Skyrim.esm", 20),
+        new("000802:Skyrim.esm", "00080D:Skyrim.esm", true, 10)];
 
     public static readonly Replicas.Set Set = new(new("Replica Workbench", "00080F:Skyrim.esm", [0, 200, 0]), [],
     [
         new("rock", 0, "Replica of the Rock", 5, [new("00080B:Skyrim.esm", [20]), new("00080D:Skyrim.esm", [10, 20])], new() { ["00080E:Skyrim.esm"] = 1 }),
         new("crown", 1, "Replica of the Crown", 20, [new("00080D:Skyrim.esm", [20])], new() { ["00080E:Skyrim.esm"] = 4 }, Armor: 5),
+        new("sword", 16, "Replica of the Sword", 5, [new("00080D:Skyrim.esm", [10])], new() { ["00080E:Skyrim.esm"] = 1 }, Elsewhere: "a stone", Damage: 4),
     ]);
 
     public static Uniques.Catalogue Catalogue(bool enabled) => new Uniques.Catalogue(enabled, [new("men", "Men")], new() { ["other"] = new(null, new("+Y", "+Z"), ["case"]) }, new(),
     [
         new("rock", "Rock", ["000804:Skyrim.esm"], "000804:Skyrim.esm", "other", "men", "men", 3, QuestItem: true, Theme: "war"),
         new("crown", "Crown", ["000810:Skyrim.esm"], "000810:Skyrim.esm", "other", "men", "men", 2, Theme: "war"),
+        new("sword", "Sword", ["000801:Skyrim.esm", "000802:Skyrim.esm"], "000802:Skyrim.esm", "other", "men", "men", 2, Theme: "war"),
         new("duck", "Duck", ["000813:Skyrim.esm"], "000813:Skyrim.esm", "other", "men", "men", 3, Optional: true, Theme: "war"),
     ], Themes: [new("war", "The War")]).Checked();
 
@@ -321,8 +367,8 @@ static class MiniReplicas
         MiniUniques.AddMessages(castle);
         set ??= Set;
         var catalogue = Catalogue(enabled).Add(set, castle.Main.ModKey);
-        var room = new DeepArmoryWriter.Shaft(null, [], [], [], [], [], [], [], [], Glass: [0, 0, -300], Bays: [new("t", "case", "war", [0, 900, 80], [140, 40, 40])], Desks: [new("war", [400, 400, 0])], Coffers: [new("men", [500, 400, 0])], Register: MiniUniques.Register);
-        var chests = new UniqueWriter(castle.Builder, castle.Hall, MiniCastle.Here, catalogue, Models, item => item == MiniUniques.Rock ? [MiniCastle.RockQuest] : null).Write(room);
+        var room = new DeepArmoryWriter.Shaft(null, [], [], [], [], [], [], [], [], Glass: [0, 0, -300], Bays: [new("t", "case", "war", [0, 900, 80], [300, 40, 40])], Desks: [new("war", [400, 400, 0])], Coffers: [new("men", [500, 400, 0])], Register: MiniUniques.Register);
+        var chests = new UniqueWriter(castle.Builder, castle.Hall, MiniCastle.Here, catalogue, Models, item => item == MiniUniques.Rock ? [MiniCastle.RockQuest] : null, MiniUniques.HintsOf(catalogue)).Write(room);
         if (enabled) new ReplicaWriter(castle.Builder, castle.Hall, MiniCastle.Here, set, catalogue).Write(chests);
     }
 }
