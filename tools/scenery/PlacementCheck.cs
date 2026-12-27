@@ -27,6 +27,8 @@ sealed class PlacementCheck
     const float Steepest = .95f, Along = 3;
     /// What is longer than this holds, and cuts, as a floor or a wall does, whatever its mount.
     const float Ground = 420;
+    /// Degrees that a piece made askew may stand off its wall on one side: more, and one sees behind it.
+    const float Flush = 4;
 
     /// What breaks the rules that a mount asks for, which nothing accepts, and a wall, an arch or a vault through a small piece.
     const string Rule = "placement", ThroughRule = "through";
@@ -155,6 +157,7 @@ sealed class PlacementCheck
         if (!lies && Lean(piece, review) is { } leans && !(review.Mount == Mount.Stands && FollowsSlope(index, piece, review))) return leans;
         if (Gap(index, piece, review, front) is { } gap && !(review.Mount == Mount.Ceiling && held.Value.Contains(index)) && !IsOnRod(index))
             return $"{(review.Mount == Mount.Stands ? "floats" : "hangs in the air")}: {(float.IsInfinity(gap) ? "nothing" : $"{gap:0} units")} {review.Mount switch { Mount.Stands => "under it", Mount.Ceiling => "above it", Mount.Flat => "from its flat sides", _ => "behind it" }}";
+        if (review is { Mount: Mount.Wall, Skew: not 0 } && !lies && Askew(index, piece, front.Value) is { } askew) return askew;
         // A piece on a wall has its back to that wall, or it would hang in the air.
         return review.Mount is Mount.Stands or Mount.Ceiling && front is { } facing && InFront(index, piece, facing) is { } blocker
             ? $"shows its back: its front points to {Name(facing)}, against {blocker.Name}" : null;
@@ -162,6 +165,15 @@ sealed class PlacementCheck
 
     static string Lean(Piece piece, Review review) =>
         review.UpAxis is { } up && piece.Direction(up).Z < MathF.Cos(review.Lean * MathF.PI / 180) ? $"leans: its top points to {Name(piece.Direction(up))}" : null;
+
+    /// The wall behind the middle of a piece whose back was measured, and that is not square to it.
+    string Askew(int index, Piece piece, Vector3 front)
+    {
+        var (low, high) = Solid.Bounds(piece.Body);
+        var wall = space.Cast((low + high) / 2, -front, float.PositiveInfinity, index);
+        float off = wall.Owner < 0 ? 0 : MathF.Acos(Math.Clamp(Vector3.Dot(wall.Normal, front), -1, 1)) * 180 / MathF.PI;
+        return off > Flush ? $"stands off its wall on one side: its back is {off:0} degrees askew" : null;
+    }
 
     /// Whether a piece leans because what it stands on does: a relic on the sloping top of its plinth. A top as steep as a wall holds nothing.
     bool FollowsSlope(int index, Piece piece, Review review)
@@ -296,7 +308,7 @@ sealed class PlacementCheck
     }
 
     /// <summary>Which pieces hang from what holds them, as the <see cref="Mount.Hung"/> mount asks: held by a piece of the same enable parent
-    /// that is either reviewed <see cref="Mount.Ceiling"/> or <see cref="Mount.Wall"/> and held by it, or a <see cref="Mount.Ceiling"/> piece held by another such piece, or itself hung
+    /// that is either reviewed <see cref="Mount.Ceiling"/> or <see cref="Mount.Wall"/> and held by it, or a rod on its own feet (<see cref="Review.Bears"/>), or a <see cref="Mount.Ceiling"/> piece held by another such piece, or itself hung
     /// and held, or a <see cref="Mount.Span"/> that
     /// meets a wall. Two pieces hold each other when they
     /// touch: sample points of one, cast along the axes, meet the other within <see cref="Touch"/> units, or lie inside it no deeper than
@@ -311,14 +323,14 @@ sealed class PlacementCheck
         {
             var mounts = Enumerable.Range(0, pieces.Count).Select(i => check.hidden.Contains(i) ? null : check.reviews[pieces[i].Model]?.Mount).ToList();
             var held = new HashSet<int>();
-            foreach (var family in Enumerable.Range(0, pieces.Count).Where(i => mounts[i] is Mount.Hung or Mount.Ceiling or Mount.Wall or Mount.Span).GroupBy(i => pieces[i].Parent ?? ""))
+            foreach (var family in Enumerable.Range(0, pieces.Count).Where(i => mounts[i] is Mount.Hung or Mount.Ceiling or Mount.Wall or Mount.Span || IsSpit(i)).GroupBy(i => pieces[i].Parent ?? ""))
             {
                 var ceiling = family.Where(i => mounts[i] == Mount.Ceiling).ToLookup(check.IsHeld);
                 // A chandelier too low for its own chain hangs from a longer one.
                 var hung = family.Where(i => mounts[i] is Mount.Hung or Mount.Span).Concat(ceiling[false]).ToList();
                 if (hung.Count == 0) continue;
                 var spans = hung.Where(i => mounts[i] == Mount.Span && MeetsWall(i, IsWall)).ToList();
-                var holding = ceiling[true].Concat(family.Where(i => mounts[i] == Mount.Wall && check.IsHeld(i))).Concat(spans).ToList();
+                var holding = ceiling[true].Concat(family.Where(i => (mounts[i] == Mount.Wall || IsSpit(i)) && check.IsHeld(i))).Concat(spans).ToList();
                 held.UnionWith(spans);
                 hung.RemoveAll(spans.Contains);
                 for (bool grew = true; grew;)
@@ -332,6 +344,7 @@ sealed class PlacementCheck
             }
             return held;
 
+            bool IsSpit(int i) => mounts[i] == Mount.Stands && check.reviews[pieces[i].Model].Bears;
             bool IsWall(int i) => !check.hidden.Contains(i) && !pieces[i].IsBox && (mounts[i] == Mount.Room || (!pieces[i].IsOurs && mounts[i] != Mount.Free));
         }
 

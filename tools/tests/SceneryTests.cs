@@ -36,7 +36,7 @@ public partial class SceneryTests
         Assert.Equal([-128, -52, 0, 129, 52, 200], SolidFile.FeetOf(corners));
     }
 
-    const string Shelf = @"meshes\shelf.nif", Painting = @"meshes\painting.nif", Sword = @"meshes\sword.nif", Chandelier = @"meshes\chandelier.nif", Flame = @"meshes\flame.nif", Banner = @"meshes\banner.nif", Coat = @"meshes\coat.nif", Moss = @"meshes\moss.nif", Plinth = @"meshes\plinth.nif";
+    const string Shelf = @"meshes\shelf.nif", Painting = @"meshes\painting.nif", Sword = @"meshes\sword.nif", Chandelier = @"meshes\chandelier.nif", Flame = @"meshes\flame.nif", Banner = @"meshes\banner.nif", Coat = @"meshes\coat.nif", Moss = @"meshes\moss.nif", Plinth = @"meshes\plinth.nif", Shield = @"meshes\shield.nif", Spit = @"meshes\spit.nif";
     /// Inner size of the room, and distance from its middle to its walls.
     const float Half = 400, Ceiling = 300;
     static readonly Vector3 Door = new(0, 0, 0);
@@ -54,6 +54,8 @@ public partial class SceneryTests
         [Bone] = new(Mount.Hung, Up: null),
         [Pipe] = new(Mount.Span, Up: null),
         [Coat] = new(Mount.Worn, "-Y"),
+        [Shield] = new(Mount.Wall, "-Y", Skew: 10),
+        [Spit] = new(Mount.Stands, Bears: true),
     });
 
     static readonly Dictionary<string, Mesh> Models = new()
@@ -69,6 +71,9 @@ public partial class SceneryTests
         [Bone] = Block(new(-10, -10, -40), new(10, 10, 0)),
         [Pipe] = Block(new(-100, -10, -10), new(100, 10, 10)),
         [Coat] = Block(new(-20, -10, 10), new(20, 10, 110)),
+        // Its back runs ten degrees askew, as on the shield of Ysgramor.
+        [Shield] = MiniModels.MeshOf(Solid.Box(new(-30, -2, -20), new(30, 2, 20)).Select(p => Vector3.Transform(p, Matrix4x4.CreateRotationZ(10 * MathF.PI / 180))).ToArray()),
+        [Spit] = Blocks((new(-100, -5, 0), new(-90, 5, 200)), (new(90, -5, 0), new(100, 5, 200)), (new(-100, -1, 200), new(100, 1, 202))),
         [@"meshes\new.nif"] = Block(new(-5, -5, 0), new(5, 5, 10)),
     };
 
@@ -98,6 +103,14 @@ public partial class SceneryTests
 
     [Fact]
     public void A_painting_in_the_middle_of_the_room_hangs_in_the_air() => Assert.Contains("hangs in the air", Placement(Painting, new(0, 0, 150)));
+
+    /// <summary>The shield of Ysgramor: its axes were square to the wall, and its back was not.</summary>
+    [Theory, InlineData(0, false), InlineData(10, true), InlineData(20, false)]
+    public void A_shield_made_askew_is_turned_until_its_back_lies_on_the_wall(float turn, bool isFlush)
+    {
+        var said = Placement(Shield, new(0, Half - 6, 150), z: turn);
+        if (isFlush) Assert.Null(said); else Assert.Contains("10 degrees askew", said);
+    }
 
     /// Both hang 20 units from the wall.
     [Fact]

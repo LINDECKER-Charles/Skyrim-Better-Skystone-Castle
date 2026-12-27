@@ -1,9 +1,9 @@
 {
   "parts": [
     {"mesh": "furniture\\noble\\nobletablethin01", "at": [0, 0, 0], "scale": 0.8},
-    {"mesh": "clutter\\weaponrack\\wrplaque01", "at": [0, 13, 92], "scale": 1.45},
-    {"mesh": "weapons\\daedric\\daedricsword", "at": [0, 8, 78], "turn": [90, 48, 0], "scale": 1.15},
-    {"mesh": "weapons\\glass\\glasssword", "at": [0, 5, 78], "turn": [90, -48, 0], "scale": 1.15},
+    {"mesh": "clutter\\weaponrack\\wrplaque01", "at": [0, 45.2, 92], "turn": [0, 0, 180], "scale": 1.45},
+    {"mesh": "weapons\\daedric\\daedricsword", "at": [0, 40.2, 78], "turn": [90, 48, 0], "scale": 1.15},
+    {"mesh": "weapons\\glass\\glasssword", "at": [0, 37.2, 78], "turn": [90, -48, 0], "scale": 1.15},
     {"mesh": "clutter\\soulgem\\soulgemholder01", "at": [-50, 0], "scale": 1.25},
     {"mesh": "clutter\\soulgem\\soulgemgreater01", "at": [-50, 0, 58], "scale": 1.25},
     {"mesh": "clutter\\soulgem\\soulgemholder01", "at": [50, 0], "scale": 1.25},

@@ -1,5 +1,6 @@
 ScriptName BSC_RegisterStand Extends ObjectReference
-{Lectern of a register that serves a whole room. It is easier to point at than the book that lies on it: both open the same menu.}
+{Furniture that opens something else. The lectern of a register is easier to point at than the book that lies on it: both open the same menu.
+The bookcases of the Crafting Wing all open the one container among them.}
 
 ObjectReference Property Register Auto
 
