@@ -19,7 +19,7 @@
   "meshes\\architecture\\winterhold\\winterholdsymbol01.nif": { "mount": "Room" },
   "meshes\\armor\\amuletsandrings\\goldamuletgemsgo.nif": { "mount": "Stands", "up": null },
   "meshes\\armor\\amuletsandrings\\goldringdiamondgo.nif": { "mount": "Stands", "up": null },
-  "meshes\\armor\\shieldofysgramor\\shieldofysgramor.nif": { "mount": "Wall", "front": "-Z", "up": "+Y", "gap": 4, "skew": -10 },
+  "meshes\\armor\\shieldofysgramor\\shieldofysgramor.nif": { "mount": "Wall", "front": "-Z", "up": "+Y", "gap": 5, "skew": -10 },
   "meshes\\bsc\\casts\\amethyst.nif": { "mount": "Stands", "up": null },
   "meshes\\bsc\\casts\\diamond.nif": { "mount": "Stands", "up": null },
   "meshes\\bsc\\casts\\emerald.nif": { "mount": "Stands", "up": null },
