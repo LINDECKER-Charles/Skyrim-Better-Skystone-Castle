@@ -9,6 +9,7 @@ Not tested in game yet. [Which item goes where](ARMORY-SECTIONS.md), [the plan o
 ## In game
 
 - **An empty place** shows a glass cast of what is missing. Activate it while carrying the item: *Place Dawnbreaker*. Activate the piece to take it back; a book opens instead.
+  Without the item, a box says [where to look for it](HINTS.md).
 - **What was placed is what comes back**, tempered and enchanted as it was. An item that exists in several levels has one place, and any level fills it.
 - **Register of the Whole Armory**, on the lectern between the door and the stair: *Place everything I carry* fills the places of all the sections at once, then says how many went where and what stayed.
   It also tells how far each section is, and shows or hides every missing piece.
@@ -23,6 +24,7 @@ Not tested in game yet. [Which item goes where](ARMORY-SECTIONS.md), [the plan o
 |---|---|---|
 | Item | One | One |
 | A choice that a quest gives, such as the Ring of the Beast or that of the Erudite | One each | One for the choice, once either side is complete |
+| Wanted elsewhere too, such as the Falmer eyes, a mask or a claw: 57 items | One, for the original or its [replica](REPLICAS.md) | One: the workbench makes the replica as soon as the player has the original |
 | Taken back by its quest, such as the Skeleton Key: 13 items | One, for the original or its [replica](REPLICAS.md) | One: the workbench of the room makes the replica once the quest took the original |
 
 The total is 320. The Oghma Infinium and Jarrin Root are destroyed by using them: their empty places warn the player.

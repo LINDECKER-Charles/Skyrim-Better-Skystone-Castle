@@ -46,10 +46,21 @@ Event OnActivate(ObjectReference akActionRef)
 		Return
 	EndIf
 	BSC_UniqueVault Chest = Vault as BSC_UniqueVault
+	Form Copy = Chest.CopyBeside(Item, Player)
+	If Copy
+		Message Which = Game.GetFormFromFile(0x0F04A1, BSC_Hall.PluginName()) as Message ; BSC_ReplicaChoice
+		Int Chosen = Which.Show()
+		If Chosen == 1 && Player.GetItemCount(Copy) > 0
+			Player.RemoveItem(Copy, 1, False, Chest)
+		EndIf
+		If Chosen != 0
+			Return
+		EndIf
+	EndIf
 	Int Answer = Chest.Offer(Item, Player)
 	If Answer == Chest.Needed
 		NeededMessage.Show()
-	ElseIf Answer == Chest.Missing
+	ElseIf Answer == Chest.Missing && !BSC_Hints.Tell(Vault, Item)
 		NotCarriedMessage.Show()
 	EndIf
 EndEvent

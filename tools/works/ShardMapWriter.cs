@@ -13,7 +13,7 @@ namespace CastleWorks;
 static class ShardMapWriter
 {
     /// <summary>The patch, without its extension.</summary>
-    public const string Patch = "BetterSkystoneCastle-Skyshards";
+    public const string Patch = "BetterSkystoneCastle-Skyshards", PatchKey = "Skyshards";
 
     /// <summary>First FormID that belongs to this writer. Those below come from the first versions of the patch.</summary>
     public const uint First = 0xD30;
@@ -32,7 +32,10 @@ static class ShardMapWriter
     public const int Most = (int)(SpotId - LitId);
     const int MostHolds = (int)(WholeId - KnownId), MostCandles = (int)(StandingId - CandleId);
 
-    const string Prefix = "BSC_SKY_", Lit = Prefix + "Lit", Title = "Skyshard Arcanaeum";
+    const string Prefix = "BSC_SKY_", Lit = Prefix + "Lit";
+
+    /// <summary>What every message of the map is called, and how the names of the places without a crystal start.</summary>
+    public const string Title = "Skyshard Arcanaeum", Missing = Prefix + "Missing";
 
     /// <summary>The crystal of the Skyshards mod, read from the player's own copy: the patch requires that mod.</summary>
     const string Crystal = @"Deadmano\Skyshards\Skyshard.nif";
@@ -166,7 +169,7 @@ static class ShardMapWriter
 
             var missing = new Activator(Key(MissingId, index), SkyrimRelease.SkyrimSE)
             {
-                EditorID = Prefix + "Missing" + name, Name = journey.Name?.String, ActivateTextOverride = "Look for", Model = new Model { File = Splinter }, ObjectBounds = PluginBuilder.Bounds(-3, -3, -2, 3, 3, 12),
+                EditorID = Missing + name, Name = journey.Name?.String, ActivateTextOverride = "Look for", Model = new Model { File = Splinter }, ObjectBounds = PluginBuilder.Bounds(-3, -3, -2, 3, 3, 12),
                 VirtualMachineAdapter = Scripts.Attach("BSC_MissingShard", Scripts.Of("NotFoundMessage", Message("NotFound").FormKey)),
             };
             patch.Activators.Add(missing);

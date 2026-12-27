@@ -23,7 +23,7 @@ Each of the twelve sections has a register, on a small lectern: it places, takes
 door, serves them all at once, and tells how far each one is.
 
 - **Storage**: 22 shelves and chests that keep what is put in them; the chests are sorted by kind and show it. Whatever looks like a container opens.
-- **Replica Workbench**: in the armorer's room, copies of the items that a quest takes back. See [Replicas](REPLICAS.md).
+- **Replica Workbench**: in the armorer's room, copies of the items that a quest takes back, or that have a use elsewhere too. See [Replicas](REPLICAS.md).
 - **Racks**: 14 places for a weapon, the ones of the game for a player's house.
 - **Mannequins**: 4, for the player's own suits. The unique suits stand on plinths and are no mannequins.
 - **The two old halls stay** as they are: nothing in them moves.

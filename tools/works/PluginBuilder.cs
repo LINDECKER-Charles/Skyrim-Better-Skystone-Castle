@@ -210,6 +210,9 @@ sealed class PluginBuilder
     /// <summary>Shows a button of a message only while the conditions hold. The others keep their number: the game counts the hidden ones too.</summary>
     public void OnlyWhen(FormKey message, int button, params Condition[] conditions) => mod.Messages[message].MenuButtons[button].Conditions.AddRange(conditions);
 
+    /// <summary>A message of this run, to complete it.</summary>
+    public Message MessageOf(FormKey key) => mod.Messages[key];
+
     /// <summary>Message whose text names an alias of a quest.</summary>
     public FormKey MessageAbout(FormKey quest, string alias, string editorId, string text, string title = null, params string[] buttons) =>
         MessageAbout(keys["msg:" + editorId], quest, alias, editorId, text, title, buttons);

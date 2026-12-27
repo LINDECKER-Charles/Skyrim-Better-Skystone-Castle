@@ -2,14 +2,23 @@ using Mutagen.Bethesda.Plugins;
 
 namespace CastleWorks;
 
-/// <summary>The copies that the player can make of the unique items that a quest always takes back, from <c>replicas.json</c>. Records: <see cref="ReplicaWriter"/>.</summary>
+/// <summary>The copies that the player can make of the unique items that a quest takes back, or that have a place or a use elsewhere, from <c>replicas.json</c>. Records: <see cref="ReplicaWriter"/>.</summary>
 static class Replicas
 {
     /// <summary>FormIDs kept for the workshop, up to 0F023F.</summary>
     public const uint KeywordId = 0x0F0200, BenchId = 0x0F0201, BenchRefId = 0x0F0202, FirstReplica = 0x0F0210, FirstRecipe = 0x0F0220;
 
+    /// <summary>The first block was full after sixteen of them: from there on, both FormIDs come from these.</summary>
+    public const int Early = (int)(FirstRecipe - FirstReplica);
+    public const uint NextReplica = 0x0F0600, NextRecipe = 0x0F0680;
+
+    /// <summary>What the player is asked when he carries both, up to 0F04FF with <see cref="Hints.LinkId"/>.</summary>
+    public const uint WhichId = 0x0F04A1;
+
     /// <summary>How many replicas the FormIDs leave room for.</summary>
-    public const int Most = (int)(FirstRecipe - FirstReplica);
+    public const int Most = (int)(NextRecipe - NextReplica);
+
+    static uint IdOf(int number, uint early, uint next) => (number < Early ? early : next) + (uint)number;
 
     /// <param name="Dressing">What lies on the bench, for show.</param>
     public sealed record Set(Station Bench, Layout.Piece[] Dressing, Item[] Items);
@@ -20,19 +29,24 @@ static class Replicas
 
     /// <param name="Of">Key of the item in <c>uniques.json</c>.</param>
     /// <param name="Number">Gives its two FormIDs: never changes once delivered.</param>
-    /// <param name="Lost">The quests that take the original, any of them.</param>
+    /// <param name="Lost">The quests that take the original, any of them. With <paramref name="Elsewhere"/>: those that tell it was once in the hands of the player, if any does.</param>
     /// <param name="Materials">How many of each record of the game.</param>
     /// <param name="Armor">For what is worn only.</param>
-    public sealed record Item(string Of, int Number, string Name, uint Value, Loss[] Lost, Dictionary<string, int> Materials, float? Armor = null)
+    /// <param name="Elsewhere">Where the game wants the original, when nothing takes it from the player for good: a stand, a lock, a buyer. The replica may be made as soon as he has it.</param>
+    /// <param name="Damage">For a weapon only.</param>
+    public sealed record Item(string Of, int Number, string Name, uint Value, Loss[] Lost, Dictionary<string, int> Materials, float? Armor = null, string Elsewhere = null, ushort? Damage = null)
     {
-        public FormKey In(ModKey mod) => new(mod, FirstReplica + (uint)Number);
+        public uint Id => IdOf(Number, FirstReplica, NextReplica);
+        public uint RecipeId => IdOf(Number, FirstRecipe, NextRecipe);
+        public FormKey In(ModKey mod) => new(mod, Id);
+        public Loss[] Told => Lost ?? [];
     }
 
     /// <param name="Stages">Stages that a quest only reaches once the item is gone, any of them.</param>
     public sealed record Loss(string Quest, int[] Stages);
 
     /// <summary>Every FormID that the workshop uses.</summary>
-    public static IEnumerable<uint> Ids(Set set) => set.Items.SelectMany(i => new[] { FirstReplica + (uint)i.Number, FirstRecipe + (uint)i.Number }).Concat([KeywordId, BenchId, BenchRefId]);
+    public static IEnumerable<uint> Ids(Set set) => set.Items.SelectMany(i => new[] { i.Id, i.RecipeId }).Concat([KeywordId, BenchId, BenchRefId, WhichId]);
 
     public static Set Read() => Layout.Read<Set>("replicas");
 
@@ -50,7 +64,7 @@ static class Replicas
             if (original == null) wrong.Add($"{replica.Of} is not a unique item");
             else if (original.Optional) wrong.Add($"{replica.Of} has a replica, and still does not count");
             if (replica.Number is < 0 or >= Most) wrong.Add($"{replica.Of}: no FormID is kept for number {replica.Number}");
-            if (replica.Lost is not { Length: > 0 } || replica.Lost.Any(l => l.Stages is not { Length: > 0 })) wrong.Add($"{replica.Of}: nothing tells when it is lost");
+            if (replica.Told.Any(l => l.Stages is not { Length: > 0 }) || (replica.Told.Length == 0 && string.IsNullOrWhiteSpace(replica.Elsewhere))) wrong.Add($"{replica.Of}: nothing tells when it is lost, nor where else it is wanted");
             if (replica.Materials is not { Count: > 0 } || replica.Materials.Values.Any(n => n < 1)) wrong.Add($"{replica.Of} is made of nothing");
             else foreach (string unique in replica.Materials.Keys.Where(originals.Contains)) wrong.Add($"{replica.Of} would use up {unique}, a unique item");
         }
@@ -59,6 +73,6 @@ static class Replicas
         var made = set.Items.ToDictionary(i => i.Of);
         return (catalogue with { Items = [.. catalogue.Items.Select(i => made.TryGetValue(i.Key, out var copy) ? With(i, copy) : i)] }).Checked();
 
-        Uniques.Item With(Uniques.Item item, Item copy) => item with { Records = [.. item.Records, copy.In(mod).ToString()], Replica = copy.In(mod).ToString(), ReplicaName = copy.Name };
+        Uniques.Item With(Uniques.Item item, Item copy) => item with { Records = [.. item.Records, copy.In(mod).ToString()], Replica = copy.In(mod).ToString(), ReplicaName = copy.Name, Kept = copy.Elsewhere != null };
     }
 }

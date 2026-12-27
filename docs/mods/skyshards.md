@@ -55,6 +55,7 @@
 - **`tools/test.ps1` does not read the ground of the landings**: it only checks how far each one is from its Skyshard, its height, the way it faces and its
   flags. After moving one by hand, look at it in the Creation Kit: feet on the land or on a static without enable parent; room for the body, and for the
   star 130 units away, 35 degrees to the right; no hole on the way to the star; no drop of more than 250 units within 120, unless there is no other place.
+- The place of a missing Skyshard says [where to look for it](../HINTS.md), in our words too, from where the crystal stands in the plugin.
 - The capitals lead to the arrival markers of the game, never to its map markers: that of Morthal stands above a house.
 - *Fill the Collection Hall*, a [developer's option](../CASTLE-WORKS.md#for-the-developer), lights every crystal and shows every hold in gold; only the Skyshards in the list of absorbed ones travel. Without it, the map shows again what is found.
 - The patch repeats the record of Tamriel as `BetterSkystoneCastle.esp` has it, to hold its landings; the audit refuses any difference.

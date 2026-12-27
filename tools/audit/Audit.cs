@@ -20,6 +20,7 @@ static class Audit
         Check("menus", MenuChecks.Run);
         Check("configuration menu", ConfigMenuChecks.Run);
         Check("collections", CollectionChecks.Run);
+        Check("hints of the empty places", HintChecks.Run);
         Check("glass", GlassChecks.Run);
         Check("unique items", UniqueChecks.Run);
         Check("sections of the Deep Armory", SectionChecks.Run);
