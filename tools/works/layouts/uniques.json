@@ -62,6 +62,7 @@
     "meshes\\clutter\\dragonmap\\dragontablet01.nif": {"front": "+Z", "up": "-Y"},
     "meshes\\clutter\\grayfox\\grayfox.nif": {"front": "+Y", "up": "+Z", "scale": 0.75},
     "meshes\\clutter\\modelship\\modelship01.nif": {"front": "+X", "up": "+Z"},
+    "meshes\\clutter\\quest\\barenziahsjewelrybox.nif": {"front": "-Y", "up": "+Z"},
     "meshes\\clutter\\skeletonkey\\skeletonkey.nif": {"front": "+Y", "up": "+X", "scale": 1.6},
     "meshes\\clutter\\statues\\beestatue.nif": {"front": "-Y", "up": "+Z"},
     "meshes\\clutter\\statues\\tg01dibellastatue.nif": {"front": "+Y", "up": "+Z", "scale": 0.6},

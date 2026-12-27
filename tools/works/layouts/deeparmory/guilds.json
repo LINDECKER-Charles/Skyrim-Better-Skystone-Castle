@@ -122,7 +122,7 @@
     {"key": "thieves:barenziah", "kind": "pedestal", "section": "thieves", "at": [768, 175, -277.7], "size": [70, 60, 60], "holds": ["crown-of-barenziah"], "moved": 2},
     {"key": "thieves:eye:l", "kind": "pedestal", "section": "thieves", "at": [692, 175, -293.5], "size": [62, 60, 60], "holds": ["falmer-eye"], "moved": 2},
     {"key": "thieves:eye:r", "kind": "pedestal", "section": "thieves", "at": [844, 175, -293.5], "size": [62, 60, 60], "holds": ["right-eye-of-the-falmer"], "moved": 2},
-    {"key": "thieves:stone", "kind": "pedestal", "section": "thieves", "at": [612, 175, -293.5], "size": [62, 60, 60], "holds": ["stone-of-barenziah"], "moved": 2},
+    {"key": "thieves:stone", "kind": "pedestal", "section": "thieves", "at": [612, 175, -293.5], "size": [62, 60, 60], "holds": ["stone-of-barenziah"], "moved": 3},
     {"key": "thieves:larceny:l:0", "kind": "case", "section": "thieves", "at": [941.0, 81.0, -312], "turn": [0, 0, 90], "size": [195, 42.1, 46], "holds": ["relic", "map", "other"], "moved": 2},
     {"key": "thieves:larceny:l:1", "kind": "case", "section": "thieves", "at": [941.0, 81.0, -260], "turn": [0, 0, 90], "size": [195, 42.1, 46], "holds": ["relic", "map", "other"], "moved": 2},
     {"key": "thieves:larceny:r:0", "kind": "case", "section": "thieves", "at": [941.0, -135.0, -312], "turn": [0, 0, 90], "size": [195, 42.1, 46], "holds": ["relic", "amulet", "other"], "moved": 2},

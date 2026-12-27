@@ -187,7 +187,7 @@
   "meshes\\clutter\\modelship\\modelship01.nif": { "mount": "Stands", "front": "+X" },
   "meshes\\clutter\\potema\\potemasskull.nif": { "mount": "Stands", "front": "+Y" },
   "meshes\\clutter\\quest\\barenziahscrown.nif": { "mount": "Stands", "front": "+Y" },
-  "meshes\\clutter\\quest\\barenziahsjewelrybox.nif": { "mount": "Stands", "front": "+Y" },
+  "meshes\\clutter\\quest\\barenziahsjewelrybox.nif": { "mount": "Stands", "front": "-Y" },
   "meshes\\clutter\\quest\\ms12whitephialrepaired.nif": { "mount": "Stands", "front": "+Y" },
   "meshes\\clutter\\quest\\tgshippingmap.nif": { "mount": "Flat", "front": "+Z", "up": null },
   "meshes\\clutter\\ruins\\ruinsdragonclawcoral01.nif": { "mount": "Flat", "front": "+X" },
