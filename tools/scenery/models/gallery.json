@@ -73,7 +73,7 @@
   "meshes\\clutter\\sovngarde\\sovroastoxleg01.nif": { "mount": "Hung", "up": null },
   "meshes\\clutter\\tolfdirsalembic01\\alchemytolfdirsalembic01.nif": { "mount": "Stands" },
   "meshes\\clutter\\upperclass\\upperbench03.nif": { "mount": "Stands" },
-  "meshes\\clutter\\woodfires\\spit01.nif": { "mount": "Stands" },
+  "meshes\\clutter\\woodfires\\spit01.nif": { "mount": "Stands", "bears": true },
   "meshes\\clutter\\common\\rug01rolled.nif": { "mount": "Stands" },
   "meshes\\plants\\garlic01.nif": { "mount": "Stands" },
   "meshes\\plants\\juniper01.nif": { "mount": "Stands" },

@@ -290,13 +290,14 @@ shows the gap behind it, and the eye lands that far behind its back. The way thr
 | `hangs` | `true` for a wall piece that may hang from the ceiling instead: moss |
 | `stacks` | `true` for a piece that stands on another one of its model, in the same place and turned the same way: a plinth whose foot is wider than the rim below it |
 | `ends` | `true` when both of its ends, along its longest side, must touch something: a chain, a rib |
-| `bears` | `true` for the rod or the post that a hung cloth goes over: see [Cloths](#cloths) |
+| `bears` | `true` for the rod or the post that a hung cloth goes over: see [Cloths](#cloths). One that stands on its own feet, a spit over a fire, also holds what is `Hung` from it |
 | `cloth` | `false` for what sways without being a cloth, a mushroom or game on its hook: any other model that sways is judged as one |
+| `skew` | For a wall piece whose back is not square to an axis of the model, degrees around its top, counter-clockwise seen from above it: the shield of Ysgramor is drawn for an arm. Measure it on the rim. Such a piece is refused when its back is more than 4 degrees off its wall |
 
 Never guess a line: the check is only worth what was looked at.
 
 `Hung` is for what hangs from another piece of the same element rather than from the ceiling: a bone on its chain, a chain on its hook, herbs under a wall shelf. Such a
-piece is held by a piece of the same enable parent that is either reviewed `Ceiling` or `Wall` and held by it, or `Hung` and held itself. Two
+piece is held by a piece of the same enable parent that is either reviewed `Ceiling` or `Wall` and held by it, or a spit on its feet (`bears`), or `Hung` and held itself. Two
 pieces hold each other when they touch: sample points of one, cast along the axes, meet the other within 6 units, or lie inside it no deeper
 than 24. Held pieces spread from the held `Ceiling` and `Wall` pieces until nothing changes. A `Ceiling` piece too low for the ceiling may hang from another in the
 same way: a chandelier under a length of chain. A `Hung` piece left over is reported, unless it lies on what is
