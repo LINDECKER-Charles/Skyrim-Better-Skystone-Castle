@@ -72,8 +72,9 @@ sealed record Recipe(IReadOnlyList<Part> Parts = null, IReadOnlyList<float[]> Co
         .Concat(Turned.Select(t => t.Skin)).Concat(Hangings.Select(h => h.Skin)).Concat(Domes.Select(d => d.Skin)).Concat(Flats.Select(f => f.Skin)).Concat(Glows.Select(g => g.Skin)).Concat(Parts.SelectMany(p => p.Skins?.Values ?? Enumerable.Empty<string>())).Where(s => s != null).Distinct();
 }
 
-/// <summary>Materials of the game: the value is the hash of their name, in lower case.</summary>
-enum Material : uint { Wood = 500811281, Stone = 3741512247, Metal = 1288358971 }
+/// <summary>Materials of the game: the value is the hash of their name, in lower case. The game carries whoever walks on stairs as on a slope:
+/// a flight to climb is of <see cref="StoneStairs"/>, as every one of its own.</summary>
+enum Material : uint { Wood = 500811281, Stone = 3741512247, Metal = 1288358971, StoneStairs = 899511101 }
 
 /// <summary>A box that goes up or down, that the player walks on: stairs climb as smoothly as a slope.</summary>
 /// <param name="From">x, y, z of the middle of one end of its upper face.</param>
