@@ -61,8 +61,8 @@ Event OnItemRemoved(Form akBaseItem, Int aiItemCount, ObjectReference akItemRefe
 	EndIf
 EndEvent
 
+; Never moves the player: this runs while the game brings them in through a door. BSC_Works does it, once a game is loaded.
 Function Prepare()
-	BSC_Hall.BringPlayerBack()
 	ReturnToSpot()
 	BSC_Hall.SignUp(Self)
 	RefreshFor(None)
