@@ -3,7 +3,7 @@
     {"mesh": "dlc01/soulcairn/sc_chest02", "at": [0, 0, 0], "scale": 0.54, "without": ["Glow"]},
     {"mesh": "weapons/daedric/daedricgreatsword", "at": [-3, 32.5, 2], "turn": [90, 32, 0], "scale": 0.95},
     {"mesh": "weapons/daedric/daedricbattleaxe", "at": [3, 27.5, 2], "turn": [90, -32, 0], "scale": 0.95},
-    {"mesh": "armor/daedric/daedrichelmetgo", "at": [0, -1]},
+    {"mesh": "armor/daedric/daedrichelmetgo", "at": [0, -1], "turn": [0, 0, 180]},
     {"mesh": "clutter/quest/sigilstonestatic", "at": [-29, -3], "scale": 0.6, "without": ["Fx_", "SigilStoneDarkness", "SigilStoneFlare"]},
     {"mesh": "clutter/ingredients/daedraheart", "at": [27, -3], "turn": [0, 0, 30], "scale": 1.6}
   ],
