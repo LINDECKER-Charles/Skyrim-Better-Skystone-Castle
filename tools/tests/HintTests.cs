@@ -102,6 +102,10 @@ public class HintTests
         Assert.DoesNotContain(castle.Problems(), p => p.Contains("int") && p.Contains("DUCK"));
     }
 
+    /// <summary>xEdit refuses a message without the four bytes of its icon, which the game does not use.</summary>
+    [Fact]
+    public void Its_message_is_whole() => Assert.Equal(4, Duck.INAM?.Length);
+
     /// <summary>A replay on a patch that has its hints already.</summary>
     [Fact]
     public void Written_again_nothing_changes()

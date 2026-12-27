@@ -201,7 +201,7 @@ static class Hints
     }
 
     static Message Say(FormKey key, string editorId, string title, string text) =>
-        new(key, SkyrimRelease.SkyrimSE) { EditorID = editorId, Name = title, Description = text, Flags = Message.Flag.MessageBox };
+        new(key, SkyrimRelease.SkyrimSE) { EditorID = editorId, Name = title, Description = text, INAM = new byte[4], Flags = Message.Flag.MessageBox };
 
     static FormKey Put<T>(IGroup<T> group, T record, ref bool changed) where T : class, IMajorRecordInternal
     {
