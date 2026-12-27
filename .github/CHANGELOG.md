@@ -16,7 +16,11 @@ Two corrections in the Deep Armory, after a first visit of 1.0.0 in game. Checke
 - **The empty places of the five jars with an insect** show one clean glass jar, whatever mod replaces the jars of the game. With such a mod (TMD Jars of Skyrim, for one), several skins of glass lay on each
   other, with a glow left inside: 1.0.0 hid them by names that only the jars of the game have.
 - **The Bloodskal Blade** stands in front of the stone of its sarcophagus, its point on the ledge, instead of half inside it: the lower part of the blade was hard to aim at.
-  An existing save moves it by itself.
+  An existing save moves it by itself. The cause was not found outside the game: this is still to be confirmed there.
+
+### Known
+
+- With a mod that replaces the jars of the game, the empty places of the five jars of Skyrim's Unique Treasures, in the Collection Hall, still show several skins of glass.
 
 ## [1.0.0] - 2026-12-27
 
