@@ -105,7 +105,7 @@
   "bays": [
     {"key": "nord:suit:0", "kind": "stand", "section": "nords", "at": [-970.0, -1327.0, -710.8], "size": [84, 56, 170], "holds": ["deathbrand"], "turn": [0, 0, 270], "moved": 2},
     {"key": "nord:suit:map", "kind": "niche", "section": "nords", "at": [-998.0, -1226.0, -690], "size": [104, 16, 180], "holds": ["deathbrand-map"], "turn": [0, 0, 270], "moved": 2},
-    {"key": "nord:tomb", "kind": "niche", "section": "nords", "at": [-977.0, -1563.0, -680], "size": [56, 26, 150], "holds": ["bloodskal-blade"], "turn": [0, 0, 270], "moved": 2},
+    {"key": "nord:tomb", "kind": "niche", "section": "nords", "at": [-961.0, -1563.0, -705], "size": [56, 26, 150], "holds": ["bloodskal-blade"], "turn": [0, 0, 270], "moved": 3},
     {"key": "nord:tomb:arms:0", "kind": "wall", "section": "nords", "at": [-874.0, -1732.5, -720], "size": [140, 16, 200], "from": 28, "holds": ["battleaxe", "staff", "greatsword"], "turn": [0, 0, 180], "moved": 2},
     {"key": "nord:tomb:arms:1", "kind": "wall", "section": "nords", "at": [-874.0, -1393.5, -720], "size": [140, 16, 200], "from": 28, "holds": ["drainspell-bow", "drainheart-sword", "ghostblade"], "moved": 2},
     {"key": "nord:claws:0", "kind": "case", "section": "nords", "at": [-898.0, -719.0, -650.5], "size": [150, 52, 33], "holds": ["claw"], "turn": [0, 0, 180], "moved": 2},

@@ -32072,9 +32072,9 @@ Persistent:
     - Name: BSC_Fixture
   Base: 02262F:BetterSkystoneCastle.esp
   LinkedReferences:
-  - Reference: 0256E2:BetterSkystoneCastle.esp
+  - Reference: 025B01:BetterSkystoneCastle.esp
   Placement:
-    Position: 7219.4697, 6628.994, -568.91113
+    Position: 7235.4697, 6628.994, -593.91113
     Rotation: 1.5707964, -1.5707964, 0
 - MutagenObjectType: PlacedObject
   FormKey: 022635:BetterSkystoneCastle.esp
@@ -37565,15 +37565,6 @@ Persistent:
     Position: 9104.783, 7324, -355.96887
     Rotation: 0, 0, -1.5707963
 - MutagenObjectType: PlacedObject
-  FormKey: 0256E2:BetterSkystoneCastle.esp
-  MajorRecordFlagsRaw: 1024
-  SkyrimMajorRecordFlags:
-  - 0x400
-  Base: 000034:Skyrim.esm
-  Placement:
-    Position: 7219.4697, 6628.994, -568.91113
-    Rotation: 1.5707964, -1.5707964, 0
-- MutagenObjectType: PlacedObject
   FormKey: 0256E3:BetterSkystoneCastle.esp
   MajorRecordFlagsRaw: 1024
   SkyrimMajorRecordFlags:
@@ -39916,109 +39907,12 @@ Persistent:
   - 0x400
   Base: 000034:Skyrim.esm
   LinkedReferences:
-  - Reference: 025971:BetterSkystoneCastle.esp
+  - Reference: 025B00:BetterSkystoneCastle.esp
   - KeywordOrReference: 0F04A0:BetterSkystoneCastle.esp
     Reference: 0259FF:BetterSkystoneCastle.esp
   Placement:
     Position: 7752, 5930, 0
     Rotation: 0, 0, 3.1415927
-- MutagenObjectType: PlacedObject
-  FormKey: 025971:BetterSkystoneCastle.esp
-  MajorRecordFlagsRaw: 1024
-  EditorID: BSC_Unique_men_HiddenShapes
-  SkyrimMajorRecordFlags:
-  - 0x400
-  VirtualMachineAdapter:
-    Scripts:
-    - Name: BSC_HiddenShapes
-      Properties:
-      - MutagenObjectType: ScriptObjectListProperty
-        Name: Casts
-        Objects:
-        - Name: ''
-          Object: 0223B8:BetterSkystoneCastle.esp
-        - Name: ''
-          Object: 0223B8:BetterSkystoneCastle.esp
-        - Name: ''
-          Object: 0224F5:BetterSkystoneCastle.esp
-        - Name: ''
-          Object: 0224F5:BetterSkystoneCastle.esp
-        - Name: ''
-          Object: 0224F5:BetterSkystoneCastle.esp
-        - Name: ''
-          Object: 0224F5:BetterSkystoneCastle.esp
-        - Name: ''
-          Object: 0224F5:BetterSkystoneCastle.esp
-        - Name: ''
-          Object: 0224F9:BetterSkystoneCastle.esp
-        - Name: ''
-          Object: 0224F9:BetterSkystoneCastle.esp
-        - Name: ''
-          Object: 0224F9:BetterSkystoneCastle.esp
-        - Name: ''
-          Object: 0224F9:BetterSkystoneCastle.esp
-        - Name: ''
-          Object: 0224F9:BetterSkystoneCastle.esp
-        - Name: ''
-          Object: 0224FD:BetterSkystoneCastle.esp
-        - Name: ''
-          Object: 0224FD:BetterSkystoneCastle.esp
-        - Name: ''
-          Object: 0224FD:BetterSkystoneCastle.esp
-        - Name: ''
-          Object: 0224FD:BetterSkystoneCastle.esp
-        - Name: ''
-          Object: 022501:BetterSkystoneCastle.esp
-        - Name: ''
-          Object: 022501:BetterSkystoneCastle.esp
-        - Name: ''
-          Object: 022501:BetterSkystoneCastle.esp
-        - Name: ''
-          Object: 022501:BetterSkystoneCastle.esp
-        - Name: ''
-          Object: 022501:BetterSkystoneCastle.esp
-        - Name: ''
-          Object: 022505:BetterSkystoneCastle.esp
-        - Name: ''
-          Object: 022505:BetterSkystoneCastle.esp
-        - Name: ''
-          Object: 022505:BetterSkystoneCastle.esp
-        - Name: ''
-          Object: 022505:BetterSkystoneCastle.esp
-        - Name: ''
-          Object: 022505:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptStringListProperty
-        Name: Shapes
-        Data:
-        - MidCore01
-        - OuterSheen02
-        - Bee:2
-        - Plane01
-        - Warp
-        - Wings:1
-        - Bee:0
-        - Plane04
-        - Warp03
-        - wing01:0
-        - wing:0
-        - Bee03:0
-        - Wings03
-        - Plane03
-        - Warp02
-        - Bee02:2
-        - Plane05
-        - Warp04
-        - wing02:0
-        - wing03:0
-        - Bee04:0
-        - Bee01:4
-        - Plane02
-        - Warp01
-        - Wings01:1
-        - Bee01:2
-  Base: 00003B:Skyrim.esm
-  Placement:
-    Position: 5792, 8192, 0
 - MutagenObjectType: PlacedObject
   FormKey: 0259FF:BetterSkystoneCastle.esp
   MajorRecordFlagsRaw: 1024
@@ -40228,6 +40122,40 @@ Persistent:
   Base: 00003B:Skyrim.esm
   Placement:
     Position: 5728, 8256, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 025B00:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_Unique_men_HiddenShapes
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_HiddenShapes
+      Properties:
+      - MutagenObjectType: ScriptObjectListProperty
+        Name: Casts
+        Objects:
+        - Name: ''
+          Object: 0223B8:BetterSkystoneCastle.esp
+        - Name: ''
+          Object: 0223B8:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptStringListProperty
+        Name: Shapes
+        Data:
+        - MidCore01
+        - OuterSheen02
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 5792, 8192, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 025B01:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 7235.4697, 6628.994, -593.91113
+    Rotation: 1.5707964, -1.5707964, 0
 - MutagenObjectType: PlacedObject
   FormKey: 0F0028:BetterSkystoneCastle.esp
   MajorRecordFlagsRaw: 1024
@@ -43583,9 +43511,9 @@ Temporary:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
   LinkedReferences:
-  - Reference: 0256E2:BetterSkystoneCastle.esp
+  - Reference: 025B01:BetterSkystoneCastle.esp
   Placement:
-    Position: 7219.4697, 6628.994, -568.91113
+    Position: 7235.4697, 6628.994, -593.91113
     Rotation: 1.5707964, -1.5707964, 0
 - MutagenObjectType: PlacedObject
   FormKey: 022636:BetterSkystoneCastle.esp
