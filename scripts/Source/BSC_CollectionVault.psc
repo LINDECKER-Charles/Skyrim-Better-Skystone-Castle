@@ -148,6 +148,11 @@ EndFunction
 
 ; ---- Comings and goings
 
+; The entry that shows a collectible, below 0 when it has none here.
+Int Function SlotOf(Form akItem)
+	Return Items.Find(akItem)
+EndFunction
+
 ; Puts one collectible on display. Returns False when the actor does not carry it.
 Bool Function Store(Form akItem, Actor akActor)
 	If GetItemCount(akItem) > 0
