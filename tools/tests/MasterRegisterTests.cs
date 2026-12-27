@@ -597,6 +597,21 @@ public class HallRegisterAuditTests
         MiniUniques.Register.Write(castle.Builder, castle.Hall, "gallery", MiniCastle.Here, GalleryWriter.RegisterName, "Register", "collection", "Nothing", "BSC_CollectionMaster");
         Assert.Empty(Problems());
     }
+
+    /// <summary>It was turned after it was published: a save keeps the book as it was, and only a marker brings it there. What stands on it stays: the goods of the sorting show go by its place.</summary>
+    [Theory, InlineData(0), InlineData(1)]
+    public void A_book_that_changed_place_has_its_marker(int moved)
+    {
+        var book = (MiniUniques.Register with { Moved = moved }).Write(castle.Builder, castle.Hall, "gallery", MiniCastle.Here, GalleryWriter.RegisterName, "Register", "collection", "Nothing", "BSC_CollectionMaster");
+        Assert.Equal(moved > 0, book.VirtualMachineAdapter.Scripts.Any(s => s.Name == "BSC_Fixture"));
+        var markers = book.LinkedReferences.Select(l => castle.Main.EnumerateMajorRecords<PlacedObject>().Single(p => p.FormKey == l.Reference.FormKey)).ToList();
+        Assert.Equal(moved, markers.Count);
+        Assert.All(markers, m => Assert.Equal((book.Placement.Position, book.Placement.Rotation), (m.Placement.Position, m.Placement.Rotation)));
+    }
+
+    /// <summary>Where 0.3.0 put it: seven records of the sorting show stand over it, and would all need a marker too.</summary>
+    [Fact]
+    public void The_book_of_the_hall_turns_on_the_spot() => Assert.Equal(new(115.48f, -2360.48f, 98.92f), GalleryWriter.Room.Read().Register.Book.Position);
 }
 
 /// <summary>The register of one part of the armory, in a save of 0.2.0 that has it on the floor: the scripts and the records of this version, played together.</summary>

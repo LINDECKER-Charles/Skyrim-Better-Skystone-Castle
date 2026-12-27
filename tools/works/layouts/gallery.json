@@ -1471,8 +1471,8 @@
   ],
   "moveChest": {"key": "moved", "base": "BSC\\Containers\\Spoils.nif", "at": [-150, -2892, 0], "turn": [0, 0, 0]},
   "register": {
-    "lectern": {"key": "register:lectern", "base": "0F4B4B:Skyrim.esm", "at": [112, -2357, 0], "turn": [0, 0, 345]},
-    "book": {"key": "register:book", "at": [113.274, -2361.754, 98.92], "turn": [332.004, 352.831, 346.789], "scale": 0.95},
+    "lectern": {"key": "register:lectern", "base": "0F4B4B:Skyrim.esm", "at": [114.206, -2355.726, 0], "turn": [0, 0, 345]},
+    "book": {"key": "register:book", "at": [115.48, -2360.48, 98.92], "turn": [332.004, 352.831, 346.789], "scale": 0.95},
     "moved": 1
   }
 }

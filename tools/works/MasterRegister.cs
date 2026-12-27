@@ -32,6 +32,8 @@ sealed record MasterRegister(Layout.Piece Lectern, Layout.Piece Book, int Moved 
         book.VirtualMachineAdapter = Scripts.Attach(script, [Scripts.Of("Menu", menu), Scripts.Of("NothingMessage", plugin.Message(name + "Nothing", nothing)),
             Scripts.Of("BusyMessage", plugin.Message(name + "Busy", "One moment: the pieces are still finding their places.")), .. more]);
 
+        if (Moved > 0) plugin.Fix(cell, book, DeepArmoryWriter.MarkerOf(room + ":fixture:register", Moved));
+
         var lectern = plugin.Place(cell, room, Lectern, origin, plugin.Activator(name + "Stand", name + "Stand", title, "Consult", Lectern.Object));
         lectern.EditorID = name + "StandRef";
         lectern.VirtualMachineAdapter = Scripts.Attach("BSC_RegisterStand", Scripts.Of("Register", book.FormKey));
