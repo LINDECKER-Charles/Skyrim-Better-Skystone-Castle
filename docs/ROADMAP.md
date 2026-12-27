@@ -21,6 +21,7 @@ Skystone Castle SE ([`ARCHITECTURE.md`](ARCHITECTURE.md#1-legal-boundary-a-patch
 - [x] 0.4.1, on GitHub only: the glass casts of the Deep Armory at their new places in existing saves, and the lecterns of the west wing towards the entrance
 - [x] 0.4.2, on GitHub only: the stairs, rails and banners of the Deep Armory made again, two fountains with what their water pours from, and the fires in front of its door
 - [x] 1.0.0, on GitHub only: the first full release. Where to find each missing piece, 57 more replicas, followers and hired people sent to their place for good, a bath in the Company Hall, and a last look at every room
+- [x] 1.0.1, on GitHub only: the empty places of the jars whatever mod replaces them, and the Bloodskal Blade within reach
 - [ ] Later: room markers in the rest of the Collection Hall, once the portal of the west wing has been tried in game
 - [ ] Nexus page, with pictures taken in game ([checklist](nexus/go-public-checklist.md))
 

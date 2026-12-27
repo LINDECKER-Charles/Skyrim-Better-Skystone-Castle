@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-27
+
+Two corrections in the Deep Armory, after a first visit of 1.0.0 in game. Checked outside the game, on the saves of that visit.
+
+### Fixed
+
+- **The empty places of the five jars with an insect** show one clean glass jar, whatever mod replaces the jars of the game. With such a mod (TMD Jars of Skyrim, for one), several skins of glass lay on each
+  other, with a glow left inside: 1.0.0 hid them by names that only the jars of the game have.
+- **The Bloodskal Blade** stands in front of the stone of its sarcophagus, its point on the ledge, instead of half inside it: the lower part of the blade was hard to aim at.
+  An existing save moves it by itself.
+
 ## [1.0.0] - 2026-12-27
 
 The first full release: the development versions end here. It goes over the whole castle after a last visit of its author, made without any decoration theme bought. Checked outside the game, on the saves of
@@ -238,7 +249,8 @@ the stairs of the Great Library, the last visit to the Display Hall. The rest wa
   of the configuration menu, puts them right.
 - Without powerofthree's Papyrus Extender the glass of the empty places is an opaque pale stone.
 
-[Unreleased]: https://github.com/LINDECKER-Charles/Skyrim-Better-Skystone-Castle/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/LINDECKER-Charles/Skyrim-Better-Skystone-Castle/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/LINDECKER-Charles/Skyrim-Better-Skystone-Castle/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/LINDECKER-Charles/Skyrim-Better-Skystone-Castle/compare/v0.4.2...v1.0.0
 [0.4.2]: https://github.com/LINDECKER-Charles/Skyrim-Better-Skystone-Castle/compare/v0.4.1...v0.4.2
 [0.4.1]: https://github.com/LINDECKER-Charles/Skyrim-Better-Skystone-Castle/compare/v0.4.0...v0.4.1
