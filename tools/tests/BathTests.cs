@@ -278,6 +278,20 @@ public class BathTests
         AssertReported("but BSC_Bather looks for the player in");
     }
 
+    /// A save would have its racks elsewhere than a new game.
+    [Fact]
+    public void Racks_taken_elsewhere_than_where_they_stand()
+    {
+        var plugin = Castle.Builder;
+        var here = new Noggog.P3Float(300, 300, 0);
+        var pieces = Enumerable.Range(0, 3).Select(i => plugin.Place(Castle.Hall, $"rack:{i}", PluginBuilder.Heading, here, default, persistent: true)).ToList();
+        plugin.PlaceHidden(Castle.Hall, default, plugin.Fixed("pool:racks", BathWriter.RacksId), "BSC_PoolRacks").VirtualMachineAdapter =
+            Scripts.Attach("BSC_PoolRacks", Scripts.Of("Supports", [pieces[0].FormKey]), Scripts.Of("Racks", [pieces[1].FormKey]), Scripts.Of("Spots", [pieces[2].FormKey]), Scripts.Of("Bath", pieces[2].FormKey));
+        Assert.DoesNotContain(themed.Problems(), p => p.Contains("where the script takes it"));
+        pieces[1].Placement.Position += new Noggog.P3Float(0, 5, 0);
+        Assert.Single(themed.Problems(), p => p.Contains("where the script takes it"));
+    }
+
     /// What BSC_BathPeople and BSC_Bather look up in Diziet's mod, which the castle does without everywhere else in these tests.
     [Fact]
     public void Records_of_the_other_mod_that_are_not_what_scripts_believe()

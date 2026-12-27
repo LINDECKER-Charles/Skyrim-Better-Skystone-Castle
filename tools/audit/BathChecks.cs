@@ -9,7 +9,7 @@ namespace CastleAudit;
 /// <summary>Baths: nobody undresses where the water is gone, and what undresses the player in the bath of the castle knows where it is.</summary>
 sealed class BathChecks
 {
-    const string Water = "BSC_BathWater", Watch = "BSC_BathWatch", Bather = "BSC_Bather", People = "BSC_BathPeople";
+    const string Water = "BSC_BathWater", Watch = "BSC_BathWatch", Bather = "BSC_Bather", People = "BSC_BathPeople", Racks = "BSC_PoolRacks";
 
     /// <summary>EditorID of the global that the menu switches: 1 at the start.</summary>
     const string Switch = "BSC_BathUndress";
@@ -39,6 +39,7 @@ sealed class BathChecks
     {
         var checks = new BathChecks(plugins, report);
         checks.CheckTriggers();
+        checks.CheckRacks();
         var bather = checks.CheckQuest();
         if (bather != null) checks.CheckWater(bather);
     }
@@ -165,6 +166,30 @@ sealed class BathChecks
     {
         float cos = Math.Abs(MathF.Cos(angle)), sin = Math.Abs(MathF.Sin(angle));
         return new(half.X * cos + half.Y * sin, half.X * sin + half.Y * cos, half.Z);
+    }
+
+    // ---- What stood in a bath that was dry
+
+    /// <summary>The script takes each rack of a save to its marker: the one of a new game stands there already. <see cref="PlaceChecks"/> and <see cref="HoldingChecks"/> count on it.</summary>
+    void CheckRacks()
+    {
+        foreach (var carrier in Placed([plugins.Main]).Select(p => p.Reference).Where(r => r.Script(Racks) != null))
+        {
+            var script = carrier.Script(Racks);
+            var (supports, racks, spots) = (script.Many("Supports"), script.Many("Racks"), script.Many("Spots"));
+            if (supports.Count != racks.Count || racks.Count != spots.Count)
+            {
+                report.Problem($"{carrier}: {supports.Count} supports, {racks.Count} racks and {spots.Count} places, which should be as many");
+                continue;
+            }
+            for (int i = 0; i < spots.Count; i++)
+                foreach (var piece in new[] { supports[i], racks[i] })
+                    if (!IsAt(piece, spots[i])) report.Problem($"{carrier}: {piece} does not stand at {spots[i]}, where the script takes it");
+        }
+
+        bool IsAt(FormKey piece, FormKey spot) =>
+            plugins.Links.TryResolve<IPlacedObjectGetter>(piece, out var one) && plugins.Links.TryResolve<IPlacedObjectGetter>(spot, out var other)
+            && one.Placement is { } here && other.Placement is { } there && here.Position == there.Position && here.Rotation == there.Rotation;
     }
 
     // ---- What undresses the player
