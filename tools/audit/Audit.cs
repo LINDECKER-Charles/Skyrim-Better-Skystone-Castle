@@ -49,6 +49,7 @@ static class Audit
         Check("Terraced Gardens", (p, r) => GardenChecks.Run(p, draft, r));
         Check("locks", LockChecks.Run);
         Check("boxes", BoxChecks.Run);
+        Check("furniture that shares a container", SharedShelfChecks.Run);
         Check("room markers", ZoneChecks.Run);
         Check("displays", DisplayChecks.Run);
         Check("fixtures", FixtureChecks.Run);
