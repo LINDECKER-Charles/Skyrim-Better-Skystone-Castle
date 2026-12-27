@@ -61,9 +61,9 @@ Persistent:
     Position: 25118.875, 11097.674, 8288
     Rotation: 0, 0, 5.1050878
 - MutagenObjectType: PlacedObject
-  FormKey: 000CF3:BetterSkystoneCastle-UniqueTreasures.esp
+  FormKey: 000F53:BetterSkystoneCastle-UniqueTreasures.esp
   MajorRecordFlagsRaw: 1024
-  EditorID: BSC_SUT_HiddenShapes
+  EditorID: BSC_SUT_HiddenShapes2
   SkyrimMajorRecordFlags:
   - 0x400
   VirtualMachineAdapter:
@@ -89,6 +89,18 @@ Persistent:
           Object: 000A78:BetterSkystoneCastle-UniqueTreasures.esp
         - Name: ''
           Object: 000A78:BetterSkystoneCastle-UniqueTreasures.esp
+        - Name: ''
+          Object: 000A6C:BetterSkystoneCastle-UniqueTreasures.esp
+        - Name: ''
+          Object: 000A63:BetterSkystoneCastle-UniqueTreasures.esp
+        - Name: ''
+          Object: 000A63:BetterSkystoneCastle-UniqueTreasures.esp
+        - Name: ''
+          Object: 000A54:BetterSkystoneCastle-UniqueTreasures.esp
+        - Name: ''
+          Object: 000A66:BetterSkystoneCastle-UniqueTreasures.esp
+        - Name: ''
+          Object: 000A6F:BetterSkystoneCastle-UniqueTreasures.esp
       - MutagenObjectType: ScriptStringListProperty
         Name: Shapes
         Data:
@@ -100,6 +112,12 @@ Persistent:
         - Bee:2
         - Plane02
         - Bee01:4
+        - TGPitcher:1
+        - TGGoldenCandelstick:1
+        - TGGoldenCandelstick:4
+        - TG01DibellaStatue:3
+        - TGGoldenGoblet:1
+        - TGGoldenUrn01:1
   Base: 00003B:Skyrim.esm
   Placement:
     Position: 25118.875, 11097.674, 8288
@@ -113,7 +131,7 @@ Persistent:
   Base: 000034:Skyrim.esm
   Scale: 0.8
   LinkedReferences:
-  - Reference: 000CF3:BetterSkystoneCastle-UniqueTreasures.esp
+  - Reference: 000F53:BetterSkystoneCastle-UniqueTreasures.esp
   Placement:
     Position: 25118.875, 11097.674, 8288
     Rotation: 0, 0, 1.9634957

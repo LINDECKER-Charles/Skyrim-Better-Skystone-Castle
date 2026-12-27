@@ -20,9 +20,11 @@ Name:
   TargetLanguage: English
   Value: Leviathan Amethyst
 Model:
-  File: Clutter\Gemstones\Amethyst.nif
+  File: BSC\Casts\Amethyst.nif
   AlternateTextures:
-  - Name: AmethystBottom01
+  - Name: AmethystTop:0 0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: AmethystBottom01 1
     NewTexture: 000897:BetterSkystoneCastle.esp
     Index: 1
 ActivateTextOverride:
