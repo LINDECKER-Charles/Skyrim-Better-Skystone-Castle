@@ -40,7 +40,9 @@ sealed class VipChecks
 
         // The alias after the ones of the beds: the follower that a message is about.
         if (checks.AliasOf(spots.Count) is not { } chosen) report.Problem("the VIP Quarters have no alias for the one they talk about");
-        else foreach (var property in new[] { "SentMessage", "LaterMessage" }) checks.CheckText(checks.house.One(property), chosen);
+        else foreach (var message in plugins.Sources.LookedUpIn("BSC_VipQuarters", "FindAnswer").Select(id => new FormKey(plugins.Main.ModKey, id)).Prepend(checks.house.One("SentMessage"))) checks.CheckText(message, chosen);
+        checks.CheckHold(spots.Count);
+        checks.CheckTome();
         checks.CheckPower();
         checks.CheckAimedSpell();
         checks.CheckSale();
@@ -99,6 +101,51 @@ sealed class VipChecks
         var message = (IMessageGetter)plugins.Records[key];
         if (message.Quest.FormKey != quest.FormKey || message.Description.String?.Contains($"<Alias={alias.Name}>") != true || alias.Flags?.HasFlag(QuestAlias.Flag.StoresText) != true)
             report.Problem($"{message} cannot name {alias.Name}");
+    }
+
+    /// Whoever another mod calls back is held by a quest that no follower system outranks, for as long as they wait for the player: nothing else lets them leave with him again.
+    void CheckHold(int beds)
+    {
+        const string name = "the hold of the VIP Quarters";
+        const int HighestFramework = 99;
+        if (plugins.Sources.LookedUpIn("BSC_VipQuarters", "Keeper") is not [var id] || Told<IQuestGetter>(id) is not { } hold)
+        {
+            report.Problem($"{name} is not where BSC_VipQuarters looks for it");
+            return;
+        }
+        if (hold.Priority <= HighestFramework) report.Problem($"{name} has the priority {hold.Priority}: Nether's Follower Framework goes up to {HighestFramework}");
+        if (!hold.Aliases.Select(a => (int)a.ID).SequenceEqual(Enumerable.Range(0, beds))) report.Problem($"{name} does not have one alias per bed, in order");
+        var held = plugins.Sources.LookedUpIn("BSC_VipQuarters", "LivesHere") is [var known] ? Told<IPackageGetter>(known) : null;
+        foreach (var alias in hold.Aliases)
+        {
+            if (alias.Flags?.HasFlag(QuestAlias.Flag.Optional) != true || !alias.ForcedReference.IsNull) report.Problem($"{name}: {alias.Name} would keep the quest from starting, or is taken from the start");
+            if (held == null || alias.PackageData.Count != 1 || alias.PackageData[0].FormKey != held.FormKey) report.Problem($"{name}: {alias.Name} does not have the package that BSC_VipQuarters looks for");
+        }
+        if (held == null) return;
+        if (held.Conditions.All(c => c.Data is not IGetPlayerTeammateConditionDataGetter)) report.Problem($"{name} would keep someone who is on the road with the player");
+        if (held.Conditions.All(c => c.Data is not IGetActorValueConditionDataGetter { ActorValue: ActorValue.WaitingForPlayer })) report.Problem($"{name} would keep someone who was told to follow");
+        if (HouseholdChecks.Places(held).Any(p => !room.Contains(p))) report.Problem($"{name} sends them out of the room");
+    }
+
+    /// The spell in a book: within reach of whoever comes in, never in a bag, and nothing for a merchant or a sorting cart to know.
+    void CheckTome()
+    {
+        const string name = "the tome of the VIP Quarters";
+        var tomes = plugins.Records.Values.OfType<IPlacedObjectGetter>().Where(r => r.Script("BSC_VipTome") != null).ToList();
+        if (tomes.Count != 1)
+        {
+            report.Problem($"{tomes.Count} tomes in the VIP Quarters, not one");
+            return;
+        }
+        if (!room.Contains(tomes[0].FormKey)) report.Problem($"{name} is out of the room");
+        if (tomes[0].Script("BSC_VipTome").One("House") != quest.FormKey) report.Problem($"{name} teaches nothing");
+        if (plugins.Records.GetValueOrDefault(tomes[0].Base.FormKey) is not IBookGetter book || (book.Teaches as IBookSpellGetter)?.Spell.FormKey != new FormKey(plugins.Main.ModKey, AimedSpell))
+        {
+            report.Problem($"{name} is no book of the aimed spell");
+            return;
+        }
+        if (!book.Flags.HasFlag(Book.Flag.CantBeTaken)) report.Problem($"{name} can be taken");
+        if (book.Keywords is { Count: > 0 }) report.Problem($"{name} has keywords: it would be sold or sorted");
     }
 
     /// The one for whoever stands in front of the player: its script looks for them, so it stays on the player.

@@ -16,6 +16,9 @@ sealed class VipWriter
     /// Over the quests that send a follower or a spouse home (50 at most), under the ones that need them somewhere.
     const byte Priority = 55;
 
+    /// Over every follower system that was read: Nether's Follower Framework goes up to 99. Only for whoever would leave the room without it.
+    const byte HoldPriority = 100;
+
     /// Away from the origin of the cell, like the other rooms of this mod.
     static readonly P3Float Origin = new(8192, 8192, 0);
 
@@ -28,8 +31,11 @@ sealed class VipWriter
     /// Courage: a spell of the game made to be cast at an ally. It gives its delivery, its look and its sounds to ours.
     static readonly FormKey AtAnAlly = FormKey.Factory("04DEE8:Skyrim.esm");
 
+    /// The tome of the game that teaches it.
+    static readonly FormKey TomeOfTheSchool = FormKey.Factory("09E2AD:Skyrim.esm");
+
     /// What the scripts look up. Never change once delivered.
-    const uint AimedSpellId = 0x0F0300, DeadId = 0x0F0301, SummonedId = 0x0F0302, AnimalId = 0x0F0303;
+    const uint AimedSpellId = 0x0F0300, DeadId = 0x0F0301, SummonedId = 0x0F0302, AnimalId = 0x0F0303, HoldQuestId = 0x0F0480, HoldPackageId = 0x0F0481, PostedId = 0x0F0482;
 
     readonly PluginBuilder plugin;
     readonly Cell cell;
@@ -37,6 +43,7 @@ sealed class VipWriter
     readonly FormKey faction;
     readonly Layout.Piece[] layout = Layout.Read<Layout.Piece[]>("vip");
     readonly Dictionary<string, PlacedObject> placed = new();
+    Layout.Piece tome;
 
     /// <param name="like">Room of this mod that gives its light and its sounds.</param>
     public VipWriter(PluginBuilder plugin, Cell like)
@@ -70,7 +77,8 @@ sealed class VipWriter
         AddAlias("Chosen");
         AddRegister();
         AddQuestScript(stay, nights, AddPower());
-        AddAimedSpell();
+        AddTome(AddAimedSpell());
+        AddHold();
         Console.WriteLine($"{Beds} beds for the followers");
         return control;
     }
@@ -80,7 +88,12 @@ sealed class VipWriter
     void Place(Layout.Piece piece)
     {
         var (kind, number) = Split(piece.Key);
-        bool used = kind is "door" or "bed" or "plaque" or "spot" or "marker" or "register";
+        bool used = kind is "door" or "bed" or "plaque" or "spot" or "marker" or "register" or "tome";
+        if (kind == "tome")
+        {
+            tome = piece;
+            return;
+        }
         placed[piece.Key] = plugin.Place(cell, "vip", piece, Origin, kind switch
         {
             "plaque" => plugin.Activator("vip:" + piece.Key, "BSC_VipPlaque" + number, FreeName(int.Parse(number)), "Read", piece.Object),
@@ -131,7 +144,9 @@ sealed class VipWriter
     }
 
     /// Filled by the script. The game keeps the name of whoever is in it for the messages.
-    QuestAlias AddAlias(string name)
+    QuestAlias AddAlias(string name) => AddAlias(quest, name);
+
+    static QuestAlias AddAlias(Quest quest, string name)
     {
         uint id = quest.NextAliasID ?? 0;
         var alias = new QuestAlias
@@ -177,7 +192,7 @@ sealed class VipWriter
 
     /// <summary>The spell that sends the one it hits, from as far as a spell goes. It costs nothing, like the power: it is a service of the castle, not a skill to train. Nobody hears it nor
     /// takes offence. The scripts find it by its FormID: the quest of a save made before it has no property for it.</summary>
-    void AddAimedSpell()
+    Spell AddAimedSpell()
     {
         const string name = "Send One Companion to the VIP Quarters";
         var model = plugin.Find<ISpellGetter>(AtAnAlly);
@@ -220,6 +235,39 @@ sealed class VipWriter
         TellAimed(DeadId, "BSC_VipDead", "<Alias=Chosen> is dead: no bed can help.");
         TellAimed(SummonedId, "BSC_VipSummoned", "<Alias=Chosen> only obeys a spell, and will vanish with it: no bed is needed.");
         TellAimed(AnimalId, "BSC_VipAnimal", "<Alias=Chosen> does not follow me: only the animals that travel with me have a place in the VIP Quarters.");
+        TellAimed(PostedId, "BSC_VipPosted", "<Alias=Chosen> works in the castle, and is back at their post.");
+        return spell;
+    }
+
+    /// <summary>The spell in a book, near the door, for whoever lost it. A tome of the game goes with its first reading: this one is never taken, its script answers instead.
+    /// No keyword: it is not for sale.</summary>
+    void AddTome(Spell spell)
+    {
+        var model = plugin.Find<IBookGetter>(TomeOfTheSchool);
+        var lesson = new BookSpell();
+        lesson.Spell.SetTo(spell);
+        var book = plugin.Add(new Book(plugin.Key("book:VipTome"), SkyrimRelease.SkyrimSE)
+        {
+            EditorID = "BSC_VipTome", Name = "Spell Tome: " + spell.Name?.String, BookText = spell.Name?.String, Description = "", Type = Book.BookType.BookOrTome, Weight = model.Weight,
+            Model = model.Model?.DeepCopy(), ObjectBounds = model.ObjectBounds.DeepCopy(), Flags = Book.Flag.CantBeTaken, Teaches = lesson,
+        });
+        book.InventoryArt.SetTo(model.InventoryArt);
+        plugin.Place(cell, "vip", tome, Origin, book.FormKey, persistent: true).VirtualMachineAdapter = Scripts.Attach("BSC_VipTome", Scripts.Of("House", Key),
+            Scripts.Of("KnownMessage", Tell("BSC_VipTomeKnown", "I know this spell, and have the power that goes with it.")));
+    }
+
+    /// <summary>A quest of its own for whoever a mod calls back: the priority of a quest is the same for all its aliases, and the others may be needed by a story. One alias per bed, in the
+    /// same order.</summary>
+    void AddHold()
+    {
+        var hold = plugin.Add(new Quest(plugin.Fixed("vip:hold", HoldQuestId), SkyrimRelease.SkyrimSE)
+        {
+            EditorID = "BSC_VipHoldQuest", Name = "Guests of the VIP Quarters who are called back", Flags = HouseholdWriter.Running, Priority = HoldPriority, QuestFormVersion = 0, NextAliasID = 0,
+        });
+        // Day and night in the room: the beds there are theirs by the faction of their other alias.
+        var stay = plugin.Add(PackageFactory.Sandbox(plugin.Fixed("pack:VipHeld", HoldPackageId), "BSC_PackVipHeld", PackageArea.Near(placed["marker:lounge"].FormKey, 1900),
+            conditions: [.. WhileHere(), PackageCondition.Waiting()]));
+        for (int number = 1; number <= Beds; number++) AddAlias(hold, $"Held{number:00}").PackageData.Add(stay);
     }
 
     void TellAimed(uint id, string editorId, string text) => plugin.MessageAbout(plugin.Fixed("msg:" + editorId, id), Key, "Chosen", editorId, text);
@@ -229,12 +277,11 @@ sealed class VipWriter
     void AddQuestScript(FormKey stay, IReadOnlyList<FormKey> nights, FormKey power) => quest.VirtualMachineAdapter.Scripts.Add(Scripts.Entry("BSC_VipQuarters",
         Scripts.Of("Spots", All("spot")), Scripts.Of("Plaques", All("plaque")), Scripts.Of("Nights", nights), Scripts.Of("Stay", stay), Scripts.Of("Room", cell.FormKey), Scripts.Of("Sending", power),
         Scripts.Of("FollowerQuest", FollowerQuest), Scripts.Of("Candidates", Candidates), Scripts.Of("Residents", RoomWriter.Residents),
-        Scripts.Of("SentMessage", About("Chosen", "BSC_VipSent", "<Alias=Chosen> is on the way to the VIP Quarters.")),
-        Scripts.Of("LaterMessage", About("Chosen", "BSC_VipLater", "<Alias=Chosen> has a bed in the VIP Quarters, and will go there once we part ways.")),
+        Scripts.Of("SentMessage", About("Chosen", "BSC_VipSent", "<Alias=Chosen> leaves my service for the VIP Quarters.")),
         Scripts.Of("RefusedMessage", Tell("BSC_VipRefused", "Only someone who follows me, or would, can have a bed in the VIP Quarters.")),
         Scripts.Of("ResidentMessage", Tell("BSC_VipResident", "They live in the castle already.")),
         Scripts.Of("FullMessage", Tell("BSC_VipFull", "Every bed of the VIP Quarters is taken.")),
-        Scripts.Of("EveryoneMessage", Tell("BSC_VipEveryone", "Sent to the VIP Quarters: %.0f. Waiting for us to part ways: %.0f.")),
+        Scripts.Of("EveryoneMessage", Tell("BSC_VipEveryone", "Sent to the VIP Quarters: %.0f.")),
         Scripts.Of("NobodyMessage", plugin.Message("BSC_VipNobody", "Nobody is in front of me. Send all my followers who are here to the VIP Quarters?", "VIP Quarters", "Send them all", "Leave"))));
 
     IEnumerable<FormKey> All(string kind) => Enumerable.Range(1, Beds).Select(n => placed[$"{kind}:{n}"].FormKey);

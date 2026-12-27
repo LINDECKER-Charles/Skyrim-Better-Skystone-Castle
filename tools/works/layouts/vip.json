@@ -208,6 +208,7 @@
   {"key": "hearth:booksEastRow4", "base": "8D3A6D:SkystoneCastle.esp", "at": [256.13, 605.0, 132.74], "scale": 0.9},
   {"key": "entry:desk", "base": "0D70EC:Skyrim.esm", "at": [256.0, -99.0, 0.2], "turn": [0, 0, 180]},
   {"key": "register", "base": "05BDB2:Skyrim.esm", "at": [256.0, -73.0, 65.8], "turn": [0, 0, 180], "scale": 0.8},
+  {"key": "tome", "base": "09E2AD:Skyrim.esm", "at": [221.5, -75.0, 64.3], "turn": [0, 0, 180]},
   {"key": "entry:candle", "base": "84FAF1:SkystoneCastle.esp", "at": [292.0, -92.0, 63.5], "scale": 1.2},
   {"key": "welcome:sideboard", "base": "0C29DD:Skyrim.esm", "at": [-256.0, -99.0, -0.1], "turn": [0, 0, 180]},
   {"key": "welcome:apples", "base": "82C1C6:SkystoneCastle.esp", "at": [-280.0, -92.0, 63.2], "scale": 0.8},

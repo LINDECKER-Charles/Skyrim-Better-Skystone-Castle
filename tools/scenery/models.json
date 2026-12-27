@@ -73,6 +73,7 @@
   "meshes\\clutter\\books\\book01.nif": { "mount": "Stands", "up": null },
   "meshes\\clutter\\books\\note01\\note03.nif": { "mount": "Wall", "front": "+Z", "up": null },
   "meshes\\clutter\\books\\note01\\note04.nif": { "mount": "Wall", "front": "+Z", "up": null },
+  "meshes\\clutter\\books\\spelltomeillusionlowpoly.nif": { "mount": "Stands", "up": null },
   "meshes\\clutter\\brewerycasklargeclosed01.nif": { "mount": "Stands", "front": "+Y" },
   "meshes\\clutter\\candles\\candlehornchandelier01.nif": { "mount": "Ceiling" },
   "meshes\\clutter\\candles\\candlehornfloor01.nif": { "mount": "Stands" },

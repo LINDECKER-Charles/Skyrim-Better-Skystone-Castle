@@ -280,6 +280,8 @@ sealed class MiniCastle
         game.Quests.Add(new Quest(Id(game, 0x0750BA), Release) { EditorID = "DialogueFollower" });
         // What the VIP Quarters look up, to know an animal.
         game.Keywords.Add(new Keyword(Id(game, 0x013798), Release) { EditorID = "ActorTypeAnimal" });
+        // What a follower with a mod of his own is given and loses when he is told farewell.
+        foreach (var (id, name) in new[] { (0x05C84Cu, "DismissedFollowerFaction"), (0x0BD738u, "CurrentHireling") }) game.Factions.Add(new Faction(Id(game, id), Release) { EditorID = name });
         // What the loading sign looks up: the black screen of the game, and the location of the castle.
         foreach (var (id, name) in new[] { (0x0F756Du, "FadeToBlackImod"), (0x0F756Eu, "FadeToBlackHoldImod"), (0x0F756Fu, "FadeToBlackBackImod") })
             game.ImageSpaceAdapters.Add(new ImageSpaceAdapter(Id(game, id), Release) { EditorID = name });
