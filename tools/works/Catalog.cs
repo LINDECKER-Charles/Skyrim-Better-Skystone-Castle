@@ -24,7 +24,7 @@ static class Catalog
     public static readonly Section[] Sections =
     {
         new("CompanyHall", "Company Hall", 4000,
-            "The old baths under the throne room are sealed. The masons would drain them and fit out a hall where people come to be hired.",
+            "The old baths under the throne room are sealed. The masons would clean them, for the guests to bathe, and fit out a hall around them where people come to be hired.",
             new[] { Door("22EC84", 4000, 1753, 0) }),
         new("DiningHall", "Dining Hall", 15000,
             "The dining hall was never finished, nor its kitchen, its library and its baths. The masons are ready to start.",

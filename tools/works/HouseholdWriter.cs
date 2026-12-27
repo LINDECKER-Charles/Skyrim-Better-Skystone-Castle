@@ -18,17 +18,17 @@ sealed class HouseholdWriter
     record Place(string Room, string Marker, uint Radius);
 
     static readonly Place Dining = new("DiningHall", "table", 700), Table = new("DiningHall", "feast", 480), Library = new("DiningHall", "library", 500),
-        Baths = new("DiningHall", "baths", 450), Throne = new("CompanyHall", "throne", 900), Company = new("CompanyHall", "hall", 500), Garden = new("Garden", "garden", 1200);
+        Baths = new("DiningHall", "baths", 450), Throne = new("CompanyHall", "throne", 900), Company = new("CompanyHall", "hall", 500), Pool = new("CompanyHall", "pool", 450), Garden = new("Garden", "garden", 1200);
 
     /// The nine chairs around the war table are 190 to 360 away from its marker, the next seat 610.
     static readonly Place WarTable = new("Underkeep", "council", 400);
 
-    /// What the guests do with their day, one line per kind of guest. Whatever is not built is left out: they stay in the dining hall.
+    /// What the guests do with their day, one line per kind of guest, the first that fits. Whatever is not built is left out: they stay in the dining hall.
     static readonly (int From, int To, Place Where)[][] Strolls =
     {
-        new[] { (6, 9, Baths), (9, 13, Garden), (13, 17, Library), (17, 22, Company) },
-        new[] { (6, 10, Dining), (10, 14, Throne), (14, 18, Garden), (18, 22, Company) },
-        new[] { (6, 10, Library), (10, 13, Company), (13, 17, Baths), (17, 22, Throne) },
+        new[] { (6, 9, Baths), (9, 13, Garden), (13, 17, Library), (17, 19, Pool), (17, 22, Company) },
+        new[] { (6, 10, Dining), (10, 14, Throne), (14, 18, Garden), (20, 22, Pool), (18, 22, Company) },
+        new[] { (6, 10, Library), (11, 13, Pool), (10, 13, Company), (13, 17, Baths), (17, 22, Throne) },
     };
 
     /// Packages of the castle that send its people into a section. The last one goes to the terrace at the end of the garden.

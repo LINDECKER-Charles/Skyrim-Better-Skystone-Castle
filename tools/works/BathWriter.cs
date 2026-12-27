@@ -5,14 +5,17 @@ using Noggog;
 
 namespace CastleWorks;
 
-/// <summary>The bath of the Dining Hall: the water that the player steps into, what undresses them there and dresses them again, and what frees
-/// the people who left a bath without their clothes.</summary>
+/// <summary>The bath of the Dining Hall and the one of the Company Hall: the water that the player steps into, what undresses them there and dresses them again, and what
+/// frees the people who left a bath without their clothes.</summary>
 sealed class BathWriter(PluginBuilder plugin, RoomWriter rooms)
 {
-    /// <summary>BSC_Bather looks these two up by number.</summary>
-    public const uint QuestId = 0x0F0004, SwitchId = 0x0F000A;
+    /// <summary>BSC_Bather looks these up by number.</summary>
+    public const uint QuestId = 0x0F0004, SwitchId = 0x0F000A, SurfaceId = 0x0F0440;
 
-    const string Room = "DiningHall";
+    /// The exceptions of tools/audit name it.
+    const uint RacksId = 0x0F0441;
+
+    const string Room = "DiningHall", Guests = "CompanyHall";
 
     /// As wide and long as the trigger 6EC954 of the castle. It goes from the bottom of the pool to under the surface (-260), so that walking
     /// on the floor (-256) or sitting on the ledges (-247) does not count as a bath.
@@ -20,6 +23,9 @@ sealed class BathWriter(PluginBuilder plugin, RoomWriter rooms)
 
     /// Between the water and the floor around it.
     const float Brim = -264;
+
+    /// The bath of the Company Hall, from wall to wall. Its box is as far under the water (-320) as the other one: the floor around is at -300.
+    static readonly P3Float GuestPoolMiddle = new(6123, 1773, -385), GuestPoolWater = new(720, 706, 110);
 
     /// <summary>00SkystoneExtLocation, the location of the grounds. The one of every room, 00SkystoneLocation (3EEDE1), is a child of it.</summary>
     static readonly FormKey Castle = FormKey.Factory("3EEDE2:SkystoneCastle.esp");
@@ -43,6 +49,8 @@ sealed class BathWriter(PluginBuilder plugin, RoomWriter rooms)
         var water = plugin.BoxActivator("bathWater", "BSC_BathWater", null, null, PoolWater);
         plugin.PlaceBox(cell, Room + ":bathWater", water, PoolMiddle, PoolWater, 0, BoxLayer.Enter).VirtualMachineAdapter = Scripts.Attach("BSC_BathWater", Scripts.Of("Bath", towel));
 
+        var guestPool = AddGuestPool(towel);
+
         foreach (var (bath, trigger) in Watched) Watch(bath, plugin.Find<IPlacedObjectGetter>(trigger));
 
         plugin.Global(plugin.Fixed("bathundress", SwitchId), "BSC_BathUndress", 1);
@@ -59,8 +67,28 @@ sealed class BathWriter(PluginBuilder plugin, RoomWriter rooms)
         alias.VoiceTypes.SetTo(FormKey.Null);
         alias.ForcedReference.SetTo(Player);
         quest.Aliases.Add(alias);
-        Scripts.AttachToAlias(quest, alias.ID, "BSC_BathPeople", Scripts.Of("Pools", plugin.FormList("Baths", "BSC_Baths", Pools)),
+        Scripts.AttachToAlias(quest, alias.ID, "BSC_BathPeople", Scripts.Of("Pools", plugin.FormList("Baths", "BSC_Baths", [.. Pools, guestPool])),
             Scripts.Of("CastleSpell", CastleSpell), Scripts.Of("CastleEffect", CastleEffect), Scripts.Of("Castle", Castle));
+    }
+
+    /// <summary>The bath of the Company Hall. Version 0.1.0 dried it: a save keeps hidden what a marker hid, the water and the trigger of the castle with it. So the water is a new
+    /// one, and our box does what that trigger did.</summary>
+    /// <returns>Its water.</returns>
+    FormKey AddGuestPool(FormKey towel)
+    {
+        var cell = rooms.CellOf(Guests);
+        var surface = rooms.PlaceUse(Guests, rooms.Use(Guests, "pool"), persistent: true);
+        surface.EditorID = "BSC_GuestPool";
+        var water = plugin.BoxActivator("guestWater", "BSC_GuestBathWater", null, null, GuestPoolWater);
+        plugin.PlaceBox(cell, Guests + ":bathWater", water, GuestPoolMiddle, GuestPoolWater, 0, BoxLayer.Enter).VirtualMachineAdapter =
+            Scripts.Attach("BSC_BathWater", Scripts.Of("Bath", towel), Scripts.Of("Undressing", CastleSpell));
+        plugin.Place(cell, plugin.Fixed("pool:surface", SurfaceId), PluginBuilder.Marker, GuestPoolMiddle + new P3Float(0, 0, GuestPoolWater.Z / 2), default, editorId: "BSC_PoolSurface", persistent: true);
+
+        var racks = rooms.Racks(Guests);
+        var spots = racks.Select((r, i) => plugin.Place(cell, $"{Guests}:rack:{i + 1}:spot", PluginBuilder.Heading, r.Support.Placement.Position, r.Support.Placement.Rotation, persistent: true).FormKey).ToList();
+        plugin.PlaceHidden(cell, default, plugin.Fixed("pool:racks", RacksId), "BSC_PoolRacks").VirtualMachineAdapter = Scripts.Attach("BSC_PoolRacks",
+            Scripts.Of("Supports", racks.Select(r => r.Support.FormKey)), Scripts.Of("Racks", racks.Select(r => r.Handle.FormKey)), Scripts.Of("Spots", spots));
+        return surface.FormKey;
     }
 
     /// <summary>A box of ours over a trigger that undresses people: a door from room to room tells no script that they left.</summary>

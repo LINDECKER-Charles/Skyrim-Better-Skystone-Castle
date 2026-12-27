@@ -71,15 +71,25 @@ static class FlickerCheck
             var (one, other) = (room[pair.Key.Item1], room[pair.Key.Item2]);
             float all = pair.Sum(p => p.Area);
             if (all < Least) continue;
-            var seen = pair.OrderByDescending(p => p.Area).Take(400).Where(p => isSeen(p.At, faces[p.One].Normal)).ToList();
-            float area = seen.Sum(p => p.Area);
+            var seen = pair.OrderByDescending(p => p.Area).Take(400).Select(p => Seen(p.Area, p.Shared, faces[p.One].Normal)).Where(s => s.Area > 0).ToList();
+            float area = seen.Sum(s => s.Area);
             if (area < Least) continue;
             var at = seen[0].At;
             yield return new("flicker", $"{one.Label} and {(other.Piece.Id == one.Piece.Id ? $"its own #{other.Shape.Number} {other.Shape.Name}" : other.Label)} lie in one plane over {area:0} square units, {pair.Max(p => p.Gap):0.00} apart, at {Place(at)}: {File(one)} against {File(other)}",
                 one.Piece.IsOurs || other.Piece.IsOurs, area, area, one.Piece, other.Piece);
         }
 
-        IEnumerable<(int One, int Other, float Area, float Gap, Vector3 At)> Pairs((int X, int Y, int Z, int Side) box, List<int> held)
+        // The middle may be behind something while a strip along the edge shows, as beside a door: then each part counts for its share.
+        (float Area, Vector3 At) Seen(float area, List<Vector3> shared, Vector3 normal)
+        {
+            var middle = Middle(shared);
+            if (isSeen(middle, normal)) return (area, middle);
+            var parts = Parts(shared, middle).ToList();
+            var shown = parts.Where(p => isSeen(p, normal)).ToList();
+            return shown.Count == 0 ? (0, middle) : (area * shown.Count / parts.Count, shown[0]);
+        }
+
+        IEnumerable<(int One, int Other, float Area, float Gap, List<Vector3> Shared)> Pairs((int X, int Y, int Z, int Side) box, List<int> held)
         {
             for (int i = 0; i < held.Count; i++)
                 for (int j = i + 1; j < held.Count; j++)
@@ -96,8 +106,20 @@ static class FlickerCheck
                     if (area < Speck) continue;
                     float gap = shared.Max(p => MathF.Abs(Vector3.Dot(other.Normal, p - other.A)));
                     if (gap > Apart || alike && shared.All(p => IsRepeat(one.TextureAt(p) - other.TextureAt(p)))) continue;
-                    yield return (held[i], held[j], area, gap, shared.Aggregate(Vector3.Zero, (s, p) => s + p) / shared.Count);
+                    yield return (held[i], held[j], area, gap, shared);
                 }
+        }
+    }
+
+    static Vector3 Middle(List<Vector3> shape) => shape.Aggregate(Vector3.Zero, (s, p) => s + p) / shape.Count;
+
+    /// Points spread over a polygon: towards each corner and the middle of each side, never on the edge itself, which touches the next face.
+    static IEnumerable<Vector3> Parts(List<Vector3> shape, Vector3 middle)
+    {
+        for (int i = 0; i < shape.Count; i++)
+        {
+            yield return Vector3.Lerp(middle, shape[i], 0.8f);
+            yield return Vector3.Lerp(middle, (shape[i] + shape[(i + 1) % shape.Count]) / 2, 0.8f);
         }
     }
 

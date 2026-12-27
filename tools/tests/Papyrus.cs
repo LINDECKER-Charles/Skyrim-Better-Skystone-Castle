@@ -35,29 +35,40 @@ sealed class Papyrus
         readonly Dictionary<string, object> fields = new(Same);
         readonly Dictionary<string, Function> functions = new(Same);
         readonly Dictionary<Function, Func<Frame, Returned>> compiled = new(ReferenceEqualityComparer.Instance);
+        readonly bool states;
 
         public Instance(string source, IHost host) : this([source], host) { }
 
         /// <param name="sources">The script last, after the ones it extends: what it writes again takes their place, and <c>Parent</c> reaches it.</param>
-        public Instance(string[] sources, IHost host)
+        /// <param name="states">Keeps the functions of each state apart, as the game does. Without it, the last one written stands for all, and the host answers <c>GoToState</c>.</param>
+        public Instance(string[] sources, IHost host, bool states = false)
         {
             Host = host;
+            this.states = states;
             for (int level = 0; level < sources.Length; level++) Read(sources[level], level);
         }
 
         void Read(string source, int level)
         {
             var lines = Regex.Replace(source, @"\{[^}]*\}", "").Split('\n').Select(l => Regex.Replace(l, @";.*$", "").Trim()).Where(l => l.Length > 0).ToList();
+            string state = "";
             for (int i = 0; i < lines.Count; i++)
             {
-                if (Regex.Match(lines[i], @"^(?:\w+(?:\[\])?\s+)?(?:Function|Event)\s+(\w+)\s*\((.*)\)(.*)$", RegexOptions.IgnoreCase) is { Success: true } opening)
+                if (states && Regex.Match(lines[i], @"^(Auto\s+)?State\s+(\w+)$", RegexOptions.IgnoreCase) is { Success: true } block)
+                {
+                    state = block.Groups[2].Value + ".";
+                    if (block.Groups[1].Success) State = block.Groups[2].Value;
+                }
+                else if (states && Same.Equals(lines[i], "EndState")) state = "";
+                else if (Regex.Match(lines[i], @"^(?:\w+(?:\[\])?\s+)?(?:Function|Event)\s+(\w+)\s*\((.*)\)(.*)$", RegexOptions.IgnoreCase) is { Success: true } opening)
                 {
                     if (Regex.IsMatch(opening.Groups[3].Value, @"\bnative\b", RegexOptions.IgnoreCase)) continue;
                     int end = lines.FindIndex(i, l => Regex.IsMatch(l, "^End(Function|Event)$", RegexOptions.IgnoreCase));
                     var parameters = opening.Groups[2].Value.Split(',', StringSplitOptions.RemoveEmptyEntries).Select(p => Regex.Match(p.Trim(), @"^\S+\s+(\w+)\s*(?:=\s*(.+))?$")).ToList();
-                    functions[opening.Groups[1].Value] = new(parameters.Select(p => p.Groups[1].Value).ToArray(),
+                    string name = state + opening.Groups[1].Value;
+                    functions[name] = new(parameters.Select(p => p.Groups[1].Value).ToArray(),
                         parameters.Select(p => p.Groups[2].Success ? new Expression(p.Groups[2].Value).Whole() : null).ToArray(), lines.GetRange(i + 1, end - i - 1).ToArray(),
-                        functions.TryGetValue(opening.Groups[1].Value, out var before) ? before.Level < level ? before : before.Hidden : null, level);
+                        functions.TryGetValue(name, out var before) ? before.Level < level ? before : before.Hidden : null, level);
                     i = end;
                 }
                 else if (Regex.Match(lines[i], @"^(\w+(?:\[\])?)\s+(?:Property\s+)?(\w+)(?:\s*=\s*(.+?))?(?:\s+(?:Auto|AutoReadOnly|Hidden))*$", RegexOptions.IgnoreCase) is { Success: true } field && !Same.Equals(field.Groups[1].Value, "ScriptName"))
@@ -66,6 +77,9 @@ sealed class Papyrus
         }
 
         internal IHost Host { get; }
+
+        /// <summary>The state it is in, once told apart.</summary>
+        public string State { get; private set; } = "";
 
         public object this[string field]
         {
@@ -77,7 +91,13 @@ sealed class Papyrus
 
         public object Call(string name, params object[] arguments)
         {
-            if (!functions.TryGetValue(name, out var function)) return Host.Call(this, name, arguments);
+            if (states && Same.Equals(name, "GetState")) return State;
+            if (states && Same.Equals(name, "GoToState"))
+            {
+                State = (string)arguments[0];
+                return null;
+            }
+            if (!functions.TryGetValue($"{State}.{name}", out var function) && !functions.TryGetValue(name, out function)) return Host.Call(this, name, arguments);
             return Run(name, function, arguments);
         }
 

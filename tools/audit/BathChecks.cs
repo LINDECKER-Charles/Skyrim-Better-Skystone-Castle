@@ -59,6 +59,7 @@ sealed class BathChecks
         var placed = Placed(mods);
         var pools = placed.Where(p => IsWater(p.Reference)).ToList();
         int live = 0, off = 0;
+        var over = new Dictionary<IPlacedObjectGetter, List<IPlacedObjectGetter>>();
         foreach (var (trigger, place) in placed.Where(p => Undresses(p.Reference)))
         {
             if (IsGone(trigger))
@@ -67,9 +68,20 @@ sealed class BathChecks
                 continue;
             }
             live++;
-            if (!pools.Any(p => p.Place == place && !IsGone(p.Reference) && Lasts(p.Reference, trigger) && Covers(p.Reference, trigger)))
+            var under = pools.Where(p => p.Place == place && !IsGone(p.Reference) && Lasts(p.Reference, trigger) && Covers(p.Reference, trigger, IsOurs(trigger) ? Slack : 0)).ToList();
+            foreach (var (pool, _) in under)
+            {
+                if (!over.TryGetValue(pool, out var triggers)) over[pool] = triggers = [];
+                triggers.Add(trigger);
+            }
+            if (under.Count == 0)
                 report.Problem($"{trigger} undresses people at {trigger.Placement?.Position}, where there is no water ({played}): it must go with the pool");
         }
+        // Each of them gives its own clothes back: with ours and another, someone gets dressed in the water, or never again.
+        foreach (var (pool, triggers) in over)
+            for (int i = 0; i < triggers.Count; i++)
+                foreach (var other in triggers.Skip(i + 1).Where(o => (IsOurs(o) || IsOurs(triggers[i])) && !Yields(o, triggers[i]) && !Yields(triggers[i], o)))
+                    report.Problem($"{triggers[i]} and {other} both undress people in {pool} ({played})");
         report.Note($"triggers that undress people, {played}: {live} over water, {off} off");
     }
 
@@ -88,10 +100,16 @@ sealed class BathChecks
 
     bool IsWater(IPlacedObjectGetter reference) => BaseOf(reference)?.WaterType.IsNull == false;
 
+    /// Our box over the bath whose own trigger is gone for good.
+    static bool IsOurs(IPlacedObjectGetter trigger) => trigger.Script(Water)?.One("Undressing").IsNull == false;
+
+    /// Our box looks this trigger up, and leaves people to it while it is there.
+    bool Yields(IPlacedObjectGetter trigger, IPlacedObjectGetter other) => IsOurs(trigger) && plugins.Sources.OptionalLookups.Any(l => l.Script == Water && l.Record == other.FormKey);
+
     /// By its script: LA_NakedActivator of the castle, or one of Diziet's Player Home Bath Undressing. A box, not a switch that the player uses.
-    bool Undresses(IPlacedObjectGetter reference) => reference.Primitive != null
-        && new[] { reference.VirtualMachineAdapter, BaseOf(reference)?.VirtualMachineAdapter }.Where(v => v != null).SelectMany(v => v.Scripts)
-            .Any(s => s.Name.Equals("LA_NakedActivator", StringComparison.OrdinalIgnoreCase) || s.Name.StartsWith("dz_undress_", StringComparison.OrdinalIgnoreCase));
+    bool Undresses(IPlacedObjectGetter reference) => reference.Primitive != null && (IsOurs(reference)
+        || new[] { reference.VirtualMachineAdapter, BaseOf(reference)?.VirtualMachineAdapter }.Where(v => v != null).SelectMany(v => v.Scripts)
+            .Any(s => s.Name.Equals("LA_NakedActivator", StringComparison.OrdinalIgnoreCase) || s.Name.StartsWith("dz_undress_", StringComparison.OrdinalIgnoreCase)));
 
     /// <summary>True when nothing can show a reference: it is off by itself, or follows a marker of ours that is off and that nothing holds.</summary>
     bool IsGone(IPlacedObjectGetter reference)
@@ -235,13 +253,25 @@ sealed class BathChecks
         if (brim <= surface) report.Problem($"{Bather}: the brim, {brim}, is not over the surface, {surface}: the player would be dressed again in the water");
         var boxes = plugins.Main.EnumerateMajorRecords<ICellGetter>()
             .SelectMany(c => c.Persistent.Concat(c.Temporary).OfType<IPlacedObjectGetter>().Where(r => r.Script(Water) != null).Select(r => (Box: r, Cell: c.FormKey))).ToList();
+        // The bath that a save made before it existed does not know: the script finds this marker by its number.
+        var looked = plugins.Sources.LookedUpBy(Bather);
+        var marks = Placed([plugins.Main]).Where(p => looked.Contains(p.Reference.FormKey.ID)).ToList();
         if (boxes.Count == 0) report.Problem($"no {Water}: nothing undresses the player");
         foreach (var (box, place) in boxes)
         {
             if (box.EnableParent != null) report.Problem($"{box} follows {box.EnableParent.Reference.FormKey}: the bath would stop with it");
-            if (place != cell) report.Problem($"{box} is in {place}, but {Bather} looks for the player in {cell}");
+            float top = surface;
+            if (place != cell)
+            {
+                if (marks.FirstOrDefault(m => m.Place == place).Reference is { Placement: { } mark }) top = mark.Position.Z;
+                else
+                {
+                    report.Problem($"{box} is in {place}, but {Bather} looks for the player in {cell}");
+                    continue;
+                }
+            }
             if (box.Primitive == null || box.Placement == null) report.Problem($"{box} has no box to walk into");
-            else if (Math.Abs(box.Placement.Position.Z + box.Primitive.Bounds.Z / 2 - surface) > 1) report.Problem($"{box}: its top is not at {surface}, where {Bather} believes the water to be");
+            else if (Math.Abs(box.Placement.Position.Z + box.Primitive.Bounds.Z / 2 - top) > 1) report.Problem($"{box}: its top is not at {top}, where {Bather} believes the water to be");
         }
     }
 }

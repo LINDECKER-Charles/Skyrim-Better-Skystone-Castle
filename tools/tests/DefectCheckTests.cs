@@ -60,6 +60,16 @@ public class DefectCheckTests
         Assert.Empty(FlickerCheck.Find([floor, Stands(Board(Stone), Vector3.Zero)], (_, _) => false));
     }
 
+    /// <summary>The wall and the pillar beside the doors of the armory: the door hides the middle of what they share, not the strip in front of it.</summary>
+    [Fact]
+    public void Two_faces_whose_middle_is_hidden()
+    {
+        Worn[] room = [Stands(Board(), Vector3.Zero), Stands(Board(Stone), Vector3.Zero)];
+        var strip = Assert.Single(FlickerCheck.Find(room, (at, _) => at.X < 25));
+        Assert.InRange(strip.Size, FlickerCheck.Least, 5000);
+        Assert.Empty(FlickerCheck.Find(room, (at, _) => at.X < 1)); // Nothing but the edge.
+    }
+
     static Piece Slab(string id, Vector3 at, string model = @"meshes\slab.nif") => new(id, "Slab", model, MiniModels.MeshOf(Solid.Box(new(0, 0, -20), new(100, 100, 0)).ToArray()), at, Matrix4x4.Identity, 1, true, false, false);
 
     static IReadOnlyList<Defect> Stacked(Vector3 second, string model = @"meshes\slab.nif", bool isArchitecture = true, bool isSeen = true) =>

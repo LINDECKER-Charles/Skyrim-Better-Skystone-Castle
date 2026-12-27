@@ -24,6 +24,7 @@ sealed class MiniBath
 
     /// What a trigger of another mod is placed with.
     readonly FormKey otherBox;
+    FormKey towel;
 
     /// <summary>Water and trigger of the bath, and of the pool to drain, as the castle has them.</summary>
     public PlacedObject Pool { get; }
@@ -46,6 +47,11 @@ sealed class MiniBath
     /// <summary>Our box over the bath of the castle.</summary>
     public PlacedObject Watch { get; private set; }
     public Quest Quest { get; private set; }
+
+    /// <summary>The bath that lost the trigger of the castle: its water, our box that undresses everyone there, and the marker that tells how high it is.</summary>
+    public PlacedObject SecondPool { get; private set; }
+    public PlacedObject SecondBox { get; private set; }
+    public PlacedObject Surface { get; private set; }
     public FormList Pools { get; private set; }
 
     /// <summary>The baths as the castle has them, before our plugin.</summary>
@@ -79,9 +85,10 @@ sealed class MiniBath
     public void AddWorks(PluginBuilder plugin, Cell hall, SkyrimMod main)
     {
         Box = plugin.PlaceBox(hall, "bathWater", plugin.BoxActivator("bathWater", "BSC_BathWater", null, null, Size), here - new P3Float(0, 0, Size.Z / 2), Size, 0, BoxLayer.Enter);
-        var towel = plugin.PlaceHidden(hall, here, "ref:towel", "BSC_Towel");
-        towel.VirtualMachineAdapter = Scripts.Attach("BSC_Refreshment");
-        Box.VirtualMachineAdapter = Scripts.Attach("BSC_BathWater", Scripts.Of("Bath", towel.FormKey));
+        var cloth = plugin.PlaceHidden(hall, here, "ref:towel", "BSC_Towel");
+        cloth.VirtualMachineAdapter = Scripts.Attach("BSC_Refreshment");
+        towel = cloth.FormKey;
+        Box.VirtualMachineAdapter = Scripts.Attach("BSC_BathWater", Scripts.Of("Bath", towel));
         Watch = plugin.PlaceBox(plugin.CellOf(baths.FormKey), "bathWatch", plugin.BoxActivator("bathWatch", "BSC_BathWatch", null, null, Size), here, Size, 0, BoxLayer.Enter);
         Watch.VirtualMachineAdapter = Scripts.Attach("BSC_BathWatch");
         plugin.Global(plugin.Fixed("bathundress", BathWriter.SwitchId), "BSC_BathUndress", 1);
@@ -119,6 +126,27 @@ sealed class MiniBath
         pool.Base.SetTo(Pool.Base);
         world.TopCell.Persistent.Add(pool);
         Pools.Items.Add(pool.ToLink<ISkyrimMajorRecordGetter>());
+    }
+
+    /// <summary>One more bath of ours beside the pool to drain, in the cell of the baths: the one the bather finds by its number.</summary>
+    public void AddSecond(PluginBuilder plugin)
+    {
+        var (cell, at) = (plugin.CellOf(baths.FormKey), here + new P3Float(4000, 0, 0));
+        SecondPool = plugin.Place(cell, "secondPool", Pool.Base.FormKey, at, default, persistent: true);
+        SecondBox = plugin.PlaceBox(cell, "secondBox", plugin.BoxActivator("secondBox", "BSC_SecondWater", null, null, Size), at - new P3Float(0, 0, Size.Z / 2 + 10), Size, 0, BoxLayer.Enter);
+        SecondBox.VirtualMachineAdapter = Scripts.Attach("BSC_BathWater", Scripts.Of("Bath", towel), Scripts.Of("Undressing", spell));
+        Surface = plugin.Place(cell, plugin.Fixed("pool:surface", BathWriter.SurfaceId), PluginBuilder.Marker, at - new P3Float(0, 0, 10), default, editorId: "BSC_PoolSurface", persistent: true);
+        Pools.Items.Add(SecondPool.ToLink<ISkyrimMajorRecordGetter>());
+    }
+
+    /// <summary>A trigger over the second bath: of the castle, or of the other mod.</summary>
+    public PlacedObject AddTriggerOverSecond(bool castles)
+    {
+        var at = new P3Float(4000, 0, 0);
+        if (castles) return AddTrigger(0x000956, at);
+        var trigger = Place(0x000956, otherBox, at, 0);
+        trigger.Primitive = Box200();
+        return trigger;
     }
 
     FormKey Id(uint id) => new(castle.ModKey, id);
