@@ -35,6 +35,7 @@
   "meshes\\bsc\\deep\\shelftreasure.nif": { "mount": "Stands", "front": "-Y" },
   "meshes\\bsc\\deep\\shelfweapons.nif": { "mount": "Stands", "front": "-Y" },
   "meshes\\bsc\\deep\\grillewall.nif": { "mount": "Stands" },
+  "meshes\\bsc\\deep\\keyback.nif": { "mount": "Stands", "front": "-Y" },
   "meshes\\bsc\\deep\\weaponboard.nif": { "mount": "Wall", "front": "-Y", "gap": 24 },
   "meshes\\clutter\\displaycases\\displaycaselgangled01.nif": { "mount": "Stands", "front": "-Y" },
   "meshes\\clutter\\displaycases\\displaycaselgflat01.nif": { "mount": "Stands", "front": "-Y" },
