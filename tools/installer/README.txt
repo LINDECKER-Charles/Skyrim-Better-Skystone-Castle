@@ -1,7 +1,7 @@
 BETTER SKYSTONE CASTLE {version}
 An overhaul of the player home Skystone Castle SE, by Lazz.
 
-EARLY VERSION, played by its author only. Keep a save from before you install it.
+Played by its author only, and not every part of it. Keep a save from before you install it.
 
 
 YOU NEED
