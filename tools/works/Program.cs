@@ -28,6 +28,8 @@ using Mutagen.Bethesda.Skyrim;
 //     What a version that is published puts behind the markers of the levels of detail, to keep in layouts/delivereddetail.json.
 //   collectibles <output> <plugin of a collection mod> <plugins whose models it uses, the game first>... [--versions <other copies of the plugin, whose files are read last>...] [--detail]
 //     What the pieces of the mod are, to keep in layouts/collectibles: see docs/mods/collections.md.
+//   whereabouts <output> <any file that names the items by FormKey> <plugins in load order>...
+//     Where each item comes from, as the records say it: the evidence behind the hints of the empty places (docs/HINTS.md).
 //   compare <game Data> <castle plugin> <plugin before> <plugin after>
 const SkyrimRelease Release = SkyrimRelease.SkyrimSE;
 
@@ -50,6 +52,11 @@ try
         return 0;
     }
     if (args[0] == "collectibles") return Measure(args[1], args[2], args[3..]);
+    if (args[0] == "whereabouts")
+    {
+        Whereabouts.Write(args[1], args[2], args[3..].Select(Open).ToList());
+        return 0;
+    }
     if (args[0] == "detail")
     {
         Console.WriteLine(System.Text.Json.JsonSerializer.Serialize(Detail.Published(Open(args[1])).OrderBy(p => p.Key.ToString(), StringComparer.Ordinal).ToDictionary(p => p.Key.ToString(), p => p.Value),
