@@ -241,7 +241,7 @@ Form[] Function AddArmory(BSC_ConfigMenu akMenu) Global
 	EndIf
 	Form[] Vaults = BSC_Uniques.Vaults().ToArray()
 	AddSum(akMenu, "Unique items", BSC_Tally.Uniques(Vaults), "On display in the Deep Armory. Of the items that a quest gives a choice between, one counts.")
-	AddSum(akMenu, "Replicas", BSC_Tally.Replicas(Vaults), "Copies of the items that a quest takes back, made at the Replica Workbench of the Deep Armory. The original takes the place of its replica: you may never need them all.")
+	AddSum(akMenu, "Replicas", BSC_Tally.Replicas(Vaults), "Copies of the items that a quest takes back, or that are wanted elsewhere too, made at the Replica Workbench of the Deep Armory. The original takes the place of its replica: you may never need them all.")
 	Return Vaults
 EndFunction
 
