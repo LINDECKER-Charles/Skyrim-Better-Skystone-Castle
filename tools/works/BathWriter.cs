@@ -12,8 +12,8 @@ sealed class BathWriter(PluginBuilder plugin, RoomWriter rooms)
     /// <summary>BSC_Bather looks these up by number.</summary>
     public const uint QuestId = 0x0F0004, SwitchId = 0x0F000A, SurfaceId = 0x0F0440;
 
-    /// The exceptions of tools/audit name it.
-    const uint RacksId = 0x0F0441;
+    /// <summary>The exceptions of tools/audit name it.</summary>
+    public const uint RacksId = 0x0F0441;
 
     const string Room = "DiningHall", Guests = "CompanyHall";
 
@@ -26,6 +26,9 @@ sealed class BathWriter(PluginBuilder plugin, RoomWriter rooms)
 
     /// The bath of the Company Hall, from wall to wall. Its box is as far under the water (-320) as the other one: the floor around is at -300.
     static readonly P3Float GuestPoolMiddle = new(6123, 1773, -385), GuestPoolWater = new(720, 706, 110);
+
+    /// Middle of the row of racks that stood in it from 0.1.0 to 0.4.2.
+    static readonly P3Float DryRacks = new(6180, 1417.6f, -428);
 
     /// <summary>00SkystoneExtLocation, the location of the grounds. The one of every room, 00SkystoneLocation (3EEDE1), is a child of it.</summary>
     static readonly FormKey Castle = FormKey.Factory("3EEDE2:SkystoneCastle.esp");
@@ -86,8 +89,9 @@ sealed class BathWriter(PluginBuilder plugin, RoomWriter rooms)
 
         var racks = rooms.Racks(Guests);
         var spots = racks.Select((r, i) => plugin.Place(cell, $"{Guests}:rack:{i + 1}:spot", PluginBuilder.Heading, r.Support.Placement.Position, r.Support.Placement.Rotation, persistent: true).FormKey).ToList();
+        var row = plugin.Place(cell, Guests + ":racks:from", PluginBuilder.Marker, DryRacks, default, persistent: true);
         plugin.PlaceHidden(cell, default, plugin.Fixed("pool:racks", RacksId), "BSC_PoolRacks").VirtualMachineAdapter = Scripts.Attach("BSC_PoolRacks",
-            Scripts.Of("Supports", racks.Select(r => r.Support.FormKey)), Scripts.Of("Racks", racks.Select(r => r.Handle.FormKey)), Scripts.Of("Spots", spots));
+            Scripts.Of("Supports", racks.Select(r => r.Support.FormKey)), Scripts.Of("Racks", racks.Select(r => r.Handle.FormKey)), Scripts.Of("Spots", spots), Scripts.Of("Bath", row.FormKey));
         return surface.FormKey;
     }
 
