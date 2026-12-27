@@ -20,62 +20,43 @@ Name:
   TargetLanguage: English
   Value: Floating Gemstone Globe
 Model:
-  File: RLG\globes\GemstonesClutter.nif
+  File: BSC\Casts\GemstoneGlobe.nif
   AlternateTextures:
-  - Name: EmeraldTop:0
+  - Name: AmethystTop:0 0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: AmethystBottom01 1
     NewTexture: 000897:BetterSkystoneCastle.esp
     Index: 1
-  - Name: EmeraldBottom01
+  - Name: DiamondBottom:0 2
     NewTexture: 000897:BetterSkystoneCastle.esp
     Index: 2
-  - Name: SapphireTop
+  - Name: DiamondTop:1 3
     NewTexture: 000897:BetterSkystoneCastle.esp
     Index: 3
-  - Name: SapphireBottom:1
+  - Name: EmeraldTop:0 4
     NewTexture: 000897:BetterSkystoneCastle.esp
     Index: 4
-  - Name: GarnetTop:0
+  - Name: EmeraldBottom01 5
     NewTexture: 000897:BetterSkystoneCastle.esp
     Index: 5
-  - Name: GarnetBottom01
+  - Name: SapphireTop 6
     NewTexture: 000897:BetterSkystoneCastle.esp
     Index: 6
-  - Name: EmeraldTop:0
+  - Name: SapphireBottom:1 7
     NewTexture: 000897:BetterSkystoneCastle.esp
     Index: 7
-  - Name: EmeraldBottom01
+  - Name: RubyTop 8
     NewTexture: 000897:BetterSkystoneCastle.esp
     Index: 8
-  - Name: RubyTop
+  - Name: RubyBottom:1 9
     NewTexture: 000897:BetterSkystoneCastle.esp
     Index: 9
-  - Name: RubyBottom:1
+  - Name: GarnetTop:0 10
     NewTexture: 000897:BetterSkystoneCastle.esp
     Index: 10
-  - Name: AmethystTop:0
+  - Name: GarnetBottom01 11
     NewTexture: 000897:BetterSkystoneCastle.esp
     Index: 11
-  - Name: AmethystBottom01
-    NewTexture: 000897:BetterSkystoneCastle.esp
-    Index: 12
-  - Name: DiamondBottom:0
-    NewTexture: 000898:BetterSkystoneCastle.esp
-    Index: 13
-  - Name: DiamondTop:1
-    NewTexture: 000897:BetterSkystoneCastle.esp
-    Index: 14
-  - Name: SapphireTop
-    NewTexture: 000897:BetterSkystoneCastle.esp
-    Index: 15
-  - Name: SapphireBottom:1
-    NewTexture: 000897:BetterSkystoneCastle.esp
-    Index: 16
-  - Name: GarnetTop:0
-    NewTexture: 000897:BetterSkystoneCastle.esp
-    Index: 17
-  - Name: GarnetBottom01
-    NewTexture: 000897:BetterSkystoneCastle.esp
-    Index: 18
 ActivateTextOverride:
   TargetLanguage: English
   Value: Place
