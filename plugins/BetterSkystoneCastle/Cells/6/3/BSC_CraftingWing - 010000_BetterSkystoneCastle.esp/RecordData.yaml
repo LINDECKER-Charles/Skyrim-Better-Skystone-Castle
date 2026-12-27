@@ -15776,8 +15776,8 @@ Temporary:
   Base: 9D63A0:SkystoneCastle.esp
   Scale: 1.7
   Placement:
-    Position: 9210, 9005.453, 176
-    Rotation: -1.5707964, -1.2246469E-16, 0
+    Position: 9210, 8996.703, 176
+    Rotation: -1.5707964, -0.1742, 0
 - MutagenObjectType: PlacedObject
   FormKey: 010251:BetterSkystoneCastle.esp
   Base: 03A15E:Skyrim.esm
