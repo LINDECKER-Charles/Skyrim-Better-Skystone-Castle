@@ -965,6 +965,15 @@ public class AuditTests
 
     // ---- VIP Quarters
 
+    /// <summary>A save of the first builds keeps the plates turned towards the wall.</summary>
+    [Fact]
+    public void A_plate_that_nothing_turns_back()
+    {
+        castle.Vips.Plaque.LinkedReferences.Clear();
+        castle.Vips.Plaque.VirtualMachineAdapter.Scripts.RemoveAll(s => s.Name == "BSC_Fixture");
+        Finds("the plate of bed 1 stays where a save has it");
+    }
+
     [Fact]
     public void A_hold_that_another_mod_outranks()
     {
