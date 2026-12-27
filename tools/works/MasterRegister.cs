@@ -9,7 +9,8 @@ namespace CastleWorks;
 /// registers of the collections. Script: <c>BSC_CollectionMaster</c>, or one that extends it.</summary>
 /// <param name="Lectern">Its base is the static that the activator looks like.</param>
 /// <param name="Book">Without a base: it is the book of the other registers.</param>
-sealed record MasterRegister(Layout.Piece Lectern, Layout.Piece Book)
+/// <param name="Moved">How many times the book changed place since it was published (<see cref="DeepArmoryWriter.MarkerOf"/>). The lectern needs nothing: a save reads it from the plugin.</param>
+sealed record MasterRegister(Layout.Piece Lectern, Layout.Piece Book, int Moved = 0)
 {
     /// <summary>First button of the menu: what the script does with number 0.</summary>
     public const string PlaceAll = "Place everything I carry";
