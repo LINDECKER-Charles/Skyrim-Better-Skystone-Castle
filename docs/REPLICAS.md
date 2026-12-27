@@ -153,8 +153,8 @@ Two are there for another reason than the records:
 | Masque of Clavicus Vile and the other exclusive choices | Either side completes the place, and what was never owned is not copied |
 | All the others | No record nor script names them for anything but finding them |
 
-**The collections of other mods.** The skulls of Demon Skulls have a gallery of their own, the Demon Skull Temple, where each one has its trigger (`defaultdisplayuniqueitemscript`, `Skull_###_TRIGGER`). They get no replica: the 100
-of them already have two homes in full, and a copy would need the model of a mod that ships it for its own display. In the other mods, no record was seen that
+**The collections of other mods.** The skulls of Demon Skulls have a gallery of their own, the Demon Skull Temple, where each one has its trigger (`defaultdisplayuniqueitemscript`, `Skull_###_TRIGGER`). A skull
+can only be in one of the two, and has no replica yet: the chests of the collections (`BSC_CollectionVault`) take one record for each piece, without a replica, and it would add 200 records to that patch. In the other mods, no record was seen that
 gives a piece another place.
 
 **Not in the collection**, though a quest takes them: the Focusing Crystal (`09F7A6`, *Revealing the Unseen*), the Control Cubes of Nchardak and the Weystone Focus. The Helm of Winterhold wears the model of a plain steel helmet.
