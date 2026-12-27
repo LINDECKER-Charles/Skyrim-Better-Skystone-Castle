@@ -83,7 +83,7 @@ EndEvent
 ; The first one comes a second after a game is loaded, or after the mod is added to a save: the followers around the player are there to come along.
 Event OnUpdate()
 	BSC_Hall.LeaveObservatory()
-	; The chests of the hall do it as they load, but a save made inside may not say that they do.
+	; Only here, when a game is loaded: nobody is thrown out of the hall while they come in through a door.
 	BSC_Hall.BringPlayerBack()
 	Bool Whole = Everything
 	If Whole
