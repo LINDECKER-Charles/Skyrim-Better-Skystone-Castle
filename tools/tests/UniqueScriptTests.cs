@@ -706,6 +706,7 @@ public sealed class UniqueScriptTests
                 case (Papyrus.Instance, "GetNumItems"): return Chest.Select(t => t.Form).Distinct().Count();
                 case (Papyrus.Instance, "GetNthForm"): return Chest.Select(t => t.Form).Distinct().ElementAtOrDefault((int)arguments[0]);
                 case (Papyrus.Instance chest, "GetDistance") when chest == Vault: return 0.0; // the chest is where its marker stands
+                case (Papyrus.Instance or Marker, "GetAngleZ"): return 0.0; // and turned as it is
                 case (Papyrus.Instance chest, "GetLinkedRef") when chest == Vault: return chestSpot;
                 default: throw new NotSupportedException($"{target}.{function}");
             }
