@@ -1,0 +1,31 @@
+FormKey: 0F0619:BetterSkystoneCastle.esp
+VersionControl: 79128
+EditorID: BSC_Replica_Otar
+Version2: 12
+ObjectBounds:
+  First: -5, -3, -8
+  Second: 5, 3, 8
+Name:
+  TargetLanguage: English
+  Value: Replica of Otar
+WorldModel:
+  Male:
+    Model:
+      File: Armor\DragonPriestHelms\Dragonhelm_Marble_GO.nif
+BodyTemplate:
+  FirstPersonFlags:
+  - Head
+  - Circlet
+  ArmorType: HeavyArmor
+  ActsLike44: True
+Race: 000019:Skyrim.esm
+Keywords:
+- 06BBD2:Skyrim.esm
+- 06C0EE:Skyrim.esm
+- 08F959:Skyrim.esm
+Armature:
+- 061CBF:Skyrim.esm
+- 07EDB6:Skyrim.esm
+Value: 35
+Weight: 9
+ArmorRating: 12

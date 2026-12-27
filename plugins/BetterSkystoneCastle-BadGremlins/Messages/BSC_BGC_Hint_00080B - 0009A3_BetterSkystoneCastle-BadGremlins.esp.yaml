@@ -1,0 +1,11 @@
+FormKey: 0009A3:BetterSkystoneCastle-BadGremlins.esp
+EditorID: BSC_BGC_Hint_00080B
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Someone left it in the Brinehammer, below deck, in the Pale.
+Name:
+  TargetLanguage: English
+  Value: Ship 2
+INAM: 0x00000000
+Flags:
+- MessageBox

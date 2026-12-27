@@ -1,0 +1,16 @@
+FormKey: 0F0624:BetterSkystoneCastle.esp
+VersionControl: 79128
+EditorID: BSC_Replica_SaereksSkullKey
+Version2: 6
+ObjectBounds:
+  First: -5, -6, -4
+  Second: 5, 10, 9
+Name:
+  TargetLanguage: English
+  Value: Replica of Saerek's Skull Key
+Model:
+  File: Clutter\SarcophagusBoltLock\SarcophagusSkullLock\SarcophagusSkullFetishKey01.nif
+Keywords:
+- 0914E9:Skyrim.esm
+Value: 5
+Weight: 0.3

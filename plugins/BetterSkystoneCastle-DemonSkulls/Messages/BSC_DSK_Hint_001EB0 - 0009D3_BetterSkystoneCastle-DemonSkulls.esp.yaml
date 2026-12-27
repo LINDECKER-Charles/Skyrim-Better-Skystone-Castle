@@ -1,0 +1,11 @@
+FormKey: 0009D3:BetterSkystoneCastle-DemonSkulls.esp
+EditorID: BSC_DSK_Hint_001EB0
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for a demon skull chest in Movarth's Lair, in Hjaalmarch.
+Name:
+  TargetLanguage: English
+  Value: Demon Skull - 042
+INAM: 0x00000000
+Flags:
+- MessageBox

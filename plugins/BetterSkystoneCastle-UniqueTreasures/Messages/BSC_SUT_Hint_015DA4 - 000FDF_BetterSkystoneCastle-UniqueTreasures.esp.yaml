@@ -1,0 +1,11 @@
+FormKey: 000FDF:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_015DA4
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for it in Hlaalu Farm, in Eastmarch.
+Name:
+  TargetLanguage: English
+  Value: Psaltery
+INAM: 0x00000000
+Flags:
+- MessageBox

@@ -1,0 +1,11 @@
+FormKey: 000A8D:BetterSkystoneCastle-GoldenEggs.esp
+EditorID: BSC_EGG_Hint_00081B
+Description:
+  TargetLanguage: English
+  Value: 'I do not carry it. Several of these eggs are hidden: one in Brood Cavern, in Hjaalmarch, and another in Pinepeak Cavern, in the Rift.'
+Name:
+  TargetLanguage: English
+  Value: Spinel Egg
+INAM: 0x00000000
+Flags:
+- MessageBox

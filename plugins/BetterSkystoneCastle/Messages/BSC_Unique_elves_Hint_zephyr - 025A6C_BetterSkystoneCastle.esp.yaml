@@ -1,0 +1,12 @@
+FormKey: 025A6C:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_elves_Hint_zephyr
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It lies on a broken beam in Arkngthamz, in Falkreath Hold, where Katria lost it.
+Name:
+  TargetLanguage: English
+  Value: Zephyr
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

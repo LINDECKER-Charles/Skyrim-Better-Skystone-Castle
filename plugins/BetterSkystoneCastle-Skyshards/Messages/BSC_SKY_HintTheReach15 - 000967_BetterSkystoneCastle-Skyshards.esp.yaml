@@ -1,0 +1,11 @@
+FormKey: 000967:BetterSkystoneCastle-Skyshards.esp
+EditorID: BSC_SKY_HintTheReach15
+Description:
+  TargetLanguage: English
+  Value: This Skyshard waits close to Karthspire Camp, to the south-west, in the Reach.
+Name:
+  TargetLanguage: English
+  Value: Skyshard Arcanaeum
+INAM: 0x00000000
+Flags:
+- MessageBox

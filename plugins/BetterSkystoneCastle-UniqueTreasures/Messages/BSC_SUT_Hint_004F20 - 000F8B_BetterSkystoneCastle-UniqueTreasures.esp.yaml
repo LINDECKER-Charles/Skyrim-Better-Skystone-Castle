@@ -1,0 +1,11 @@
+FormKey: 000F8B:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_004F20
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for it in Dainty Sload, in Haafingar. The lore mode of its collection hides it.
+Name:
+  TargetLanguage: English
+  Value: 'Elder Scrolls Plate : Bloodmoon'
+INAM: 0x00000000
+Flags:
+- MessageBox

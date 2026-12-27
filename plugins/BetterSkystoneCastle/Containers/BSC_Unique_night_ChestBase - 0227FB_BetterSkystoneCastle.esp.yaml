@@ -1,12 +1,12 @@
 FormKey: 0227FB:BetterSkystoneCastle.esp
 EditorID: BSC_Unique_night_ChestBase
 ObjectBounds:
-  First: -42, -18, 0
-  Second: 42, 18, 78
+  First: -44, -28, 0
+  Second: 44, 36, 98
 Name:
   TargetLanguage: English
   Value: 'Collection Chest: Vampires and Dawnguard'
 Model:
-  File: BSC\Containers\Spoils.nif
+  File: BSC\Containers\CofferNight.nif
 OpenSound: 03C86D:Skyrim.esm
 CloseSound: 03C870:Skyrim.esm

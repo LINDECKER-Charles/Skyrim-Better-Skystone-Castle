@@ -1,0 +1,16 @@
+FormKey: 025A41:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_nord_Hint_claw-amethyst-left
+Description:
+  TargetLanguage: English
+  Value: >-
+    I do not carry it. It is in Vahlok's Tomb, on Solstheim, where Tharstan of Skaal Village asks for company (Lost Legacy).
+
+
+    It is wanted somewhere else as well. Once it has been mine, the workbench of this armory can make a replica of it for this place.
+Name:
+  TargetLanguage: English
+  Value: Amethyst Claw, Left Half
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

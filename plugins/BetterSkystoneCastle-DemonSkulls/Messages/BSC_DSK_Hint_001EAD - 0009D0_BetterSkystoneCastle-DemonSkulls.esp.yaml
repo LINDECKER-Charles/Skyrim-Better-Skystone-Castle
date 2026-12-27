@@ -1,0 +1,11 @@
+FormKey: 0009D0:BetterSkystoneCastle-DemonSkulls.esp
+EditorID: BSC_DSK_Hint_001EAD
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for a demon skull chest in the Frostfruit Inn, in Rorikstead.
+Name:
+  TargetLanguage: English
+  Value: Demon Skull - 039
+INAM: 0x00000000
+Flags:
+- MessageBox

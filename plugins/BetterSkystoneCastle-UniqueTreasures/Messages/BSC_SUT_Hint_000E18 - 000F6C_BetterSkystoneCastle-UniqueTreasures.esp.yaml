@@ -1,0 +1,11 @@
+FormKey: 000F6C:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_000E18
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It can be found in the Frozen Hearth, in the town of Winterhold.
+Name:
+  TargetLanguage: English
+  Value: Dremora Kiss
+INAM: 0x00000000
+Flags:
+- MessageBox

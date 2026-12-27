@@ -1,0 +1,11 @@
+FormKey: 0009AA:BetterSkystoneCastle-BadGremlins.esp
+EditorID: BSC_BGC_Hint_00080F
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It stands in Giant's Grove.
+Name:
+  TargetLanguage: English
+  Value: Giant in a Jar
+INAM: 0x00000000
+Flags:
+- MessageBox

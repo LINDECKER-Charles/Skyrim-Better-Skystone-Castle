@@ -1,0 +1,16 @@
+FormKey: 02598A:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_men_Hint_grimsever
+Description:
+  TargetLanguage: English
+  Value: >-
+    I do not carry it. It lies in Mzinchaleft Gatehouse, in Hjaalmarch, but only once Mjoll the Lioness of Riften has told me that she lost it.
+
+
+    It is wanted somewhere else as well. Once it has been mine, the workbench of this armory can make a replica of it for this place.
+Name:
+  TargetLanguage: English
+  Value: Grimsever
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

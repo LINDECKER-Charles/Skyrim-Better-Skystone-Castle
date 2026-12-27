@@ -1,0 +1,16 @@
+FormKey: 025ABD:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_dragon_Hint_nahkriin
+Description:
+  TargetLanguage: English
+  Value: >-
+    I do not carry it. Nahkriin wears it in Skuldafn (The World-Eater's Eyrie). I must take it on my way: nobody goes there twice.
+
+
+    It is wanted somewhere else as well. Once it has been mine, the workbench of this armory can make a replica of it for this place.
+Name:
+  TargetLanguage: English
+  Value: Nahkriin
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

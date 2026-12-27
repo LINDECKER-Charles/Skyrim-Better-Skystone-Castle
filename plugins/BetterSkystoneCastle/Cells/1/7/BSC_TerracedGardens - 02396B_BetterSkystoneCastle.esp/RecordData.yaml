@@ -24131,9 +24131,9 @@ Temporary:
 - MutagenObjectType: PlacedObject
   FormKey: 0258EC:BetterSkystoneCastle.esp
   Base: 0056EB:Dawnguard.esm
-  Scale: 0.66667
+  Scale: 0.66992
   Placement:
-    Position: 6970.5, 11093.333, 298
+    Position: 6969.6665, 11094.167, 298
     Rotation: 3.1415927, 0, 0
 - MutagenObjectType: PlacedObject
   FormKey: 0258ED:BetterSkystoneCastle.esp

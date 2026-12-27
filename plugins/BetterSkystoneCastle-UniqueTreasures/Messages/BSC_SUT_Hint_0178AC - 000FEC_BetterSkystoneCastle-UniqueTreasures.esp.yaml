@@ -1,0 +1,11 @@
+FormKey: 000FEC:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_0178AC
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It lies in the barracks of Mistveil Keep, in Riften.
+Name:
+  TargetLanguage: English
+  Value: Nocturnal Figurine
+INAM: 0x00000000
+Flags:
+- MessageBox

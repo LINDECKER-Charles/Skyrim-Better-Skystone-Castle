@@ -1,0 +1,11 @@
+FormKey: 000F6D:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_000E1B
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for it in the Nightgate Inn, in the Pale.
+Name:
+  TargetLanguage: English
+  Value: Dremora's Belt
+INAM: 0x00000000
+Flags:
+- MessageBox

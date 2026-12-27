@@ -1,0 +1,45 @@
+FormKey: 0F0634:BetterSkystoneCastle.esp
+VersionControl: 79128
+EditorID: BSC_Replica_Okin
+Version2: 7
+ObjectBounds:
+  First: -12, -13, -1
+  Second: 10, 39, 1
+Name:
+  TargetLanguage: English
+  Value: Replica of Okin
+Model:
+  File: Weapons\NordHero\NordHeroHandAxe.nif
+EquipmentType: 013F42:Skyrim.esm
+BlockBashImpact: 0193C8:Skyrim.esm
+AlternateBlockMaterial: 0774C0:Skyrim.esm
+Keywords:
+- 01E712:Skyrim.esm
+- 08F958:Skyrim.esm
+ImpactDataSet: 0193B8:Skyrim.esm
+FirstPersonModel: 068C62:Skyrim.esm
+AttackFailSound: 03F209:Skyrim.esm
+EquipSound: 03DDB7:Skyrim.esm
+UnequipSound: 03DDB8:Skyrim.esm
+BasicStats:
+  Value: 20
+  Weight: 11
+  Damage: 8
+Data:
+  AnimationType: OneHandAxe
+  Unused: 0x000000
+  Speed: 0.9
+  Reach: 1
+  Flags:
+  - DontUseFirstPersonIsAnim
+  - DontUseThirdPersonISAnim
+  NumProjectiles: 1
+  AnimationAttackMult: 1
+  Unknown2: 1063675494
+  RumbleLeftMotorStrength: 0.5
+  RumbleRightMotorStrength: 1
+  RumbleDuration: 0.33
+  Unknown3: 0x000000000000000000000000
+  Skill: OneHanded
+  Stagger: 0.85
+DetectionSoundLevel: Normal

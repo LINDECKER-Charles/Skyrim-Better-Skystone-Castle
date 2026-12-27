@@ -1,0 +1,38 @@
+FormKey: 0F06A0:BetterSkystoneCastle.esp
+EditorID: BSC_ReplicaRecipe_ParagonDiamond
+Items:
+- Item:
+    Item: 05AD9F:Skyrim.esm
+    Count: 1
+Conditions:
+- MutagenObjectType: ConditionFloat
+  CompareOperator: GreaterThan
+  Flags:
+  - OR
+  Data:
+    MutagenObjectType: GetItemCountConditionData
+    RunOnType: Reference
+    Reference: 000014:Skyrim.esm
+    ItemOrList: 012FC3:Dawnguard.esm
+- MutagenObjectType: ConditionFloat
+  CompareOperator: GreaterThan
+  Data:
+    MutagenObjectType: GetItemCountConditionData
+    RunOnType: Reference
+    Reference: 02271B:BetterSkystoneCastle.esp
+    ItemOrList: 012FC3:Dawnguard.esm
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetItemCountConditionData
+    RunOnType: Reference
+    Reference: 000014:Skyrim.esm
+    ItemOrList: 0F0620:BetterSkystoneCastle.esp
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetItemCountConditionData
+    RunOnType: Reference
+    Reference: 02271B:BetterSkystoneCastle.esp
+    ItemOrList: 0F0620:BetterSkystoneCastle.esp
+CreatedObject: 0F0620:BetterSkystoneCastle.esp
+WorkbenchKeyword: 0F0200:BetterSkystoneCastle.esp
+CreatedObjectCount: 1

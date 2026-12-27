@@ -1,0 +1,11 @@
+FormKey: 000907:BetterSkystoneCastle-Skyshards.esp
+EditorID: BSC_SKY_HintFalkreath01
+Description:
+  TargetLanguage: English
+  Value: This Skyshard waits right by Falkreath Watchtower, on its south side, in Falkreath Hold.
+Name:
+  TargetLanguage: English
+  Value: Skyshard Arcanaeum
+INAM: 0x00000000
+Flags:
+- MessageBox

@@ -1,0 +1,11 @@
+FormKey: 000CBF:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+EditorID: BSC_MCC_Hint_00086C
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It can be found in Rorik's Manor, in Rorikstead.
+Name:
+  TargetLanguage: English
+  Value: Dragon Snowglobe
+INAM: 0x00000000
+Flags:
+- MessageBox

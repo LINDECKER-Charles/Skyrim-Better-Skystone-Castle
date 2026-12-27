@@ -1,0 +1,12 @@
+FormKey: 0259D8:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_men_Hint_the-bond-of-matrimony
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It comes with my own wedding, at the Temple of Mara in Riften.
+Name:
+  TargetLanguage: English
+  Value: The Bond of Matrimony
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

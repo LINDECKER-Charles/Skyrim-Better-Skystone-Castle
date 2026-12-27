@@ -1,0 +1,11 @@
+FormKey: 00096D:BetterSkystoneCastle-Skyshards.esp
+EditorID: BSC_SKY_HintWhiterun18
+Description:
+  TargetLanguage: English
+  Value: This Skyshard waits right by Dustman's Cairn, on its east side, in Whiterun Hold.
+Name:
+  TargetLanguage: English
+  Value: Skyshard Arcanaeum
+INAM: 0x00000000
+Flags:
+- MessageBox

@@ -1,0 +1,11 @@
+FormKey: 000B46:BetterSkystoneCastle-LovecraftBooks.esp
+EditorID: BSC_HPL_Hint_0053C0
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It lies in Dragonsreach, in Whiterun, beside the chest of its collection. Some merchants have it for sale too, such as the Riverwood Trader.
+Name:
+  TargetLanguage: English
+  Value: Herbert West - Reanimator (1/2)
+INAM: 0x00000000
+Flags:
+- MessageBox

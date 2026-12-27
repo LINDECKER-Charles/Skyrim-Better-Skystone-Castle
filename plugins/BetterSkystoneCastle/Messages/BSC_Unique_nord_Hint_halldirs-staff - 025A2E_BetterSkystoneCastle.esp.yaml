@@ -1,0 +1,12 @@
+FormKey: 025A2E:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_nord_Hint_halldirs-staff
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Halldir wields it in his cairn, in Falkreath Hold.
+Name:
+  TargetLanguage: English
+  Value: Halldir's Staff
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

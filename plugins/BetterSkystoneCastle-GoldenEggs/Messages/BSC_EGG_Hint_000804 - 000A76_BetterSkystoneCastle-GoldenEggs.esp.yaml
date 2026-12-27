@@ -1,0 +1,11 @@
+FormKey: 000A76:BetterSkystoneCastle-GoldenEggs.esp
+EditorID: BSC_EGG_Hint_000804
+Description:
+  TargetLanguage: English
+  Value: "I do not carry it. Several of these eggs are hidden: one in Korvanjund Crypt, in the Pale, and another in Katla's Farm, in Haafingar."
+Name:
+  TargetLanguage: English
+  Value: Red Marble Egg
+INAM: 0x00000000
+Flags:
+- MessageBox

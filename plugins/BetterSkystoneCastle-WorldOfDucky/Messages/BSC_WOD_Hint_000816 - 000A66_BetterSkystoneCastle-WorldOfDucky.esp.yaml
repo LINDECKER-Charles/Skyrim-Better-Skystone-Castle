@@ -1,0 +1,11 @@
+FormKey: 000A66:BetterSkystoneCastle-WorldOfDucky.esp
+EditorID: BSC_WOD_Hint_000816
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. No place is known for this duck. It is the gold prize of its collection, and nothing in the world holds it.
+Name:
+  TargetLanguage: English
+  Value: Goldy
+INAM: 0x00000000
+Flags:
+- MessageBox

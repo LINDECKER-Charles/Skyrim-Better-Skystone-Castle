@@ -1,0 +1,11 @@
+FormKey: 0009B9:BetterSkystoneCastle-DemonSkulls.esp
+EditorID: BSC_DSK_Hint_001901
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A demon skull chest holds it, right by Evergreen Grove, on its north-east side, in Falkreath Hold.
+Name:
+  TargetLanguage: English
+  Value: Demon Skull - 016
+INAM: 0x00000000
+Flags:
+- MessageBox

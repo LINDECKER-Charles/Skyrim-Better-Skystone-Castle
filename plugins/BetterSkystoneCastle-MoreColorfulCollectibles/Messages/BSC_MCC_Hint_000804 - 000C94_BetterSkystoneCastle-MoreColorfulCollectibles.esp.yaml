@@ -1,0 +1,11 @@
+FormKey: 000C94:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+EditorID: BSC_MCC_Hint_000804
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for it in Brandy-Mug Farm, in Eastmarch.
+Name:
+  TargetLanguage: English
+  Value: Gold Statuette
+INAM: 0x00000000
+Flags:
+- MessageBox

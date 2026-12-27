@@ -1,0 +1,11 @@
+FormKey: 000923:BetterSkystoneCastle-Skyshards.esp
+EditorID: BSC_SKY_HintWinterhold02
+Description:
+  TargetLanguage: English
+  Value: This Skyshard rests right by Sightless Pit, on its south-east side, in the hold of Winterhold.
+Name:
+  TargetLanguage: English
+  Value: Skyshard Arcanaeum
+INAM: 0x00000000
+Flags:
+- MessageBox

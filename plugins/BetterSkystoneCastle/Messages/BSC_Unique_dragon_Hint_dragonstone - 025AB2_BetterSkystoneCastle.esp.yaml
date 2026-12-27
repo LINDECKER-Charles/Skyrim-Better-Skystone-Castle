@@ -1,0 +1,16 @@
+FormKey: 025AB2:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_dragon_Hint_dragonstone
+Description:
+  TargetLanguage: English
+  Value: >-
+    I do not carry it. It is in Bleak Falls Barrow, in Falkreath Hold. Farengar of Dragonsreach asks for it (Bleak Falls Barrow).
+
+
+    Its quest takes it back. Once it is gone, the workbench of this armory can make a replica of it for this place.
+Name:
+  TargetLanguage: English
+  Value: Dragonstone
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

@@ -1,0 +1,13 @@
+FormKey: 0F021E:BetterSkystoneCastle.esp
+VersionControl: 79128
+EditorID: BSC_Replica_RightEyeOfTheFalmer
+Version2: 4
+Name:
+  TargetLanguage: English
+  Value: Replica of the Right Eye of the Falmer
+Model:
+  File: Clutter\Gemstones\FalmerEyeGemstone01.nif
+Keywords:
+- 0914E9:Skyrim.esm
+Value: 70
+Weight: 5

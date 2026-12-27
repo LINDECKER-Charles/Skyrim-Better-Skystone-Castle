@@ -1,0 +1,11 @@
+FormKey: 000A65:BetterSkystoneCastle-WorldOfDucky.esp
+EditorID: BSC_WOD_Hint_000815
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. No place is known for this duck. It is the silver prize of its collection, and nothing in the world holds it.
+Name:
+  TargetLanguage: English
+  Value: Silvy
+INAM: 0x00000000
+Flags:
+- MessageBox

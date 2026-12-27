@@ -1,0 +1,11 @@
+FormKey: 0009B2:BetterSkystoneCastle-DemonSkulls.esp
+EditorID: BSC_DSK_Hint_0018B2
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for a demon skull chest close to Kolskeggr Mine, to the south, in the Reach.
+Name:
+  TargetLanguage: English
+  Value: Demon Skull - 009
+INAM: 0x00000000
+Flags:
+- MessageBox

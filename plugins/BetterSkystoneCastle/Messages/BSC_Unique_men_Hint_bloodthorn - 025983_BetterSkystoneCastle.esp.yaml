@@ -1,0 +1,12 @@
+FormKey: 025983:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_men_Hint_bloodthorn
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It lies at the top of Hag's End, in the Reach, beyond Deepwood Redoubt.
+Name:
+  TargetLanguage: English
+  Value: Bloodthorn
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

@@ -1,0 +1,11 @@
+FormKey: 000A2C:BetterSkystoneCastle-HearthfireDolls.esp
+EditorID: BSC_HFD_Hint_000825
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. This doll lies in the Chill, the jail of Winterhold, in the hold of Winterhold.
+Name:
+  TargetLanguage: English
+  Value: Winterhold Guard Doll
+INAM: 0x00000000
+Flags:
+- MessageBox

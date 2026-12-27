@@ -1,0 +1,11 @@
+FormKey: 000A84:BetterSkystoneCastle-WorldOfDucky.esp
+EditorID: BSC_WOD_Hint_000834
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. This duck hides in Jorrvaskr, in Whiterun.
+Name:
+  TargetLanguage: English
+  Value: Wereducky
+INAM: 0x00000000
+Flags:
+- MessageBox

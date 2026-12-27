@@ -1,0 +1,11 @@
+FormKey: 000FAC:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_006A50
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for it in Drelas' Cottage, in Whiterun Hold.
+Name:
+  TargetLanguage: English
+  Value: StinkBug in a Jar
+INAM: 0x00000000
+Flags:
+- MessageBox

@@ -1,0 +1,11 @@
+FormKey: 0009E9:BetterSkystoneCastle-DemonSkulls.esp
+EditorID: BSC_DSK_Hint_001EC6
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A demon skull chest holds it, in Bleakcoast Cave, in the hold of Winterhold.
+Name:
+  TargetLanguage: English
+  Value: Demon Skull - 064
+INAM: 0x00000000
+Flags:
+- MessageBox

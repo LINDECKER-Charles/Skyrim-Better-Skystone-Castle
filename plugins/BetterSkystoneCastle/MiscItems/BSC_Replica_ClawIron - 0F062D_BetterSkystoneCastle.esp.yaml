@@ -1,0 +1,16 @@
+FormKey: 0F062D:BetterSkystoneCastle.esp
+VersionControl: 79128
+EditorID: BSC_Replica_ClawIron
+Version2: 10
+ObjectBounds:
+  First: -23, -8, -17
+  Second: 8, 8, 14
+Name:
+  TargetLanguage: English
+  Value: Replica of the Iron Claw
+Model:
+  File: Clutter\Ruins\RuinsDragonClawIron.nif
+Keywords:
+- 0914E9:Skyrim.esm
+Value: 10
+Weight: 0.5

@@ -1,0 +1,16 @@
+FormKey: 025A68:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_elves_Hint_paragon-ruby
+Description:
+  TargetLanguage: English
+  Value: >-
+    I do not carry it. A frost giant carries it, in the Inner Sanctum of the Forgotten Vale.
+
+
+    It is wanted somewhere else as well. Once it has been mine, the workbench of this armory can make a replica of it for this place.
+Name:
+  TargetLanguage: English
+  Value: Ruby Paragon
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

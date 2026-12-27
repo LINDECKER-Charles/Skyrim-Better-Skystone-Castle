@@ -1,0 +1,11 @@
+FormKey: 000A7A:BetterSkystoneCastle-GoldenEggs.esp
+EditorID: BSC_EGG_Hint_000808
+Description:
+  TargetLanguage: English
+  Value: 'I do not carry it. Several of these eggs are hidden: one in Kilkreath Ruins, in Haafingar, and another in Sightless Pit, in the hold of Winterhold.'
+Name:
+  TargetLanguage: English
+  Value: Leafy Egg
+INAM: 0x00000000
+Flags:
+- MessageBox

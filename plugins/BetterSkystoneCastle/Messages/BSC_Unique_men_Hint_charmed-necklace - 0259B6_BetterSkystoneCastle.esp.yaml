@@ -1,0 +1,12 @@
+FormKey: 0259B6:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_men_Hint_charmed-necklace
+Description:
+  TargetLanguage: English
+  Value: 'I do not carry it. Three merry drinkers met by chance on the roads have it. No place is sure: I must travel, and share a drink.'
+Name:
+  TargetLanguage: English
+  Value: Charmed Necklace
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

@@ -1,0 +1,11 @@
+FormKey: 0009E1:BetterSkystoneCastle-DemonSkulls.esp
+EditorID: BSC_DSK_Hint_001EBE
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Its chest is hidden in Silus Vesuius's House, in Dawnstar.
+Name:
+  TargetLanguage: English
+  Value: Demon Skull - 056
+INAM: 0x00000000
+Flags:
+- MessageBox

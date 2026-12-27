@@ -1,0 +1,12 @@
+FormKey: 025A39:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_nord_Hint_ahzidals-helm-of-vision
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It lies in Kolbjorn Barrow, on Solstheim. Ralis Sedarys needs gold to dig his way in (Unearthed).
+Name:
+  TargetLanguage: English
+  Value: Ahzidal's Helm of Vision
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

@@ -1,0 +1,12 @@
+FormKey: 025A2B:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_nord_Hint_gauldur-blackblade
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Mikrul Gauldurson wields it in Folgunthur, in Hjaalmarch (Forbidden Legend). Its strength is set when I first go in.
+Name:
+  TargetLanguage: English
+  Value: Gauldur Blackblade
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

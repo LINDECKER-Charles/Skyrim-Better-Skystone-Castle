@@ -1,0 +1,11 @@
+FormKey: 000944:BetterSkystoneCastle-Skyshards.esp
+EditorID: BSC_SKY_HintTheReach09
+Description:
+  TargetLanguage: English
+  Value: This Skyshard rests a good walk south-west of Ragnvald, in the Reach.
+Name:
+  TargetLanguage: English
+  Value: Skyshard Arcanaeum
+INAM: 0x00000000
+Flags:
+- MessageBox

@@ -1,0 +1,11 @@
+FormKey: 0009D1:BetterSkystoneCastle-DemonSkulls.esp
+EditorID: BSC_DSK_Hint_001EAE
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A demon skull chest holds it, in Frostmere Crypt, in the Pale.
+Name:
+  TargetLanguage: English
+  Value: Demon Skull - 040
+INAM: 0x00000000
+Flags:
+- MessageBox

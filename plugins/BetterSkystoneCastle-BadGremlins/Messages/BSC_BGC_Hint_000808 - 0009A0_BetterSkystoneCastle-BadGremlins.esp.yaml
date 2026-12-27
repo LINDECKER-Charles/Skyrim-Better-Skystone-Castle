@@ -1,0 +1,11 @@
+FormKey: 0009A0:BetterSkystoneCastle-BadGremlins.esp
+EditorID: BSC_BGC_Hint_000808
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Someone left it in the Midden, in the town of Winterhold.
+Name:
+  TargetLanguage: English
+  Value: MUS-TARD-JAR
+INAM: 0x00000000
+Flags:
+- MessageBox

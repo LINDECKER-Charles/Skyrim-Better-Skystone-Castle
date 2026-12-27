@@ -1,0 +1,11 @@
+FormKey: 000A60:BetterSkystoneCastle-WorldOfDucky.esp
+EditorID: BSC_WOD_Hint_000810
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. This duck hides a good walk east of Broken Helm Hollow.
+Name:
+  TargetLanguage: English
+  Value: Dawny
+INAM: 0x00000000
+Flags:
+- MessageBox

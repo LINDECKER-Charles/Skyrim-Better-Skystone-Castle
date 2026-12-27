@@ -1,0 +1,11 @@
+FormKey: 000F8A:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_004F1E
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It can be found in the Black-Briar Lodge, in Riften. The lore mode of its collection hides it.
+Name:
+  TargetLanguage: English
+  Value: 'Elder Scrolls Plate : Battlespire'
+INAM: 0x00000000
+Flags:
+- MessageBox

@@ -1,0 +1,16 @@
+FormKey: 0F062B:BetterSkystoneCastle.esp
+VersionControl: 79128
+EditorID: BSC_Replica_ClawGlass
+Version2: 9
+ObjectBounds:
+  First: -22, -8, -17
+  Second: 8, 8, 14
+Name:
+  TargetLanguage: English
+  Value: Replica of the Glass Claw
+Model:
+  File: Clutter\Ruins\RuinsDragonClawGlass.nif
+Keywords:
+- 0914E9:Skyrim.esm
+Value: 80
+Weight: 0.5

@@ -1,0 +1,11 @@
+FormKey: 0009DE:BetterSkystoneCastle-DemonSkulls.esp
+EditorID: BSC_DSK_Hint_001EBB
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Its chest is hidden some way north of Rannveig's Fast, in Whiterun Hold.
+Name:
+  TargetLanguage: English
+  Value: Demon Skull - 053
+INAM: 0x00000000
+Flags:
+- MessageBox

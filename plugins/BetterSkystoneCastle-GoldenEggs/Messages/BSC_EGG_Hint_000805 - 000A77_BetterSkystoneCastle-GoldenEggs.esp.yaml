@@ -1,0 +1,11 @@
+FormKey: 000A77:BetterSkystoneCastle-GoldenEggs.esp
+EditorID: BSC_EGG_Hint_000805
+Description:
+  TargetLanguage: English
+  Value: "I do not carry it. Several of these eggs are hidden: one in Swindler's Den, in Whiterun Hold, and another in Alftand Glacial Ruins, in the hold of Winterhold."
+Name:
+  TargetLanguage: English
+  Value: Cracked Egg
+INAM: 0x00000000
+Flags:
+- MessageBox

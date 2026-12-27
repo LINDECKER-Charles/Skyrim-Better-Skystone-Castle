@@ -1,0 +1,11 @@
+FormKey: 000FC3:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_00FCA2
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A treasure chest of the wilds holds it, some way south-west of Broken Limb Camp. The chest is not there from the start.
+Name:
+  TargetLanguage: English
+  Value: Jade Priest
+INAM: 0x00000000
+Flags:
+- MessageBox

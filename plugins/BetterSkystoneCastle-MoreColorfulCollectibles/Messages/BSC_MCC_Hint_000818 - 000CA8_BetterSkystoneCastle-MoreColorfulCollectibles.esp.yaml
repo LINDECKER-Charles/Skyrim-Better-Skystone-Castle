@@ -1,0 +1,11 @@
+FormKey: 000CA8:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+EditorID: BSC_MCC_Hint_000818
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It stands in Japhet's Folly Towers, in the hold of Winterhold.
+Name:
+  TargetLanguage: English
+  Value: Carousel Fish 1
+INAM: 0x00000000
+Flags:
+- MessageBox

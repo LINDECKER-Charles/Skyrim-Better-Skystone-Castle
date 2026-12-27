@@ -1,0 +1,12 @@
+FormKey: 025982:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_men_Hint_blade-of-woe
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Astrid of the Dark Brotherhood carries it. It also comes to whoever serves her Family to the end.
+Name:
+  TargetLanguage: English
+  Value: Blade of Woe
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

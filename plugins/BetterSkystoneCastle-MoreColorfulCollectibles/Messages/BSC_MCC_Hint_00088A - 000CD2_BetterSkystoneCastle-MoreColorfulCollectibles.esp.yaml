@@ -1,0 +1,11 @@
+FormKey: 000CD2:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+EditorID: BSC_MCC_Hint_00088A
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It stands in Fort Sungard Shrine, in the Reach.
+Name:
+  TargetLanguage: English
+  Value: Red Flower Globe
+INAM: 0x00000000
+Flags:
+- MessageBox

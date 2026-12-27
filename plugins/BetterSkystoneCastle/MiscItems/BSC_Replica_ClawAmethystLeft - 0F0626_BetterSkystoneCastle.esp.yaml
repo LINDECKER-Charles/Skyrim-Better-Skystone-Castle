@@ -1,0 +1,16 @@
+FormKey: 0F0626:BetterSkystoneCastle.esp
+VersionControl: 79128
+EditorID: BSC_Replica_ClawAmethystLeft
+Version2: 7
+ObjectBounds:
+  First: -15, -5, -15
+  Second: 15, 5, 15
+Name:
+  TargetLanguage: English
+  Value: Replica of the Amethyst Claw, Left Half
+Model:
+  File: DLC02\Clutter\DLC2LeftClawAmethyst.nif
+Keywords:
+- 0914E9:Skyrim.esm
+Value: 80
+Weight: 0.5

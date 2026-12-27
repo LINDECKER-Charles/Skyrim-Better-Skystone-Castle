@@ -1,0 +1,12 @@
+FormKey: 025A95:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_night_Hint_staff-of-ruunvald
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Minorne carries it, in the temple of the Ruunvald Excavation, in the Rift.
+Name:
+  TargetLanguage: English
+  Value: Staff of Ruunvald
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

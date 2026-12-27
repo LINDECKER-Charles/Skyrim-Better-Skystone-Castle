@@ -1,0 +1,11 @@
+FormKey: 000A0B:BetterSkystoneCastle-DemonSkulls.esp
+EditorID: BSC_DSK_Hint_001EE8
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Its chest is hidden close to the East Empire Company Warehouse, to the south, in Solitude.
+Name:
+  TargetLanguage: English
+  Value: Demon Skull - 098
+INAM: 0x00000000
+Flags:
+- MessageBox

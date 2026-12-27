@@ -15,6 +15,20 @@ VirtualMachineAdapter:
     - MutagenObjectType: ScriptObjectProperty
       Name: Vault
       Object: 022625:BetterSkystoneCastle.esp
+  - Name: BSC_ReplicaPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 02262C:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptStringProperty
+      Name: OriginalName
+      Data: The Pale Blade
+    - MutagenObjectType: ScriptStringProperty
+      Name: ReplicaName
+      Data: Replica of the Pale Blade
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022625:BetterSkystoneCastle.esp
 ObjectBounds:
   First: -10, -12, -2
   Second: 12, 69, 2

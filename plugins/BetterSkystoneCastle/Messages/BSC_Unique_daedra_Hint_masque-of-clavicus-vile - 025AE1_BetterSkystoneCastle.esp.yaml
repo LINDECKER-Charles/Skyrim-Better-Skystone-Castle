@@ -1,0 +1,16 @@
+FormKey: 025AE1:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_daedra_Hint_masque-of-clavicus-vile
+Description:
+  TargetLanguage: English
+  Value: >-
+    I do not carry it. Clavicus Vile gives it at his shrine in Haemar's Shame, if I spare his dog Barbas (A Daedra's Best Friend).
+
+
+    Its quest gives this piece or another one: either of them completes the collection.
+Name:
+  TargetLanguage: English
+  Value: Masque of Clavicus Vile
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

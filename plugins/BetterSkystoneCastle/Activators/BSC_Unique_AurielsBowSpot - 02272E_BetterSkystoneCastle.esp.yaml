@@ -6,7 +6,7 @@ VirtualMachineAdapter:
     Properties:
     - MutagenObjectType: ScriptObjectProperty
       Name: Item
-      Object: 000800:Dawnguard.esm
+      Object: 025A4E:BetterSkystoneCastle.esp
     - MutagenObjectType: ScriptObjectProperty
       Name: NeededMessage
       Object: 0223B0:BetterSkystoneCastle.esp

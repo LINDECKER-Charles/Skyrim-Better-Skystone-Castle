@@ -1,0 +1,16 @@
+FormKey: 0F0623:BetterSkystoneCastle.esp
+VersionControl: 79128
+EditorID: BSC_Replica_ParagonSapphire
+Version2: 5
+ObjectBounds:
+  First: -6, -6, -10
+  Second: 6, 6, 10
+Name:
+  TargetLanguage: English
+  Value: Replica of the Sapphire Paragon
+Model:
+  File: DLC01\Clutter\Animated\PortalGem01\PortalGemBlue01.nif
+Keywords:
+- 0914E9:Skyrim.esm
+Value: 50
+Weight: 0.3

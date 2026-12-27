@@ -1,0 +1,11 @@
+FormKey: 0008A5:BetterSkystoneCastle-StolenGoods.esp
+EditorID: BSC_ISG_Hint_01F389
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Its owner keeps it in Karthwasten Hall.
+Name:
+  TargetLanguage: English
+  Value: Rare Soulgem
+INAM: 0x00000000
+Flags:
+- MessageBox

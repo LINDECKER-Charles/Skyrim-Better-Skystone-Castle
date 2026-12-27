@@ -1,0 +1,11 @@
+FormKey: 000FBC:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_00FC9B
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It lies in Sadri's Used Wares, in Windhelm.
+Name:
+  TargetLanguage: English
+  Value: Jade Dragon 4
+INAM: 0x00000000
+Flags:
+- MessageBox

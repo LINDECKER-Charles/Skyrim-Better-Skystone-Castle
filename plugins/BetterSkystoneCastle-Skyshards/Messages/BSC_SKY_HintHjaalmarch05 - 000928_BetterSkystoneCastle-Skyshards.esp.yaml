@@ -1,0 +1,11 @@
+FormKey: 000928:BetterSkystoneCastle-Skyshards.esp
+EditorID: BSC_SKY_HintHjaalmarch05
+Description:
+  TargetLanguage: English
+  Value: This Skyshard waits a good walk north-west of Folgunthur, in Hjaalmarch.
+Name:
+  TargetLanguage: English
+  Value: Skyshard Arcanaeum
+INAM: 0x00000000
+Flags:
+- MessageBox

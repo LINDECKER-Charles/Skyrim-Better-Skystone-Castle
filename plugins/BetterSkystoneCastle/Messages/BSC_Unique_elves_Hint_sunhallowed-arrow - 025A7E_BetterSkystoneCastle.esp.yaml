@@ -1,0 +1,12 @@
+FormKey: 025A7E:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_elves_Hint_sunhallowed-arrow
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Knight-Paladin Gelebor blesses my elven arrows, once I have Auriel's Bow (Touching the Sky). Up to twenty at a time.
+Name:
+  TargetLanguage: English
+  Value: Sunhallowed Elven Arrow
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

@@ -1,0 +1,11 @@
+FormKey: 0008C1:BetterSkystoneCastle-StolenGoods.esp
+EditorID: BSC_ISG_Hint_005E64
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It can be stolen in Glover Mallory's House, in Raven Rock.
+Name:
+  TargetLanguage: English
+  Value: Nocturnal's Raven
+INAM: 0x00000000
+Flags:
+- MessageBox

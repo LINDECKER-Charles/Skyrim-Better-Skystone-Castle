@@ -1,0 +1,11 @@
+FormKey: 000FBD:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_00FC9C
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It can be found in Belethor's General Goods, in Whiterun.
+Name:
+  TargetLanguage: English
+  Value: Jade Dragon 5
+INAM: 0x00000000
+Flags:
+- MessageBox

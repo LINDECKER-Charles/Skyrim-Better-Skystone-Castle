@@ -1,0 +1,11 @@
+FormKey: 0009AE:BetterSkystoneCastle-DemonSkulls.esp
+EditorID: BSC_DSK_Hint_0018AE
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Its chest is hidden close to Kagrenzel, to the north-west, in Eastmarch.
+Name:
+  TargetLanguage: English
+  Value: Demon Skull - 005
+INAM: 0x00000000
+Flags:
+- MessageBox

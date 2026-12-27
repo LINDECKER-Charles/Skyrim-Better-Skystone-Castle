@@ -1,0 +1,11 @@
+FormKey: 0009F4:BetterSkystoneCastle-DemonSkulls.esp
+EditorID: BSC_DSK_Hint_001ED1
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for a demon skull chest close to Fort Neugrad, to the north-west, in Falkreath Hold.
+Name:
+  TargetLanguage: English
+  Value: Demon Skull - 075
+INAM: 0x00000000
+Flags:
+- MessageBox

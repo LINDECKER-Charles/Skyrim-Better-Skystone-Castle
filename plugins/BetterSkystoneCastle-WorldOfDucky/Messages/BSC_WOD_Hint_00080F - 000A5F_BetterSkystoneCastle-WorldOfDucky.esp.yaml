@@ -1,0 +1,11 @@
+FormKey: 000A5F:BetterSkystoneCastle-WorldOfDucky.esp
+EditorID: BSC_WOD_Hint_00080F
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. This duck was last seen right by the Dark Brotherhood Sanctuary, on its south side.
+Name:
+  TargetLanguage: English
+  Value: Darky
+INAM: 0x00000000
+Flags:
+- MessageBox

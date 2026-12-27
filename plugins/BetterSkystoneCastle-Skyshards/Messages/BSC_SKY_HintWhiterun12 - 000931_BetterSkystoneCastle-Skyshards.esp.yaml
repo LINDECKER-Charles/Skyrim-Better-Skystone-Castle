@@ -1,0 +1,11 @@
+FormKey: 000931:BetterSkystoneCastle-Skyshards.esp
+EditorID: BSC_SKY_HintWhiterun12
+Description:
+  TargetLanguage: English
+  Value: This Skyshard waits a good walk east of White River Watch, in Whiterun Hold.
+Name:
+  TargetLanguage: English
+  Value: Skyshard Arcanaeum
+INAM: 0x00000000
+Flags:
+- MessageBox

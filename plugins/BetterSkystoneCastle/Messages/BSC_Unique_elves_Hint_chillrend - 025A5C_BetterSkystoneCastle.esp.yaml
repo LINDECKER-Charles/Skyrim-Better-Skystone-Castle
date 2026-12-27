@@ -1,0 +1,12 @@
+FormKey: 025A5C:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_elves_Hint_chillrend
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It is shown in Riftweald Manor, Mercer Frey's house in Riften. Its strength is set when I first go in.
+Name:
+  TargetLanguage: English
+  Value: Chillrend
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

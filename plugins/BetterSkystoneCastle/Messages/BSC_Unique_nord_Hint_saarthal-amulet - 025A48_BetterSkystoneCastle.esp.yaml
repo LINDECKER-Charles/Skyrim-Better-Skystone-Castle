@@ -1,0 +1,12 @@
+FormKey: 025A48:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_nord_Hint_saarthal-amulet
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It hangs on a wall of Saarthal, where the College of Winterhold takes its new students (Under Saarthal).
+Name:
+  TargetLanguage: English
+  Value: Saarthal Amulet
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

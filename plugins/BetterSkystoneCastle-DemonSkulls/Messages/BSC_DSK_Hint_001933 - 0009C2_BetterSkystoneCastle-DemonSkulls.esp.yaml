@@ -1,0 +1,11 @@
+FormKey: 0009C2:BetterSkystoneCastle-DemonSkulls.esp
+EditorID: BSC_DSK_Hint_001933
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A demon skull chest holds it, close to the Solitude Lighthouse, to the east.
+Name:
+  TargetLanguage: English
+  Value: Demon Skull - 025
+INAM: 0x00000000
+Flags:
+- MessageBox

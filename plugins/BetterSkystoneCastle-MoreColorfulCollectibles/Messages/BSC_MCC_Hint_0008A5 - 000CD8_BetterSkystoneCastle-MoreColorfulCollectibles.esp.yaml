@@ -1,0 +1,11 @@
+FormKey: 000CD8:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+EditorID: BSC_MCC_Hint_0008A5
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It stands in the Bulwark, in Raven Rock.
+Name:
+  TargetLanguage: English
+  Value: Butterfly Biosphere
+INAM: 0x00000000
+Flags:
+- MessageBox

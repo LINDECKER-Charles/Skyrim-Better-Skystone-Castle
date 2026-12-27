@@ -1,0 +1,11 @@
+FormKey: 000FC9:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_01279A
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It can be found in the Argonian Assemblage, in Windhelm.
+Name:
+  TargetLanguage: English
+  Value: Golden Headdress
+INAM: 0x00000000
+Flags:
+- MessageBox

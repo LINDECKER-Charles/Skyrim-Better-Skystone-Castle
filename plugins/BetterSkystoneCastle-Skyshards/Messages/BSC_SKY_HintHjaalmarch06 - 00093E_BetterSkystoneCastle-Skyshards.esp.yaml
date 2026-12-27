@@ -1,0 +1,11 @@
+FormKey: 00093E:BetterSkystoneCastle-Skyshards.esp
+EditorID: BSC_SKY_HintHjaalmarch06
+Description:
+  TargetLanguage: English
+  Value: This Skyshard rests some way north-west of Drelas' Cottage, in Hjaalmarch.
+Name:
+  TargetLanguage: English
+  Value: Skyshard Arcanaeum
+INAM: 0x00000000
+Flags:
+- MessageBox

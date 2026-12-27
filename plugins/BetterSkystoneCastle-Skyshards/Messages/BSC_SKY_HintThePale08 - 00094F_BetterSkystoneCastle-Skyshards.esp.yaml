@@ -1,0 +1,11 @@
+FormKey: 00094F:BetterSkystoneCastle-Skyshards.esp
+EditorID: BSC_SKY_HintThePale08
+Description:
+  TargetLanguage: English
+  Value: This Skyshard waits a good walk west of Loreius Farm, in the Pale.
+Name:
+  TargetLanguage: English
+  Value: Skyshard Arcanaeum
+INAM: 0x00000000
+Flags:
+- MessageBox

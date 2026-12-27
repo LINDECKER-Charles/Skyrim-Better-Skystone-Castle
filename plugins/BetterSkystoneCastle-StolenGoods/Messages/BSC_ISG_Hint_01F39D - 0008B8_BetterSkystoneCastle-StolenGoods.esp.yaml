@@ -1,0 +1,11 @@
+FormKey: 0008B8:BetterSkystoneCastle-StolenGoods.esp
+EditorID: BSC_ISG_Hint_01F39D
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It can be stolen in Hod and Gerdur's House, in Riverwood.
+Name:
+  TargetLanguage: English
+  Value: Unique Lumberman's Saw
+INAM: 0x00000000
+Flags:
+- MessageBox

@@ -1,0 +1,11 @@
+FormKey: 000F56:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_000DDD
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It lies in Gilfre's House, in Eastmarch.
+Name:
+  TargetLanguage: English
+  Value: Hammered Copper Bowl 1
+INAM: 0x00000000
+Flags:
+- MessageBox

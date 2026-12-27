@@ -1,0 +1,11 @@
+FormKey: 000943:BetterSkystoneCastle-Skyshards.esp
+EditorID: BSC_SKY_HintTheReach08
+Description:
+  TargetLanguage: English
+  Value: This Skyshard waits some way south-east of Dushnikh Yal, in the Reach.
+Name:
+  TargetLanguage: English
+  Value: Skyshard Arcanaeum
+INAM: 0x00000000
+Flags:
+- MessageBox

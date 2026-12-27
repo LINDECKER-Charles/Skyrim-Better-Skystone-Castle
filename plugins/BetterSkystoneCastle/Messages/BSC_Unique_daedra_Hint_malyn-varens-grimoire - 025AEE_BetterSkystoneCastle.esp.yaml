@@ -1,0 +1,12 @@
+FormKey: 025AEE:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_daedra_Hint_malyn-varens-grimoire
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It lies in Ilinalta's Deep, under the lake of Falkreath Hold (The Black Star).
+Name:
+  TargetLanguage: English
+  Value: Malyn Varen's Grimoire
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

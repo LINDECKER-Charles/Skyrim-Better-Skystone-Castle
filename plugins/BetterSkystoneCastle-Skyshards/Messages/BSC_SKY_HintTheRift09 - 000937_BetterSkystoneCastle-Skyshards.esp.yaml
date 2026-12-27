@@ -1,0 +1,11 @@
+FormKey: 000937:BetterSkystoneCastle-Skyshards.esp
+EditorID: BSC_SKY_HintTheRift09
+Description:
+  TargetLanguage: English
+  Value: This Skyshard waits close to Alchemist's Shack, to the north-east, in the Rift.
+Name:
+  TargetLanguage: English
+  Value: Skyshard Arcanaeum
+INAM: 0x00000000
+Flags:
+- MessageBox

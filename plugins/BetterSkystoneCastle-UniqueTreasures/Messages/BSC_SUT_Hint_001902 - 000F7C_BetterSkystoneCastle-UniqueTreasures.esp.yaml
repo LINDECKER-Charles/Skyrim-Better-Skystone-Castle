@@ -1,0 +1,11 @@
+FormKey: 000F7C:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_001902
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for it in Darklight Tower, in the Rift.
+Name:
+  TargetLanguage: English
+  Value: S.H.A.R.K.
+INAM: 0x00000000
+Flags:
+- MessageBox

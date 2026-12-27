@@ -1,0 +1,11 @@
+FormKey: 000A18:BetterSkystoneCastle-HearthfireDolls.esp
+EditorID: BSC_HFD_Hint_00080F
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. This doll was left in the upper floor of the Palace of the Kings, in Windhelm.
+Name:
+  TargetLanguage: English
+  Value: Stormcloak Doll
+INAM: 0x00000000
+Flags:
+- MessageBox

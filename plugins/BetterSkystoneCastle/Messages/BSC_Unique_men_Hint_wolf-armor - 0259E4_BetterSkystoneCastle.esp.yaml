@@ -1,0 +1,12 @@
+FormKey: 0259E4:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_men_Hint_wolf-armor
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. The Companions of Whiterun wear it. Eorlund Gray-Mane sells it at the Skyforge to those who belong to them.
+Name:
+  TargetLanguage: English
+  Value: Wolf Armor
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

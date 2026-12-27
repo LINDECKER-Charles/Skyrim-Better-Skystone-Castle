@@ -1,0 +1,11 @@
+FormKey: 000997:BetterSkystoneCastle-BadGremlins.esp
+EditorID: BSC_BGC_Hint_000838
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Someone left it a good walk east of Moss Mother Cavern.
+Name:
+  TargetLanguage: English
+  Value: Fairy 02
+INAM: 0x00000000
+Flags:
+- MessageBox

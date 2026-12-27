@@ -1,0 +1,11 @@
+FormKey: 0009F8:BetterSkystoneCastle-DemonSkulls.esp
+EditorID: BSC_DSK_Hint_001ED5
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A demon skull chest holds it, in the Arcanaeum, at the College of Winterhold.
+Name:
+  TargetLanguage: English
+  Value: Demon Skull - 079
+INAM: 0x00000000
+Flags:
+- MessageBox

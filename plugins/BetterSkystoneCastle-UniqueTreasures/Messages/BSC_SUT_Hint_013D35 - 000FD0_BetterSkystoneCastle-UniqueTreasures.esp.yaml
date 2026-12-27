@@ -1,0 +1,11 @@
+FormKey: 000FD0:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_013D35
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for it in Addvar's House, in Solitude.
+Name:
+  TargetLanguage: English
+  Value: Crystal Wine Glass
+INAM: 0x00000000
+Flags:
+- MessageBox

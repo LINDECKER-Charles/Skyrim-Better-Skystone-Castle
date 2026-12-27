@@ -1,0 +1,11 @@
+FormKey: 000CAC:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+EditorID: BSC_MCC_Hint_00081C
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for it in Chillfurrow Farm, in Whiterun Hold.
+Name:
+  TargetLanguage: English
+  Value: Carousel Horse
+INAM: 0x00000000
+Flags:
+- MessageBox

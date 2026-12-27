@@ -1,0 +1,11 @@
+FormKey: 000A2F:BetterSkystoneCastle-HearthfireDolls.esp
+EditorID: BSC_HFD_Hint_000828
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. This doll lies in Uthgerd's House, in Whiterun.
+Name:
+  TargetLanguage: English
+  Value: Steelplate Doll
+INAM: 0x00000000
+Flags:
+- MessageBox

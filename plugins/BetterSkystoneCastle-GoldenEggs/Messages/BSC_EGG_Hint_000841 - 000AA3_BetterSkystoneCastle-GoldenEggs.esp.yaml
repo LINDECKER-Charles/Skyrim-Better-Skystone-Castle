@@ -1,0 +1,11 @@
+FormKey: 000AA3:BetterSkystoneCastle-GoldenEggs.esp
+EditorID: BSC_EGG_Hint_000841
+Description:
+  TargetLanguage: English
+  Value: 'I do not carry it. Several of these eggs are hidden: one in Hag Rock Redoubt Ruin, and another in Druadach Redoubt Cave, both in the Reach.'
+Name:
+  TargetLanguage: English
+  Value: Emerald Egg
+INAM: 0x00000000
+Flags:
+- MessageBox

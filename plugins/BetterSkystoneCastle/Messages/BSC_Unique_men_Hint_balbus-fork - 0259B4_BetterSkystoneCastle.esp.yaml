@@ -1,0 +1,12 @@
+FormKey: 0259B4:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_men_Hint_balbus-fork
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Balbus travels the roads with it. I may meet him while the Dark Brotherhood has me look for the Gourmet (Recipe for Disaster).
+Name:
+  TargetLanguage: English
+  Value: Balbus's Fork
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

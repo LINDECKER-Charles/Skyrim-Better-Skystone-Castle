@@ -1,0 +1,11 @@
+FormKey: 000F7B:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_001901
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Nobody has one lying about. It is made at a forge, by a smith who knows how.
+Name:
+  TargetLanguage: English
+  Value: Spywatcher Arm Sword
+INAM: 0x00000000
+Flags:
+- MessageBox

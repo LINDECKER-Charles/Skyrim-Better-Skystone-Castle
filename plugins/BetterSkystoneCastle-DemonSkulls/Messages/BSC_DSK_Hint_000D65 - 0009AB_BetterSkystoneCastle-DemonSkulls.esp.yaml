@@ -1,0 +1,11 @@
+FormKey: 0009AB:BetterSkystoneCastle-DemonSkulls.esp
+EditorID: BSC_DSK_Hint_000D65
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Its chest is hidden in Dragonsreach, in Whiterun.
+Name:
+  TargetLanguage: English
+  Value: Demon Skull - 002
+INAM: 0x00000000
+Flags:
+- MessageBox

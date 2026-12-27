@@ -1,0 +1,11 @@
+FormKey: 000C92:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+EditorID: BSC_MCC_Hint_000802
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It can be found in East Empire Company Warehouse, in Haafingar.
+Name:
+  TargetLanguage: English
+  Value: Bronze Statuette
+INAM: 0x00000000
+Flags:
+- MessageBox

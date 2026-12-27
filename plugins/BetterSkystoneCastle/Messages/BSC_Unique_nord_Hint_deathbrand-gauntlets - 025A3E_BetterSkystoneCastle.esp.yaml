@@ -1,0 +1,12 @@
+FormKey: 025A3E:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_nord_Hint_deathbrand-gauntlets
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. They are in one of the four chests that the Deathbrand Treasure Map marks on Solstheim (Deathbrand).
+Name:
+  TargetLanguage: English
+  Value: Deathbrand Gauntlets
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

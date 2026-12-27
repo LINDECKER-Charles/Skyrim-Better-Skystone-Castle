@@ -1,0 +1,11 @@
+FormKey: 0009BE:BetterSkystoneCastle-DemonSkulls.esp
+EditorID: BSC_DSK_Hint_00192F
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for a demon skull chest on the streets of Whiterun.
+Name:
+  TargetLanguage: English
+  Value: Demon Skull - 021
+INAM: 0x00000000
+Flags:
+- MessageBox

@@ -1,0 +1,11 @@
+FormKey: 00092E:BetterSkystoneCastle-Skyshards.esp
+EditorID: BSC_SKY_HintWhiterun09
+Description:
+  TargetLanguage: English
+  Value: This Skyshard waits some way north-east of Rorikstead, in Whiterun Hold.
+Name:
+  TargetLanguage: English
+  Value: Skyshard Arcanaeum
+INAM: 0x00000000
+Flags:
+- MessageBox

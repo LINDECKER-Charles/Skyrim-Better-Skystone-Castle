@@ -1,0 +1,16 @@
+FormKey: 025A26:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_nord_Hint_claw-sapphire
+Description:
+  TargetLanguage: English
+  Value: >-
+    I do not carry it. It is the reward for ridding Shroud Hearth Barrow, in Ivarstead, of its ghost (Lifting the Shroud).
+
+
+    It is wanted somewhere else as well. Once it has been mine, the workbench of this armory can make a replica of it for this place.
+Name:
+  TargetLanguage: English
+  Value: Sapphire Dragon Claw
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

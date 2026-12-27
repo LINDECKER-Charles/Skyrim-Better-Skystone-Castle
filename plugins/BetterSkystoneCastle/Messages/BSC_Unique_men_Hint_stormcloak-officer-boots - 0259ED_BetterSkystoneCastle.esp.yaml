@@ -1,0 +1,12 @@
+FormKey: 0259ED:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_men_Hint_stormcloak-officer-boots
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. The officers of the Stormcloaks wear them. Pairs also lie in Fort Dunstad, in the Pale, and in the east tower of Mistwatch.
+Name:
+  TargetLanguage: English
+  Value: Stormcloak Officer Boots
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

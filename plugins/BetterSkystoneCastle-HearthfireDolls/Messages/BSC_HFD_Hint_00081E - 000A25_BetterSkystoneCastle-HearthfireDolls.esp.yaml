@@ -1,0 +1,11 @@
+FormKey: 000A25:BetterSkystoneCastle-HearthfireDolls.esp
+EditorID: BSC_HFD_Hint_00081E
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for this doll in the Falkreath Barracks, in the town of Falkreath.
+Name:
+  TargetLanguage: English
+  Value: Falkreath Guard Doll
+INAM: 0x00000000
+Flags:
+- MessageBox

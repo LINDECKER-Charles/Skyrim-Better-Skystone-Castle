@@ -1,0 +1,16 @@
+FormKey: 025989:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_men_Hint_gray-fox-bust
+Description:
+  TargetLanguage: English
+  Value: >-
+    I do not carry it. It stands in Riftweald Manor, Mercer Frey's house in Riften. Delvin Mallory wants it for the Thieves Guild.
+
+
+    It is wanted somewhere else as well. Once it has been mine, the workbench of this armory can make a replica of it for this place.
+Name:
+  TargetLanguage: English
+  Value: Bust of the Gray Fox
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

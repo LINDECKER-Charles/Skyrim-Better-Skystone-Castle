@@ -1,0 +1,11 @@
+FormKey: 000F9C:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_0064CD
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It can be found in Odfel's House, in Shor's Stone.
+Name:
+  TargetLanguage: English
+  Value: Golden Knife
+INAM: 0x00000000
+Flags:
+- MessageBox

@@ -1,0 +1,12 @@
+FormKey: 025A82:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_elves_Hint_morag-tong-bracers
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. The assassins of the Morag Tong wear them, in Ashfallow Citadel on Solstheim (Served Cold). A pair also lies there.
+Name:
+  TargetLanguage: English
+  Value: Morag Tong Bracers
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

@@ -1,0 +1,44 @@
+FormKey: 0F0633:BetterSkystoneCastle.esp
+VersionControl: 79128
+EditorID: BSC_Replica_Wuuthrad
+Version2: 15
+ObjectBounds:
+  First: -16, -42, -1
+  Second: 15, 56, 2
+Name:
+  TargetLanguage: English
+  Value: Replica of Wuuthrad
+Model:
+  File: Weapons\AxeofYsgramor\AxeofYsgramor.nif
+EquipmentType: 013F45:Skyrim.esm
+BlockBashImpact: 0193C8:Skyrim.esm
+AlternateBlockMaterial: 018401:Skyrim.esm
+Keywords:
+- 06D932:Skyrim.esm
+ImpactDataSet: 036A5B:Skyrim.esm
+FirstPersonModel: 0E37A9:Skyrim.esm
+AttackFailSound: 03C730:Skyrim.esm
+EquipSound: 06036A:Skyrim.esm
+UnequipSound: 0605D3:Skyrim.esm
+BasicStats:
+  Value: 60
+  Weight: 25
+  Damage: 15
+Data:
+  AnimationType: TwoHandAxe
+  Unused: 0x000000
+  Speed: 0.7
+  Reach: 1.3
+  Flags:
+  - DontUseFirstPersonIsAnim
+  - DontUseThirdPersonISAnim
+  NumProjectiles: 1
+  AnimationAttackMult: 1
+  Unknown2: 1068708659
+  RumbleLeftMotorStrength: 0.5
+  RumbleRightMotorStrength: 1
+  RumbleDuration: 0.33
+  Unknown3: 0x000000000000000000000000
+  Skill: TwoHanded
+  Stagger: 1.15
+DetectionSoundLevel: Normal

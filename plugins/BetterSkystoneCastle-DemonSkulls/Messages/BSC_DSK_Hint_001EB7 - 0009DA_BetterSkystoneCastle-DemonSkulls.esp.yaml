@@ -1,0 +1,11 @@
+FormKey: 0009DA:BetterSkystoneCastle-DemonSkulls.esp
+EditorID: BSC_DSK_Hint_001EB7
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A demon skull chest holds it, on the streets of Riften.
+Name:
+  TargetLanguage: English
+  Value: Demon Skull - 049
+INAM: 0x00000000
+Flags:
+- MessageBox

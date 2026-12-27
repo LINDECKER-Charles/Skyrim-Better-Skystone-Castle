@@ -1,0 +1,12 @@
+FormKey: 025A9E:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_night_Hint_dawnguard-heavy-boots
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Gunmar sells them at Fort Dawnguard, in the Rift, and the hunters of vampires wear them.
+Name:
+  TargetLanguage: English
+  Value: Dawnguard Heavy Boots
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

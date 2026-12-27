@@ -1,0 +1,11 @@
+FormKey: 00090D:BetterSkystoneCastle-Skyshards.esp
+EditorID: BSC_SKY_HintEastmarch02
+Description:
+  TargetLanguage: English
+  Value: This Skyshard waits a good walk west of Mzulft, in Eastmarch.
+Name:
+  TargetLanguage: English
+  Value: Skyshard Arcanaeum
+INAM: 0x00000000
+Flags:
+- MessageBox

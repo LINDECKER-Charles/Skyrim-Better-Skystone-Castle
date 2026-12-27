@@ -1,0 +1,11 @@
+FormKey: 000CD6:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+EditorID: BSC_MCC_Hint_00088E
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for it in Hob's Fall Cave, in the hold of Winterhold.
+Name:
+  TargetLanguage: English
+  Value: Lavender Globe
+INAM: 0x00000000
+Flags:
+- MessageBox

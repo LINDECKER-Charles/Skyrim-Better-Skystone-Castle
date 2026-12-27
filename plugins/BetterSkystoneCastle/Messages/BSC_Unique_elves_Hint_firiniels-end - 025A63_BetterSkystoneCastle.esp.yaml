@@ -1,0 +1,12 @@
+FormKey: 025A63:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_elves_Hint_firiniels-end
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It is hidden above the wedding of Vittoria Vici, in Solitude, for the one who must strike her down (Bound Until Death).
+Name:
+  TargetLanguage: English
+  Value: Firiniel's End
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

@@ -1,0 +1,12 @@
+FormKey: 025AED:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_daedra_Hint_wabbajack
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Sheogorath gives it. The way to him goes through the Pelagius Wing of the Blue Palace, in Solitude (The Mind of Madness).
+Name:
+  TargetLanguage: English
+  Value: Wabbajack
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

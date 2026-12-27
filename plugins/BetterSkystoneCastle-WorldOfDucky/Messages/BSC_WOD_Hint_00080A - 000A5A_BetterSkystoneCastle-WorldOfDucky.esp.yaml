@@ -1,0 +1,11 @@
+FormKey: 000A5A:BetterSkystoneCastle-WorldOfDucky.esp
+EditorID: BSC_WOD_Hint_00080A
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. This duck hides in Swindler's Den, in Whiterun Hold.
+Name:
+  TargetLanguage: English
+  Value: Aliky
+INAM: 0x00000000
+Flags:
+- MessageBox

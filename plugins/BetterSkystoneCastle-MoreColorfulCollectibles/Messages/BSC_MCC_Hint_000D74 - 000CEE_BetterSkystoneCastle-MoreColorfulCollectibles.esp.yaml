@@ -1,0 +1,11 @@
+FormKey: 000CEE:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+EditorID: BSC_MCC_Hint_000D74
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for it in Redbelly Mine, in Shor's Stone.
+Name:
+  TargetLanguage: English
+  Value: Spider in a Jar
+INAM: 0x00000000
+Flags:
+- MessageBox

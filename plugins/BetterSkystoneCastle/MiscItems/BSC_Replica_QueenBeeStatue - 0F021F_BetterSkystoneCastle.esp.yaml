@@ -1,0 +1,15 @@
+FormKey: 0F021F:BetterSkystoneCastle.esp
+VersionControl: 79128
+EditorID: BSC_Replica_QueenBeeStatue
+Version2: 5
+ObjectBounds:
+  First: -10, -9, -6
+  Second: 10, 9, 6
+Name:
+  TargetLanguage: English
+  Value: Replica of the Queen Bee Statue
+Model:
+  File: Clutter\Statues\BeeStatue.nif
+Keywords:
+- 0914E9:Skyrim.esm
+Value: 60

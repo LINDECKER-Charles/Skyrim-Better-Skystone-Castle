@@ -1,0 +1,11 @@
+FormKey: 0009B0:BetterSkystoneCastle-DemonSkulls.esp
+EditorID: BSC_DSK_Hint_0018B0
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A demon skull chest holds it, some way south-west of Sundered Towers, in the Reach.
+Name:
+  TargetLanguage: English
+  Value: Demon Skull - 007
+INAM: 0x00000000
+Flags:
+- MessageBox

@@ -1,0 +1,11 @@
+FormKey: 0009FE:BetterSkystoneCastle-DemonSkulls.esp
+EditorID: BSC_DSK_Hint_001EDB
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A demon skull chest holds it, close to Northwind Summit, to the south-east, in the Rift.
+Name:
+  TargetLanguage: English
+  Value: Demon Skull - 085
+INAM: 0x00000000
+Flags:
+- MessageBox

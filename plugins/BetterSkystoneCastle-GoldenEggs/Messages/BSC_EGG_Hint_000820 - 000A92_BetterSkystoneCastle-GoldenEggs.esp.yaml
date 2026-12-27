@@ -1,0 +1,11 @@
+FormKey: 000A92:BetterSkystoneCastle-GoldenEggs.esp
+EditorID: BSC_EGG_Hint_000820
+Description:
+  TargetLanguage: English
+  Value: "I do not carry it. Several of these eggs are hidden: one a good walk south-west of the Shrine to Peryite, and another right by Peak's Shade Tower, on its south-east side, in Falkreath Hold."
+Name:
+  TargetLanguage: English
+  Value: Kynareth Egg
+INAM: 0x00000000
+Flags:
+- MessageBox

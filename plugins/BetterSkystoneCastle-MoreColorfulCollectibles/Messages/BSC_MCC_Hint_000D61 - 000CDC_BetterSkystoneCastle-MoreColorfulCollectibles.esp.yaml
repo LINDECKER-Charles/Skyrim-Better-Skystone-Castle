@@ -1,0 +1,11 @@
+FormKey: 000CDC:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+EditorID: BSC_MCC_Hint_000D61
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for it in the Argonian Assemblage, in Windhelm.
+Name:
+  TargetLanguage: English
+  Value: Argonian in a Jar
+INAM: 0x00000000
+Flags:
+- MessageBox

@@ -1,0 +1,12 @@
+FormKey: 025A37:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_nord_Hint_ahzidals-boots-of-waterwalking
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. They lie in Kolbjorn Barrow, on Solstheim. Ralis Sedarys needs gold to dig his way in (Unearthed).
+Name:
+  TargetLanguage: English
+  Value: Ahzidal's Boots of Waterwalking
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

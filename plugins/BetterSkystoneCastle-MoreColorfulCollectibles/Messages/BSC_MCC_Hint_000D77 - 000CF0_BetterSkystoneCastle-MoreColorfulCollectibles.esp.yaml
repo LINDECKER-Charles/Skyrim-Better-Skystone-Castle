@@ -1,0 +1,11 @@
+FormKey: 000CF0:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+EditorID: BSC_MCC_Hint_000D77
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It stands in the cellar of Anise's Cabin, in Falkreath Hold.
+Name:
+  TargetLanguage: English
+  Value: Wolves in a Jar
+INAM: 0x00000000
+Flags:
+- MessageBox

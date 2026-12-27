@@ -1,0 +1,11 @@
+FormKey: 000FC8:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_01022F
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It lies in Understone Keep, in Markarth.
+Name:
+  TargetLanguage: English
+  Value: Hammered Copper Pot 2
+INAM: 0x00000000
+Flags:
+- MessageBox

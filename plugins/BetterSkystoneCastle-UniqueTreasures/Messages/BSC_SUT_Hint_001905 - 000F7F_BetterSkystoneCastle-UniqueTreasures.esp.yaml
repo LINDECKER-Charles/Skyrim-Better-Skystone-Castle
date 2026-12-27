@@ -1,0 +1,11 @@
+FormKey: 000F7F:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_001905
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for it in the Brinehammer, below deck, in the Pale. The lore mode of its collection hides it.
+Name:
+  TargetLanguage: English
+  Value: Ninja Doll Red
+INAM: 0x00000000
+Flags:
+- MessageBox

@@ -1,0 +1,12 @@
+FormKey: 025A3A:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_nord_Hint_ahzidals-ring-of-arcana
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It lies in Kolbjorn Barrow, on Solstheim. Ralis Sedarys needs gold to dig his way in (Unearthed).
+Name:
+  TargetLanguage: English
+  Value: Ahzidal's Ring of Arcana
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

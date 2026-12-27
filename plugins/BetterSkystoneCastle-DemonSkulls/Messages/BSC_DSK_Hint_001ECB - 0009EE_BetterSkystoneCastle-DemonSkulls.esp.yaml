@@ -1,0 +1,11 @@
+FormKey: 0009EE:BetterSkystoneCastle-DemonSkulls.esp
+EditorID: BSC_DSK_Hint_001ECB
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for a demon skull chest close to the Throat of the World, to the west, in Whiterun Hold.
+Name:
+  TargetLanguage: English
+  Value: Demon Skull - 069
+INAM: 0x00000000
+Flags:
+- MessageBox

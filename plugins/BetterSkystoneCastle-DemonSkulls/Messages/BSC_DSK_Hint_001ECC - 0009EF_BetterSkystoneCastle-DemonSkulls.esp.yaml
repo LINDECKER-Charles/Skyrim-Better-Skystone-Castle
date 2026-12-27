@@ -1,0 +1,11 @@
+FormKey: 0009EF:BetterSkystoneCastle-DemonSkulls.esp
+EditorID: BSC_DSK_Hint_001ECC
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A demon skull chest holds it, in the Thaumaturgist's Hut, in Morthal.
+Name:
+  TargetLanguage: English
+  Value: Demon Skull - 070
+INAM: 0x00000000
+Flags:
+- MessageBox

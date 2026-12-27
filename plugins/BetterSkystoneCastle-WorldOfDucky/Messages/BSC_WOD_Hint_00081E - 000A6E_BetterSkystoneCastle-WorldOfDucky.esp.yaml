@@ -1,0 +1,11 @@
+FormKey: 000A6E:BetterSkystoneCastle-WorldOfDucky.esp
+EditorID: BSC_WOD_Hint_00081E
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. This duck was last seen on the streets of Solitude.
+Name:
+  TargetLanguage: English
+  Value: Imperiucky
+INAM: 0x00000000
+Flags:
+- MessageBox

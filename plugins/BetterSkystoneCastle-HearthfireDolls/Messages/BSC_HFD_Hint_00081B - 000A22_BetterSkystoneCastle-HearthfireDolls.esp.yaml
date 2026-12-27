@@ -1,0 +1,11 @@
+FormKey: 000A22:BetterSkystoneCastle-HearthfireDolls.esp
+EditorID: BSC_HFD_Hint_00081B
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for this doll in Northwatch Keep, in Haafingar.
+Name:
+  TargetLanguage: English
+  Value: Glass Doll
+INAM: 0x00000000
+Flags:
+- MessageBox

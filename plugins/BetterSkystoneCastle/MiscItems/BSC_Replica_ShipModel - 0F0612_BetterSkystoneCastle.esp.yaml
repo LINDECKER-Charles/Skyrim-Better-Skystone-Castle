@@ -1,0 +1,15 @@
+FormKey: 0F0612:BetterSkystoneCastle.esp
+VersionControl: 79128
+EditorID: BSC_Replica_ShipModel
+Version2: 8
+ObjectBounds:
+  First: -10, -26, 0
+  Second: 10, 25, 26
+Name:
+  TargetLanguage: English
+  Value: Replica of the Model Ship
+Model:
+  File: Clutter\ModelShip\ModelShip01.nif
+Keywords:
+- 0914E9:Skyrim.esm
+Value: 12

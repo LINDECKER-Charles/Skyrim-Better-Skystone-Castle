@@ -1,0 +1,11 @@
+FormKey: 000CDA:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+EditorID: BSC_MCC_Hint_0008A9
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It can be found right by Traitor's Post, on its north-west side, in Eastmarch.
+Name:
+  TargetLanguage: English
+  Value: Dawn's Beauty
+INAM: 0x00000000
+Flags:
+- MessageBox

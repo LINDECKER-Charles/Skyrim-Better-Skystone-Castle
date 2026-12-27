@@ -1,0 +1,11 @@
+FormKey: 0009EC:BetterSkystoneCastle-DemonSkulls.esp
+EditorID: BSC_DSK_Hint_001EC9
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A demon skull chest holds it, some way north-west of Talking Stone Camp, in Hjaalmarch.
+Name:
+  TargetLanguage: English
+  Value: Demon Skull - 067
+INAM: 0x00000000
+Flags:
+- MessageBox

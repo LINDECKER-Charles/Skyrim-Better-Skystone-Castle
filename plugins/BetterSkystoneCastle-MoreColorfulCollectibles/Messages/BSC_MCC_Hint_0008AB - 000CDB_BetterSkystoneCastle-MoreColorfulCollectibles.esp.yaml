@@ -1,0 +1,11 @@
+FormKey: 000CDB:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+EditorID: BSC_MCC_Hint_0008AB
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It stands in Cidhna Mine, in Markarth.
+Name:
+  TargetLanguage: English
+  Value: Ivy Globe
+INAM: 0x00000000
+Flags:
+- MessageBox

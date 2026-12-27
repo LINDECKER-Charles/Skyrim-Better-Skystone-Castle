@@ -1,0 +1,11 @@
+FormKey: 000A71:BetterSkystoneCastle-WorldOfDucky.esp
+EditorID: BSC_WOD_Hint_000821
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. This duck was last seen right by Nightingale Hall, on its south side.
+Name:
+  TargetLanguage: English
+  Value: Nighty
+INAM: 0x00000000
+Flags:
+- MessageBox

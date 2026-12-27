@@ -1,0 +1,11 @@
+FormKey: 00090A:BetterSkystoneCastle-Skyshards.esp
+EditorID: BSC_SKY_HintTheReach02
+Description:
+  TargetLanguage: English
+  Value: This Skyshard waits a good walk south-west of Old Hroldan, in the Reach.
+Name:
+  TargetLanguage: English
+  Value: Skyshard Arcanaeum
+INAM: 0x00000000
+Flags:
+- MessageBox

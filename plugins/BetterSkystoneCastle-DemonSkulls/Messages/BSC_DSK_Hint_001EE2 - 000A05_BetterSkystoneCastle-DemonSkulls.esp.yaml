@@ -1,0 +1,11 @@
+FormKey: 000A05:BetterSkystoneCastle-DemonSkulls.esp
+EditorID: BSC_DSK_Hint_001EE2
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Its chest is hidden in Fort Fellhammer Mines, in the hold of Winterhold.
+Name:
+  TargetLanguage: English
+  Value: Demon Skull - 092
+INAM: 0x00000000
+Flags:
+- MessageBox

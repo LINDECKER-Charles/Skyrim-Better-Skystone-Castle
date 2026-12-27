@@ -1,0 +1,11 @@
+FormKey: 000CB0:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+EditorID: BSC_MCC_Hint_000820
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It can be found in Broken Oar Grotto, in Haafingar.
+Name:
+  TargetLanguage: English
+  Value: Carousel Yellow Tang
+INAM: 0x00000000
+Flags:
+- MessageBox

@@ -1,0 +1,11 @@
+FormKey: 000A7B:BetterSkystoneCastle-WorldOfDucky.esp
+EditorID: BSC_WOD_Hint_00082B
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. This duck hides in the Silver-Blood Inn, in Markarth.
+Name:
+  TargetLanguage: English
+  Value: Silver-Blucky
+INAM: 0x00000000
+Flags:
+- MessageBox

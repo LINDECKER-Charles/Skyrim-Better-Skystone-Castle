@@ -1,0 +1,11 @@
+FormKey: 000FE5:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_017338
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for it in the Braidwood Inn, in Kynesgrove.
+Name:
+  TargetLanguage: English
+  Value: Pan Flute
+INAM: 0x00000000
+Flags:
+- MessageBox

@@ -1,0 +1,16 @@
+FormKey: 025ABC:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_dragon_Hint_morokei
+Description:
+  TargetLanguage: English
+  Value: >-
+    I do not carry it. Morokei wears it in Labyrinthian, in Hjaalmarch (The Staff of Magnus).
+
+
+    It is wanted somewhere else as well. Once it has been mine, the workbench of this armory can make a replica of it for this place.
+Name:
+  TargetLanguage: English
+  Value: Morokei
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

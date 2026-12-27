@@ -1,0 +1,11 @@
+FormKey: 000FDA:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_013D49
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It lies in Pelagia Farm, in Whiterun Hold.
+Name:
+  TargetLanguage: English
+  Value: Ice skull
+INAM: 0x00000000
+Flags:
+- MessageBox

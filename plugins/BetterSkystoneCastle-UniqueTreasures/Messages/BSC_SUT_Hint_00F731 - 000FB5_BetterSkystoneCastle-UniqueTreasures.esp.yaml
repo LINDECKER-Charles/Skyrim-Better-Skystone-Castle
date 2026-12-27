@@ -1,0 +1,11 @@
+FormKey: 000FB5:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_00F731
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A treasure chest of the wilds holds it, close to the Throat of the World, to the north-west.
+Name:
+  TargetLanguage: English
+  Value: Cow Figurine
+INAM: 0x00000000
+Flags:
+- MessageBox

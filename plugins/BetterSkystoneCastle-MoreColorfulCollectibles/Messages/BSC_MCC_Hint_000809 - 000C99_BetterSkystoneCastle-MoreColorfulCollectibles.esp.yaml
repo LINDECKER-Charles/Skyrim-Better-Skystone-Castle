@@ -1,0 +1,11 @@
+FormKey: 000C99:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+EditorID: BSC_MCC_Hint_000809
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It stands in the White Hall, in Dawnstar.
+Name:
+  TargetLanguage: English
+  Value: Bonsai 3
+INAM: 0x00000000
+Flags:
+- MessageBox

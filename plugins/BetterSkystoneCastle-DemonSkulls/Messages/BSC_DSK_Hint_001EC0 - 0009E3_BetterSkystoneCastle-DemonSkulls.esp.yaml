@@ -1,0 +1,11 @@
+FormKey: 0009E3:BetterSkystoneCastle-DemonSkulls.esp
+EditorID: BSC_DSK_Hint_001EC0
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A demon skull chest holds it, some way south-west of the Autumnwatch Tower, in the Rift.
+Name:
+  TargetLanguage: English
+  Value: Demon Skull - 058
+INAM: 0x00000000
+Flags:
+- MessageBox

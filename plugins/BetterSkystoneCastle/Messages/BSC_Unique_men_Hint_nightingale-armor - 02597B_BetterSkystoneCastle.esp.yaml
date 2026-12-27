@@ -1,0 +1,12 @@
+FormKey: 02597B:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_men_Hint_nightingale-armor
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It waits at Nightingale Hall, near Riften, for whoever swears the oath to Nocturnal (Trinity Restored). Its strength is set when I receive it.
+Name:
+  TargetLanguage: English
+  Value: Nightingale Armor
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

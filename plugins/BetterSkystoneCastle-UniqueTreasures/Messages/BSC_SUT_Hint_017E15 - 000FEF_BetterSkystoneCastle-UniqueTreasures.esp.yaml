@@ -1,0 +1,11 @@
+FormKey: 000FEF:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_017E15
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It lies in Kraldar's House, in the town of Winterhold.
+Name:
+  TargetLanguage: English
+  Value: Frost Dragon Figurine
+INAM: 0x00000000
+Flags:
+- MessageBox

@@ -1,0 +1,12 @@
+FormKey: 025A6E:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_elves_Hint_ancient-falmer-cuirass
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Arch-Curate Vyrthur wears it, beyond the Forgotten Vale (Touching the Sky).
+Name:
+  TargetLanguage: English
+  Value: Ancient Falmer Cuirass
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

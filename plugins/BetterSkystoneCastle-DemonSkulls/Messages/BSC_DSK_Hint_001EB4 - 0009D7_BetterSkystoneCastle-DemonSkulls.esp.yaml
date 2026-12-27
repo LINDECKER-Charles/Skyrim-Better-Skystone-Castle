@@ -1,0 +1,11 @@
+FormKey: 0009D7:BetterSkystoneCastle-DemonSkulls.esp
+EditorID: BSC_DSK_Hint_001EB4
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A demon skull chest holds it, right by Shadowgreen Cavern, on its west side, in Haafingar.
+Name:
+  TargetLanguage: English
+  Value: Demon Skull - 046
+INAM: 0x00000000
+Flags:
+- MessageBox

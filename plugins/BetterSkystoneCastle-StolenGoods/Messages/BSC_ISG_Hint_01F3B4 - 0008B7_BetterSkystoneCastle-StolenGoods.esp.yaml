@@ -1,0 +1,11 @@
+FormKey: 0008B7:BetterSkystoneCastle-StolenGoods.esp
+EditorID: BSC_ISG_Hint_01F3B4
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Its owner keeps it in the Hall of Attainment, at the College of Winterhold.
+Name:
+  TargetLanguage: English
+  Value: Khajiit Vase
+INAM: 0x00000000
+Flags:
+- MessageBox

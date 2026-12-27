@@ -1,0 +1,11 @@
+FormKey: 000FCD:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_013268
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for it in Largashbur Cellar.
+Name:
+  TargetLanguage: English
+  Value: Crystal Skull
+INAM: 0x00000000
+Flags:
+- MessageBox

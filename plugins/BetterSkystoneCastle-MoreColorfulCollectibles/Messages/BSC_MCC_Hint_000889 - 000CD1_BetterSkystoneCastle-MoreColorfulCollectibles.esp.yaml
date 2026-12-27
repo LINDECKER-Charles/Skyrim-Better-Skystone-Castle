@@ -1,0 +1,11 @@
+FormKey: 000CD1:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+EditorID: BSC_MCC_Hint_000889
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It can be found in Mistwatch North Tower, in Eastmarch.
+Name:
+  TargetLanguage: English
+  Value: Purple Flower Globe
+INAM: 0x00000000
+Flags:
+- MessageBox

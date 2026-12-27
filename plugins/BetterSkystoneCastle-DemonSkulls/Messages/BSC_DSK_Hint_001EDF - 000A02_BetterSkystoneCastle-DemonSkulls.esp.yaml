@@ -1,0 +1,11 @@
+FormKey: 000A02:BetterSkystoneCastle-DemonSkulls.esp
+EditorID: BSC_DSK_Hint_001EDF
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Its chest is hidden close to Saarthal, to the south-west, in the hold of Winterhold.
+Name:
+  TargetLanguage: English
+  Value: Demon Skull - 089
+INAM: 0x00000000
+Flags:
+- MessageBox

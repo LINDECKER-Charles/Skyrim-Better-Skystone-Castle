@@ -1,0 +1,97 @@
+FormKey: 0F0489:BetterSkystoneCastle.esp
+EditorID: BSC_MenuContractsGuards
+Description:
+  TargetLanguage: English
+  Value: Whom?
+Name:
+  TargetLanguage: English
+  Value: People of the Castle
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Gate, west
+  Conditions:
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: GetGlobalValueConditionData
+      Global: 020CA2:BetterSkystoneCastle.esp
+    ComparisonValue: 1
+- Text:
+    TargetLanguage: English
+    Value: Gate, east
+  Conditions:
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: GetGlobalValueConditionData
+      Global: 020CA9:BetterSkystoneCastle.esp
+    ComparisonValue: 1
+- Text:
+    TargetLanguage: English
+    Value: Wall, west
+  Conditions:
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: GetGlobalValueConditionData
+      Global: 020CB0:BetterSkystoneCastle.esp
+    ComparisonValue: 1
+- Text:
+    TargetLanguage: English
+    Value: Wall, east
+  Conditions:
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: GetGlobalValueConditionData
+      Global: 020CB7:BetterSkystoneCastle.esp
+    ComparisonValue: 1
+- Text:
+    TargetLanguage: English
+    Value: Hall, south
+  Conditions:
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: GetGlobalValueConditionData
+      Global: 020CBE:BetterSkystoneCastle.esp
+    ComparisonValue: 1
+- Text:
+    TargetLanguage: English
+    Value: Hall, north
+  Conditions:
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: GetGlobalValueConditionData
+      Global: 020CC5:BetterSkystoneCastle.esp
+    ComparisonValue: 1
+- Text:
+    TargetLanguage: English
+    Value: Stairs
+  Conditions:
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: GetGlobalValueConditionData
+      Global: 020CCC:BetterSkystoneCastle.esp
+    ComparisonValue: 1
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: GetGlobalValueConditionData
+      Global: 02000C:BetterSkystoneCastle.esp
+    ComparisonValue: 1
+- Text:
+    TargetLanguage: English
+    Value: Yard
+  Conditions:
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: GetGlobalValueConditionData
+      Global: 020CD3:BetterSkystoneCastle.esp
+    ComparisonValue: 1
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: GetGlobalValueConditionData
+      Global: 02002D:BetterSkystoneCastle.esp
+    ComparisonValue: 1
+- Text:
+    TargetLanguage: English
+    Value: Leave

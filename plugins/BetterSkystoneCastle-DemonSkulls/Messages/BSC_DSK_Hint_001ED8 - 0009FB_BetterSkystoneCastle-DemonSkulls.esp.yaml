@@ -1,0 +1,11 @@
+FormKey: 0009FB:BetterSkystoneCastle-DemonSkulls.esp
+EditorID: BSC_DSK_Hint_001ED8
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A demon skull chest holds it, close to Greenspring Hollow, to the north, in Whiterun Hold.
+Name:
+  TargetLanguage: English
+  Value: Demon Skull - 082
+INAM: 0x00000000
+Flags:
+- MessageBox

@@ -1,0 +1,12 @@
+FormKey: 025A28:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_nord_Hint_drainheart-sword
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. The spectral dead of Labyrinthian, in Hjaalmarch, wield it (The Staff of Magnus).
+Name:
+  TargetLanguage: English
+  Value: Drainheart Sword
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

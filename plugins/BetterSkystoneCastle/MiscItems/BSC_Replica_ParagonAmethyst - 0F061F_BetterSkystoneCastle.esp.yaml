@@ -1,0 +1,13 @@
+FormKey: 0F061F:BetterSkystoneCastle.esp
+VersionControl: 79128
+EditorID: BSC_Replica_ParagonAmethyst
+Version2: 4
+Name:
+  TargetLanguage: English
+  Value: Replica of the Amethyst Paragon
+Model:
+  File: DLC01\Clutter\Animated\PortalGem01\PortalGemPurple01.nif
+Keywords:
+- 0914E9:Skyrim.esm
+Value: 90
+Weight: 0.3

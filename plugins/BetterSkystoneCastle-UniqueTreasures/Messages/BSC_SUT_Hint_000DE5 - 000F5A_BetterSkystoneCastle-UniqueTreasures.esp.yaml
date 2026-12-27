@@ -1,0 +1,11 @@
+FormKey: 000F5A:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_000DE5
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It can be found in the Palace of the Kings, in Windhelm.
+Name:
+  TargetLanguage: English
+  Value: Hammered Copper Jug 2
+INAM: 0x00000000
+Flags:
+- MessageBox

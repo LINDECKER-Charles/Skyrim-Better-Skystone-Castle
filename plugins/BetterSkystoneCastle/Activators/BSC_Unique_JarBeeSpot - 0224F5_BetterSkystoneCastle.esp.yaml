@@ -34,16 +34,16 @@ Model:
     NewTexture: 000897:BetterSkystoneCastle.esp
     Index: 2
   - Name: Wings:1
-    NewTexture: 000897:BetterSkystoneCastle.esp
+    NewTexture: 000898:BetterSkystoneCastle.esp
     Index: 3
   - Name: Bee:0
-    NewTexture: 000897:BetterSkystoneCastle.esp
+    NewTexture: 000898:BetterSkystoneCastle.esp
     Index: 4
   - Name: Bee:2
     NewTexture: 000898:BetterSkystoneCastle.esp
     Index: 5
   - Name: Warp
-    NewTexture: 000897:BetterSkystoneCastle.esp
+    NewTexture: 000898:BetterSkystoneCastle.esp
     Index: 6
   - Name: Plane01
     NewTexture: 000898:BetterSkystoneCastle.esp

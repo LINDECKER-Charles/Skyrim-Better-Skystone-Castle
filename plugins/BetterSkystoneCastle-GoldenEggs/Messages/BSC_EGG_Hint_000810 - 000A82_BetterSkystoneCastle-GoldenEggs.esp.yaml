@@ -1,0 +1,11 @@
+FormKey: 000A82:BetterSkystoneCastle-GoldenEggs.esp
+EditorID: BSC_EGG_Hint_000810
+Description:
+  TargetLanguage: English
+  Value: 'I do not carry it. Several of these eggs are hidden: one in Left Hand Mine, in the Reach, and another in Pinemoon Cave, in Haafingar.'
+Name:
+  TargetLanguage: English
+  Value: Mysterious Egg
+INAM: 0x00000000
+Flags:
+- MessageBox

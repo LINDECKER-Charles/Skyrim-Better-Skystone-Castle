@@ -1,0 +1,11 @@
+FormKey: 000CE5:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+EditorID: BSC_MCC_Hint_000D6B
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for it in Calcelmo's Tower, in Markarth.
+Name:
+  TargetLanguage: English
+  Value: Dwarven Spider in a Jar
+INAM: 0x00000000
+Flags:
+- MessageBox

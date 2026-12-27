@@ -1,0 +1,11 @@
+FormKey: 000CB5:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+EditorID: BSC_MCC_Hint_000825
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for it in the Silver-Blood Inn, in Markarth.
+Name:
+  TargetLanguage: English
+  Value: Cheeseman 2
+INAM: 0x00000000
+Flags:
+- MessageBox

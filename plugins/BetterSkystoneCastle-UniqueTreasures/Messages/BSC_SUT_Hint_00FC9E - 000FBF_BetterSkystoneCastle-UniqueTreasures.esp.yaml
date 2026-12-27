@@ -1,0 +1,11 @@
+FormKey: 000FBF:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_00FC9E
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A treasure chest of the wilds holds it, right by Shadowgreen Cavern, on its north-west side. The chest is not there from the start.
+Name:
+  TargetLanguage: English
+  Value: Jade Fighter
+INAM: 0x00000000
+Flags:
+- MessageBox

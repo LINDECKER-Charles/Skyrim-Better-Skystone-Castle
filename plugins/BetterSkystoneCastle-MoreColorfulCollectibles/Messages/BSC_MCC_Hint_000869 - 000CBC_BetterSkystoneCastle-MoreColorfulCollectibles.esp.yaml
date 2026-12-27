@@ -1,0 +1,11 @@
+FormKey: 000CBC:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+EditorID: BSC_MCC_Hint_000869
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It can be found in Sorli's House, in Hjaalmarch.
+Name:
+  TargetLanguage: English
+  Value: Monarch Snowglobe
+INAM: 0x00000000
+Flags:
+- MessageBox

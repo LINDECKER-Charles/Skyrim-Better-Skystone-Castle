@@ -1,0 +1,11 @@
+FormKey: 0009C0:BetterSkystoneCastle-DemonSkulls.esp
+EditorID: BSC_DSK_Hint_001931
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Its chest is hidden in Embershard Mine, in Falkreath Hold.
+Name:
+  TargetLanguage: English
+  Value: Demon Skull - 023
+INAM: 0x00000000
+Flags:
+- MessageBox

@@ -1,0 +1,12 @@
+FormKey: 025996:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_men_Hint_tumblerbane-gloves
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. They lie in Dawnstar Sanctuary, the first home of the Dark Brotherhood, in the Pale.
+Name:
+  TargetLanguage: English
+  Value: Tumblerbane Gloves
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

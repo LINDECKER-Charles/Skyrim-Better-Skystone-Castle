@@ -1,0 +1,11 @@
+FormKey: 000950:BetterSkystoneCastle-Skyshards.esp
+EditorID: BSC_SKY_HintTheReach10
+Description:
+  TargetLanguage: English
+  Value: This Skyshard rests close to Sundered Towers, to the north, in the Reach.
+Name:
+  TargetLanguage: English
+  Value: Skyshard Arcanaeum
+INAM: 0x00000000
+Flags:
+- MessageBox

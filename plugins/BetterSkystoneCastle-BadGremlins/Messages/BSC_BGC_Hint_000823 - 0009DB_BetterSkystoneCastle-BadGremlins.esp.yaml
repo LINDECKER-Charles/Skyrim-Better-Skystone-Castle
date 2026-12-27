@@ -1,0 +1,11 @@
+FormKey: 0009DB:BetterSkystoneCastle-BadGremlins.esp
+EditorID: BSC_BGC_Hint_000823
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for it in Bleak Falls Sanctum, in Falkreath Hold.
+Name:
+  TargetLanguage: English
+  Value: Argonian
+INAM: 0x00000000
+Flags:
+- MessageBox

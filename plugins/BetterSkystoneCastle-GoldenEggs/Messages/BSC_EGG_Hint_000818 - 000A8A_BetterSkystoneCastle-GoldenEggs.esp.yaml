@@ -1,0 +1,11 @@
+FormKey: 000A8A:BetterSkystoneCastle-GoldenEggs.esp
+EditorID: BSC_EGG_Hint_000818
+Description:
+  TargetLanguage: English
+  Value: "I do not carry it. Several of these eggs are hidden: one in Frostflow Abyss, and another in Hob's Fall Cave, both in the hold of Winterhold."
+Name:
+  TargetLanguage: English
+  Value: Peridot Egg
+INAM: 0x00000000
+Flags:
+- MessageBox

@@ -1,0 +1,11 @@
+FormKey: 00093D:BetterSkystoneCastle-Skyshards.esp
+EditorID: BSC_SKY_HintThePale06
+Description:
+  TargetLanguage: English
+  Value: This Skyshard waits some way north-east of the Nightgate Inn, in the Pale.
+Name:
+  TargetLanguage: English
+  Value: Skyshard Arcanaeum
+INAM: 0x00000000
+Flags:
+- MessageBox

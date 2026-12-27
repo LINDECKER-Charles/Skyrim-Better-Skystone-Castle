@@ -1,0 +1,11 @@
+FormKey: 000C9D:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+EditorID: BSC_MCC_Hint_00080D
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for it in the Black-Briar Lodge, in Riften.
+Name:
+  TargetLanguage: English
+  Value: Bonsai 7
+INAM: 0x00000000
+Flags:
+- MessageBox

@@ -1,0 +1,12 @@
+FormKey: 0259BB:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_men_Hint_gloves-of-the-pugilist
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Gian the Fist wears them in the Ratway, under Riften.
+Name:
+  TargetLanguage: English
+  Value: Gloves of the Pugilist
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

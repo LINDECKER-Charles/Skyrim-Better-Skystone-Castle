@@ -1,0 +1,31 @@
+FormKey: 0F0617:BetterSkystoneCastle.esp
+VersionControl: 79128
+EditorID: BSC_Replica_Nahkriin
+Version2: 14
+ObjectBounds:
+  First: -5, -3, -8
+  Second: 5, 3, 8
+Name:
+  TargetLanguage: English
+  Value: Replica of Nahkriin
+WorldModel:
+  Male:
+    Model:
+      File: Armor\DragonPriestHelms\Dragonhelm_Ebony_GO.nif
+BodyTemplate:
+  FirstPersonFlags:
+  - Head
+  - Circlet
+  ArmorType: HeavyArmor
+  ActsLike44: True
+Race: 000019:Skyrim.esm
+Keywords:
+- 06BBD2:Skyrim.esm
+- 06C0EE:Skyrim.esm
+- 08F959:Skyrim.esm
+Armature:
+- 061CA4:Skyrim.esm
+- 07EE4D:Skyrim.esm
+Value: 90
+Weight: 9
+ArmorRating: 12

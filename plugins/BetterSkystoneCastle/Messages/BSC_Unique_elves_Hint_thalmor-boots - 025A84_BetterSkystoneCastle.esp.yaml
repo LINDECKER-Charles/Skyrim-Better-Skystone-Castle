@@ -1,0 +1,12 @@
+FormKey: 025A84:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_elves_Hint_thalmor-boots
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A pair lies in the Thalmor Embassy, in Haafingar, and every justiciar on the roads wears them.
+Name:
+  TargetLanguage: English
+  Value: Thalmor Boots
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

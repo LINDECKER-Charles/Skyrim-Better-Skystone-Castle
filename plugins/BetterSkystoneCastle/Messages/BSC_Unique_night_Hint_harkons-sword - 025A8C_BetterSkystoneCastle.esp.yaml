@@ -1,0 +1,12 @@
+FormKey: 025A8C:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_night_Hint_harkons-sword
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Lord Harkon carries it, in Castle Volkihar. He does not part with it alive (Kindred Judgment).
+Name:
+  TargetLanguage: English
+  Value: Harkon's Sword
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

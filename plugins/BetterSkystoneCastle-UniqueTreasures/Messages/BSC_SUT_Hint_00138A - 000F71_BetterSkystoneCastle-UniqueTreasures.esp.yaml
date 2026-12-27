@@ -1,0 +1,11 @@
+FormKey: 000F71:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_00138A
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A treasure chest of the wilds holds it, close to Mistwatch, to the south-west, in Eastmarch.
+Name:
+  TargetLanguage: English
+  Value: Butterfly Sword
+INAM: 0x00000000
+Flags:
+- MessageBox

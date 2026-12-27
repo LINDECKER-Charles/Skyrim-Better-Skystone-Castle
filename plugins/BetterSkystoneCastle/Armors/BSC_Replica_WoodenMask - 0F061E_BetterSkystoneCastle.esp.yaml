@@ -1,0 +1,30 @@
+FormKey: 0F061E:BetterSkystoneCastle.esp
+VersionControl: 79128
+EditorID: BSC_Replica_WoodenMask
+Version2: 12
+ObjectBounds:
+  First: -5, 3, 0
+  Second: 5, 11, 17
+Name:
+  TargetLanguage: English
+  Value: Replica of the Wooden Mask
+WorldModel:
+  Male:
+    Model:
+      File: Armor\DragonPriestHelms\Dragonhelm_Wood_GO.nif
+BodyTemplate:
+  FirstPersonFlags:
+  - Head
+  - Circlet
+  ActsLike44: True
+Race: 000019:Skyrim.esm
+Keywords:
+- 06C0EE:Skyrim.esm
+- 08F959:Skyrim.esm
+- 06BBD3:Skyrim.esm
+Armature:
+- 061CC6:Skyrim.esm
+- 07ECA6:Skyrim.esm
+Value: 8
+Weight: 2
+ArmorRating: 1

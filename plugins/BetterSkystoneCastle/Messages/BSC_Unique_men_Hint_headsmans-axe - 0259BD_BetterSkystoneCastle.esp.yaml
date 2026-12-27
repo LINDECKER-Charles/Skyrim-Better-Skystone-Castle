@@ -1,0 +1,12 @@
+FormKey: 0259BD:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_men_Hint_headsmans-axe
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Ahtar, the headsman of Solitude, is given it for the execution at the city gate.
+Name:
+  TargetLanguage: English
+  Value: Headsman's Axe
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

@@ -1,0 +1,21 @@
+FormKey: 0F04A1:BetterSkystoneCastle.esp
+EditorID: BSC_ReplicaChoice
+Description:
+  TargetLanguage: English
+  Value: I carry the original and its replica. Which one goes here?
+Name:
+  TargetLanguage: English
+  Value: Replica
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: The original
+- Text:
+    TargetLanguage: English
+    Value: The replica
+- Text:
+    TargetLanguage: English
+    Value: Nothing for now

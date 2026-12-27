@@ -1,0 +1,11 @@
+FormKey: 000934:BetterSkystoneCastle-Skyshards.esp
+EditorID: BSC_SKY_HintFalkreath07
+Description:
+  TargetLanguage: English
+  Value: This Skyshard waits close to Hunter's Rest, to the north-east, in Falkreath Hold.
+Name:
+  TargetLanguage: English
+  Value: Skyshard Arcanaeum
+INAM: 0x00000000
+Flags:
+- MessageBox

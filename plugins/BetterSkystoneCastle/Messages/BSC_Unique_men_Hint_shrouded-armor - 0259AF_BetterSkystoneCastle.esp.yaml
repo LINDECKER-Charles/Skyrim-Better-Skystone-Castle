@@ -1,0 +1,12 @@
+FormKey: 0259AF:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_men_Hint_shrouded-armor
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Astrid gives it to those who join the Dark Brotherhood. The guardians of Dawnstar Sanctuary, in the Pale, wear it too.
+Name:
+  TargetLanguage: English
+  Value: Shrouded Armor
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

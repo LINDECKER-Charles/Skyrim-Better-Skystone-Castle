@@ -1,0 +1,11 @@
+FormKey: 000CA5:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+EditorID: BSC_MCC_Hint_000815
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It stands in Brina's House, in Dawnstar.
+Name:
+  TargetLanguage: English
+  Value: Carousel Clown Fish 3
+INAM: 0x00000000
+Flags:
+- MessageBox

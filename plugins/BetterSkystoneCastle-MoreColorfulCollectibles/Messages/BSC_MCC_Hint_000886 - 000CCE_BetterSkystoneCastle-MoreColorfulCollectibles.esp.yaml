@@ -1,0 +1,11 @@
+FormKey: 000CCE:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+EditorID: BSC_MCC_Hint_000886
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It can be found in the Forelhost Refectory, in the Rift.
+Name:
+  TargetLanguage: English
+  Value: Floating Gemstone Globe
+INAM: 0x00000000
+Flags:
+- MessageBox

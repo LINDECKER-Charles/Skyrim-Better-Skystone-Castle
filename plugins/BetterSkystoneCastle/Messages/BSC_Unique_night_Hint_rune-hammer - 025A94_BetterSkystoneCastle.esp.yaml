@@ -1,0 +1,16 @@
+FormKey: 025A94:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_night_Hint_rune-hammer
+Description:
+  TargetLanguage: English
+  Value: >-
+    I do not carry it. Florentius Baenius of Fort Dawnguard hears of it from Arkay, and sends me after it when I have joined the Dawnguard (Lost Relic).
+
+
+    Its quest gives this piece or another one: either of them completes the collection.
+Name:
+  TargetLanguage: English
+  Value: Dawnguard Rune Hammer
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

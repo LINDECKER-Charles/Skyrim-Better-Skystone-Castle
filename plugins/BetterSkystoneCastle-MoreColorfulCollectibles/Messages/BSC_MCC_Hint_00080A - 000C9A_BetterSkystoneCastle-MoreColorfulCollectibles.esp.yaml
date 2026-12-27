@@ -1,0 +1,11 @@
+FormKey: 000C9A:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+EditorID: BSC_MCC_Hint_00080A
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for it in the Jarl's chambers of Mistveil Keep, in Riften.
+Name:
+  TargetLanguage: English
+  Value: Bonsai 4
+INAM: 0x00000000
+Flags:
+- MessageBox

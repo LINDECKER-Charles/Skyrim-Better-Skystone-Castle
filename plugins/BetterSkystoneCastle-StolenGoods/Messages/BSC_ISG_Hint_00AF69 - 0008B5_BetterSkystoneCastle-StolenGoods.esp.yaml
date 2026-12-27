@@ -1,0 +1,11 @@
+FormKey: 0008B5:BetterSkystoneCastle-StolenGoods.esp
+EditorID: BSC_ISG_Hint_00AF69
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It can be stolen in the Shaman's Hut, in Skaal Village.
+Name:
+  TargetLanguage: English
+  Value: Rare Pearls
+INAM: 0x00000000
+Flags:
+- MessageBox

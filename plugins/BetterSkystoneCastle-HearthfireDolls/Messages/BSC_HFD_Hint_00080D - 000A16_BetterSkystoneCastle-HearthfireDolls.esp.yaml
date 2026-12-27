@@ -1,0 +1,11 @@
+FormKey: 000A16:BetterSkystoneCastle-HearthfireDolls.esp
+EditorID: BSC_HFD_Hint_00080D
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for this doll in Silus Vesuius's House, in Dawnstar.
+Name:
+  TargetLanguage: English
+  Value: Mythic Dawn Doll
+INAM: 0x00000000
+Flags:
+- MessageBox

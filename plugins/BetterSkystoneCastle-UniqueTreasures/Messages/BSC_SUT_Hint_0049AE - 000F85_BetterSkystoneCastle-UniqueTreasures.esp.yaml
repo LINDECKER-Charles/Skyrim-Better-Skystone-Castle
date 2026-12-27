@@ -1,0 +1,11 @@
+FormKey: 000F85:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_0049AE
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for it in Rockwallow Mine, in Hjaalmarch.
+Name:
+  TargetLanguage: English
+  Value: Leviathan Garnet
+INAM: 0x00000000
+Flags:
+- MessageBox

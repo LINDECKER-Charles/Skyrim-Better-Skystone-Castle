@@ -1,0 +1,11 @@
+FormKey: 00093F:BetterSkystoneCastle-Skyshards.esp
+EditorID: BSC_SKY_HintHjaalmarch07
+Description:
+  TargetLanguage: English
+  Value: Look for this Skyshard close to Robber's Gorge, to the east, in Hjaalmarch.
+Name:
+  TargetLanguage: English
+  Value: Skyshard Arcanaeum
+INAM: 0x00000000
+Flags:
+- MessageBox

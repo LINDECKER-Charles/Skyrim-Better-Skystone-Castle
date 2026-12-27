@@ -1,0 +1,12 @@
+FormKey: 025A1A:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_nord_Hint_white-phial
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Quintus Navale gives it, at The White Phial in Windhelm, once he has mended it with my help (Repairing the Phial).
+Name:
+  TargetLanguage: English
+  Value: The White Phial
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

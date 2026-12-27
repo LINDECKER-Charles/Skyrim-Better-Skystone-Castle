@@ -1,0 +1,16 @@
+FormKey: 0F062C:BetterSkystoneCastle.esp
+VersionControl: 79128
+EditorID: BSC_Replica_ClawGolden
+Version2: 13
+ObjectBounds:
+  First: -23, -8, -17
+  Second: 8, 8, 14
+Name:
+  TargetLanguage: English
+  Value: Replica of the Golden Claw
+Model:
+  File: Clutter\Ruins\RuinsDragonClaw02.nif
+Keywords:
+- 0914E9:Skyrim.esm
+Value: 80
+Weight: 0.5

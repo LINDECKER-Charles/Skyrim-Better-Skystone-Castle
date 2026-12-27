@@ -1,0 +1,11 @@
+FormKey: 000A80:BetterSkystoneCastle-WorldOfDucky.esp
+EditorID: BSC_WOD_Hint_000830
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. This duck was last seen close to the Windhelm Docks, to the east.
+Name:
+  TargetLanguage: English
+  Value: Swaggy
+INAM: 0x00000000
+Flags:
+- MessageBox

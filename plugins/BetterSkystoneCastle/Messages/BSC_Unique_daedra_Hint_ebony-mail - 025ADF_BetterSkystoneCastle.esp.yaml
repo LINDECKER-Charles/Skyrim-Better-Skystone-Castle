@@ -1,0 +1,12 @@
+FormKey: 025ADF:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_daedra_Hint_ebony-mail
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. The Champion of Boethiah wears it in Knifepoint Ridge, in Falkreath Hold (Boethiah's Calling).
+Name:
+  TargetLanguage: English
+  Value: Ebony Mail
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

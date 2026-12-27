@@ -1,0 +1,11 @@
+FormKey: 000FDB:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_013D4B
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It can be found in Falion's House, in Morthal.
+Name:
+  TargetLanguage: English
+  Value: Pink Sapphire Skull
+INAM: 0x00000000
+Flags:
+- MessageBox

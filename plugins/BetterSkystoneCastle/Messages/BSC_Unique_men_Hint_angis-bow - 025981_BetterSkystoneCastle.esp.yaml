@@ -1,0 +1,12 @@
+FormKey: 025981:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_men_Hint_angis-bow
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Angi gives it, in her camp high above Falkreath, to whoever passes all her archery tests.
+Name:
+  TargetLanguage: English
+  Value: Angi's Bow
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

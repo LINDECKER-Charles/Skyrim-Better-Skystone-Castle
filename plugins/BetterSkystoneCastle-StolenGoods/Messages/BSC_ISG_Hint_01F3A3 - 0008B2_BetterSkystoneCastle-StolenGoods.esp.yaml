@@ -1,0 +1,11 @@
+FormKey: 0008B2:BetterSkystoneCastle-StolenGoods.esp
+EditorID: BSC_ISG_Hint_01F3A3
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It can be stolen in Vittoria Vici's House, in Solitude.
+Name:
+  TargetLanguage: English
+  Value: Katariah in a Bottle
+INAM: 0x00000000
+Flags:
+- MessageBox

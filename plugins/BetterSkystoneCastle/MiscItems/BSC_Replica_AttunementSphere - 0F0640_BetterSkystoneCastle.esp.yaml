@@ -1,0 +1,15 @@
+FormKey: 0F0640:BetterSkystoneCastle.esp
+VersionControl: 79128
+EditorID: BSC_Replica_AttunementSphere
+Version2: 7
+ObjectBounds:
+  First: -3, -3, -2
+  Second: 3, 3, 2
+Name:
+  TargetLanguage: English
+  Value: Replica of the Attunement Sphere
+Model:
+  File: Dungeons\Dwemer\Animated\BlackReachLock\AtunementSphere01.nif
+Keywords:
+- 0914E9:Skyrim.esm
+Value: 40

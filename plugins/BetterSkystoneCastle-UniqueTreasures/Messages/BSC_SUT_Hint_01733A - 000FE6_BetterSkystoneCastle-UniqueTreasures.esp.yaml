@@ -1,0 +1,11 @@
+FormKey: 000FE6:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_01733A
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It lies in Fellstar Farm, in Ivarstead.
+Name:
+  TargetLanguage: English
+  Value: 20 String Harp Guitar
+INAM: 0x00000000
+Flags:
+- MessageBox

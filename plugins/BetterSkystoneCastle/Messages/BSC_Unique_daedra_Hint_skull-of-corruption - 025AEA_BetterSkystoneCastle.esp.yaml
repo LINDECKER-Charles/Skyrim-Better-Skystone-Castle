@@ -1,0 +1,12 @@
+FormKey: 025AEA:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_daedra_Hint_skull-of-corruption
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It is in Nightcaller Temple, above Dawnstar. Vaermina offers it, but only if I betray the priest Erandur (Waking Nightmare).
+Name:
+  TargetLanguage: English
+  Value: Skull of Corruption
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

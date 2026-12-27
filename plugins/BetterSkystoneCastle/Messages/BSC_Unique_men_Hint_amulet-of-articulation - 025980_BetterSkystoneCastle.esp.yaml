@@ -1,0 +1,12 @@
+FormKey: 025980:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_men_Hint_amulet-of-articulation
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It is given to the new Guild Master of the Thieves Guild (Under New Management). Its strength is set that day.
+Name:
+  TargetLanguage: English
+  Value: Amulet of Articulation
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

@@ -1,0 +1,16 @@
+FormKey: 025A66:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_elves_Hint_paragon-diamond
+Description:
+  TargetLanguage: English
+  Value: >-
+    I do not carry it. A frost giant of the Forgotten Vale carries it.
+
+
+    It is wanted somewhere else as well. Once it has been mine, the workbench of this armory can make a replica of it for this place.
+Name:
+  TargetLanguage: English
+  Value: Diamond Paragon
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

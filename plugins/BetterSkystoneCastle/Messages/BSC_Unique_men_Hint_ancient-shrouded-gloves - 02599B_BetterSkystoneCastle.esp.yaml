@@ -1,0 +1,12 @@
+FormKey: 02599B:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_men_Hint_ancient-shrouded-gloves
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. An assassin of the Dark Brotherhood wears them in Hag's End, in the Reach.
+Name:
+  TargetLanguage: English
+  Value: Ancient Shrouded Gloves
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

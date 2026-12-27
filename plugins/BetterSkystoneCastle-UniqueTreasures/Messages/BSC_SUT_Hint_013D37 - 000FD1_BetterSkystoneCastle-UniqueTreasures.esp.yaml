@@ -1,0 +1,11 @@
+FormKey: 000FD1:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_013D37
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It lies in Ysolda's House, in Whiterun.
+Name:
+  TargetLanguage: English
+  Value: Fire Opal Wine Glass
+INAM: 0x00000000
+Flags:
+- MessageBox

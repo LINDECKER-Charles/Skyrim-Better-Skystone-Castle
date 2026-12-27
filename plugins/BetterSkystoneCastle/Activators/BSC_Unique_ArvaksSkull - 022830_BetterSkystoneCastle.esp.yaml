@@ -6,12 +6,26 @@ VirtualMachineAdapter:
     Properties:
     - MutagenObjectType: ScriptObjectProperty
       Name: Item
-      Object: 002B29:Dawnguard.esm
+      Object: 025A89:BetterSkystoneCastle.esp
     - MutagenObjectType: ScriptObjectProperty
       Name: NotOwnedMessage
       Object: 000805:BetterSkystoneCastle.esp
     - MutagenObjectType: ScriptBoolProperty
       Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 0227FC:BetterSkystoneCastle.esp
+  - Name: BSC_ReplicaPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 025A89:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptStringProperty
+      Name: OriginalName
+      Data: Arvak's Skull
+    - MutagenObjectType: ScriptStringProperty
+      Name: ReplicaName
+      Data: Replica of Arvak's Skull
     - MutagenObjectType: ScriptObjectProperty
       Name: Vault
       Object: 0227FC:BetterSkystoneCastle.esp

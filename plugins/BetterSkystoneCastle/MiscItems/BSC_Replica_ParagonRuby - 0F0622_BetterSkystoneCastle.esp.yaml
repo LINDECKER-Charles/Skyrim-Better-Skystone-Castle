@@ -1,0 +1,16 @@
+FormKey: 0F0622:BetterSkystoneCastle.esp
+VersionControl: 79128
+EditorID: BSC_Replica_ParagonRuby
+Version2: 5
+ObjectBounds:
+  First: -6, -6, -10
+  Second: 6, 6, 10
+Name:
+  TargetLanguage: English
+  Value: Replica of the Ruby Paragon
+Model:
+  File: DLC01\Clutter\Animated\PortalGem01\PortalGemOrange01.nif
+Keywords:
+- 0914E9:Skyrim.esm
+Value: 80
+Weight: 0.3

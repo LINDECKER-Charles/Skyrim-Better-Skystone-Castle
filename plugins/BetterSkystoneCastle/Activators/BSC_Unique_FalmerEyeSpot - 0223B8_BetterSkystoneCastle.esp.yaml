@@ -6,7 +6,7 @@ VirtualMachineAdapter:
     Properties:
     - MutagenObjectType: ScriptObjectProperty
       Name: Item
-      Object: 01994F:Skyrim.esm
+      Object: 025964:BetterSkystoneCastle.esp
     - MutagenObjectType: ScriptObjectProperty
       Name: NeededMessage
       Object: 0223B0:BetterSkystoneCastle.esp
@@ -28,10 +28,10 @@ Model:
   - Name: InnerCore02
     NewTexture: 000897:BetterSkystoneCastle.esp
   - Name: MidCore01
-    NewTexture: 000897:BetterSkystoneCastle.esp
+    NewTexture: 000898:BetterSkystoneCastle.esp
     Index: 1
   - Name: OuterSheen02
-    NewTexture: 000897:BetterSkystoneCastle.esp
+    NewTexture: 000898:BetterSkystoneCastle.esp
     Index: 2
 ActivateTextOverride:
   TargetLanguage: English

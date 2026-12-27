@@ -1,0 +1,16 @@
+FormKey: 0259D5:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_men_Hint_silver-blood-family-ring
+Description:
+  TargetLanguage: English
+  Value: >-
+    I do not carry it. Thonar Silver-Blood gives it at the way out of Cidhna Mine, in Markarth, if Madanach dies there (No One Escapes Cidhna Mine).
+
+
+    Its quest gives this piece or another one: either of them completes the collection.
+Name:
+  TargetLanguage: English
+  Value: Silver-Blood Family Ring
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

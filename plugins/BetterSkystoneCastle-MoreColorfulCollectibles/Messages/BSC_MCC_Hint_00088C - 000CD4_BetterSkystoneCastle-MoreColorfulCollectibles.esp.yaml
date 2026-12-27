@@ -1,0 +1,11 @@
+FormKey: 000CD4:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+EditorID: BSC_MCC_Hint_00088C
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It can be found in the upper floor of the Palace of the Kings, in Windhelm.
+Name:
+  TargetLanguage: English
+  Value: Spiky Grass Globe
+INAM: 0x00000000
+Flags:
+- MessageBox

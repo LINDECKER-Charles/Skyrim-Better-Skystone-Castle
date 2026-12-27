@@ -1,0 +1,12 @@
+FormKey: 0259B7:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_men_Hint_dancers-flute
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It stands in Calixto's House of Curiosities, in Windhelm.
+Name:
+  TargetLanguage: English
+  Value: The Dancer's Flute
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

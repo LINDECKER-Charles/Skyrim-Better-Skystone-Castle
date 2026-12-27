@@ -1,0 +1,11 @@
+FormKey: 000A2D:BetterSkystoneCastle-HearthfireDolls.esp
+EditorID: BSC_HFD_Hint_000826
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. This doll was left in the Abandoned Shack, in Hjaalmarch.
+Name:
+  TargetLanguage: English
+  Value: Hooded Doll
+INAM: 0x00000000
+Flags:
+- MessageBox

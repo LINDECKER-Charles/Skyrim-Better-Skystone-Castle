@@ -1,0 +1,12 @@
+FormKey: 025A6A:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_elves_Hint_the-longhammer
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It lies in Liar's Retreat, an inn of the Reach that the Falmer broke into.
+Name:
+  TargetLanguage: English
+  Value: The Longhammer
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

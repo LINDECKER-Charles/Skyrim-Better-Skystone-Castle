@@ -1,0 +1,12 @@
+FormKey: 02597F:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_men_Hint_aegisbane
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Alain Dufont carries it in Raldbthar, in the Pale. Muiri of Markarth wants him dead (Mourning Never Comes).
+Name:
+  TargetLanguage: English
+  Value: Aegisbane
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

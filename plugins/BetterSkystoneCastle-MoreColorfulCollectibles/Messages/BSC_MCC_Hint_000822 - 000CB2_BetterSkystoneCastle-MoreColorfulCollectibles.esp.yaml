@@ -1,0 +1,11 @@
+FormKey: 000CB2:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+EditorID: BSC_MCC_Hint_000822
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for it in Bloodlet Throne, in Falkreath Hold.
+Name:
+  TargetLanguage: English
+  Value: Carousel Wolf
+INAM: 0x00000000
+Flags:
+- MessageBox

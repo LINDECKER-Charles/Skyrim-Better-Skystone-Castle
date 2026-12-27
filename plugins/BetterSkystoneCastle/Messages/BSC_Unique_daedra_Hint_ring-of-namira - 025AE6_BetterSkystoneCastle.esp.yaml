@@ -1,0 +1,12 @@
+FormKey: 025AE6:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_daedra_Hint_ring-of-namira
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Eola gives it for a feast that no good soul would attend. She waits in the Hall of the Dead in Markarth (The Taste of Death).
+Name:
+  TargetLanguage: English
+  Value: Ring of Namira
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

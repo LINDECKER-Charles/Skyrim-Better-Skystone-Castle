@@ -1,0 +1,11 @@
+FormKey: 000A75:BetterSkystoneCastle-WorldOfDucky.esp
+EditorID: BSC_WOD_Hint_000825
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. This duck hides close to Dawnstar, to the west.
+Name:
+  TargetLanguage: English
+  Value: Piraty
+INAM: 0x00000000
+Flags:
+- MessageBox

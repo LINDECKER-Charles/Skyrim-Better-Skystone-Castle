@@ -1,0 +1,11 @@
+FormKey: 000CE8:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+EditorID: BSC_MCC_Hint_000D6E
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for it in Sleeping Tree Cave, in Whiterun Hold.
+Name:
+  TargetLanguage: English
+  Value: Giant in a Jar
+INAM: 0x00000000
+Flags:
+- MessageBox

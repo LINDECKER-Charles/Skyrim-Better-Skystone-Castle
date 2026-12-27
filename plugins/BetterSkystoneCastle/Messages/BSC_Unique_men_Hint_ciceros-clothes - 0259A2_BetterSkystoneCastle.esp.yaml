@@ -1,0 +1,12 @@
+FormKey: 0259A2:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_men_Hint_ciceros-clothes
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Cicero, keeper of the Night Mother, never takes them off. He travels near Loreius Farm, then lives with the Dark Brotherhood.
+Name:
+  TargetLanguage: English
+  Value: Cicero's Clothes
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

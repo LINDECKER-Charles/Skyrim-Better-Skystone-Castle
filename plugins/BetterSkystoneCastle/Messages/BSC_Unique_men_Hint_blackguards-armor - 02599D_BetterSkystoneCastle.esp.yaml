@@ -1,0 +1,12 @@
+FormKey: 02599D:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_men_Hint_blackguards-armor
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It is in Glover Mallory's house, in Raven Rock on Solstheim.
+Name:
+  TargetLanguage: English
+  Value: Blackguard's Armor
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

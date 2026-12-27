@@ -1,0 +1,11 @@
+FormKey: 000F54:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_000DDA
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It can be found close to Anise's Cabin, to the north-west.
+Name:
+  TargetLanguage: English
+  Value: Meteorite
+INAM: 0x00000000
+Flags:
+- MessageBox

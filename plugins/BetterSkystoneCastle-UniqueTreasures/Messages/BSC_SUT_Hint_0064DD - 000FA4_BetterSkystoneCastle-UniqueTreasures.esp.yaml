@@ -1,0 +1,11 @@
+FormKey: 000FA4:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_0064DD
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It lies in the Silver-Blood Inn, in Markarth.
+Name:
+  TargetLanguage: English
+  Value: Golden Flagon
+INAM: 0x00000000
+Flags:
+- MessageBox

@@ -1,0 +1,11 @@
+FormKey: 000AA2:BetterSkystoneCastle-GoldenEggs.esp
+EditorID: BSC_EGG_Hint_000840
+Description:
+  TargetLanguage: English
+  Value: 'I do not carry it. Several of these eggs are hidden: one in Valthume Catacombs, in the Reach, and another in Bronze Water Cave, in the Pale.'
+Name:
+  TargetLanguage: English
+  Value: Purple Marble Egg
+INAM: 0x00000000
+Flags:
+- MessageBox

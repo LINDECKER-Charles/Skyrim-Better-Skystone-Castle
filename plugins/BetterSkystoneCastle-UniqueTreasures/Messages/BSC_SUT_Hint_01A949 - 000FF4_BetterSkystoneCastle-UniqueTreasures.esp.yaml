@@ -1,0 +1,11 @@
+FormKey: 000FF4:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_01A949
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for it in the Hall of the Dead, in Whiterun.
+Name:
+  TargetLanguage: English
+  Value: Oblivion Dagger
+INAM: 0x00000000
+Flags:
+- MessageBox

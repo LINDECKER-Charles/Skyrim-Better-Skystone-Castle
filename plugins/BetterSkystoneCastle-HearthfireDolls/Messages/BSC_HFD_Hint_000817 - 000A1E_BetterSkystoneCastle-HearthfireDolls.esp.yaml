@@ -1,0 +1,11 @@
+FormKey: 000A1E:BetterSkystoneCastle-HearthfireDolls.esp
+EditorID: BSC_HFD_Hint_000817
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. This doll was left close to Last Vigil, to the east.
+Name:
+  TargetLanguage: English
+  Value: Ebony Doll
+INAM: 0x00000000
+Flags:
+- MessageBox

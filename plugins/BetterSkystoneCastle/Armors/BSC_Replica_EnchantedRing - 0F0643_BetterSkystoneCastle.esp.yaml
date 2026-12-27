@@ -1,0 +1,28 @@
+FormKey: 0F0643:BetterSkystoneCastle.esp
+VersionControl: 79128
+EditorID: BSC_Replica_EnchantedRing
+Version2: 12
+ObjectBounds:
+  First: -1, -1, 0
+  Second: 1, 1, 1
+Name:
+  TargetLanguage: English
+  Value: Replica of an Enchanted Ring
+WorldModel:
+  Male:
+    Model:
+      File: Armor\AmuletsandRings\GoldRingGO.nif
+BodyTemplate:
+  FirstPersonFlags:
+  - Ring
+  ArmorType: Clothing
+  ActsLike44: True
+Race: 013749:Skyrim.esm
+Keywords:
+- 08F95A:Skyrim.esm
+- 10CD09:Skyrim.esm
+Armature:
+- 08E83B:Skyrim.esm
+Value: 15
+Weight: 0.25
+TemplateArmor: 01CF2B:Skyrim.esm

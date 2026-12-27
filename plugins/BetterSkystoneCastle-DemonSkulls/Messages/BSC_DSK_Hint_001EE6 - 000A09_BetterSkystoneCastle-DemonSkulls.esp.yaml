@@ -1,0 +1,11 @@
+FormKey: 000A09:BetterSkystoneCastle-DemonSkulls.esp
+EditorID: BSC_DSK_Hint_001EE6
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for a demon skull chest in Brood Cavern, in Hjaalmarch.
+Name:
+  TargetLanguage: English
+  Value: Demon Skull - 096
+INAM: 0x00000000
+Flags:
+- MessageBox

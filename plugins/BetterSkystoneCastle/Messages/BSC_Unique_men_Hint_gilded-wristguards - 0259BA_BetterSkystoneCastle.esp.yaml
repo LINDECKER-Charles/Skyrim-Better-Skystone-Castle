@@ -1,0 +1,12 @@
+FormKey: 0259BA:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_men_Hint_gilded-wristguards
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. They are in the Emperor's quarters aboard the Katariah, off Solitude (Hail Sithis!).
+Name:
+  TargetLanguage: English
+  Value: Gilded Wristguards
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

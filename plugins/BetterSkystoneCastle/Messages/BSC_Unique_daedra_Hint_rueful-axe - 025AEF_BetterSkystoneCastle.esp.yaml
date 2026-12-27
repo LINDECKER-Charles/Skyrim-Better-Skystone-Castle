@@ -1,0 +1,19 @@
+FormKey: 025AEF:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_daedra_Hint_rueful-axe
+Description:
+  TargetLanguage: English
+  Value: >-
+    I do not carry it. It lies in Rimerock Burrow, in Haafingar. Clavicus Vile sends me there, and it is mine only if Barbas dies (A Daedra's Best Friend).
+
+
+    It is wanted somewhere else as well. Once it has been mine, the workbench of this armory can make a replica of it for this place.
+
+
+    Its quest gives this piece or another one: either of them completes the collection.
+Name:
+  TargetLanguage: English
+  Value: The Rueful Axe
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

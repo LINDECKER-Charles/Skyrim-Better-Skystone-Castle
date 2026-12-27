@@ -1,0 +1,12 @@
+FormKey: 025A4B:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_nord_Hint_ysgramor-spoon
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Calixto shows it in his House of Curiosities, in Windhelm.
+Name:
+  TargetLanguage: English
+  Value: Ysgramor's Soup Spoon
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

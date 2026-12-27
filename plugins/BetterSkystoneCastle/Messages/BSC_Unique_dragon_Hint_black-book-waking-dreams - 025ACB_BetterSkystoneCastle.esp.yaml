@@ -1,0 +1,12 @@
+FormKey: 025ACB:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_dragon_Hint_black-book-waking-dreams
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It lies in the sanctum of the Temple of Miraak, on Solstheim (The Temple of Miraak).
+Name:
+  TargetLanguage: English
+  Value: 'Black Book: Waking Dreams'
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

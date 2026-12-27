@@ -1,0 +1,11 @@
+FormKey: 000A33:BetterSkystoneCastle-HearthfireDolls.esp
+EditorID: BSC_HFD_Hint_000D63
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. This doll was left in Vittoria Vici's House, in Solitude.
+Name:
+  TargetLanguage: English
+  Value: Dark Brotherhood Doll
+INAM: 0x00000000
+Flags:
+- MessageBox

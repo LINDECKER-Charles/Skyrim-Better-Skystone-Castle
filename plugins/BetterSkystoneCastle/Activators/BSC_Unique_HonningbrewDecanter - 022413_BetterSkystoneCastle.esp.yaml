@@ -6,12 +6,26 @@ VirtualMachineAdapter:
     Properties:
     - MutagenObjectType: ScriptObjectProperty
       Name: Item
-      Object: 019952:Skyrim.esm
+      Object: 025968:BetterSkystoneCastle.esp
     - MutagenObjectType: ScriptObjectProperty
       Name: NotOwnedMessage
       Object: 000805:BetterSkystoneCastle.esp
     - MutagenObjectType: ScriptBoolProperty
       Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
+  - Name: BSC_ReplicaPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 025968:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptStringProperty
+      Name: OriginalName
+      Data: Honningbrew Decanter
+    - MutagenObjectType: ScriptStringProperty
+      Name: ReplicaName
+      Data: Replica of the Honningbrew Decanter
     - MutagenObjectType: ScriptObjectProperty
       Name: Vault
       Object: 022394:BetterSkystoneCastle.esp

@@ -1,0 +1,11 @@
+FormKey: 000CBB:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+EditorID: BSC_MCC_Hint_000868
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for it in Alva's House, in Morthal.
+Name:
+  TargetLanguage: English
+  Value: Moth Snow Globe
+INAM: 0x00000000
+Flags:
+- MessageBox

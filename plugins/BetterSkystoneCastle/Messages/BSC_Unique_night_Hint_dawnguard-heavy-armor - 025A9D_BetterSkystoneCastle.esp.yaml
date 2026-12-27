@@ -1,0 +1,12 @@
+FormKey: 025A9D:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_night_Hint_dawnguard-heavy-armor
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Gunmar sells it at Fort Dawnguard, in the Rift, and the hunters of vampires wear it.
+Name:
+  TargetLanguage: English
+  Value: Dawnguard Heavy Armor
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

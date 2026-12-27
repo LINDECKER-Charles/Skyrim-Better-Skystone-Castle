@@ -1,0 +1,15 @@
+FormKey: 0F0614:BetterSkystoneCastle.esp
+VersionControl: 79128
+EditorID: BSC_Replica_GrayFoxBust
+Version2: 8
+ObjectBounds:
+  First: -17, -15, 10
+  Second: 18, 12, 67
+Name:
+  TargetLanguage: English
+  Value: Replica of the Bust of the Gray Fox
+Model:
+  File: Clutter\GrayFox\GrayFox.nif
+Keywords:
+- 0914E9:Skyrim.esm
+Value: 10

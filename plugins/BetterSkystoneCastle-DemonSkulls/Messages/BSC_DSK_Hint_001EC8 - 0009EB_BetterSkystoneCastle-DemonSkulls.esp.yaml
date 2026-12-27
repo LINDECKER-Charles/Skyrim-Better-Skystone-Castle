@@ -1,0 +1,11 @@
+FormKey: 0009EB:BetterSkystoneCastle-DemonSkulls.esp
+EditorID: BSC_DSK_Hint_001EC8
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for a demon skull chest right by the Shrine of Mehrunes Dagon, on its south-east side, in the Pale.
+Name:
+  TargetLanguage: English
+  Value: Demon Skull - 066
+INAM: 0x00000000
+Flags:
+- MessageBox

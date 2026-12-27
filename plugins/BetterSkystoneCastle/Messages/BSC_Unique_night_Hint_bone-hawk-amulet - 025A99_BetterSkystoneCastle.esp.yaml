@@ -1,0 +1,12 @@
+FormKey: 025A99:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_night_Hint_bone-hawk-amulet
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It lies in Volkihar Keep, the castle of Lord Harkon. It can also be made there from bone hawk parts.
+Name:
+  TargetLanguage: English
+  Value: Bone Hawk Amulet
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

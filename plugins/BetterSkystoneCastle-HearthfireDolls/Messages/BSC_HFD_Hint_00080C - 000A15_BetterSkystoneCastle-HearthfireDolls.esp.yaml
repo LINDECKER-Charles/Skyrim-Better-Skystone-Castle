@@ -1,0 +1,11 @@
+FormKey: 000A15:BetterSkystoneCastle-HearthfireDolls.esp
+EditorID: BSC_HFD_Hint_00080C
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. This doll was left in Castle Dour, in Solitude.
+Name:
+  TargetLanguage: English
+  Value: Imperial Doll
+INAM: 0x00000000
+Flags:
+- MessageBox

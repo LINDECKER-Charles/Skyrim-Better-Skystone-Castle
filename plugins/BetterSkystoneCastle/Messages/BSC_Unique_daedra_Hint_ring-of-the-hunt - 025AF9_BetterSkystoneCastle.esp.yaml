@@ -1,0 +1,12 @@
+FormKey: 025AF9:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_daedra_Hint_ring-of-the-hunt
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. The werewolves of Frostmoon Crag, on Solstheim, sell it, but only to their own kind.
+Name:
+  TargetLanguage: English
+  Value: Ring of the Hunt
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

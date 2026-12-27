@@ -1,0 +1,28 @@
+FormKey: 0F063F:BetterSkystoneCastle.esp
+VersionControl: 79128
+EditorID: BSC_Replica_NecromancerAmulet
+Version2: 12
+ObjectBounds:
+  First: -2, -8, 0
+  Second: 3, 14, 1
+Name:
+  TargetLanguage: English
+  Value: Replica of the Necromancer Amulet
+WorldModel:
+  Male:
+    Model:
+      File: Armor\AmuletsandRings\Necromancer\NecromancerGO.nif
+BodyTemplate:
+  FirstPersonFlags:
+  - Amulet
+  ArmorType: Clothing
+  ActsLike44: True
+PickUpSound: 03E879:Skyrim.esm
+PutDownSound: 03E909:Skyrim.esm
+Race: 013740:Skyrim.esm
+Keywords:
+- 08F95A:Skyrim.esm
+Armature:
+- 0C891C:Skyrim.esm
+Value: 35
+Weight: 0.5

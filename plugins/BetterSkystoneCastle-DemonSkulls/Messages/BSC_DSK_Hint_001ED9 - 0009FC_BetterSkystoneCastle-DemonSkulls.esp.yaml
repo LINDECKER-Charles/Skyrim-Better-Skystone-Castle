@@ -1,0 +1,11 @@
+FormKey: 0009FC:BetterSkystoneCastle-DemonSkulls.esp
+EditorID: BSC_DSK_Hint_001ED9
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Its chest is hidden close to Valthume, to the south.
+Name:
+  TargetLanguage: English
+  Value: Demon Skull - 083
+INAM: 0x00000000
+Flags:
+- MessageBox

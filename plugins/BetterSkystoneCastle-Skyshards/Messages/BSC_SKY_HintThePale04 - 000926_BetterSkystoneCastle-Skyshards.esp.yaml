@@ -1,0 +1,11 @@
+FormKey: 000926:BetterSkystoneCastle-Skyshards.esp
+EditorID: BSC_SKY_HintThePale04
+Description:
+  TargetLanguage: English
+  Value: This Skyshard rests close to Fellglow Keep, to the west, in the Pale.
+Name:
+  TargetLanguage: English
+  Value: Skyshard Arcanaeum
+INAM: 0x00000000
+Flags:
+- MessageBox

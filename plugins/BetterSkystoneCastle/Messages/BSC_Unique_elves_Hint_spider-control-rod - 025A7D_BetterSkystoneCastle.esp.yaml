@@ -1,0 +1,12 @@
+FormKey: 025A7D:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_elves_Hint_spider-control-rod
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It lies in Calcelmo's Laboratory, in Markarth.
+Name:
+  TargetLanguage: English
+  Value: Spider Control Rod
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

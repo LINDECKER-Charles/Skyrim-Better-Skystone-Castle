@@ -1,0 +1,11 @@
+FormKey: 000CC7:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+EditorID: BSC_MCC_Hint_00087F
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for it in House Gray-Mane, in Whiterun.
+Name:
+  TargetLanguage: English
+  Value: Stone Globe 02
+INAM: 0x00000000
+Flags:
+- MessageBox

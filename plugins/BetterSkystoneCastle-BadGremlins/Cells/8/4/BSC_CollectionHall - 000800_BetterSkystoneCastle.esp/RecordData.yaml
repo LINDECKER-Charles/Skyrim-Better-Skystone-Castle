@@ -330,10 +330,15 @@ Persistent:
   - 0x400
   - InitiallyDisabled
   - 0x20000000
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_Fixture
   Base: 000859:BetterSkystoneCastle-BadGremlins.esp
   Scale: 1.85
+  LinkedReferences:
+  - Reference: 0009E0:BetterSkystoneCastle-BadGremlins.esp
   Placement:
-    Position: 22969.887, 4517.9976, 8311.248
+    Position: 22969.887, 4517.9976, 8272.089
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 00085F:BetterSkystoneCastle-BadGremlins.esp
@@ -796,10 +801,15 @@ Persistent:
   - 0x400
   - InitiallyDisabled
   - 0x20000000
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_Fixture
   Base: 0008F5:BetterSkystoneCastle-BadGremlins.esp
-  Scale: 1.8
+  Scale: 1.65
+  LinkedReferences:
+  - Reference: 0009E1:BetterSkystoneCastle-BadGremlins.esp
   Placement:
-    Position: 21678, 4512, 8272.565
+    Position: 21678, 4512, 8272.519
 - MutagenObjectType: PlacedObject
   FormKey: 0008FB:BetterSkystoneCastle-BadGremlins.esp
   MajorRecordFlagsRaw: 536873984
@@ -807,10 +817,15 @@ Persistent:
   - 0x400
   - InitiallyDisabled
   - 0x20000000
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_Fixture
   Base: 0008F9:BetterSkystoneCastle-BadGremlins.esp
-  Scale: 1.8
+  Scale: 1.65
+  LinkedReferences:
+  - Reference: 0009E2:BetterSkystoneCastle-BadGremlins.esp
   Placement:
-    Position: 21609, 4512, 8272.565
+    Position: 21609, 4512, 8272.519
 - MutagenObjectType: PlacedObject
   FormKey: 0008FF:BetterSkystoneCastle-BadGremlins.esp
   MajorRecordFlagsRaw: 536873984
@@ -818,10 +833,15 @@ Persistent:
   - 0x400
   - InitiallyDisabled
   - 0x20000000
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_Fixture
   Base: 0008FD:BetterSkystoneCastle-BadGremlins.esp
-  Scale: 1.8
+  Scale: 1.65
+  LinkedReferences:
+  - Reference: 0009E3:BetterSkystoneCastle-BadGremlins.esp
   Placement:
-    Position: 21533, 4512, 8272.565
+    Position: 21533, 4512, 8272.519
 - MutagenObjectType: PlacedObject
   FormKey: 000903:BetterSkystoneCastle-BadGremlins.esp
   MajorRecordFlagsRaw: 536873984
@@ -829,10 +849,15 @@ Persistent:
   - 0x400
   - InitiallyDisabled
   - 0x20000000
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_Fixture
   Base: 000901:BetterSkystoneCastle-BadGremlins.esp
-  Scale: 1.8
+  Scale: 1.65
+  LinkedReferences:
+  - Reference: 0009E4:BetterSkystoneCastle-BadGremlins.esp
   Placement:
-    Position: 21464, 4512, 8272.565
+    Position: 21464, 4512, 8272.519
 - MutagenObjectType: PlacedObject
   FormKey: 000907:BetterSkystoneCastle-BadGremlins.esp
   MajorRecordFlagsRaw: 536873984
@@ -840,10 +865,15 @@ Persistent:
   - 0x400
   - InitiallyDisabled
   - 0x20000000
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_Fixture
   Base: 000905:BetterSkystoneCastle-BadGremlins.esp
-  Scale: 1.8
+  Scale: 1.65
+  LinkedReferences:
+  - Reference: 0009E5:BetterSkystoneCastle-BadGremlins.esp
   Placement:
-    Position: 21286.74, 4585.42, 8272.565
+    Position: 21286.74, 4585.42, 8272.519
     Rotation: 0, 0, 0.7853982
 - MutagenObjectType: PlacedObject
   FormKey: 00090B:BetterSkystoneCastle-BadGremlins.esp
@@ -998,11 +1028,121 @@ Persistent:
   Base: 000034:Skyrim.esm
   Scale: 0.8
   LinkedReferences:
-  - Reference: 00093C:BetterSkystoneCastle-BadGremlins.esp
+  - Reference: 0009E6:BetterSkystoneCastle-BadGremlins.esp
+  - KeywordOrReference: 0F04A0:BetterSkystoneCastle.esp
+    Reference: 000991:BetterSkystoneCastle-BadGremlins.esp
   Placement:
     Position: 22799, 5451, 8192
 - MutagenObjectType: PlacedObject
-  FormKey: 00093C:BetterSkystoneCastle-BadGremlins.esp
+  FormKey: 00093E:BetterSkystoneCastle-BadGremlins.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_BGC_Register
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_CollectionLedger
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Menu
+        Object: 000801:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: NothingToStoreMessage
+        Object: 000803:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: ReturnedMessage
+        Object: 000804:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: StoredMessage
+        Object: 000802:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Vault
+        Object: 000800:BetterSkystoneCastle-BadGremlins.esp
+    - Name: BSC_Fixture
+  Base: 000808:BetterSkystoneCastle.esp
+  Scale: 0.95
+  LinkedReferences:
+  - Reference: 00097E:BetterSkystoneCastle-BadGremlins.esp
+  Placement:
+    Position: 23052.52, 5410.4805, 8290.92
+    Rotation: 0.3711348, 0.34792006, 2.4221516
+- MutagenObjectType: PlacedObject
+  FormKey: 00097E:BetterSkystoneCastle-BadGremlins.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 23052.52, 5410.4805, 8290.92
+    Rotation: 0.3711348, 0.34792006, 2.4221516
+- MutagenObjectType: PlacedObject
+  FormKey: 000991:BetterSkystoneCastle-BadGremlins.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_BGC_HintList
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_HintList
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Hints
+        Object: 000990:BetterSkystoneCastle-BadGremlins.esp
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 22799, 5451, 8192
+- MutagenObjectType: PlacedObject
+  FormKey: 0009E0:BetterSkystoneCastle-BadGremlins.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 22969.887, 4517.9976, 8272.089
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0009E1:BetterSkystoneCastle-BadGremlins.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 21678, 4512, 8272.519
+- MutagenObjectType: PlacedObject
+  FormKey: 0009E2:BetterSkystoneCastle-BadGremlins.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 21609, 4512, 8272.519
+- MutagenObjectType: PlacedObject
+  FormKey: 0009E3:BetterSkystoneCastle-BadGremlins.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 21533, 4512, 8272.519
+- MutagenObjectType: PlacedObject
+  FormKey: 0009E4:BetterSkystoneCastle-BadGremlins.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 21464, 4512, 8272.519
+- MutagenObjectType: PlacedObject
+  FormKey: 0009E5:BetterSkystoneCastle-BadGremlins.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 21286.74, 4585.42, 8272.519
+    Rotation: 0, 0, 0.7853982
+- MutagenObjectType: PlacedObject
+  FormKey: 0009E6:BetterSkystoneCastle-BadGremlins.esp
   MajorRecordFlagsRaw: 1024
   EditorID: BSC_BGC_HiddenShapes
   SkyrimMajorRecordFlags:
@@ -1171,6 +1311,16 @@ Persistent:
         - Name: ''
           Object: 0008E2:BetterSkystoneCastle-BadGremlins.esp
         - Name: ''
+          Object: 0008F6:BetterSkystoneCastle-BadGremlins.esp
+        - Name: ''
+          Object: 0008FA:BetterSkystoneCastle-BadGremlins.esp
+        - Name: ''
+          Object: 0008FE:BetterSkystoneCastle-BadGremlins.esp
+        - Name: ''
+          Object: 000902:BetterSkystoneCastle-BadGremlins.esp
+        - Name: ''
+          Object: 000906:BetterSkystoneCastle-BadGremlins.esp
+        - Name: ''
           Object: 000922:BetterSkystoneCastle-BadGremlins.esp
         - Name: ''
           Object: 000926:BetterSkystoneCastle-BadGremlins.esp
@@ -1182,6 +1332,8 @@ Persistent:
           Object: 000932:BetterSkystoneCastle-BadGremlins.esp
         - Name: ''
           Object: 000932:BetterSkystoneCastle-BadGremlins.esp
+        - Name: ''
+          Object: 000936:BetterSkystoneCastle-BadGremlins.esp
         - Name: ''
           Object: 000936:BetterSkystoneCastle-BadGremlins.esp
       - MutagenObjectType: ScriptStringListProperty
@@ -1265,6 +1417,11 @@ Persistent:
         - wing02:0
         - wing02:0
         - FacingRoot04
+        - BGfishbowl:21
+        - BGfishbowl:21
+        - BGfishbowl:24
+        - BGfishbowl:24
+        - BGfishbowl:21
         - :71
         - Dirt04_2
         - wing02:0
@@ -1272,51 +1429,10 @@ Persistent:
         - wing02:0_3
         - wing02:0
         - Chosen13
+        - Chosen05:7
   Base: 00003B:Skyrim.esm
   Placement:
     Position: 22799, 5451, 8192
-- MutagenObjectType: PlacedObject
-  FormKey: 00093E:BetterSkystoneCastle-BadGremlins.esp
-  MajorRecordFlagsRaw: 1024
-  EditorID: BSC_BGC_Register
-  SkyrimMajorRecordFlags:
-  - 0x400
-  VirtualMachineAdapter:
-    Scripts:
-    - Name: BSC_CollectionLedger
-      Properties:
-      - MutagenObjectType: ScriptObjectProperty
-        Name: Menu
-        Object: 000801:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
-        Name: NothingToStoreMessage
-        Object: 000803:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
-        Name: ReturnedMessage
-        Object: 000804:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
-        Name: StoredMessage
-        Object: 000802:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
-        Name: Vault
-        Object: 000800:BetterSkystoneCastle-BadGremlins.esp
-    - Name: BSC_Fixture
-  Base: 000808:BetterSkystoneCastle.esp
-  Scale: 0.95
-  LinkedReferences:
-  - Reference: 00097E:BetterSkystoneCastle-BadGremlins.esp
-  Placement:
-    Position: 23052.52, 5410.4805, 8290.92
-    Rotation: 0.3711348, 0.34792006, 2.4221516
-- MutagenObjectType: PlacedObject
-  FormKey: 00097E:BetterSkystoneCastle-BadGremlins.esp
-  MajorRecordFlagsRaw: 1024
-  SkyrimMajorRecordFlags:
-  - 0x400
-  Base: 000034:Skyrim.esm
-  Placement:
-    Position: 23052.52, 5410.4805, 8290.92
-    Rotation: 0.3711348, 0.34792006, 2.4221516
 Temporary:
 - MutagenObjectType: PlacedObject
   FormKey: 000804:BetterSkystoneCastle-BadGremlins.esp
@@ -1660,8 +1776,10 @@ Temporary:
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0009E0:BetterSkystoneCastle-BadGremlins.esp
   Placement:
-    Position: 22969.887, 4517.9976, 8311.248
+    Position: 22969.887, 4517.9976, 8272.089
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 000860:BetterSkystoneCastle-BadGremlins.esp
@@ -2237,70 +2355,80 @@ Temporary:
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0008F6:BetterSkystoneCastle-BadGremlins.esp
-  Scale: 1.8
+  Scale: 1.65
   EnableParent:
     Reference: 0008F7:BetterSkystoneCastle-BadGremlins.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0009E1:BetterSkystoneCastle-BadGremlins.esp
   Placement:
-    Position: 21678, 4512, 8272.565
+    Position: 21678, 4512, 8272.519
 - MutagenObjectType: PlacedObject
   FormKey: 0008FC:BetterSkystoneCastle-BadGremlins.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0008FA:BetterSkystoneCastle-BadGremlins.esp
-  Scale: 1.8
+  Scale: 1.65
   EnableParent:
     Reference: 0008FB:BetterSkystoneCastle-BadGremlins.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0009E2:BetterSkystoneCastle-BadGremlins.esp
   Placement:
-    Position: 21609, 4512, 8272.565
+    Position: 21609, 4512, 8272.519
 - MutagenObjectType: PlacedObject
   FormKey: 000900:BetterSkystoneCastle-BadGremlins.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 0008FE:BetterSkystoneCastle-BadGremlins.esp
-  Scale: 1.8
+  Scale: 1.65
   EnableParent:
     Reference: 0008FF:BetterSkystoneCastle-BadGremlins.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0009E3:BetterSkystoneCastle-BadGremlins.esp
   Placement:
-    Position: 21533, 4512, 8272.565
+    Position: 21533, 4512, 8272.519
 - MutagenObjectType: PlacedObject
   FormKey: 000904:BetterSkystoneCastle-BadGremlins.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 000902:BetterSkystoneCastle-BadGremlins.esp
-  Scale: 1.8
+  Scale: 1.65
   EnableParent:
     Reference: 000903:BetterSkystoneCastle-BadGremlins.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0009E4:BetterSkystoneCastle-BadGremlins.esp
   Placement:
-    Position: 21464, 4512, 8272.565
+    Position: 21464, 4512, 8272.519
 - MutagenObjectType: PlacedObject
   FormKey: 000908:BetterSkystoneCastle-BadGremlins.esp
   MajorRecordFlagsRaw: 536870912
   SkyrimMajorRecordFlags:
   - 0x20000000
   Base: 000906:BetterSkystoneCastle-BadGremlins.esp
-  Scale: 1.8
+  Scale: 1.65
   EnableParent:
     Reference: 000907:BetterSkystoneCastle-BadGremlins.esp
     Flags:
     - SetEnableStateToOppositeOfParent
     Unknown: 0x000000
+  LinkedReferences:
+  - Reference: 0009E5:BetterSkystoneCastle-BadGremlins.esp
   Placement:
-    Position: 21286.74, 4585.42, 8272.565
+    Position: 21286.74, 4585.42, 8272.519
     Rotation: 0, 0, 0.7853982
 - MutagenObjectType: PlacedObject
   FormKey: 00090C:BetterSkystoneCastle-BadGremlins.esp

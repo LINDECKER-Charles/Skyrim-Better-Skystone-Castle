@@ -1,0 +1,11 @@
+FormKey: 000A73:BetterSkystoneCastle-WorldOfDucky.esp
+EditorID: BSC_WOD_Hint_000823
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for this duck close to Dushnikh Yal, to the east.
+Name:
+  TargetLanguage: English
+  Value: Orsy
+INAM: 0x00000000
+Flags:
+- MessageBox

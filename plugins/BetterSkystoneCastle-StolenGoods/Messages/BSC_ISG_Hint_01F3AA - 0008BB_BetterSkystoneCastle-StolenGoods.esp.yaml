@@ -1,0 +1,11 @@
+FormKey: 0008BB:BetterSkystoneCastle-StolenGoods.esp
+EditorID: BSC_ISG_Hint_01F3AA
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It can be stolen in the living quarters of Jorrvaskr, in Whiterun.
+Name:
+  TargetLanguage: English
+  Value: Jar of Sabre Teeth
+INAM: 0x00000000
+Flags:
+- MessageBox

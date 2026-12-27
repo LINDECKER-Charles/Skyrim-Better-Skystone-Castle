@@ -1,0 +1,12 @@
+FormKey: 0259CF:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_men_Hint_notched-pickaxe
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It is stuck in the very top of the Throat of the World.
+Name:
+  TargetLanguage: English
+  Value: Notched Pickaxe
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

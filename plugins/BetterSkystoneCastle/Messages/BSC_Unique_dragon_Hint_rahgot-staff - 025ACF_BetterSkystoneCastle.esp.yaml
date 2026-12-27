@@ -1,0 +1,12 @@
+FormKey: 025ACF:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_dragon_Hint_rahgot-staff
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Rahgot wields it in Forelhost, in the Rift.
+Name:
+  TargetLanguage: English
+  Value: Dragon Priest Staff (Rahgot)
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

@@ -1,0 +1,12 @@
+FormKey: 025A18:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_nord_Hint_shield-of-ysgramor
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It rests in Ysgramor's Tomb, in the hold of Winterhold, at the end of Glory of the Dead.
+Name:
+  TargetLanguage: English
+  Value: Shield of Ysgramor
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

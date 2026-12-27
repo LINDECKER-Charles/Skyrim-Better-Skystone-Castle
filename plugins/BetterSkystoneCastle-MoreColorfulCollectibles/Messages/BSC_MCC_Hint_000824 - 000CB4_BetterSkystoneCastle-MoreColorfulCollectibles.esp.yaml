@@ -1,0 +1,11 @@
+FormKey: 000CB4:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+EditorID: BSC_MCC_Hint_000824
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It stands in the Frozen Hearth, in the town of Winterhold.
+Name:
+  TargetLanguage: English
+  Value: Cheeseman 1
+INAM: 0x00000000
+Flags:
+- MessageBox

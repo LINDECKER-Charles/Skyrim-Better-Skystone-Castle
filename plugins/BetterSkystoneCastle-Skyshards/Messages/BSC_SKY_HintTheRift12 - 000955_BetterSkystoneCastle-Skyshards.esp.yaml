@@ -1,0 +1,11 @@
+FormKey: 000955:BetterSkystoneCastle-Skyshards.esp
+EditorID: BSC_SKY_HintTheRift12
+Description:
+  TargetLanguage: English
+  Value: This Skyshard waits close to Clearspring Tarn, to the south, in the Rift.
+Name:
+  TargetLanguage: English
+  Value: Skyshard Arcanaeum
+INAM: 0x00000000
+Flags:
+- MessageBox

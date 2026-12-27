@@ -1,0 +1,11 @@
+FormKey: 0009C8:BetterSkystoneCastle-DemonSkulls.esp
+EditorID: BSC_DSK_Hint_001EA5
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A demon skull chest holds it, in Largashbur Cellar.
+Name:
+  TargetLanguage: English
+  Value: Demon Skull - 031
+INAM: 0x00000000
+Flags:
+- MessageBox

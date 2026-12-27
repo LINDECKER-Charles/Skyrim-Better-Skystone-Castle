@@ -1,0 +1,11 @@
+FormKey: 000FCF:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_013D33
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It can be found in Honeyside, in Riften.
+Name:
+  TargetLanguage: English
+  Value: Aquamarine Wine Glass
+INAM: 0x00000000
+Flags:
+- MessageBox

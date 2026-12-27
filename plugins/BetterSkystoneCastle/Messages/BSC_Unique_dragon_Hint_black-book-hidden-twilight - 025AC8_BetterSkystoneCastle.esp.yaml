@@ -1,0 +1,12 @@
+FormKey: 025AC8:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_dragon_Hint_black-book-hidden-twilight
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It is in the tower of Tel Mithryn, on Solstheim, the home of Neloth.
+Name:
+  TargetLanguage: English
+  Value: 'Black Book: The Hidden Twilight'
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

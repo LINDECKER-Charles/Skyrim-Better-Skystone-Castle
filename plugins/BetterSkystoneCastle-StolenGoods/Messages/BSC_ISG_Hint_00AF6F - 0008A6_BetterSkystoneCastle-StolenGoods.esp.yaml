@@ -1,0 +1,11 @@
+FormKey: 0008A6:BetterSkystoneCastle-StolenGoods.esp
+EditorID: BSC_ISG_Hint_00AF6F
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It can be stolen in Radiant Raiment, in Solitude.
+Name:
+  TargetLanguage: English
+  Value: Summerset Hourglass
+INAM: 0x00000000
+Flags:
+- MessageBox

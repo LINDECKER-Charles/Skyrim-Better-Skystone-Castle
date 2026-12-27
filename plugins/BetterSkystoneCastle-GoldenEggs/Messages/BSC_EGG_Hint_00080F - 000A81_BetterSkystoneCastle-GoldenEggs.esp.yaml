@@ -1,0 +1,11 @@
+FormKey: 000A81:BetterSkystoneCastle-GoldenEggs.esp
+EditorID: BSC_EGG_Hint_00080F
+Description:
+  TargetLanguage: English
+  Value: "I do not carry it. Several of these eggs are hidden: one in Dustman's Crypt, and another in Liar's Retreat, both in the Reach."
+Name:
+  TargetLanguage: English
+  Value: Starry Egg
+INAM: 0x00000000
+Flags:
+- MessageBox

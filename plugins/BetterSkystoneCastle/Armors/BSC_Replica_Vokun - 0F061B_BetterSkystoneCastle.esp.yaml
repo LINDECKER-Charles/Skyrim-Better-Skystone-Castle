@@ -1,0 +1,31 @@
+FormKey: 0F061B:BetterSkystoneCastle.esp
+VersionControl: 79128
+EditorID: BSC_Replica_Vokun
+Version2: 14
+ObjectBounds:
+  First: -2, -9, -5
+  Second: 2, 9, 5
+Name:
+  TargetLanguage: English
+  Value: Replica of Vokun
+WorldModel:
+  Male:
+    Model:
+      File: Armor\DragonPriestHelms\Dragonhelm_Steel_GO.nif
+BodyTemplate:
+  FirstPersonFlags:
+  - Head
+  - Circlet
+  ArmorType: HeavyArmor
+  ActsLike44: True
+Race: 000019:Skyrim.esm
+Keywords:
+- 06BBD2:Skyrim.esm
+- 06C0EE:Skyrim.esm
+- 08F959:Skyrim.esm
+Armature:
+- 061CC8:Skyrim.esm
+- 07ECC5:Skyrim.esm
+Value: 18
+Weight: 9
+ArmorRating: 12

@@ -1,0 +1,11 @@
+FormKey: 000FA5:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_0064DF
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It can be found in the Hall of the Dead, in Riften.
+Name:
+  TargetLanguage: English
+  Value: Bloody Skull
+INAM: 0x00000000
+Flags:
+- MessageBox

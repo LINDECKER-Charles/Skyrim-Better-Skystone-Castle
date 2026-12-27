@@ -1,0 +1,12 @@
+FormKey: 025A76:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_elves_Hint_crimson-nirnroot
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It grows in Blackreach, deep under the Pale and Winterhold. I can hear it hum before I see it.
+Name:
+  TargetLanguage: English
+  Value: Crimson Nirnroot
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

@@ -1,0 +1,11 @@
+FormKey: 000A82:BetterSkystoneCastle-WorldOfDucky.esp
+EditorID: BSC_WOD_Hint_000832
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for this duck close to Uttering Hills Cave, to the south.
+Name:
+  TargetLanguage: English
+  Value: Thuggy
+INAM: 0x00000000
+Flags:
+- MessageBox

@@ -1,0 +1,11 @@
+FormKey: 000A0A:BetterSkystoneCastle-DemonSkulls.esp
+EditorID: BSC_DSK_Hint_001EE7
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A demon skull chest holds it, close to Septimus Signus's Outpost, to the south-west.
+Name:
+  TargetLanguage: English
+  Value: Demon Skull - 097
+INAM: 0x00000000
+Flags:
+- MessageBox

@@ -1,0 +1,16 @@
+FormKey: 0F0642:BetterSkystoneCastle.esp
+VersionControl: 79128
+EditorID: BSC_Replica_HaelgaDibellaStatue
+Version2: 10
+ObjectBounds:
+  First: -10, -8, 0
+  Second: 9, 11, 72
+Name:
+  TargetLanguage: English
+  Value: Replica of Haelga's Statue of Dibella
+Model:
+  File: Clutter\Statues\TG01DibellaStatue.nif
+Keywords:
+- 0914E9:Skyrim.esm
+Value: 35
+Weight: 2

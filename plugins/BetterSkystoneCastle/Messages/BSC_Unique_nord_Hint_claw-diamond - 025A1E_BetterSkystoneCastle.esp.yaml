@@ -1,0 +1,12 @@
+FormKey: 025A1E:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_nord_Hint_claw-diamond
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It is in Skuldafn, where the main road of the Dragonborn leads (The World-Eater's Eyrie). Nobody goes there twice.
+Name:
+  TargetLanguage: English
+  Value: Diamond Claw
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

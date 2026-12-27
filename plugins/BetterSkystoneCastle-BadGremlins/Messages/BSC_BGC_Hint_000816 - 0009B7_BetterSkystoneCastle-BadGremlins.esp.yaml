@@ -1,0 +1,11 @@
+FormKey: 0009B7:BetterSkystoneCastle-BadGremlins.esp
+EditorID: BSC_BGC_Hint_000816
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for it close to the East Empire Company Warehouse, to the south, in Solitude.
+Name:
+  TargetLanguage: English
+  Value: Dark Ship
+INAM: 0x00000000
+Flags:
+- MessageBox

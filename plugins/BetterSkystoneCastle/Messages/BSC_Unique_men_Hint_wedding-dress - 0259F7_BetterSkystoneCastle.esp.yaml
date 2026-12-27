@@ -1,0 +1,12 @@
+FormKey: 0259F7:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_men_Hint_wedding-dress
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Vittoria Vici wears it on her wedding day, in Solitude (Bound Until Death).
+Name:
+  TargetLanguage: English
+  Value: Wedding Dress
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

@@ -1,0 +1,12 @@
+FormKey: 025A34:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_nord_Hint_staff-of-jyrik
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It lies in Saarthal, in the hold of Winterhold, beside Jyrik Gauldurson (Under Saarthal).
+Name:
+  TargetLanguage: English
+  Value: Staff of Jyrik Gauldurson
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

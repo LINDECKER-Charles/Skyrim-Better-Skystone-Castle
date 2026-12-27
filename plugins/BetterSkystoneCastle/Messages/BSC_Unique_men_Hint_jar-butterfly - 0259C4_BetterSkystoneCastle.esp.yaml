@@ -1,0 +1,12 @@
+FormKey: 0259C4:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_men_Hint_jar-butterfly
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It stands at the Alchemist's Shack, in the Rift.
+Name:
+  TargetLanguage: English
+  Value: Butterfly in a Jar
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

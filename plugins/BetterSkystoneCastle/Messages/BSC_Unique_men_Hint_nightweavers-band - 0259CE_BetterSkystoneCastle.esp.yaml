@@ -1,0 +1,12 @@
+FormKey: 0259CE:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_men_Hint_nightweavers-band
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Festus Krex gives it after Recipe for Disaster, a quest of the Dark Brotherhood, if the Gourmet's body is never found.
+Name:
+  TargetLanguage: English
+  Value: Nightweaver's Band
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

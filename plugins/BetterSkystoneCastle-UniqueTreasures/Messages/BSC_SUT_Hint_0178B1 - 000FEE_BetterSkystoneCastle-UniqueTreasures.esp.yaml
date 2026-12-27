@@ -1,0 +1,11 @@
+FormKey: 000FEE:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_0178B1
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for it in Arnleif and Sons Trading Company, in Markarth.
+Name:
+  TargetLanguage: English
+  Value: Bronze Dragon Figurine
+INAM: 0x00000000
+Flags:
+- MessageBox

@@ -1,0 +1,11 @@
+FormKey: 000A8E:BetterSkystoneCastle-GoldenEggs.esp
+EditorID: BSC_EGG_Hint_00081C
+Description:
+  TargetLanguage: English
+  Value: "I do not carry it. Several of these eggs are hidden: one in Bonechill Passage, and another in the Halldir's Cairn, both in Falkreath Hold."
+Name:
+  TargetLanguage: English
+  Value: Violet Marble Egg
+INAM: 0x00000000
+Flags:
+- MessageBox

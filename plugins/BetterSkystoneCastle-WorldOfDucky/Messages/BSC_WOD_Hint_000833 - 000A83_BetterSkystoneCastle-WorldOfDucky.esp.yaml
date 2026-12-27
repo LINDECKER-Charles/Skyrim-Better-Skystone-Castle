@@ -1,0 +1,11 @@
+FormKey: 000A83:BetterSkystoneCastle-WorldOfDucky.esp
+EditorID: BSC_WOD_Hint_000833
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. This duck was last seen close to the Hall of the Vigilant, to the north-west.
+Name:
+  TargetLanguage: English
+  Value: Helsy
+INAM: 0x00000000
+Flags:
+- MessageBox

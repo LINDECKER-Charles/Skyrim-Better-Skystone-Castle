@@ -20,106 +20,76 @@ Name:
   TargetLanguage: English
   Value: Large Box of Gems
 Model:
-  File: ImmersiveStolenGoods\JewelBox01.nif
+  File: BSC\Casts\GemBox.nif
   AlternateTextures:
-  - Name: end
+  - Name: EmeraldTop:0 0
     NewTexture: 000897:BetterSkystoneCastle.esp
-  - Name: Open
+  - Name: EmeraldBottom01 1
     NewTexture: 000897:BetterSkystoneCastle.esp
     Index: 1
-  - Name: Open
+  - Name: RubyTop 2
     NewTexture: 000897:BetterSkystoneCastle.esp
     Index: 2
-  - Name: start
+  - Name: RubyBottom:1 3
     NewTexture: 000897:BetterSkystoneCastle.esp
     Index: 3
-  - Name: start
+  - Name: InnerCore02 4
     NewTexture: 000897:BetterSkystoneCastle.esp
     Index: 4
-  - Name: end
+  - Name: MidCore01 5
     NewTexture: 000897:BetterSkystoneCastle.esp
     Index: 5
-  - Name: Open
+  - Name: OuterSheen02 6
     NewTexture: 000897:BetterSkystoneCastle.esp
     Index: 6
-  - Name: end
+  - Name: RubyTop01:0 7
     NewTexture: 000897:BetterSkystoneCastle.esp
     Index: 7
-  - Name: Open
+  - Name: RubyBottom 8
     NewTexture: 000897:BetterSkystoneCastle.esp
     Index: 8
-  - Name: end
+  - Name: SapphireTop01:0 9
     NewTexture: 000897:BetterSkystoneCastle.esp
     Index: 9
-  - Name: Open
+  - Name: SapphireBottom 10
     NewTexture: 000897:BetterSkystoneCastle.esp
     Index: 10
-  - Name: end
+  - Name: GarnetTop:0 11
     NewTexture: 000897:BetterSkystoneCastle.esp
     Index: 11
-  - Name: Open
+  - Name: GarnetBottom01 12
     NewTexture: 000897:BetterSkystoneCastle.esp
     Index: 12
-  - Name: Open
+  - Name: SapphireTop 13
     NewTexture: 000897:BetterSkystoneCastle.esp
     Index: 13
-  - Name: start
+  - Name: SapphireBottom:1 14
     NewTexture: 000897:BetterSkystoneCastle.esp
     Index: 14
-  - Name: end
+  - Name: AmethystTop:0 15
     NewTexture: 000897:BetterSkystoneCastle.esp
     Index: 15
-  - Name: Open
+  - Name: AmethystBottom01 16
     NewTexture: 000897:BetterSkystoneCastle.esp
     Index: 16
-  - Name: end
-    NewTexture: 000898:BetterSkystoneCastle.esp
+  - Name: DiamondBottom:0 17
+    NewTexture: 000897:BetterSkystoneCastle.esp
     Index: 17
-  - Name: Close
+  - Name: DiamondTop:1 18
     NewTexture: 000897:BetterSkystoneCastle.esp
     Index: 18
-  - Name: Bottom:0
+  - Name: Bottom:0 19
     NewTexture: 000897:BetterSkystoneCastle.esp
     Index: 19
-  - Name: Top:0
+  - Name: Top:0 20
     NewTexture: 000897:BetterSkystoneCastle.esp
     Index: 20
-  - Name: NiTransformController_1
+  - Name: Box02:0 21
     NewTexture: 000897:BetterSkystoneCastle.esp
     Index: 21
-  - Name: NiTransformController_2
+  - Name: Coin01:0 22
     NewTexture: 000897:BetterSkystoneCastle.esp
     Index: 22
-  - Name: NiTransformController_3
-    NewTexture: 000897:BetterSkystoneCastle.esp
-    Index: 23
-  - Name: NiTransformController_4
-    NewTexture: 000897:BetterSkystoneCastle.esp
-    Index: 24
-  - Name: NiTransformController_5
-    NewTexture: 000897:BetterSkystoneCastle.esp
-    Index: 25
-  - Name: NiTransformController_6
-    NewTexture: 000897:BetterSkystoneCastle.esp
-    Index: 26
-  - Name: NiTransformController_7
-    NewTexture: 000897:BetterSkystoneCastle.esp
-    Index: 27
-  - Name: NiTransformController_8
-    NewTexture: 000897:BetterSkystoneCastle.esp
-    Index: 28
-  - Name: NiTransformController_9
-    NewTexture: 000897:BetterSkystoneCastle.esp
-    Index: 29
-  - Name: NiTransformController_10
-    NewTexture: 000897:BetterSkystoneCastle.esp
-    Index: 30
-  - Name: NiTransformController_11
-    NewTexture: 000897:BetterSkystoneCastle.esp
-    Index: 31
-  - Name: NiTransformController_12
-    NewTexture: 000897:BetterSkystoneCastle.esp
-    Index: 32
 ActivateTextOverride:
   TargetLanguage: English
   Value: Place

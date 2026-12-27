@@ -1,0 +1,11 @@
+FormKey: 00091D:BetterSkystoneCastle-Skyshards.esp
+EditorID: BSC_SKY_HintFalkreath04
+Description:
+  TargetLanguage: English
+  Value: This Skyshard rests some way south-west of Knifepoint Ridge, in Falkreath Hold.
+Name:
+  TargetLanguage: English
+  Value: Skyshard Arcanaeum
+INAM: 0x00000000
+Flags:
+- MessageBox

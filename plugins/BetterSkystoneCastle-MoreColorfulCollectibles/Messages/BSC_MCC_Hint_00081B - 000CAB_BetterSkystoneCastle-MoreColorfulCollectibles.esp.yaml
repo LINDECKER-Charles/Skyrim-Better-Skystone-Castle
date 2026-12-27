@@ -1,0 +1,11 @@
+FormKey: 000CAB:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+EditorID: BSC_MCC_Hint_00081B
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It stands in Rimerock Burrow, in Haafingar.
+Name:
+  TargetLanguage: English
+  Value: Carousel Fish 4
+INAM: 0x00000000
+Flags:
+- MessageBox

@@ -1,0 +1,11 @@
+FormKey: 000FBE:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_00FC9D
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A treasure chest of the wilds holds it, close to the Western Watchtower, to the west.
+Name:
+  TargetLanguage: English
+  Value: Jade Elder
+INAM: 0x00000000
+Flags:
+- MessageBox

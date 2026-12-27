@@ -1,0 +1,11 @@
+FormKey: 000CED:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+EditorID: BSC_MCC_Hint_000D73
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It stands in Burguk's Longhouse, in Dushnikh Yal.
+Name:
+  TargetLanguage: English
+  Value: Frost Atronach in a Jar
+INAM: 0x00000000
+Flags:
+- MessageBox

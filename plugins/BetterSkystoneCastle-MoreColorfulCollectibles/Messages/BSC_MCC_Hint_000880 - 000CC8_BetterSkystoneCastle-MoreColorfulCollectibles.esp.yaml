@@ -1,0 +1,11 @@
+FormKey: 000CC8:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+EditorID: BSC_MCC_Hint_000880
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It can be found in Soljund's Sinkhole, in the Reach.
+Name:
+  TargetLanguage: English
+  Value: Stone Globe 03
+INAM: 0x00000000
+Flags:
+- MessageBox

@@ -1,0 +1,11 @@
+FormKey: 000CA6:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+EditorID: BSC_MCC_Hint_000816
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for it in the Penitus Oculatus Outpost, in Dragon Bridge.
+Name:
+  TargetLanguage: English
+  Value: Carousel Cow
+INAM: 0x00000000
+Flags:
+- MessageBox

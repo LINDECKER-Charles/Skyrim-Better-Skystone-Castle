@@ -1,0 +1,11 @@
+FormKey: 000CD3:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+EditorID: BSC_MCC_Hint_00088B
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for it in Fort Snowhawk, in Hjaalmarch.
+Name:
+  TargetLanguage: English
+  Value: Tundra Cotton Globe
+INAM: 0x00000000
+Flags:
+- MessageBox

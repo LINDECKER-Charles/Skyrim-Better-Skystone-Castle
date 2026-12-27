@@ -1,0 +1,11 @@
+FormKey: 000F88:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_0049B4
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for it in Candlehearth Hall, in Windhelm.
+Name:
+  TargetLanguage: English
+  Value: Leviathan Morganite Stone
+INAM: 0x00000000
+Flags:
+- MessageBox

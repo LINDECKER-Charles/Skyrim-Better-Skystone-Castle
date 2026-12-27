@@ -1,0 +1,11 @@
+FormKey: 000B35:BetterSkystoneCastle-LovecraftBooks.esp
+EditorID: BSC_HPL_Hint_001DA8
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It lies in Dragonsreach, in Whiterun, beside the chest of its collection. Some merchants have it for sale too, such as the Riverwood Trader.
+Name:
+  TargetLanguage: English
+  Value: At The Mountains of Madness (1/7)
+INAM: 0x00000000
+Flags:
+- MessageBox

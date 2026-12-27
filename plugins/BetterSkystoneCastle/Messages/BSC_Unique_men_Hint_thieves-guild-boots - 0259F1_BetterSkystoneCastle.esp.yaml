@@ -1,0 +1,12 @@
+FormKey: 0259F1:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_men_Hint_thieves-guild-boots
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Tonilia gives them to those who join the Thieves Guild, in the Ragged Flagon of Riften (Meet the Family).
+Name:
+  TargetLanguage: English
+  Value: Thieves Guild Boots
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

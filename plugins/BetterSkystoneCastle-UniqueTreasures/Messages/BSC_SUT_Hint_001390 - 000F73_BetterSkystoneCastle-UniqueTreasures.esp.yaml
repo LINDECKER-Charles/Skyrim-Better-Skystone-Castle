@@ -1,0 +1,11 @@
+FormKey: 000F73:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_001390
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A treasure chest of the wilds holds it, close to Kynesgrove, to the east. The chest is not there from the start.
+Name:
+  TargetLanguage: English
+  Value: Kama
+INAM: 0x00000000
+Flags:
+- MessageBox

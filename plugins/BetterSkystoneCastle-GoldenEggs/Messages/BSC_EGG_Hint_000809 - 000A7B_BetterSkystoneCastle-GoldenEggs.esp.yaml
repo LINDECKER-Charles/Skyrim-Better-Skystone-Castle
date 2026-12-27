@@ -1,0 +1,11 @@
+FormKey: 000A7B:BetterSkystoneCastle-GoldenEggs.esp
+EditorID: BSC_EGG_Hint_000809
+Description:
+  TargetLanguage: English
+  Value: 'I do not carry it. Several of these eggs are hidden: one in Snapleg Cave, and another in Skuldafn South Tower, both in Eastmarch.'
+Name:
+  TargetLanguage: English
+  Value: Kwama Egg
+INAM: 0x00000000
+Flags:
+- MessageBox

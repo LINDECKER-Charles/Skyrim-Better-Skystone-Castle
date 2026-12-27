@@ -1,0 +1,11 @@
+FormKey: 0009CD:BetterSkystoneCastle-DemonSkulls.esp
+EditorID: BSC_DSK_Hint_001EAA
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for a demon skull chest close to Sarethi Farm, to the west, in the Rift.
+Name:
+  TargetLanguage: English
+  Value: Demon Skull - 036
+INAM: 0x00000000
+Flags:
+- MessageBox

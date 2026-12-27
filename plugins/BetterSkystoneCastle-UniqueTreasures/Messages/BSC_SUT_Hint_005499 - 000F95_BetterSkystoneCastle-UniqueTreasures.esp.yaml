@@ -1,0 +1,11 @@
+FormKey: 000F95:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_005499
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It lies in Arcadia's Cauldron, in Whiterun.
+Name:
+  TargetLanguage: English
+  Value: Jeweled Horn
+INAM: 0x00000000
+Flags:
+- MessageBox

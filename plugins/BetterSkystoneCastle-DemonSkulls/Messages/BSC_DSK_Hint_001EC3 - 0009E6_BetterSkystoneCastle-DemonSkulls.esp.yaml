@@ -1,0 +1,11 @@
+FormKey: 0009E6:BetterSkystoneCastle-DemonSkulls.esp
+EditorID: BSC_DSK_Hint_001EC3
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A demon skull chest holds it, in the Forelhost Stronghold, in the Rift.
+Name:
+  TargetLanguage: English
+  Value: Demon Skull - 061
+INAM: 0x00000000
+Flags:
+- MessageBox

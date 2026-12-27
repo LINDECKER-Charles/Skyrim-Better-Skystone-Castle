@@ -1,0 +1,11 @@
+FormKey: 000F8E:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_004F26
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for it in Embershard Mine, in Falkreath Hold. The lore mode of its collection hides it.
+Name:
+  TargetLanguage: English
+  Value: 'Elder Scrolls Plate : Morrowind'
+INAM: 0x00000000
+Flags:
+- MessageBox

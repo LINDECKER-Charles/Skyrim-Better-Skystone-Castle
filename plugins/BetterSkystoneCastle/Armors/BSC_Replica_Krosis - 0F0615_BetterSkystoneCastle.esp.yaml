@@ -1,0 +1,30 @@
+FormKey: 0F0615:BetterSkystoneCastle.esp
+VersionControl: 79128
+EditorID: BSC_Replica_Krosis
+Version2: 1
+ObjectBounds:
+  First: -5, -3, -8
+  Second: 5, 3, 8
+Name:
+  TargetLanguage: English
+  Value: Replica of Krosis
+WorldModel:
+  Male:
+    Model:
+      File: Armor\DragonPriestHelms\Dragonhelm_Bronze_GO.nif
+BodyTemplate:
+  FirstPersonFlags:
+  - Head
+  - Circlet
+  ActsLike44: True
+Race: 000019:Skyrim.esm
+Keywords:
+- 06C0EE:Skyrim.esm
+- 08F959:Skyrim.esm
+- 06BBD3:Skyrim.esm
+Armature:
+- 061CAD:Skyrim.esm
+- 07EE7D:Skyrim.esm
+Value: 35
+Weight: 5
+ArmorRating: 12

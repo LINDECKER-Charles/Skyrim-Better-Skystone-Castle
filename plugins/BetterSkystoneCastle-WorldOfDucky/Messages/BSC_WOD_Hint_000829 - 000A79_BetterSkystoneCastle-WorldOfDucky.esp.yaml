@@ -1,0 +1,11 @@
+FormKey: 000A79:BetterSkystoneCastle-WorldOfDucky.esp
+EditorID: BSC_WOD_Hint_000829
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for this duck some way south-west of Morthal.
+Name:
+  TargetLanguage: English
+  Value: Shady
+INAM: 0x00000000
+Flags:
+- MessageBox

@@ -1,0 +1,11 @@
+FormKey: 0009E4:BetterSkystoneCastle-DemonSkulls.esp
+EditorID: BSC_DSK_Hint_001EC1
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Its chest is hidden right by the Markarth Stables, on its south-east side.
+Name:
+  TargetLanguage: English
+  Value: Demon Skull - 059
+INAM: 0x00000000
+Flags:
+- MessageBox

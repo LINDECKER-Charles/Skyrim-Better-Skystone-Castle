@@ -1,0 +1,11 @@
+FormKey: 000A08:BetterSkystoneCastle-DemonSkulls.esp
+EditorID: BSC_DSK_Hint_001EE5
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Its chest is hidden right by Wayward Pass, on its west side, in the hold of Winterhold.
+Name:
+  TargetLanguage: English
+  Value: Demon Skull - 095
+INAM: 0x00000000
+Flags:
+- MessageBox

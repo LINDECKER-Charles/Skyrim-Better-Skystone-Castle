@@ -1,0 +1,11 @@
+FormKey: 0009C4:BetterSkystoneCastle-BadGremlins.esp
+EditorID: BSC_BGC_Hint_00081C
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Someone left it in Skuldafn Temple, in Eastmarch.
+Name:
+  TargetLanguage: English
+  Value: Orc
+INAM: 0x00000000
+Flags:
+- MessageBox

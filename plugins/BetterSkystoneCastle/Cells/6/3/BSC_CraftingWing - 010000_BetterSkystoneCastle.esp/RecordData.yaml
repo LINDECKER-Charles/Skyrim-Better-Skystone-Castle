@@ -959,7 +959,7 @@ NavigationMeshes:
     - 8622.027, 9501.973, 1
     - 8607.027, 9516.973, 1
     - 8595.027, 9522.973, 1
-    - 6912.028, 9591.973, 1.8237457
+    - 6912.028, 9591.973, 0
     - 6972.028, 9645.973, 0.9999981
     - 6984.028, 9633.973, 0.9999981
     - 7056.028, 9633.973, 0.9999981
@@ -1376,24 +1376,24 @@ NavigationMeshes:
     - 9258.027, 10563.973, 0.9999981
     - 9273.027, 10545.973, 0.9999981
     - 9309.027, 10545.973, 0.9999981
-    - 7542.028, 10548.973, 2.169899
-    - 7530.028, 10560.973, 2.169899
-    - 7551.028, 10644.973, 0.9999981
-    - 7572.028, 10626.973, 0.9999981
-    - 7599.028, 10614.973, 0.9999981
-    - 7659.028, 10614.973, 0.9999981
-    - 7686.028, 10626.973, 0.9999981
-    - 7713.028, 10650.973, 0.9999981
-    - 7737.028, 10695.973, 0.9999981
-    - 7779.028, 10692.973, 0.9999981
+    - 7542.028, 10530.973, 2.169899
+    - 7773.028, 10533.973, 0.9999981
     - 8613.027, 10533.973, 0.9999981
     - 8844.027, 10530.973, 2.375454
+    - 7539.028, 10551.973, 2.169899
+    - 7614.028, 10704.973, 0.9999981
+    - 7629.028, 10701.973, 0.9999981
+    - 7650.028, 10713.973, 0.9999981
+    - 7668.028, 10728.973, 0.9999981
+    - 7674.028, 10743.973, 0.9999981
+    - 7725.028, 10743.973, 0.9999981
+    - 7734.028, 10734.973, 0.9999981
+    - 7746.028, 10737.973, 0.9999981
+    - 7782.028, 10701.973, 0.9999981
     - 8613.027, 10581.973, 0.9999981
     - 8604.027, 10593.973, 0.9999981
-    - 8532.027, 10596.973, 0.9999981
-    - 8532.027, 10602.973, 0.9999981
-    - 8550.027, 10605.973, 0.9999981
-    - 8559.027, 10617.973, 0.9999981
+    - 8544.027, 10596.973, 0.9999981
+    - 8559.027, 10611.973, 0.9999981
     - 8559.027, 10719.973, 0.9999981
     - 8871.027, 10716.973, 0.9999981
     - 8868.027, 10701.973, 0.9999981
@@ -1406,6 +1406,12 @@ NavigationMeshes:
     - 8910.027, 10560.973, 2.375454
     - 8859.027, 10563.973, 2.375454
     - 8844.027, 10548.973, 2.375454
+    - 7518.028, 10563.973, 2.169899
+    - 7518.028, 10734.973, 0.9999981
+    - 7533.028, 10743.973, 0.9999981
+    - 7575.028, 10743.973, 0.9999981
+    - 7575.028, 10737.973, 0.9999981
+    - 7533.028, 10560.973, 2.169899
     - 9009.027, 10665.973, 2.169899
     - 9024.027, 10683.973, 2.169899
     - 9258.027, 10683.973, 0.9999981
@@ -1432,13 +1438,11 @@ NavigationMeshes:
     - 7386.028, 10845.973, 0.9999981
     - 7377.028, 10833.973, 0.9999981
     - 7377.028, 10821.973, 0.9999981
-    - 7416.028, 10779.973, 0.9999981
+    - 7410.028, 10782.973, 0.9999981
     - 7428.028, 10779.973, 0.9999981
-    - 7452.028, 10797.973, 0.9999981
-    - 7536.028, 10776.973, 0.9999981
-    - 7521.028, 10743.973, 0.9999981
-    - 7521.028, 10707.973, 0.9999981
-    - 7530.028, 10671.973, 2.169899
+    - 7464.028, 10809.973, 0.9999981
+    - 7503.028, 10797.973, 0.9999981
+    - 7491.028, 10758.973, 0.9999981
     - 7323.028, 10563.973, 2.169899
     - 9342.027, 10707.973, 0.9999981
     - 9348.027, 10713.973, 0.9999981
@@ -1451,10 +1455,12 @@ NavigationMeshes:
     - 9270.027, 10710.973, 0.9999981
     - 9258.027, 10698.973, 0.9999981
     - 9024.027, 10728.973, 0.9999981
-    - 7734.028, 10755.973, 0.9999981
-    - 7701.028, 10803.973, 0.9999981
-    - 7731.028, 10830.973, 0.9999981
-    - 7740.028, 10824.973, 0.9999981
+    - 7758.028, 10746.973, 0.9999981
+    - 7764.028, 10767.973, 0.9999981
+    - 7758.028, 10773.973, 0.9999981
+    - 7755.028, 10800.973, 0.9999981
+    - 7737.028, 10809.973, 0.9999981
+    - 7743.028, 10824.973, 0.9999981
     - 7836.028, 10827.973, 0.9999981
     - 7845.028, 10839.973, 0.9999981
     - 7851.028, 10911.973, 0.9999981
@@ -1462,7 +1468,7 @@ NavigationMeshes:
     - 7830.028, 10800.973, 0.9999981
     - 7821.028, 10788.973, 0.9999981
     - 7821.028, 10713.973, 0.9999981
-    - 7788.028, 10710.973, 0.9999981
+    - 7794.028, 10713.973, 0.9999981
     - 9045.027, 10764.973, 0.9999981
     - 9024.027, 10773.973, 0.9999981
     - 9021.027, 10785.973, 0.9999981
@@ -1492,11 +1498,9 @@ NavigationMeshes:
     - 9345.027, 10830.973, 0.9999981
     - 9333.027, 10713.973, 0.9999981
     - 8559.027, 10896.973, 0.9999981
-    - 8736.027, 10899.973, 0
-    - 8805.027, 10893.973, 0.9999981
-    - 8832.027, 10899.973, 0.9999981
-    - 8841.027, 10911.973, 0.9999981
-    - 8841.027, 10923.973, 0.9999981
+    - 8811.027, 10896.973, 0.9999981
+    - 8823.027, 10905.973, 0.9999981
+    - 8826.027, 10923.973, 0.9999981
     - 8862.027, 10923.973, 0.9999981
     - 8862.027, 10863.973, 0.9999981
     - 8838.027, 10842.973, 0.9999981
@@ -1506,20 +1510,17 @@ NavigationMeshes:
     - 8898.027, 10779.973, 0.9999981
     - 8898.027, 10734.973, 0.9999981
     - 8880.027, 10728.973, 0.9999981
-    - 7470.028, 10818.973, 0.9999981
     - 7470.028, 10830.973, 0.9999981
     - 7461.028, 10842.973, 0.9999981
     - 7509.028, 10842.973, 0.9999981
-    - 7521.028, 10854.973, 0.9999981
-    - 7560.028, 10803.973, 0.9999981
+    - 7521.028, 10851.973, 0.9999981
     - 7524.028, 10923.973, 0.9999981
-    - 7629.028, 10923.973, 0.9999981
-    - 7629.028, 10830.973, 0.9999981
-    - 7599.028, 10827.973, 0.9999981
-    - 7572.028, 10815.973, 0.9999981
     - 7728.028, 10923.973, 0.9999981
     - 7725.028, 10839.973, 0.9999981
-    - 7659.028, 10827.973, 0.9999981
+    - 7653.028, 10809.973, 0.9999981
+    - 7620.028, 10815.973, 0.9999981
+    - 7614.028, 10809.973, 0.9999981
+    - 7515.028, 10809.973, 0.9999981
     - 7047.028, 10866.973, 0.9999981
     - 7038.028, 10878.973, 0.9999981
     - 6996.028, 10881.973, 0.9999981
@@ -9120,7 +9121,7 @@ NavigationMeshes:
       - Found
     - Vertices: 1178, 1180, 1179
       EdgeLink_0_1: 1266
-      EdgeLink_1_2: 1412
+      EdgeLink_1_2: 1407
       EdgeLink_2_0: -1
       Flags:
       - Found
@@ -9841,7 +9842,7 @@ NavigationMeshes:
     - Vertices: 1313, 1315, 1314
       EdgeLink_0_1: 1388
       EdgeLink_1_2: -1
-      EdgeLink_2_0: 1456
+      EdgeLink_2_0: 1462
       Flags:
       - Found
     - Vertices: 1315, 1300, 1235
@@ -9859,7 +9860,7 @@ NavigationMeshes:
     - Vertices: 1312, 1315, 1313
       EdgeLink_0_1: 1389
       EdgeLink_1_2: 1385
-      EdgeLink_2_0: 1453
+      EdgeLink_2_0: 1459
       Flags:
       - Found
     - Vertices: 1315, 1312, 1311
@@ -9895,7 +9896,7 @@ NavigationMeshes:
     - Vertices: 1316, 1318, 1317
       EdgeLink_0_1: 1395
       EdgeLink_1_2: -1
-      EdgeLink_2_0: 1417
+      EdgeLink_2_0: 1409
       Flags:
       - Found
     - Vertices: 1323, 1318, 1316
@@ -9948,7 +9949,7 @@ NavigationMeshes:
       - Found
     - Vertices: 1325, 1327, 1326
       EdgeLink_0_1: 1400
-      EdgeLink_1_2: 1444
+      EdgeLink_1_2: 1450
       EdgeLink_2_0: -1
       Flags:
       - Found
@@ -9964,82 +9965,88 @@ NavigationMeshes:
       EdgeLink_2_0: 1404
       Flags:
       - Found
-    - Vertices: 1331, 1333, 1332
-      EdgeLink_0_1: 1408
-      EdgeLink_1_2: -1
-      EdgeLink_2_0: 1467
-      Flags:
-      - Found
-    - Vertices: 1337, 1339, 1338
-      EdgeLink_0_1: 1413
-      EdgeLink_1_2: 1489
+    - Vertices: 1179, 1331, 1330
+      EdgeLink_0_1: 1407
+      EdgeLink_1_2: 1417
       EdgeLink_2_0: -1
       Flags:
       - Found
-    - Vertices: 1330, 1333, 1331
-      EdgeLink_0_1: 1409
-      EdgeLink_1_2: 1406
-      EdgeLink_2_0: -1
-      Flags:
-      - Found
-    - Vertices: 1330, 1334, 1333
-      EdgeLink_0_1: 1411
-      EdgeLink_1_2: -1
-      EdgeLink_2_0: 1408
-      Flags:
-      - Found
-    - Vertices: 1336, 1180, 1337
-      EdgeLink_0_1: 1415
-      EdgeLink_1_2: 1413
-      EdgeLink_2_0: -1
-      Flags:
-      - Found
-    - Vertices: 1330, 1335, 1334
-      EdgeLink_0_1: 1414
-      EdgeLink_1_2: -1
-      EdgeLink_2_0: 1409
-      Flags:
-      - Found
-    - Vertices: 1179, 1180, 1330
+    - Vertices: 1179, 1180, 1331
       EdgeLink_0_1: 1265
-      EdgeLink_1_2: 1414
-      EdgeLink_2_0: -1
-      Flags:
-      - Found
-    - Vertices: 1180, 1339, 1337
-      EdgeLink_0_1: -1
-      EdgeLink_1_2: 1407
-      EdgeLink_2_0: 1410
-      Flags:
-      - Found
-    - Vertices: 1180, 1335, 1330
-      EdgeLink_0_1: 1415
-      EdgeLink_1_2: 1411
-      EdgeLink_2_0: 1412
-      Flags:
-      - Found
-    - Vertices: 1180, 1336, 1335
-      EdgeLink_0_1: 1410
       EdgeLink_1_2: -1
-      EdgeLink_2_0: 1414
+      EdgeLink_2_0: 1406
       Flags:
       - Found
-    - Vertices: 1340, 1317, 1341
-      EdgeLink_0_1: 1417
+    - Vertices: 1332, 1317, 1333
+      EdgeLink_0_1: 1409
       EdgeLink_1_2: -1
       EdgeLink_2_0: 1431
       Flags:
       - Found
-    - Vertices: 1340, 1316, 1317
+    - Vertices: 1332, 1316, 1317
       EdgeLink_0_1: -1
       EdgeLink_1_2: 1394
-      EdgeLink_2_0: 1416
+      EdgeLink_2_0: 1408
       Flags:
       - Found
-    - Vertices: 1344, 1346, 1345
-      EdgeLink_0_1: 1421
+    - Vertices: 1341, 1343, 1342
+      EdgeLink_0_1: 1415
+      EdgeLink_1_2: 1494
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 1338, 1340, 1339
+      EdgeLink_0_1: 1412
       EdgeLink_1_2: -1
       EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 1338, 1341, 1340
+      EdgeLink_0_1: 1413
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 1411
+      Flags:
+      - Found
+    - Vertices: 1337, 1341, 1338
+      EdgeLink_0_1: 1415
+      EdgeLink_1_2: 1412
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 1336, 1331, 1337
+      EdgeLink_0_1: 1419
+      EdgeLink_1_2: 1418
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 1343, 1341, 1337
+      EdgeLink_0_1: 1410
+      EdgeLink_1_2: 1413
+      EdgeLink_2_0: 1418
+      Flags:
+      - Found
+    - Vertices: 1335, 1365, 1336
+      EdgeLink_0_1: 1441
+      EdgeLink_1_2: 1439
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 1330, 1331, 1334
+      EdgeLink_0_1: 1406
+      EdgeLink_1_2: 1419
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 1331, 1343, 1337
+      EdgeLink_0_1: -1
+      EdgeLink_1_2: 1415
+      EdgeLink_2_0: 1414
+      Flags:
+      - Found
+    - Vertices: 1331, 1336, 1334
+      EdgeLink_0_1: 1414
+      EdgeLink_1_2: 1439
+      EdgeLink_2_0: 1417
       Flags:
       - Found
     - Vertices: 1351, 1353, 1352
@@ -10050,26 +10057,20 @@ NavigationMeshes:
       - Found
     - Vertices: 1353, 1355, 1354
       EdgeLink_0_1: 1423
-      EdgeLink_1_2: 1436
+      EdgeLink_1_2: 1442
       EdgeLink_2_0: -1
       Flags:
       - Found
-    - Vertices: 1343, 1346, 1344
-      EdgeLink_0_1: 1422
-      EdgeLink_1_2: 1418
-      EdgeLink_2_0: -1
-      Flags:
-      - Found
-    - Vertices: 1343, 1347, 1346
+    - Vertices: 1345, 1347, 1346
       EdgeLink_0_1: 1427
       EdgeLink_1_2: -1
-      EdgeLink_2_0: 1421
+      EdgeLink_2_0: -1
       Flags:
       - Found
     - Vertices: 1353, 1356, 1355
       EdgeLink_0_1: 1425
       EdgeLink_1_2: -1
-      EdgeLink_2_0: 1420
+      EdgeLink_2_0: 1421
       Flags:
       - Found
     - Vertices: 1356, 1358, 1357
@@ -10081,7 +10082,7 @@ NavigationMeshes:
     - Vertices: 1351, 1356, 1353
       EdgeLink_0_1: 1428
       EdgeLink_1_2: 1423
-      EdgeLink_2_0: 1419
+      EdgeLink_2_0: 1420
       Flags:
       - Found
     - Vertices: 1350, 1358, 1351
@@ -10090,7 +10091,7 @@ NavigationMeshes:
       EdgeLink_2_0: -1
       Flags:
       - Found
-    - Vertices: 1343, 1348, 1347
+    - Vertices: 1345, 1348, 1347
       EdgeLink_0_1: 1434
       EdgeLink_1_2: -1
       EdgeLink_2_0: 1422
@@ -10102,7 +10103,7 @@ NavigationMeshes:
       EdgeLink_2_0: 1426
       Flags:
       - Found
-    - Vertices: 1342, 1350, 1343
+    - Vertices: 1344, 1350, 1345
       EdgeLink_0_1: 1433
       EdgeLink_1_2: 1434
       EdgeLink_2_0: -1
@@ -10114,814 +10115,820 @@ NavigationMeshes:
       EdgeLink_2_0: 1426
       Flags:
       - Found
-    - Vertices: 1359, 1340, 1341
+    - Vertices: 1359, 1332, 1333
       EdgeLink_0_1: 1432
-      EdgeLink_1_2: 1416
+      EdgeLink_1_2: 1408
       EdgeLink_2_0: -1
       Flags:
       - Found
-    - Vertices: 1359, 1342, 1340
+    - Vertices: 1359, 1344, 1332
       EdgeLink_0_1: 1433
       EdgeLink_1_2: -1
       EdgeLink_2_0: 1431
       Flags:
       - Found
-    - Vertices: 1350, 1342, 1359
+    - Vertices: 1350, 1344, 1359
       EdgeLink_0_1: 1429
       EdgeLink_1_2: 1432
       EdgeLink_2_0: 1430
       Flags:
       - Found
-    - Vertices: 1343, 1350, 1348
+    - Vertices: 1345, 1350, 1348
       EdgeLink_0_1: 1429
-      EdgeLink_1_2: 1542
+      EdgeLink_1_2: 1546
       EdgeLink_2_0: 1427
       Flags:
       - Found
-    - Vertices: 1349, 1454, 1350
-      EdgeLink_0_1: 1538
-      EdgeLink_1_2: 1542
+    - Vertices: 1349, 1458, 1350
+      EdgeLink_0_1: 1543
+      EdgeLink_1_2: 1546
       EdgeLink_2_0: -1
       Flags:
       - Found
-    - Vertices: 1367, 1354, 1355
-      EdgeLink_0_1: 1438
-      EdgeLink_1_2: 1420
-      EdgeLink_2_0: -1
-      Flags:
-      - Found
-    - Vertices: 1363, 1365, 1364
-      EdgeLink_0_1: 1442
+    - Vertices: 1362, 1364, 1363
+      EdgeLink_0_1: 1437
       EdgeLink_1_2: -1
       EdgeLink_2_0: -1
       Flags:
       - Found
-    - Vertices: 1366, 1354, 1367
-      EdgeLink_0_1: 1439
+    - Vertices: 1361, 1364, 1362
+      EdgeLink_0_1: 1438
       EdgeLink_1_2: 1436
       EdgeLink_2_0: -1
       Flags:
       - Found
-    - Vertices: 1366, 1360, 1354
-      EdgeLink_0_1: 1440
+    - Vertices: 1361, 1360, 1364
+      EdgeLink_0_1: 1476
+      EdgeLink_1_2: 1440
+      EdgeLink_2_0: 1437
+      Flags:
+      - Found
+    - Vertices: 1365, 1334, 1336
+      EdgeLink_0_1: -1
+      EdgeLink_1_2: 1419
+      EdgeLink_2_0: 1416
+      Flags:
+      - Found
+    - Vertices: 1360, 1335, 1364
+      EdgeLink_0_1: 1441
       EdgeLink_1_2: -1
       EdgeLink_2_0: 1438
       Flags:
       - Found
-    - Vertices: 1365, 1360, 1366
-      EdgeLink_0_1: 1441
-      EdgeLink_1_2: 1439
-      EdgeLink_2_0: -1
-      Flags:
-      - Found
-    - Vertices: 1365, 1361, 1360
-      EdgeLink_0_1: 1442
-      EdgeLink_1_2: -1
+    - Vertices: 1360, 1365, 1335
+      EdgeLink_0_1: -1
+      EdgeLink_1_2: 1416
       EdgeLink_2_0: 1440
       Flags:
       - Found
-    - Vertices: 1363, 1361, 1365
-      EdgeLink_0_1: 1445
-      EdgeLink_1_2: 1441
-      EdgeLink_2_0: 1437
+    - Vertices: 1373, 1354, 1355
+      EdgeLink_0_1: 1444
+      EdgeLink_1_2: 1421
+      EdgeLink_2_0: -1
       Flags:
       - Found
-    - Vertices: 1326, 1362, 1363
-      EdgeLink_0_1: 1444
+    - Vertices: 1369, 1371, 1370
+      EdgeLink_0_1: 1448
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 1372, 1354, 1373
+      EdgeLink_0_1: 1445
+      EdgeLink_1_2: 1442
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 1372, 1366, 1354
+      EdgeLink_0_1: 1446
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 1444
+      Flags:
+      - Found
+    - Vertices: 1371, 1366, 1372
+      EdgeLink_0_1: 1447
       EdgeLink_1_2: 1445
       EdgeLink_2_0: -1
       Flags:
       - Found
-    - Vertices: 1362, 1326, 1327
-      EdgeLink_0_1: 1443
+    - Vertices: 1371, 1367, 1366
+      EdgeLink_0_1: 1448
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 1446
+      Flags:
+      - Found
+    - Vertices: 1369, 1367, 1371
+      EdgeLink_0_1: 1451
+      EdgeLink_1_2: 1447
+      EdgeLink_2_0: 1443
+      Flags:
+      - Found
+    - Vertices: 1326, 1368, 1369
+      EdgeLink_0_1: 1450
+      EdgeLink_1_2: 1451
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 1368, 1326, 1327
+      EdgeLink_0_1: 1449
       EdgeLink_1_2: 1403
       EdgeLink_2_0: -1
       Flags:
       - Found
-    - Vertices: 1362, 1361, 1363
-      EdgeLink_0_1: 1483
-      EdgeLink_1_2: 1442
-      EdgeLink_2_0: 1443
+    - Vertices: 1368, 1367, 1369
+      EdgeLink_0_1: 1487
+      EdgeLink_1_2: 1448
+      EdgeLink_2_0: 1449
       Flags:
       - Found
-    - Vertices: 1375, 1377, 1376
-      EdgeLink_0_1: 1450
+    - Vertices: 1381, 1383, 1382
+      EdgeLink_0_1: 1456
       EdgeLink_1_2: -1
       EdgeLink_2_0: -1
       Flags:
       - Found
-    - Vertices: 1368, 1370, 1369
-      EdgeLink_0_1: 1448
-      EdgeLink_1_2: -1
-      EdgeLink_2_0: 1562
-      Flags:
-      - Found
-    - Vertices: 1368, 1377, 1370
-      EdgeLink_0_1: -1
-      EdgeLink_1_2: 1449
-      EdgeLink_2_0: 1447
-      Flags:
-      - Found
-    - Vertices: 1377, 1371, 1370
-      EdgeLink_0_1: 1450
-      EdgeLink_1_2: -1
-      EdgeLink_2_0: 1448
-      Flags:
-      - Found
-    - Vertices: 1375, 1371, 1377
-      EdgeLink_0_1: 1452
-      EdgeLink_1_2: 1449
-      EdgeLink_2_0: 1446
-      Flags:
-      - Found
-    - Vertices: 1373, 1375, 1374
-      EdgeLink_0_1: 1455
-      EdgeLink_1_2: -1
-      EdgeLink_2_0: -1
-      Flags:
-      - Found
-    - Vertices: 1375, 1372, 1371
-      EdgeLink_0_1: 1455
-      EdgeLink_1_2: -1
-      EdgeLink_2_0: 1450
-      Flags:
-      - Found
-    - Vertices: 1313, 1373, 1312
+    - Vertices: 1374, 1376, 1375
       EdgeLink_0_1: 1454
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 1563
+      Flags:
+      - Found
+    - Vertices: 1374, 1383, 1376
+      EdgeLink_0_1: -1
+      EdgeLink_1_2: 1455
+      EdgeLink_2_0: 1453
+      Flags:
+      - Found
+    - Vertices: 1383, 1377, 1376
+      EdgeLink_0_1: 1456
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 1454
+      Flags:
+      - Found
+    - Vertices: 1381, 1377, 1383
+      EdgeLink_0_1: 1458
+      EdgeLink_1_2: 1455
+      EdgeLink_2_0: 1452
+      Flags:
+      - Found
+    - Vertices: 1379, 1381, 1380
+      EdgeLink_0_1: 1461
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 1381, 1378, 1377
+      EdgeLink_0_1: 1461
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 1456
+      Flags:
+      - Found
+    - Vertices: 1313, 1379, 1312
+      EdgeLink_0_1: 1460
       EdgeLink_1_2: -1
       EdgeLink_2_0: 1388
       Flags:
       - Found
-    - Vertices: 1372, 1373, 1313
-      EdgeLink_0_1: 1455
-      EdgeLink_1_2: 1453
-      EdgeLink_2_0: 1474
+    - Vertices: 1378, 1379, 1313
+      EdgeLink_0_1: 1461
+      EdgeLink_1_2: 1459
+      EdgeLink_2_0: 1478
       Flags:
       - Found
-    - Vertices: 1372, 1375, 1373
-      EdgeLink_0_1: 1452
-      EdgeLink_1_2: 1451
-      EdgeLink_2_0: 1454
+    - Vertices: 1378, 1381, 1379
+      EdgeLink_0_1: 1458
+      EdgeLink_1_2: 1457
+      EdgeLink_2_0: 1460
       Flags:
       - Found
-    - Vertices: 1393, 1313, 1314
-      EdgeLink_0_1: 1474
+    - Vertices: 1397, 1313, 1314
+      EdgeLink_0_1: 1478
       EdgeLink_1_2: 1385
       EdgeLink_2_0: -1
       Flags:
       - Found
-    - Vertices: 1382, 1384, 1383
-      EdgeLink_0_1: 1458
-      EdgeLink_1_2: -1
-      EdgeLink_2_0: -1
-      Flags:
-      - Found
-    - Vertices: 1382, 1385, 1384
-      EdgeLink_0_1: 1461
-      EdgeLink_1_2: -1
-      EdgeLink_2_0: 1457
-      Flags:
-      - Found
     - Vertices: 1388, 1390, 1389
-      EdgeLink_0_1: 1460
-      EdgeLink_1_2: -1
-      EdgeLink_2_0: 1547
-      Flags:
-      - Found
-    - Vertices: 1387, 1390, 1388
-      EdgeLink_0_1: 1468
-      EdgeLink_1_2: 1459
-      EdgeLink_2_0: -1
-      Flags:
-      - Found
-    - Vertices: 1382, 1372, 1385
-      EdgeLink_0_1: 1465
-      EdgeLink_1_2: 1470
-      EdgeLink_2_0: 1458
-      Flags:
-      - Found
-    - Vertices: 1379, 1381, 1380
-      EdgeLink_0_1: 1463
-      EdgeLink_1_2: -1
-      EdgeLink_2_0: -1
-      Flags:
-      - Found
-    - Vertices: 1378, 1381, 1379
       EdgeLink_0_1: 1464
-      EdgeLink_1_2: 1462
+      EdgeLink_1_2: -1
       EdgeLink_2_0: -1
       Flags:
       - Found
-    - Vertices: 1378, 1382, 1381
-      EdgeLink_0_1: 1465
+    - Vertices: 1388, 1391, 1390
+      EdgeLink_0_1: 1468
       EdgeLink_1_2: -1
       EdgeLink_2_0: 1463
       Flags:
       - Found
-    - Vertices: 1372, 1382, 1378
-      EdgeLink_0_1: 1461
-      EdgeLink_1_2: 1464
+    - Vertices: 1394, 1396, 1395
+      EdgeLink_0_1: 1466
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 1549
+      Flags:
+      - Found
+    - Vertices: 1393, 1396, 1394
+      EdgeLink_0_1: 1473
+      EdgeLink_1_2: 1465
       EdgeLink_2_0: -1
       Flags:
       - Found
-    - Vertices: 1386, 1391, 1387
-      EdgeLink_0_1: 1469
-      EdgeLink_1_2: 1468
+    - Vertices: 1392, 1397, 1393
+      EdgeLink_0_1: 1477
+      EdgeLink_1_2: 1473
       EdgeLink_2_0: -1
       Flags:
       - Found
-    - Vertices: 1392, 1331, 1332
+    - Vertices: 1388, 1378, 1391
+      EdgeLink_0_1: 1472
+      EdgeLink_1_2: 1474
+      EdgeLink_2_0: 1464
+      Flags:
+      - Found
+    - Vertices: 1385, 1387, 1386
+      EdgeLink_0_1: 1470
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 1384, 1387, 1385
       EdgeLink_0_1: 1471
-      EdgeLink_1_2: 1406
+      EdgeLink_1_2: 1469
       EdgeLink_2_0: -1
       Flags:
       - Found
-    - Vertices: 1391, 1390, 1387
-      EdgeLink_0_1: -1
-      EdgeLink_1_2: 1460
+    - Vertices: 1384, 1388, 1387
+      EdgeLink_0_1: 1472
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 1470
+      Flags:
+      - Found
+    - Vertices: 1378, 1388, 1384
+      EdgeLink_0_1: 1468
+      EdgeLink_1_2: 1471
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 1393, 1397, 1396
+      EdgeLink_0_1: 1467
+      EdgeLink_1_2: 1475
       EdgeLink_2_0: 1466
       Flags:
       - Found
-    - Vertices: 1391, 1386, 1392
-      EdgeLink_0_1: 1466
-      EdgeLink_1_2: 1472
-      EdgeLink_2_0: -1
-      Flags:
-      - Found
-    - Vertices: 1372, 1386, 1385
-      EdgeLink_0_1: 1473
-      EdgeLink_1_2: -1
-      EdgeLink_2_0: 1461
-      Flags:
-      - Found
-    - Vertices: 1393, 1331, 1392
-      EdgeLink_0_1: -1
-      EdgeLink_1_2: 1467
-      EdgeLink_2_0: 1472
-      Flags:
-      - Found
-    - Vertices: 1386, 1393, 1392
-      EdgeLink_0_1: 1473
-      EdgeLink_1_2: 1471
-      EdgeLink_2_0: 1469
-      Flags:
-      - Found
-    - Vertices: 1386, 1372, 1393
-      EdgeLink_0_1: 1470
-      EdgeLink_1_2: 1474
-      EdgeLink_2_0: 1472
-      Flags:
-      - Found
-    - Vertices: 1372, 1313, 1393
-      EdgeLink_0_1: 1454
-      EdgeLink_1_2: 1456
-      EdgeLink_2_0: 1473
-      Flags:
-      - Found
-    - Vertices: 1400, 1395, 1394
-      EdgeLink_0_1: 1476
-      EdgeLink_1_2: 1498
-      EdgeLink_2_0: -1
-      Flags:
-      - Found
-    - Vertices: 1400, 1396, 1395
+    - Vertices: 1378, 1392, 1391
       EdgeLink_0_1: 1477
       EdgeLink_1_2: -1
+      EdgeLink_2_0: 1468
+      Flags:
+      - Found
+    - Vertices: 1396, 1397, 1361
+      EdgeLink_0_1: 1473
+      EdgeLink_1_2: 1476
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 1397, 1360, 1361
+      EdgeLink_0_1: -1
+      EdgeLink_1_2: 1438
       EdgeLink_2_0: 1475
       Flags:
       - Found
-    - Vertices: 1400, 1399, 1396
-      EdgeLink_0_1: -1
-      EdgeLink_1_2: 1479
-      EdgeLink_2_0: 1476
+    - Vertices: 1392, 1378, 1397
+      EdgeLink_0_1: 1474
+      EdgeLink_1_2: 1478
+      EdgeLink_2_0: 1467
       Flags:
       - Found
-    - Vertices: 1397, 1396, 1398
-      EdgeLink_0_1: -1
-      EdgeLink_1_2: 1479
-      EdgeLink_2_0: -1
+    - Vertices: 1378, 1313, 1397
+      EdgeLink_0_1: 1460
+      EdgeLink_1_2: 1462
+      EdgeLink_2_0: 1477
       Flags:
       - Found
-    - Vertices: 1396, 1399, 1398
-      EdgeLink_0_1: 1477
-      EdgeLink_1_2: -1
-      EdgeLink_2_0: 1478
-      Flags:
-      - Found
-    - Vertices: 1361, 1401, 1404
-      EdgeLink_0_1: 1483
-      EdgeLink_1_2: -1
-      EdgeLink_2_0: -1
-      Flags:
-      - Found
-    - Vertices: 1402, 1434, 1403
-      EdgeLink_0_1: 1519
-      EdgeLink_1_2: 1524
-      EdgeLink_2_0: -1
-      Flags:
-      - Found
-    - Vertices: 1401, 1362, 1403
-      EdgeLink_0_1: 1483
-      EdgeLink_1_2: -1
-      EdgeLink_2_0: 1523
-      Flags:
-      - Found
-    - Vertices: 1401, 1361, 1362
+    - Vertices: 1404, 1399, 1398
       EdgeLink_0_1: 1480
-      EdgeLink_1_2: 1445
+      EdgeLink_1_2: 1504
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 1404, 1400, 1399
+      EdgeLink_0_1: 1481
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 1479
+      Flags:
+      - Found
+    - Vertices: 1404, 1403, 1400
+      EdgeLink_0_1: -1
+      EdgeLink_1_2: 1483
+      EdgeLink_2_0: 1480
+      Flags:
+      - Found
+    - Vertices: 1401, 1400, 1402
+      EdgeLink_0_1: -1
+      EdgeLink_1_2: 1483
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 1400, 1403, 1402
+      EdgeLink_0_1: 1481
+      EdgeLink_1_2: -1
       EdgeLink_2_0: 1482
       Flags:
       - Found
-    - Vertices: 1410, 1412, 1411
-      EdgeLink_0_1: 1485
-      EdgeLink_1_2: -1
-      EdgeLink_2_0: -1
-      Flags:
-      - Found
-    - Vertices: 1409, 1412, 1410
-      EdgeLink_0_1: 1486
-      EdgeLink_1_2: 1484
-      EdgeLink_2_0: -1
-      Flags:
-      - Found
-    - Vertices: 1409, 1413, 1412
+    - Vertices: 1367, 1405, 1408
       EdgeLink_0_1: 1487
       EdgeLink_1_2: -1
-      EdgeLink_2_0: 1485
-      Flags:
-      - Found
-    - Vertices: 1409, 1408, 1413
-      EdgeLink_0_1: -1
-      EdgeLink_1_2: 1493
-      EdgeLink_2_0: 1486
-      Flags:
-      - Found
-    - Vertices: 1406, 1408, 1407
-      EdgeLink_0_1: 1490
-      EdgeLink_1_2: -1
-      EdgeLink_2_0: 1554
-      Flags:
-      - Found
-    - Vertices: 1416, 1338, 1339
-      EdgeLink_0_1: 1491
-      EdgeLink_1_2: 1407
       EdgeLink_2_0: -1
       Flags:
       - Found
-    - Vertices: 1405, 1408, 1406
-      EdgeLink_0_1: 1494
-      EdgeLink_1_2: 1488
-      EdgeLink_2_0: -1
-      Flags:
-      - Found
-    - Vertices: 1416, 1405, 1338
-      EdgeLink_0_1: 1495
-      EdgeLink_1_2: -1
-      EdgeLink_2_0: 1489
-      Flags:
-      - Found
-    - Vertices: 1414, 1416, 1415
-      EdgeLink_0_1: 1495
-      EdgeLink_1_2: -1
-      EdgeLink_2_0: -1
-      Flags:
-      - Found
-    - Vertices: 1408, 1414, 1413
-      EdgeLink_0_1: 1494
-      EdgeLink_1_2: -1
-      EdgeLink_2_0: 1487
-      Flags:
-      - Found
-    - Vertices: 1405, 1414, 1408
-      EdgeLink_0_1: 1495
-      EdgeLink_1_2: 1493
-      EdgeLink_2_0: 1490
-      Flags:
-      - Found
-    - Vertices: 1405, 1416, 1414
-      EdgeLink_0_1: 1491
-      EdgeLink_1_2: 1492
-      EdgeLink_2_0: 1494
-      Flags:
-      - Found
-    - Vertices: 1435, 1437, 1436
-      EdgeLink_0_1: 1500
-      EdgeLink_1_2: -1
-      EdgeLink_2_0: -1
-      Flags:
-      - Found
-    - Vertices: 1421, 1423, 1422
-      EdgeLink_0_1: 1501
-      EdgeLink_1_2: 1526
-      EdgeLink_2_0: -1
-      Flags:
-      - Found
-    - Vertices: 1395, 1444, 1394
-      EdgeLink_0_1: 1517
-      EdgeLink_1_2: -1
-      EdgeLink_2_0: 1475
-      Flags:
-      - Found
-    - Vertices: 1430, 1432, 1431
-      EdgeLink_0_1: 1502
-      EdgeLink_1_2: -1
-      EdgeLink_2_0: -1
-      Flags:
-      - Found
-    - Vertices: 1435, 1438, 1437
-      EdgeLink_0_1: 1504
-      EdgeLink_1_2: -1
-      EdgeLink_2_0: 1496
-      Flags:
-      - Found
-    - Vertices: 1421, 1424, 1423
-      EdgeLink_0_1: 1510
-      EdgeLink_1_2: -1
-      EdgeLink_2_0: 1497
-      Flags:
-      - Found
-    - Vertices: 1430, 1428, 1432
-      EdgeLink_0_1: 1505
-      EdgeLink_1_2: 1506
-      EdgeLink_2_0: 1499
-      Flags:
-      - Found
-    - Vertices: 1417, 1419, 1418
-      EdgeLink_0_1: 1516
-      EdgeLink_1_2: -1
-      EdgeLink_2_0: -1
-      Flags:
-      - Found
-    - Vertices: 1434, 1438, 1435
-      EdgeLink_0_1: 1519
-      EdgeLink_1_2: 1500
-      EdgeLink_2_0: -1
-      Flags:
-      - Found
-    - Vertices: 1428, 1430, 1429
-      EdgeLink_0_1: 1502
-      EdgeLink_1_2: -1
-      EdgeLink_2_0: -1
-      Flags:
-      - Found
-    - Vertices: 1428, 1433, 1432
-      EdgeLink_0_1: 1518
-      EdgeLink_1_2: -1
-      EdgeLink_2_0: 1502
-      Flags:
-      - Found
-    - Vertices: 1427, 1417, 1428
-      EdgeLink_0_1: 1516
-      EdgeLink_1_2: 1518
-      EdgeLink_2_0: -1
-      Flags:
-      - Found
-    - Vertices: 1441, 1443, 1442
-      EdgeLink_0_1: 1521
-      EdgeLink_1_2: -1
-      EdgeLink_2_0: -1
-      Flags:
-      - Found
-    - Vertices: 1438, 1440, 1439
-      EdgeLink_0_1: 1512
-      EdgeLink_1_2: -1
-      EdgeLink_2_0: -1
-      Flags:
-      - Found
-    - Vertices: 1420, 1424, 1421
-      EdgeLink_0_1: 1511
-      EdgeLink_1_2: 1501
-      EdgeLink_2_0: -1
-      Flags:
-      - Found
-    - Vertices: 1420, 1425, 1424
-      EdgeLink_0_1: 1513
-      EdgeLink_1_2: -1
-      EdgeLink_2_0: 1510
-      Flags:
-      - Found
-    - Vertices: 1438, 1441, 1440
+    - Vertices: 1406, 1440, 1407
       EdgeLink_0_1: 1525
-      EdgeLink_1_2: -1
-      EdgeLink_2_0: 1509
-      Flags:
-      - Found
-    - Vertices: 1420, 1427, 1425
-      EdgeLink_0_1: 1515
-      EdgeLink_1_2: 1514
-      EdgeLink_2_0: 1511
-      Flags:
-      - Found
-    - Vertices: 1427, 1426, 1425
-      EdgeLink_0_1: -1
-      EdgeLink_1_2: -1
-      EdgeLink_2_0: 1513
-      Flags:
-      - Found
-    - Vertices: 1419, 1427, 1420
-      EdgeLink_0_1: 1516
-      EdgeLink_1_2: 1513
+      EdgeLink_1_2: 1530
       EdgeLink_2_0: -1
       Flags:
       - Found
-    - Vertices: 1417, 1427, 1419
-      EdgeLink_0_1: 1507
-      EdgeLink_1_2: 1515
-      EdgeLink_2_0: 1503
-      Flags:
-      - Found
-    - Vertices: 1443, 1444, 1395
-      EdgeLink_0_1: 1520
-      EdgeLink_1_2: 1498
-      EdgeLink_2_0: -1
-      Flags:
-      - Found
-    - Vertices: 1417, 1433, 1428
-      EdgeLink_0_1: 1522
-      EdgeLink_1_2: 1506
-      EdgeLink_2_0: 1507
-      Flags:
-      - Found
-    - Vertices: 1434, 1402, 1438
-      EdgeLink_0_1: 1481
-      EdgeLink_1_2: 1525
-      EdgeLink_2_0: 1504
-      Flags:
-      - Found
-    - Vertices: 1443, 1402, 1444
-      EdgeLink_0_1: 1521
-      EdgeLink_1_2: -1
-      EdgeLink_2_0: 1517
-      Flags:
-      - Found
-    - Vertices: 1441, 1402, 1443
-      EdgeLink_0_1: 1525
-      EdgeLink_1_2: 1520
-      EdgeLink_2_0: 1508
-      Flags:
-      - Found
-    - Vertices: 1417, 1434, 1433
-      EdgeLink_0_1: 1524
-      EdgeLink_1_2: -1
-      EdgeLink_2_0: 1518
-      Flags:
-      - Found
-    - Vertices: 1401, 1403, 1417
-      EdgeLink_0_1: 1482
-      EdgeLink_1_2: 1524
-      EdgeLink_2_0: -1
-      Flags:
-      - Found
-    - Vertices: 1403, 1434, 1417
-      EdgeLink_0_1: 1481
-      EdgeLink_1_2: 1522
-      EdgeLink_2_0: 1523
-      Flags:
-      - Found
-    - Vertices: 1402, 1441, 1438
-      EdgeLink_0_1: 1521
-      EdgeLink_1_2: 1512
-      EdgeLink_2_0: 1519
-      Flags:
-      - Found
-    - Vertices: 1423, 1457, 1422
-      EdgeLink_0_1: 1527
-      EdgeLink_1_2: -1
-      EdgeLink_2_0: 1497
-      Flags:
-      - Found
-    - Vertices: 1456, 1457, 1423
-      EdgeLink_0_1: 1532
-      EdgeLink_1_2: 1526
-      EdgeLink_2_0: -1
-      Flags:
-      - Found
-    - Vertices: 1449, 1451, 1450
-      EdgeLink_0_1: 1531
-      EdgeLink_1_2: -1
-      EdgeLink_2_0: -1
-      Flags:
-      - Found
-    - Vertices: 1455, 1459, 1456
-      EdgeLink_0_1: 1536
-      EdgeLink_1_2: 1534
-      EdgeLink_2_0: -1
-      Flags:
-      - Found
-    - Vertices: 1448, 1452, 1449
-      EdgeLink_0_1: 1533
-      EdgeLink_1_2: 1531
-      EdgeLink_2_0: -1
-      Flags:
-      - Found
-    - Vertices: 1452, 1451, 1449
-      EdgeLink_0_1: -1
-      EdgeLink_1_2: 1528
-      EdgeLink_2_0: 1530
-      Flags:
-      - Found
-    - Vertices: 1457, 1456, 1458
-      EdgeLink_0_1: 1527
-      EdgeLink_1_2: 1534
-      EdgeLink_2_0: -1
-      Flags:
-      - Found
-    - Vertices: 1448, 1453, 1452
-      EdgeLink_0_1: 1535
-      EdgeLink_1_2: -1
-      EdgeLink_2_0: 1530
-      Flags:
-      - Found
-    - Vertices: 1456, 1459, 1458
-      EdgeLink_0_1: 1529
-      EdgeLink_1_2: -1
-      EdgeLink_2_0: 1532
-      Flags:
-      - Found
-    - Vertices: 1447, 1453, 1448
-      EdgeLink_0_1: 1537
-      EdgeLink_1_2: 1533
-      EdgeLink_2_0: -1
-      Flags:
-      - Found
-    - Vertices: 1455, 1349, 1459
-      EdgeLink_0_1: 1538
+    - Vertices: 1405, 1368, 1407
+      EdgeLink_0_1: 1487
       EdgeLink_1_2: -1
       EdgeLink_2_0: 1529
       Flags:
       - Found
-    - Vertices: 1447, 1454, 1453
+    - Vertices: 1405, 1367, 1368
+      EdgeLink_0_1: 1484
+      EdgeLink_1_2: 1451
+      EdgeLink_2_0: 1486
+      Flags:
+      - Found
+    - Vertices: 1412, 1414, 1413
+      EdgeLink_0_1: 1500
+      EdgeLink_1_2: 1547
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 1410, 1412, 1411
+      EdgeLink_0_1: 1499
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 1416, 1418, 1417
+      EdgeLink_0_1: 1491
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 1415, 1418, 1416
+      EdgeLink_0_1: 1492
+      EdgeLink_1_2: 1490
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 1415, 1419, 1418
+      EdgeLink_0_1: 1493
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 1491
+      Flags:
+      - Found
+    - Vertices: 1415, 1412, 1419
+      EdgeLink_0_1: 1500
+      EdgeLink_1_2: 1501
+      EdgeLink_2_0: 1492
+      Flags:
+      - Found
+    - Vertices: 1343, 1409, 1342
+      EdgeLink_0_1: 1495
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 1410
+      Flags:
+      - Found
+    - Vertices: 1422, 1409, 1343
+      EdgeLink_0_1: 1496
+      EdgeLink_1_2: 1494
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 1422, 1410, 1409
+      EdgeLink_0_1: 1498
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 1495
+      Flags:
+      - Found
+    - Vertices: 1421, 1420, 1422
+      EdgeLink_0_1: -1
+      EdgeLink_1_2: 1498
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 1420, 1410, 1422
+      EdgeLink_0_1: 1499
+      EdgeLink_1_2: 1496
+      EdgeLink_2_0: 1497
+      Flags:
+      - Found
+    - Vertices: 1420, 1412, 1410
+      EdgeLink_0_1: 1501
+      EdgeLink_1_2: 1489
+      EdgeLink_2_0: 1498
+      Flags:
+      - Found
+    - Vertices: 1412, 1415, 1414
+      EdgeLink_0_1: 1493
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 1488
+      Flags:
+      - Found
+    - Vertices: 1412, 1420, 1419
+      EdgeLink_0_1: 1499
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 1493
+      Flags:
+      - Found
+    - Vertices: 1441, 1443, 1442
+      EdgeLink_0_1: 1506
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 1427, 1429, 1428
+      EdgeLink_0_1: 1507
+      EdgeLink_1_2: 1532
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 1399, 1450, 1398
+      EdgeLink_0_1: 1523
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 1479
+      Flags:
+      - Found
+    - Vertices: 1436, 1438, 1437
+      EdgeLink_0_1: 1508
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 1441, 1444, 1443
+      EdgeLink_0_1: 1510
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 1502
+      Flags:
+      - Found
+    - Vertices: 1427, 1430, 1429
+      EdgeLink_0_1: 1516
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 1503
+      Flags:
+      - Found
+    - Vertices: 1436, 1434, 1438
+      EdgeLink_0_1: 1511
+      EdgeLink_1_2: 1512
+      EdgeLink_2_0: 1505
+      Flags:
+      - Found
+    - Vertices: 1423, 1425, 1424
+      EdgeLink_0_1: 1522
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 1440, 1444, 1441
+      EdgeLink_0_1: 1525
+      EdgeLink_1_2: 1506
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 1434, 1436, 1435
+      EdgeLink_0_1: 1508
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 1434, 1439, 1438
+      EdgeLink_0_1: 1524
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 1508
+      Flags:
+      - Found
+    - Vertices: 1433, 1423, 1434
+      EdgeLink_0_1: 1522
+      EdgeLink_1_2: 1524
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 1447, 1449, 1448
+      EdgeLink_0_1: 1527
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 1444, 1446, 1445
+      EdgeLink_0_1: 1518
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 1426, 1430, 1427
+      EdgeLink_0_1: 1517
+      EdgeLink_1_2: 1507
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 1426, 1431, 1430
+      EdgeLink_0_1: 1519
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 1516
+      Flags:
+      - Found
+    - Vertices: 1444, 1447, 1446
+      EdgeLink_0_1: 1531
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 1515
+      Flags:
+      - Found
+    - Vertices: 1426, 1433, 1431
+      EdgeLink_0_1: 1521
+      EdgeLink_1_2: 1520
+      EdgeLink_2_0: 1517
+      Flags:
+      - Found
+    - Vertices: 1433, 1432, 1431
+      EdgeLink_0_1: -1
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 1519
+      Flags:
+      - Found
+    - Vertices: 1425, 1433, 1426
+      EdgeLink_0_1: 1522
+      EdgeLink_1_2: 1519
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 1423, 1433, 1425
+      EdgeLink_0_1: 1513
+      EdgeLink_1_2: 1521
+      EdgeLink_2_0: 1509
+      Flags:
+      - Found
+    - Vertices: 1449, 1450, 1399
+      EdgeLink_0_1: 1526
+      EdgeLink_1_2: 1504
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 1423, 1439, 1434
+      EdgeLink_0_1: 1528
+      EdgeLink_1_2: 1512
+      EdgeLink_2_0: 1513
+      Flags:
+      - Found
+    - Vertices: 1440, 1406, 1444
+      EdgeLink_0_1: 1485
+      EdgeLink_1_2: 1531
+      EdgeLink_2_0: 1510
+      Flags:
+      - Found
+    - Vertices: 1449, 1406, 1450
+      EdgeLink_0_1: 1527
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 1523
+      Flags:
+      - Found
+    - Vertices: 1447, 1406, 1449
+      EdgeLink_0_1: 1531
+      EdgeLink_1_2: 1526
+      EdgeLink_2_0: 1514
+      Flags:
+      - Found
+    - Vertices: 1423, 1440, 1439
+      EdgeLink_0_1: 1530
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 1524
+      Flags:
+      - Found
+    - Vertices: 1405, 1407, 1423
+      EdgeLink_0_1: 1486
+      EdgeLink_1_2: 1530
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 1407, 1440, 1423
+      EdgeLink_0_1: 1485
+      EdgeLink_1_2: 1528
+      EdgeLink_2_0: 1529
+      Flags:
+      - Found
+    - Vertices: 1406, 1447, 1444
+      EdgeLink_0_1: 1527
+      EdgeLink_1_2: 1518
+      EdgeLink_2_0: 1525
+      Flags:
+      - Found
+    - Vertices: 1429, 1461, 1428
+      EdgeLink_0_1: 1533
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 1503
+      Flags:
+      - Found
+    - Vertices: 1460, 1461, 1429
+      EdgeLink_0_1: 1536
+      EdgeLink_1_2: 1532
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 1459, 1463, 1460
+      EdgeLink_0_1: 1541
+      EdgeLink_1_2: 1538
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 1453, 1455, 1454
+      EdgeLink_0_1: 1537
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 1461, 1460, 1462
+      EdgeLink_0_1: 1533
+      EdgeLink_1_2: 1538
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 1453, 1456, 1455
       EdgeLink_0_1: 1539
       EdgeLink_1_2: -1
       EdgeLink_2_0: 1535
       Flags:
       - Found
-    - Vertices: 1454, 1349, 1455
-      EdgeLink_0_1: 1435
-      EdgeLink_1_2: 1536
-      EdgeLink_2_0: -1
+    - Vertices: 1460, 1463, 1462
+      EdgeLink_0_1: 1534
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 1536
       Flags:
       - Found
-    - Vertices: 1446, 1454, 1447
+    - Vertices: 1452, 1456, 1453
       EdgeLink_0_1: 1540
       EdgeLink_1_2: 1537
       EdgeLink_2_0: -1
       Flags:
       - Found
-    - Vertices: 1446, 1348, 1454
-      EdgeLink_0_1: 1541
-      EdgeLink_1_2: 1542
+    - Vertices: 1452, 1457, 1456
+      EdgeLink_0_1: 1542
+      EdgeLink_1_2: -1
       EdgeLink_2_0: 1539
       Flags:
       - Found
-    - Vertices: 1348, 1446, 1445
-      EdgeLink_0_1: 1540
+    - Vertices: 1459, 1349, 1463
+      EdgeLink_0_1: 1543
       EdgeLink_1_2: -1
+      EdgeLink_2_0: 1534
+      Flags:
+      - Found
+    - Vertices: 1452, 1458, 1457
+      EdgeLink_0_1: 1544
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 1540
+      Flags:
+      - Found
+    - Vertices: 1458, 1349, 1459
+      EdgeLink_0_1: 1435
+      EdgeLink_1_2: 1541
       EdgeLink_2_0: -1
       Flags:
       - Found
-    - Vertices: 1454, 1348, 1350
-      EdgeLink_0_1: 1540
+    - Vertices: 1451, 1458, 1452
+      EdgeLink_0_1: 1545
+      EdgeLink_1_2: 1542
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 1348, 1458, 1451
+      EdgeLink_0_1: 1546
+      EdgeLink_1_2: 1544
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 1458, 1348, 1350
+      EdgeLink_0_1: 1545
       EdgeLink_1_2: 1434
       EdgeLink_2_0: 1435
       Flags:
       - Found
-    - Vertices: 1461, 1463, 1462
-      EdgeLink_0_1: 1544
-      EdgeLink_1_2: -1
-      EdgeLink_2_0: -1
-      Flags:
-      - Found
-    - Vertices: 1460, 1463, 1461
-      EdgeLink_0_1: 1548
-      EdgeLink_1_2: 1543
-      EdgeLink_2_0: -1
-      Flags:
-      - Found
-    - Vertices: 1463, 1465, 1464
-      EdgeLink_0_1: 1546
-      EdgeLink_1_2: 1549
-      EdgeLink_2_0: -1
-      Flags:
-      - Found
-    - Vertices: 1463, 1389, 1465
-      EdgeLink_0_1: 1548
-      EdgeLink_1_2: -1
-      EdgeLink_2_0: 1545
-      Flags:
-      - Found
-    - Vertices: 1388, 1389, 1460
-      EdgeLink_0_1: 1459
-      EdgeLink_1_2: 1548
-      EdgeLink_2_0: -1
-      Flags:
-      - Found
-    - Vertices: 1389, 1463, 1460
-      EdgeLink_0_1: 1546
-      EdgeLink_1_2: 1544
-      EdgeLink_2_0: 1547
-      Flags:
-      - Found
-    - Vertices: 1470, 1464, 1465
-      EdgeLink_0_1: 1550
-      EdgeLink_1_2: 1545
-      EdgeLink_2_0: -1
-      Flags:
-      - Found
-    - Vertices: 1469, 1464, 1470
+    - Vertices: 1470, 1413, 1414
       EdgeLink_0_1: 1553
-      EdgeLink_1_2: 1549
-      EdgeLink_2_0: -1
-      Flags:
-      - Found
-    - Vertices: 1467, 1469, 1468
-      EdgeLink_0_1: 1553
-      EdgeLink_1_2: -1
-      EdgeLink_2_0: 1558
-      Flags:
-      - Found
-    - Vertices: 1466, 1464, 1467
-      EdgeLink_0_1: -1
-      EdgeLink_1_2: 1553
-      EdgeLink_2_0: -1
-      Flags:
-      - Found
-    - Vertices: 1464, 1469, 1467
-      EdgeLink_0_1: 1550
-      EdgeLink_1_2: 1551
-      EdgeLink_2_0: 1552
-      Flags:
-      - Found
-    - Vertices: 1472, 1406, 1407
-      EdgeLink_0_1: 1555
       EdgeLink_1_2: 1488
       EdgeLink_2_0: -1
       Flags:
       - Found
-    - Vertices: 1472, 1473, 1406
+    - Vertices: 1464, 1466, 1465
+      EdgeLink_0_1: 1551
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 1395, 1464, 1394
+      EdgeLink_0_1: 1550
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 1465
+      Flags:
+      - Found
+    - Vertices: 1395, 1474, 1464
+      EdgeLink_0_1: -1
+      EdgeLink_1_2: 1551
+      EdgeLink_2_0: 1549
+      Flags:
+      - Found
+    - Vertices: 1474, 1466, 1464
+      EdgeLink_0_1: 1552
+      EdgeLink_1_2: 1548
+      EdgeLink_2_0: 1550
+      Flags:
+      - Found
+    - Vertices: 1474, 1467, 1466
+      EdgeLink_0_1: 1554
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 1551
+      Flags:
+      - Found
+    - Vertices: 1470, 1471, 1413
       EdgeLink_0_1: 1556
       EdgeLink_1_2: -1
-      EdgeLink_2_0: 1554
+      EdgeLink_2_0: 1547
+      Flags:
+      - Found
+    - Vertices: 1473, 1467, 1474
+      EdgeLink_0_1: 1555
+      EdgeLink_1_2: 1552
+      EdgeLink_2_0: -1
       Flags:
       - Found
     - Vertices: 1472, 1467, 1473
       EdgeLink_0_1: 1557
-      EdgeLink_1_2: 1558
-      EdgeLink_2_0: 1555
-      Flags:
-      - Found
-    - Vertices: 1467, 1472, 1471
-      EdgeLink_0_1: 1556
-      EdgeLink_1_2: -1
+      EdgeLink_1_2: 1554
       EdgeLink_2_0: -1
       Flags:
       - Found
-    - Vertices: 1467, 1468, 1473
-      EdgeLink_0_1: 1551
+    - Vertices: 1470, 1469, 1471
+      EdgeLink_0_1: -1
+      EdgeLink_1_2: 1558
+      EdgeLink_2_0: 1553
+      Flags:
+      - Found
+    - Vertices: 1472, 1468, 1467
+      EdgeLink_0_1: 1559
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 1555
+      Flags:
+      - Found
+    - Vertices: 1469, 1472, 1471
+      EdgeLink_0_1: 1559
       EdgeLink_1_2: -1
       EdgeLink_2_0: 1556
       Flags:
       - Found
-    - Vertices: 1476, 1478, 1477
-      EdgeLink_0_1: 1560
+    - Vertices: 1468, 1472, 1469
+      EdgeLink_0_1: 1557
+      EdgeLink_1_2: 1558
+      EdgeLink_2_0: -1
+      Flags:
+      - Found
+    - Vertices: 1477, 1479, 1478
+      EdgeLink_0_1: 1561
       EdgeLink_1_2: -1
       EdgeLink_2_0: -1
       Flags:
       - Found
-    - Vertices: 1476, 1475, 1478
+    - Vertices: 1477, 1476, 1479
       EdgeLink_0_1: -1
-      EdgeLink_1_2: 1561
-      EdgeLink_2_0: 1559
-      Flags:
-      - Found
-    - Vertices: 1475, 1479, 1478
-      EdgeLink_0_1: 1564
-      EdgeLink_1_2: -1
+      EdgeLink_1_2: 1562
       EdgeLink_2_0: 1560
       Flags:
       - Found
-    - Vertices: 1369, 1474, 1368
+    - Vertices: 1476, 1480, 1479
       EdgeLink_0_1: 1565
       EdgeLink_1_2: -1
-      EdgeLink_2_0: 1447
+      EdgeLink_2_0: 1561
       Flags:
       - Found
-    - Vertices: 1474, 1480, 1475
-      EdgeLink_0_1: 1565
-      EdgeLink_1_2: 1564
+    - Vertices: 1375, 1475, 1374
+      EdgeLink_0_1: 1566
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 1453
+      Flags:
+      - Found
+    - Vertices: 1475, 1481, 1476
+      EdgeLink_0_1: 1566
+      EdgeLink_1_2: 1565
       EdgeLink_2_0: -1
       Flags:
       - Found
-    - Vertices: 1480, 1479, 1475
+    - Vertices: 1481, 1480, 1476
       EdgeLink_0_1: -1
-      EdgeLink_1_2: 1561
-      EdgeLink_2_0: 1563
+      EdgeLink_1_2: 1562
+      EdgeLink_2_0: 1564
       Flags:
       - Found
-    - Vertices: 1369, 1480, 1474
+    - Vertices: 1375, 1481, 1475
       EdgeLink_0_1: -1
-      EdgeLink_1_2: 1563
-      EdgeLink_2_0: 1562
+      EdgeLink_1_2: 1564
+      EdgeLink_2_0: 1563
       Flags:
       - Found
     DoorTriangles:
@@ -10933,7 +10940,7 @@ NavigationMeshes:
     MaxDistanceY: 290.25003
     Min: 6483.028, 7440.972, -3.8146973E-06
     Max: 9900.027, 10923.973, 2.375454
-    NavmeshGrid: 0x00000000000000000000000000000000000000000F00000001000300050006000700080009000E000F001000110012001700180019001000000000000200040006000700080009000E000F0013001400150016001700180019000000000000000000000000000000000000000000040000005200530059005D0004000000540055007600800004000000780079008B008C0002000000970099000200000092009300100000000A000B000C000D001000110012001600180019001A001B002000340035003900100000000A000B000C000D00130014001500160018001A001B0023003400350039003D0002000000B200B30002000000B700B90006000000D200D300D400D600D800D90002000000D500D80000000000150000004C004E0052005300580059005B005C005D0062006500660068006B006C006E0070007100720073007400250000004D004F0054005500560057006100630064006700680069006A007000720074007500760077007A007C007D007F0080008100820083008400850088008A00200121012301240129012A011D000000780079007B007D007E0083008400850086008700880089008A008B008C008D008E008F009000FE00FF0000010101040105012001210129012A01160000008F00970099009C009D009E009F00A300A600A800A900AA00AC00AE00B000010102010301040105010A010B01130000002C00330036003B00920093009400950096009E00A300A500A600A700AB00AC00AD00AF00B0000E0000002000220028002F00360039003B003C003D003E003F00440045004900100000002100230029002E00370039003A003D003E003F00400044004500460048004900130000002D0030003A004600B200B300B400B500B600C100C300C400C500C600C700CB00CC00CE00CF0011000000B700B900BA00BB00C000C300C700C800C900CA00CC00CD00CE00CF0007010801090120000000D000D100D200D300D400D500D600D700D800D900E700E900ED00EE00F300F500FA0006010701080109011401150116011701180119011A011C011D011E011F0111000000D500D800DF00E100E300E400E800EB00ED00F000F500F800F900FA00FB00FC00FD0017000000DB00DC00DF00E000E200E300E400E500E600F000F200F400F700F900FC000C010D010E010F0110011101120113011D0000004B00500051005A005E005F006000620066006B006D006F0073007400490150015301560157015A015C015F0162016601670169016B016E016F01260000004A00610067006A006D006F00720074002201230124012501260127012A012E012F014B0151015501600163016501660169016B016E017001920193019401950196019701980199019A01D60114000000FE00FF002101280129012A012B012C012D012E012F01970199019A01B201B301B401B501D401D5010B0000009B009D009E00A600AD00AF007B017C017E017F018001210000001C00240026002A002C003100330036003B0040004900910098009A009B009E00A000A100A200A400A500A600A700AB00AD00AF0079017A017B017D017E017F018001070000002A00310036004000410048004900070000002B003200400041004600480049001C0000001D00250027002B002D00300032003A00410046004800B100B800BC00BD00BE00BF00C100C200C400C500C600C700CB009D019E019F01A0010B000000BB00BF00C200C700CF009B019C019D019E019F01A0012D000000DE00EE00F300F500F600F800FA0014011501180119011A011B011C011D011E011F0130013101320133013601370138013A013B013C013D01400142014501460147014801AC01AE01AF01B001B101C501C601C901CC01CE01CF0120000000EA00EC00EF00F100F200F400F500F600F700F800FA00FB00FC00FD0030013101320133013401350139014101440145014601470148017101720173017401750122000000DA00DD00EA00EC00EF00F100F200F400F700FC00110112017301740175017601770178018601880189018A018B018C018D018E018F0190019101A601A701A801A901AA01120000004A014C014D014F01580159015B015F0162016401670169016A016C016D016E016F017001230000004B014E0151015201540155015D015E0160016101630164016501680169016D017001930198019A01D001D101D501D60133023402350236023702380239023A023B023C023D02260000009A01B401B501B601B701B801B901BA01BB01D001D101D201D301D401D5013502360239023A023C023D024C024D024E024F0250025102520253025402550256025702580259025A025B025C02150000007C01800181018201830184018501B501B601B701B801BB01BC01BD01450246024702480249024A0251021D0000001E002A007D017E017F018001810182018401F301F501FA01FB01FC01FD01FE01FF010D020E020F0210022A022B0245024602470249024A024B021F0000001E002A0031003800400041004200430047004800F301F501F601F701F801F901FA01FB01FC01FD01FE01FF0118021A021D02200222022302240225022602200000001F002B0032003800400041004200430047000002020203020402050206020702080209020A020B020C0215021602170219021E021F02210223022402250226021B0000001F002B0032009D019F01A001A101A201A501000202020702080209020A020B020C021102120214023002310232024002420243024402160000009C019D01A101A201A301A401A501AB01AC01AD01D701D801D901DA01DB013E023F024002410242024302440219000000460147014801AC01AD01B001B101BE01BF01C001C101C201C301C401C501C601C701C801C901CA01CB01CC01CD01CE01CF011F0000003E013F014101430144014501460147014801C401C701C801C901CC01CE01DD01DE01E201E401E501E601E701E801E901EA01EB01EC01EE01F001F101F20114000000870189018A018D0190019101A701A801AA01DC01DE01DF01E001E101E201E301ED01EF01F001F2010C000000B302B402B502B602BB02C402CB02CF02D002D202D302D40218000000BC02C102C202C302C402C602C702C902CB02CF02D202D902DA02DB02DD02DE02E102E202E302E402E502E902EB02EF0219000000D602D802DF02E302E502E902EB02EE02EF02F002F102F202F302F402F502F702FB02FC02FD02FE021A031B031C031E031F030E0000004502A502A602A802A902AA02AB021C031D034303440345035303540326000000F401FA01FC01FD01FE010E020F0210022702280229022A022B022C02450261026202630264026502660267027D028302840285028602870288029E029F02A002A502A602A702A902AA02AB0221000000F401FA01FC01FD01FE011B021D0220025D025E027D027E027F0280028102820283028402850286028702880289028A028E028F0292029402960297029A029B029C021E000000010207021C021E0221025F02600269026A026B026C026D026E026F02700271027202730274028B028C028D029002910293029502980299029B029C02230000000102070208020A020B02120213022D022E022F0230023102320269026F0270027102720273027402750276027702780279027A027B02A202A302A402AC02AD02AF02B002B1020E0000003E02AC02AD02AE02AF02B002B20226032A032B032C0350035103520314000000FF0200030103020303030403050306030703080325032603280329032A032D032E033103360337031100000006030703080309030A030B030C030D030E030F0310032D032E032F033003310335030B0000000C030D030F031103120313031403150317031803190319000000B702B802B902BE02BF02C002C502CC02CE02CF02D002D102D202D302D402D5028703880389038A038B038C038D038E038F0321000000BA02BD02C602C802C902CA02CB02CD02CE02CF02D102D202D302D402D502D702DC02DD02E002E202E402E602E702E802E902EA02EB02EC02ED02EE02EF02C103C30316000000E602E802E902EA02EB02EC02ED02EE02EF02F602F802F902FA02FB02FC02FD02FE021B031C031E031F03C10313000000AA02AB021B031C031D031E031F033B033C033D033E033F034103420343034403450353035403270000006502660267027C027E028402870288029D029E029F02A702A902AA02AB023A033C033D033E033F03400341034203430373037403750376039003920393039403970399039D039E03A403A603A703140000007C027E028402870288029A029B029C025E035F0361036203650373037403750376037703940397031200000068026A02700298029B025E03600362036303640365036E036F03700371037203AB03D1032900000068026A027002730274027A027B02A102A202A302A402AF02B002B102B2024703480349034B034C034D034E034F0352036E036F0370037203A803A903AA03AB03AC03AD03AF03B103B203B303B403B503D10314000000AF02B2022303240329032A032B032C034603470349034A034B034C034D034E034F0350035103520319000000200321032203230324032703280329032A0331033203330334033603370338033903780379037A037B037D037E037F038103130000000E030F0310032F0330033103350336033703380339037D037E037F0380038103820384038603160000000C030D030F03100314031503160317031803190366036703680369036A036B036C036D0383038403850386031C0000008A038C03C603C703C803C903CA03CB03D803D903DA03DB03DC03DF03E003E103E203E403E503E603E703E803EA03EB03EC03ED03EE03EF0313000000BE03BF03C103C203C303C503E703E903EA03ED03680469046A046B046C046D046E04B804BC0419000000C003C103C203C303C403C503FB03FC03FD03FE03FF03000401040204030404040504840485048604B604B704BA04BB04BC04130000000D040E040F041004110412041304140415041604170484048504860487048804A504A604A804330000009303940395039603970398039A039B039C039F03A003A103A203A303A403A503A603A703F203F303F603F703F803FA030C040D040E040F04100412041304140415049D04A104A204A304A504A604A704A804A904AA04AB04AC04AD04B004B104B304B404B50426000000570358035A035D035E035F036003610376037703910394039503960397039803F303F403F503F603F703F803F903FA033704380439043D043E04410442044304440445045F0460046104A204250000005503560359035B035C035E0360036303640371037203AB03CC03CF03D003D103180419041A041B043D043E0444044604470449044A044C044D044E044F045004630464046504660467041F0000007203A903AA03AB03AC03AD03B003B103B303B503B603B703B803B903BA03BC03BD03CD03CE03CF03D1030A040B04180419041A041B04280433043404350416000000AE03B903BA03BB03BD03260428042C042D042F0431043204330434043504580459045B045C045E0489048A0416000000780379037A037B037C037D03510456045704580459045B045D04780479047A047B047C047D047F0480048104150000007C037D037F03800381038203830385038603F003F10323042404770479047A047B047C049A049B049C0418000000830385038603F003F1031C041D041E041F04200421042204230424048B048C048D048E049704980499049A049B049C0412000000D203D303D403D503D603D703DD03DE03DF03E003E303E403E503E703EB03EC03EE03EF0311000000E303E703E903EA03ED03680469046C046D046E04B804B904BB04BC04BE04BF04C004140000008204830484048604B604B704B904BA04BB04BC04BD04BE04BF04C004C104C204C304C404CC04CD041500000015041604170483048404860487048804A404A504A604A704A804AD04AE04AF04B104D004D104ED04EE04160000009E049F04A004A104A204A304A504A704AC04AD04AE04AF04B004B104B204B304B404B504D004D104ED04EE040E00000036043A043B043C043E043F044004410442044304440445046004A204120000001A041B043F044004440448044B044C044D044E044F04500462046304640465046604670418000000BC03BD0306040704080409040A040B041A041B042504280429042A042B042E043004330434043504CE04CF04FE04FF0415000000270428042A042B042C042D042E042F0430043104320455045B045C045D045E0489048A04CE04CF04FE041000000052045304540455045A045B045D047404750478047A047D047E047F0480048104150000006F047004710472047304740475047604770479047A048F0490049104920493049404950496049B049C040F00000092049304950496049704980499049B04C504C604C704C804C904CA04CB04000000001500000003050405050506050705080509050A050B050C050D05100511051205130514055E0560056105630564051C0000000A050D050E050F051005150516051705180519051A051C051D051F0521052305280529052A052B055C055D0563056405670568056A056B051F000000DC04DD04DE04E204E304E604E704E804E904EA04EB04EC04EE04F004F304F404F604F7041B051E051F05200522052405250526052705280529052A055C051A000000D204D304D404D604D704D804D904DA04DB04DD04DF04E004E104E204E404E504EA04ED04EE04EF04F004F304F404F504F604F704000000000000000010000000F904FA04FB04FC04FD04FE04FF040005010502054F055005700571057405750516000000F804F904FE04FF040005010502052F0536053705380539053C0548054A054B054C054D054E055005510552051D0000002C052D052E052F0530053205330534053505380539053A053B053C053E053F054105420543055605570559055A055B056505760579057A057D050D0000003D05400542054305440545054605470553055505560557055B050000000000000000070000005E055F0560056105620563056405170000002005220524055C055D05620564056705680569056A056B056C056D05AB05AD05AE05AF05B005BF05C005C105C2051B000000DC04DF04E304E504E604E704EB04EF04F104F204F504F6041E052005220524055C057E0580058105830584058605BB05BF05C005C10511000000D504D904DF04E004E404E504EF04F104F204F504F6048205830584058505860587050000000000000000150000004F0550056E056F05700571057205730574057505880589058A058D058E05930595059705980599059A052A000000310536053705380539053A053C0549054A054B054C054D054E054F0550055105520566057205730574057505880589058C058F05900591059205940596059705980599059C059D059E059F05A005A105A205A50518000000310538053A053C055705580559055A055B056505660576057705780579057A057B057C057D059D05A205A305A405A5050A0000005305540555055605570558055B05C505C605C70500000000000000000C000000A605A705A805A905AA051706180619061A061B061C061D0616000000A605A705A805A905AA05AB05AC05AE05AF05B505B605B705B805B905BE05C005C105C2051A061B061C061D061B0000007E05B105B205B305B405B505B805B905BA05BB05BC05BD05BE05BF05C005C1050706080609060A060B060C060D060E060F0610061106170000007F0582058505CC05CD05CE05CF05D005D105D205D305D405D505D605D7050F0610061106120613061406150616060000000000000000080000009305950599059A050306040605060606330000008B058C058F059105920594059505960599059A059B059C059E059F05A005A105A205A505C805CA05CB05D905DD05DF05E305E605E705E905EA05EB05EC05EE05F205F305F405F605F705F805F905FA05FB05FC05FD05FE05FF0500060106020603060406060619000000A305A405A505C905CA05CB05D805DB05DC05DE05E005E105E205E305E405E505E805EE05EF05F005F105F205F305F405F5050A000000C305C405C505C605C705DA05E405ED05F005F10500000000
+    NavmeshGrid: 0x00000000000000000000000000000000000000000F00000001000300050006000700080009000E000F001000110012001700180019001000000000000200040006000700080009000E000F0013001400150016001700180019000000000000000000000000000000000000000000040000005200530059005D0004000000540055007600800004000000780079008B008C0002000000970099000200000092009300100000000A000B000C000D001000110012001600180019001A001B002000340035003900100000000A000B000C000D00130014001500160018001A001B0023003400350039003D0002000000B200B30002000000B700B90006000000D200D300D400D600D800D90002000000D500D80000000000150000004C004E0052005300580059005B005C005D0062006500660068006B006C006E0070007100720073007400250000004D004F0054005500560057006100630064006700680069006A007000720074007500760077007A007C007D007F0080008100820083008400850088008A00200121012301240129012A011D000000780079007B007D007E0083008400850086008700880089008A008B008C008D008E008F009000FE00FF0000010101040105012001210129012A01160000008F00970099009C009D009E009F00A300A600A800A900AA00AC00AE00B000010102010301040105010A010B01130000002C00330036003B00920093009400950096009E00A300A500A600A700AB00AC00AD00AF00B0000E0000002000220028002F00360039003B003C003D003E003F00440045004900100000002100230029002E00370039003A003D003E003F00400044004500460048004900130000002D0030003A004600B200B300B400B500B600C100C300C400C500C600C700CB00CC00CE00CF0011000000B700B900BA00BB00C000C300C700C800C900CA00CC00CD00CE00CF0007010801090120000000D000D100D200D300D400D500D600D700D800D900E700E900ED00EE00F300F500FA0006010701080109011401150116011701180119011A011C011D011E011F0111000000D500D800DF00E100E300E400E800EB00ED00F000F500F800F900FA00FB00FC00FD0017000000DB00DC00DF00E000E200E300E400E500E600F000F200F400F700F900FC000C010D010E010F0110011101120113011D0000004B00500051005A005E005F006000620066006B006D006F0073007400490150015301560157015A015C015F0162016601670169016B016E016F01260000004A00610067006A006D006F00720074002201230124012501260127012A012E012F014B0151015501600163016501660169016B016E017001920193019401950196019701980199019A01D60114000000FE00FF002101280129012A012B012C012D012E012F01970199019A01B201B301B401B501D401D5010B0000009B009D009E00A600AD00AF007B017C017E017F018001210000001C00240026002A002C003100330036003B0040004900910098009A009B009E00A000A100A200A400A500A600A700AB00AD00AF0079017A017B017D017E017F018001070000002A00310036004000410048004900070000002B003200400041004600480049001C0000001D00250027002B002D00300032003A00410046004800B100B800BC00BD00BE00BF00C100C200C400C500C600C700CB009D019E019F01A0010B000000BB00BF00C200C700CF009B019C019D019E019F01A0012D000000DE00EE00F300F500F600F800FA0014011501180119011A011B011C011D011E011F0130013101320133013601370138013A013B013C013D01400142014501460147014801AC01AE01AF01B001B101C501C601C901CC01CE01CF0120000000EA00EC00EF00F100F200F400F500F600F700F800FA00FB00FC00FD0030013101320133013401350139014101440145014601470148017101720173017401750122000000DA00DD00EA00EC00EF00F100F200F400F700FC00110112017301740175017601770178018601880189018A018B018C018D018E018F0190019101A601A701A801A901AA01120000004A014C014D014F01580159015B015F0162016401670169016A016C016D016E016F017001230000004B014E0151015201540155015D015E0160016101630164016501680169016D017001930198019A01D001D101D501D60133023402350236023702380239023A023B023C023D02260000009A01B401B501B601B701B801B901BA01BB01D001D101D201D301D401D5013502360239023A023C023D024C024D024E024F0250025102520253025402550256025702580259025A025B025C02150000007C01800181018201830184018501B501B601B701B801BB01BC01BD01450246024702480249024A0251021D0000001E002A007D017E017F018001810182018401F301F501FA01FB01FC01FD01FE01FF010D020E020F0210022A022B0245024602470249024A024B021F0000001E002A0031003800400041004200430047004800F301F501F601F701F801F901FA01FB01FC01FD01FE01FF0118021A021D02200222022302240225022602200000001F002B0032003800400041004200430047000002020203020402050206020702080209020A020B020C0215021602170219021E021F02210223022402250226021B0000001F002B0032009D019F01A001A101A201A501000202020702080209020A020B020C021102120214023002310232024002420243024402160000009C019D01A101A201A301A401A501AB01AC01AD01D701D801D901DA01DB013E023F024002410242024302440219000000460147014801AC01AD01B001B101BE01BF01C001C101C201C301C401C501C601C701C801C901CA01CB01CC01CD01CE01CF011F0000003E013F014101430144014501460147014801C401C701C801C901CC01CE01DD01DE01E201E401E501E601E701E801E901EA01EB01EC01EE01F001F101F20114000000870189018A018D0190019101A701A801AA01DC01DE01DF01E001E101E201E301ED01EF01F001F2010C000000B302B402B502B602BB02C402CB02CF02D002D202D302D40218000000BC02C102C202C302C402C602C702C902CB02CF02D202D902DA02DB02DD02DE02E102E202E302E402E502E902EB02EF0219000000D602D802DF02E302E502E902EB02EE02EF02F002F102F202F302F402F502F702FB02FC02FD02FE021A031B031C031E031F030E0000004502A502A602A802A902AA02AB021C031D034303440345035303540326000000F401FA01FC01FD01FE010E020F0210022702280229022A022B022C02450261026202630264026502660267027D028302840285028602870288029E029F02A002A502A602A702A902AA02AB0221000000F401FA01FC01FD01FE011B021D0220025D025E027D027E027F0280028102820283028402850286028702880289028A028E028F0292029402960297029A029B029C021E000000010207021C021E0221025F02600269026A026B026C026D026E026F02700271027202730274028B028C028D029002910293029502980299029B029C02230000000102070208020A020B02120213022D022E022F0230023102320269026F0270027102720273027402750276027702780279027A027B02A202A302A402AC02AD02AF02B002B1020E0000003E02AC02AD02AE02AF02B002B20226032A032B032C0350035103520314000000FF0200030103020303030403050306030703080325032603280329032A032D032E033103360337031100000006030703080309030A030B030C030D030E030F0310032D032E032F033003310335030B0000000C030D030F031103120313031403150317031803190319000000B702B802B902BE02BF02C002C502CC02CE02CF02D002D102D202D302D402D5028703880389038A038B038C038D038E038F0321000000BA02BD02C602C802C902CA02CB02CD02CE02CF02D102D202D302D402D502D702DC02DD02E002E202E402E602E702E802E902EA02EB02EC02ED02EE02EF02C103C30316000000E602E802E902EA02EB02EC02ED02EE02EF02F602F802F902FA02FB02FC02FD02FE021B031C031E031F03C10313000000AA02AB021B031C031D031E031F033B033C033D033E033F034103420343034403450353035403270000006502660267027C027E028402870288029D029E029F02A702A902AA02AB023A033C033D033E033F03400341034203430373037403750376039003920393039403970399039D039E03A403A603A703140000007C027E028402870288029A029B029C025E035F0361036203650373037403750376037703940397031200000068026A02700298029B025E03600362036303640365036E036F03700371037203AB03D1032900000068026A027002730274027A027B02A102A202A302A402AF02B002B102B2024703480349034B034C034D034E034F0352036E036F0370037203A803A903AA03AB03AC03AD03AF03B103B203B303B403B503D10314000000AF02B2022303240329032A032B032C034603470349034A034B034C034D034E034F0350035103520319000000200321032203230324032703280329032A0331033203330334033603370338033903780379037A037B037D037E037F038103130000000E030F0310032F0330033103350336033703380339037D037E037F0380038103820384038603160000000C030D030F03100314031503160317031803190366036703680369036A036B036C036D0383038403850386031C0000008A038C03C603C703C803C903CA03CB03D803D903DA03DB03DC03DF03E003E103E203E403E503E603E703E803EA03EB03EC03ED03EE03EF0313000000BE03BF03C103C203C303C503E703E903EA03ED03680469046A046B046C046D046E04B804BC0419000000C003C103C203C303C403C503FB03FC03FD03FE03FF03000401040204030404040504840485048604B604B704BA04BB04BC04130000000D040E040F041004110412041304140415041604170484048504860487048804A504A604A804330000009303940395039603970398039A039B039C039F03A003A103A203A303A403A503A603A703F203F303F603F703F803FA030C040D040E040F04100412041304140415049D04A104A204A304A504A604A704A804A904AA04AB04AC04AD04B004B104B304B404B50426000000570358035A035D035E035F036003610376037703910394039503960397039803F303F403F503F603F703F803F903FA033704380439043D043E04410442044304440445045F0460046104A204250000005503560359035B035C035E0360036303640371037203AB03CC03CF03D003D103180419041A041B043D043E0444044604470449044A044C044D044E044F045004630464046504660467041F0000007203A903AA03AB03AC03AD03B003B103B303B503B603B703B803B903BA03BC03BD03CD03CE03CF03D1030A040B04180419041A041B04280433043404350416000000AE03B903BA03BB03BD03260428042C042D042F0431043204330434043504580459045B045C045E0489048A0416000000780379037A037B037C037D03510456045704580459045B045D04780479047A047B047C047D047F0480048104150000007C037D037F03800381038203830385038603F003F10323042404770479047A047B047C049A049B049C0418000000830385038603F003F1031C041D041E041F04200421042204230424048B048C048D048E049704980499049A049B049C0412000000D203D303D403D503D603D703DD03DE03DF03E003E303E403E503E703EB03EC03EE03EF0311000000E303E703E903EA03ED03680469046C046D046E04B804B904BB04BC04BE04BF04C004140000008204830484048604B604B704B904BA04BB04BC04BD04BE04BF04C004C104C204C304C404CC04CD041500000015041604170483048404860487048804A404A504A604A704A804AD04AE04AF04B104D004D104ED04EE04160000009E049F04A004A104A204A304A504A704AC04AD04AE04AF04B004B104B204B304B404B504D004D104ED04EE040E00000036043A043B043C043E043F044004410442044304440445046004A204120000001A041B043F044004440448044B044C044D044E044F04500462046304640465046604670418000000BC03BD0306040704080409040A040B041A041B042504280429042A042B042E043004330434043504CE04CF04FE04FF0415000000270428042A042B042C042D042E042F0430043104320455045B045C045D045E0489048A04CE04CF04FE041000000052045304540455045A045B045D047404750478047A047D047E047F0480048104150000006F047004710472047304740475047604770479047A048F0490049104920493049404950496049B049C040F00000092049304950496049704980499049B04C504C604C704C804C904CA04CB04000000001500000003050405050506050705080509050A050B050C050D05100511051205130514055E0560056105630564051C0000000A050D050E050F051005150516051705180519051A051C051D051F0521052305280529052A052B055C055D0563056405670568056A056B051F000000DC04DD04DE04E204E304E604E704E804E904EA04EB04EC04EE04F004F304F404F604F7041B051E051F05200522052405250526052705280529052A055C051A000000D204D304D404D604D704D804D904DA04DB04DD04DF04E004E104E204E404E504EA04ED04EE04EF04F004F304F404F504F604F704000000000000000010000000F904FA04FB04FC04FD04FE04FF040005010502054F055005700571057405750516000000F804F904FE04FF040005010502052F0536053705380539053C0548054A054B054C054D054E055005510552051D0000002C052D052E052F0530053205330534053505380539053A053B053C053E053F054105420543055605570559055A055B056505760579057A057D050D0000003D05400542054305440545054605470553055505560557055B050000000000000000070000005E055F0560056105620563056405190000002005220524055C055D05620564056705680569056A056B056C056D05B105B305B405B505B605BB05C105C305C405C505C6051F000000DC04DF04E304E504E604E704EB04EF04F104F204F504F6041E052005220524055C057E057F05880589058B059E059F05A005A105BB05C105C305C405C50511000000D504D904DF04E004E404E504EF04F104F204F504F6047E057F05860589058A058B050000000000000000130000004F0550056E056F05700571057205730574057505800581058E05930595059705980599059A052A000000310536053705380539053A053C0549054A054B054C054D054E054F0550055105520566057205730574057505800581058D058F0590059105920594059605970598059905A205A305A405A505A605A705A805AB0518000000310538053A053C055705580559055A055B056505660576057705780579057A057B057C057D05A305A805A905AA05AB050A0000005305540555055605570558055B05C905CA05CB0500000000000000000C000000AC05AD05AE05AF05B005180619061A061B061C061D061E0618000000AC05AD05AE05AF05B005B105B205B405B505BB05BC05BD05BE05BF05C005C105C205C305C505C6051B061C061D061E061F00000088058B059C059D059E059F05A005A105B705B805B905BA05BB05BC05BF05C005C105C205C305C405C5050C060D060E060F061006120613061506160617061D00000082058305840585058605870588058A058B059F05D005D105D205D305D405D505D605D705D805D905DA05DB05DC05DD050B0611061406160617060000000000000000070000009305950599059A05080609060A06320000008C058D058F059105920594059505960599059A059B05A205A405A505A605A705A805AB05CC05CE05CF05DF05E305E505E905EC05ED05EF05F005F105F205F405F805F905FA05FC05FD05FE05FF0500060106020603060406050606060706080609060A0619000000A905AA05AB05CD05CE05CF05DE05E105E205E405E605E705E805E905EA05EB05EE05F405F505F605F705F805F905FA05FB050A000000C705C805C905CA05CB05E005EA05F305F605F70500000000
   MajorFlags:
   - 0x40000
 Persistent:
@@ -14513,12 +14520,6 @@ Temporary:
   Placement:
     Position: 7629, 10721, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 010487:BetterSkystoneCastle.esp
-  Base: 035F50:Skyrim.esm
-  Placement:
-    Position: 7629, 10763.6, 0
-    Rotation: 0, 0, 1.5707964
-- MutagenObjectType: PlacedObject
   FormKey: 0100E4:BetterSkystoneCastle.esp
   Base: 80DAFE:SkystoneCastle.esp
   EnableParent:
@@ -14748,88 +14749,6 @@ Temporary:
   Placement:
     Position: 9311.4, 10496, 425
     Rotation: 0, 0, -0.017453292
-- MutagenObjectType: PlacedObject
-  FormKey: 010481:BetterSkystoneCastle.esp
-  EditorID: BSC_BooksShelf1Ref
-  VirtualMachineAdapter:
-    Scripts:
-    - Name: BSC_RegisterStand
-      Properties:
-      - MutagenObjectType: ScriptObjectProperty
-        Name: Register
-        Object: 0101AB:BetterSkystoneCastle.esp
-  Base: 010480:BetterSkystoneCastle.esp
-  Placement:
-    Position: 8602.9, 10926.348, 0.05
-- MutagenObjectType: PlacedObject
-  FormKey: 010482:BetterSkystoneCastle.esp
-  EditorID: BSC_BooksShelf2Ref
-  VirtualMachineAdapter:
-    Scripts:
-    - Name: BSC_RegisterStand
-      Properties:
-      - MutagenObjectType: ScriptObjectProperty
-        Name: Register
-        Object: 0101AB:BetterSkystoneCastle.esp
-  Base: 010480:BetterSkystoneCastle.esp
-  Placement:
-    Position: 8767.1, 10926.348, 0.05
-- MutagenObjectType: PlacedObject
-  FormKey: 010483:BetterSkystoneCastle.esp
-  EditorID: BSC_BooksShelf3Ref
-  VirtualMachineAdapter:
-    Scripts:
-    - Name: BSC_RegisterStand
-      Properties:
-      - MutagenObjectType: ScriptObjectProperty
-        Name: Register
-        Object: 0101AB:BetterSkystoneCastle.esp
-  Base: 010480:BetterSkystoneCastle.esp
-  Placement:
-    Position: 8529.65, 10902.9, 0.05
-    Rotation: 0, 0, -1.5707964
-- MutagenObjectType: PlacedObject
-  FormKey: 010484:BetterSkystoneCastle.esp
-  EditorID: BSC_BooksShelf4Ref
-  VirtualMachineAdapter:
-    Scripts:
-    - Name: BSC_RegisterStand
-      Properties:
-      - MutagenObjectType: ScriptObjectProperty
-        Name: Register
-        Object: 0101AB:BetterSkystoneCastle.esp
-  Base: 010480:BetterSkystoneCastle.esp
-  Placement:
-    Position: 8529.65, 10820.8, 0.05
-    Rotation: 0, 0, -1.5707964
-- MutagenObjectType: PlacedObject
-  FormKey: 010485:BetterSkystoneCastle.esp
-  EditorID: BSC_BooksShelf5Ref
-  VirtualMachineAdapter:
-    Scripts:
-    - Name: BSC_RegisterStand
-      Properties:
-      - MutagenObjectType: ScriptObjectProperty
-        Name: Register
-        Object: 0101AB:BetterSkystoneCastle.esp
-  Base: 010480:BetterSkystoneCastle.esp
-  Placement:
-    Position: 8529.65, 10738.7, 0.05
-    Rotation: 0, 0, -1.5707964
-- MutagenObjectType: PlacedObject
-  FormKey: 010486:BetterSkystoneCastle.esp
-  EditorID: BSC_BooksShelf6Ref
-  VirtualMachineAdapter:
-    Scripts:
-    - Name: BSC_RegisterStand
-      Properties:
-      - MutagenObjectType: ScriptObjectProperty
-        Name: Register
-        Object: 0101AB:BetterSkystoneCastle.esp
-  Base: 010480:BetterSkystoneCastle.esp
-  Placement:
-    Position: 8529.65, 10656.6, 0.05
-    Rotation: 0, 0, -1.5707964
 - MutagenObjectType: PlacedObject
   FormKey: 010116:BetterSkystoneCastle.esp
   Base: 9D63AE:SkystoneCastle.esp
@@ -16252,6 +16171,94 @@ Temporary:
     Position: 8129, 10035, 0
     Rotation: 0, 0, 1.5707964
 - MutagenObjectType: PlacedObject
+  FormKey: 010481:BetterSkystoneCastle.esp
+  EditorID: BSC_BooksShelf1Ref
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_RegisterStand
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Register
+        Object: 0101AB:BetterSkystoneCastle.esp
+  Base: 010480:BetterSkystoneCastle.esp
+  Placement:
+    Position: 8602.9, 10926.348, 0.05
+- MutagenObjectType: PlacedObject
+  FormKey: 010482:BetterSkystoneCastle.esp
+  EditorID: BSC_BooksShelf2Ref
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_RegisterStand
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Register
+        Object: 0101AB:BetterSkystoneCastle.esp
+  Base: 010480:BetterSkystoneCastle.esp
+  Placement:
+    Position: 8767.1, 10926.348, 0.05
+- MutagenObjectType: PlacedObject
+  FormKey: 010483:BetterSkystoneCastle.esp
+  EditorID: BSC_BooksShelf3Ref
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_RegisterStand
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Register
+        Object: 0101AB:BetterSkystoneCastle.esp
+  Base: 010480:BetterSkystoneCastle.esp
+  Placement:
+    Position: 8529.65, 10902.9, 0.05
+    Rotation: 0, 0, -1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 010484:BetterSkystoneCastle.esp
+  EditorID: BSC_BooksShelf4Ref
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_RegisterStand
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Register
+        Object: 0101AB:BetterSkystoneCastle.esp
+  Base: 010480:BetterSkystoneCastle.esp
+  Placement:
+    Position: 8529.65, 10820.8, 0.05
+    Rotation: 0, 0, -1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 010485:BetterSkystoneCastle.esp
+  EditorID: BSC_BooksShelf5Ref
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_RegisterStand
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Register
+        Object: 0101AB:BetterSkystoneCastle.esp
+  Base: 010480:BetterSkystoneCastle.esp
+  Placement:
+    Position: 8529.65, 10738.7, 0.05
+    Rotation: 0, 0, -1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 010486:BetterSkystoneCastle.esp
+  EditorID: BSC_BooksShelf6Ref
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_RegisterStand
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Register
+        Object: 0101AB:BetterSkystoneCastle.esp
+  Base: 010480:BetterSkystoneCastle.esp
+  Placement:
+    Position: 8529.65, 10656.6, 0.05
+    Rotation: 0, 0, -1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 010487:BetterSkystoneCastle.esp
+  Base: 035F50:Skyrim.esm
+  Placement:
+    Position: 7629, 10763.6, 0
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
   FormKey: 020053:BetterSkystoneCastle.esp
   VirtualMachineAdapter:
     Scripts:
@@ -16817,13 +16824,13 @@ Temporary:
     Position: 8704, 10752, 0
 - MutagenObjectType: PlacedObject
   FormKey: 022C7A:BetterSkystoneCastle.esp
-  Base: 0F4850:Skyrim.esm
-  Scale: 0.7
+  Base: 035F4C:Skyrim.esm
+  Scale: 0.4
   EnableParent:
     Reference: 022C54:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 7629, 10721, 0.05000267
+    Position: 7629, 10763.6, 0.85
 - MutagenObjectType: PlacedObject
   FormKey: 022C7B:BetterSkystoneCastle.esp
   Base: 1092A3:Skyrim.esm

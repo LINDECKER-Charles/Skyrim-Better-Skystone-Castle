@@ -1,0 +1,11 @@
+FormKey: 000FA9:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_006A49
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for it in the Jarl's Longhouse, in the town of Winterhold.
+Name:
+  TargetLanguage: English
+  Value: Gemstone Pitcher
+INAM: 0x00000000
+Flags:
+- MessageBox

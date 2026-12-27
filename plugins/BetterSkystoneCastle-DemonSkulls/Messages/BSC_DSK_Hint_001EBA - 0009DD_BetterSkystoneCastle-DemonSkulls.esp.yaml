@@ -1,0 +1,11 @@
+FormKey: 0009DD:BetterSkystoneCastle-DemonSkulls.esp
+EditorID: BSC_DSK_Hint_001EBA
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A demon skull chest holds it, in the Winking Skeever, in Solitude.
+Name:
+  TargetLanguage: English
+  Value: Demon Skull - 052
+INAM: 0x00000000
+Flags:
+- MessageBox

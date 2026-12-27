@@ -1,0 +1,15 @@
+FormKey: 0F0613:BetterSkystoneCastle.esp
+VersionControl: 79128
+EditorID: BSC_Replica_PuzzleCube
+Version2: 10
+ObjectBounds:
+  First: -5, -5, -5
+  Second: 5, 5, 5
+Name:
+  TargetLanguage: English
+  Value: Replica of the Dwemer Puzzle Cube
+Model:
+  File: Clutter\Dwemer\DwePuzzleCube.nif
+Keywords:
+- 0914E9:Skyrim.esm
+Value: 30

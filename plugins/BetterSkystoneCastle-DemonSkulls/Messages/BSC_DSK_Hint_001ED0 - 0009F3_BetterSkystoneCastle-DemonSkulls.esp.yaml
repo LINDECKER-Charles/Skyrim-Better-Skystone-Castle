@@ -1,0 +1,11 @@
+FormKey: 0009F3:BetterSkystoneCastle-DemonSkulls.esp
+EditorID: BSC_DSK_Hint_001ED0
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Its chest is hidden right by the Wreck Of The Brinehammer, on its north-west side, in the Pale.
+Name:
+  TargetLanguage: English
+  Value: Demon Skull - 074
+INAM: 0x00000000
+Flags:
+- MessageBox

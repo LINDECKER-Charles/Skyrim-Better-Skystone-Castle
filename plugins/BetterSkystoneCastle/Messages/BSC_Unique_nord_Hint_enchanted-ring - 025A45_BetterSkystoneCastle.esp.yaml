@@ -1,0 +1,16 @@
+FormKey: 025A45:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_nord_Hint_enchanted-ring
+Description:
+  TargetLanguage: English
+  Value: >-
+    I do not carry it. It is one of the finds that Arniel Gane asks me to gather in Saarthal, with the College of Winterhold (Under Saarthal).
+
+
+    It is wanted somewhere else as well. Once it has been mine, the workbench of this armory can make a replica of it for this place.
+Name:
+  TargetLanguage: English
+  Value: Enchanted Ring
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

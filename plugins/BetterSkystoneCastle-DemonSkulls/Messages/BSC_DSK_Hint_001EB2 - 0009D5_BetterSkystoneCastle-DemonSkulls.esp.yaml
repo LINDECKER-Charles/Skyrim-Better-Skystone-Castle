@@ -1,0 +1,11 @@
+FormKey: 0009D5:BetterSkystoneCastle-DemonSkulls.esp
+EditorID: BSC_DSK_Hint_001EB2
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Its chest is hidden close to Traitor's Post, to the north-east, in Eastmarch.
+Name:
+  TargetLanguage: English
+  Value: Demon Skull - 044
+INAM: 0x00000000
+Flags:
+- MessageBox

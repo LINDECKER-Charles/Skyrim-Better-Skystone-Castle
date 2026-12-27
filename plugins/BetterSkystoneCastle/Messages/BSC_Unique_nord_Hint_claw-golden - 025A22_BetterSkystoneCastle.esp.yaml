@@ -1,0 +1,16 @@
+FormKey: 025A22:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_nord_Hint_claw-golden
+Description:
+  TargetLanguage: English
+  Value: >-
+    I do not carry it. A thief ran with it into Bleak Falls Barrow, above Riverwood. It belongs to Lucan Valerius, the trader there (The Golden Claw).
+
+
+    It is wanted somewhere else as well. Once it has been mine, the workbench of this armory can make a replica of it for this place.
+Name:
+  TargetLanguage: English
+  Value: Golden Claw
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

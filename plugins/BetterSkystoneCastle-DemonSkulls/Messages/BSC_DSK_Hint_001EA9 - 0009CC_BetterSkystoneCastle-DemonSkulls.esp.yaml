@@ -1,0 +1,11 @@
+FormKey: 0009CC:BetterSkystoneCastle-DemonSkulls.esp
+EditorID: BSC_DSK_Hint_001EA9
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Its chest is hidden right by Ysgramor's Tomb, on its south-west side, in the hold of Winterhold.
+Name:
+  TargetLanguage: English
+  Value: Demon Skull - 035
+INAM: 0x00000000
+Flags:
+- MessageBox

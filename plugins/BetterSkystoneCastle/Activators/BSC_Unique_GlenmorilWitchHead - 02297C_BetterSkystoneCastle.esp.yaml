@@ -6,12 +6,26 @@ VirtualMachineAdapter:
     Properties:
     - MutagenObjectType: ScriptObjectProperty
       Name: Item
-      Object: 02996F:Skyrim.esm
+      Object: 025AD7:BetterSkystoneCastle.esp
     - MutagenObjectType: ScriptObjectProperty
       Name: NotOwnedMessage
       Object: 000805:BetterSkystoneCastle.esp
     - MutagenObjectType: ScriptBoolProperty
       Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022916:BetterSkystoneCastle.esp
+  - Name: BSC_ReplicaPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 025AD7:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptStringProperty
+      Name: OriginalName
+      Data: Glenmoril Witch Head
+    - MutagenObjectType: ScriptStringProperty
+      Name: ReplicaName
+      Data: Replica of a Glenmoril Witch Head
     - MutagenObjectType: ScriptObjectProperty
       Name: Vault
       Object: 022916:BetterSkystoneCastle.esp

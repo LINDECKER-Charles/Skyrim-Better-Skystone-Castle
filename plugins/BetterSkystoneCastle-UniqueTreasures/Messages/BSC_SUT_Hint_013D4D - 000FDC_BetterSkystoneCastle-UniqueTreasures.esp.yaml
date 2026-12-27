@@ -1,0 +1,11 @@
+FormKey: 000FDC:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_013D4D
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for it in Froki's Shack, in the Rift.
+Name:
+  TargetLanguage: English
+  Value: Ruby Human Skull
+INAM: 0x00000000
+Flags:
+- MessageBox

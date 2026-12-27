@@ -1,0 +1,16 @@
+FormKey: 025AB6:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_dragon_Hint_elder-scroll-sun
+Description:
+  TargetLanguage: English
+  Value: >-
+    I do not carry it. Serana carries it from Dimhollow Crypt, in the Pale. It comes to me when the Moth Priest must read it (Seeking Disclosure).
+
+
+    It is wanted somewhere else as well. Once it has been mine, the workbench of this armory can make a replica of it for this place.
+Name:
+  TargetLanguage: English
+  Value: Elder Scroll (Sun)
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

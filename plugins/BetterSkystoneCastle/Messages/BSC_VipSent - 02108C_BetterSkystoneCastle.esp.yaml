@@ -2,7 +2,7 @@ FormKey: 02108C:BetterSkystoneCastle.esp
 EditorID: BSC_VipSent
 Description:
   TargetLanguage: English
-  Value: <Alias=Chosen> is on the way to the VIP Quarters.
+  Value: <Alias=Chosen> leaves my service for the VIP Quarters.
 INAM: 0x00000000
 Quest: 020F05:BetterSkystoneCastle.esp
 DisplayTime: 2

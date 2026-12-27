@@ -1,0 +1,11 @@
+FormKey: 000F9D:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_0064CF
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for it in Sunderstone Gorge, in Falkreath Hold.
+Name:
+  TargetLanguage: English
+  Value: Gold Plate 2
+INAM: 0x00000000
+Flags:
+- MessageBox

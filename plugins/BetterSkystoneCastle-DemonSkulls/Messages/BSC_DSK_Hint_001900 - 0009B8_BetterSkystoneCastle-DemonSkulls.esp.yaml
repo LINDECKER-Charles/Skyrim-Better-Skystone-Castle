@@ -1,0 +1,11 @@
+FormKey: 0009B8:BetterSkystoneCastle-DemonSkulls.esp
+EditorID: BSC_DSK_Hint_001900
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for a demon skull chest a good walk south of the Statue to Meridia, in Haafingar.
+Name:
+  TargetLanguage: English
+  Value: Demon Skull - 015
+INAM: 0x00000000
+Flags:
+- MessageBox

@@ -1,0 +1,11 @@
+FormKey: 000FA1:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_0064D7
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It lies in the Temple of Dibella, in Markarth.
+Name:
+  TargetLanguage: English
+  Value: Golden Dibella Statue
+INAM: 0x00000000
+Flags:
+- MessageBox

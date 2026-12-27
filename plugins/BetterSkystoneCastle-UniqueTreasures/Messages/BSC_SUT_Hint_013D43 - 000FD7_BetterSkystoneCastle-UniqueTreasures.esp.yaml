@@ -1,0 +1,11 @@
+FormKey: 000FD7:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_013D43
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It lies in the Thaumaturgist's Hut, in Morthal.
+Name:
+  TargetLanguage: English
+  Value: Topaz Wine Glass
+INAM: 0x00000000
+Flags:
+- MessageBox

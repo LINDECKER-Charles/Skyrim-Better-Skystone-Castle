@@ -1,0 +1,11 @@
+FormKey: 000FE3:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_016DD2
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It lies in the Windpeak Inn, in Dawnstar.
+Name:
+  TargetLanguage: English
+  Value: Sailing Ship in a Bottle
+INAM: 0x00000000
+Flags:
+- MessageBox

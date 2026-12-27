@@ -1,0 +1,12 @@
+FormKey: 0259DA:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_men_Hint_travelers-skull
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It lies by Wayward Pass, in the hold of Winterhold.
+Name:
+  TargetLanguage: English
+  Value: Ancient Traveler's Skull
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

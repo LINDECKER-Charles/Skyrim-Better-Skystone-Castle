@@ -1,0 +1,11 @@
+FormKey: 000A87:BetterSkystoneCastle-GoldenEggs.esp
+EditorID: BSC_EGG_Hint_000815
+Description:
+  TargetLanguage: English
+  Value: 'I do not carry it. Several of these eggs are hidden: one in Cold Rock Pass, in Whiterun Hold, and another right by Southfringe Sanctum, on its south side, in Falkreath Hold.'
+Name:
+  TargetLanguage: English
+  Value: Arkay Egg
+INAM: 0x00000000
+Flags:
+- MessageBox

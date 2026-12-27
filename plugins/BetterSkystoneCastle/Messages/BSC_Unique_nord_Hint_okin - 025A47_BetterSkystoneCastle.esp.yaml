@@ -1,0 +1,16 @@
+FormKey: 025A47:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_nord_Hint_okin
+Description:
+  TargetLanguage: English
+  Value: >-
+    I do not carry it. It is in Volunruud, in the Pale, with its twin Eduj. The two axes open the way to Kvenel (Silenced Tongues).
+
+
+    It is wanted somewhere else as well. Once it has been mine, the workbench of this armory can make a replica of it for this place.
+Name:
+  TargetLanguage: English
+  Value: Okin
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

@@ -1,0 +1,11 @@
+FormKey: 000A95:BetterSkystoneCastle-GoldenEggs.esp
+EditorID: BSC_EGG_Hint_000823
+Description:
+  TargetLanguage: English
+  Value: "I do not carry it. Several of these eggs are hidden: one in Ysgramor's Tomb, in the hold of Winterhold, and another a good walk west of the Dawnstar Docks."
+Name:
+  TargetLanguage: English
+  Value: Talos Egg
+INAM: 0x00000000
+Flags:
+- MessageBox

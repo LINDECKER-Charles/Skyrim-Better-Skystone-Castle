@@ -1,0 +1,11 @@
+FormKey: 000993:BetterSkystoneCastle-BadGremlins.esp
+EditorID: BSC_BGC_Hint_000801
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for it right by Greenspring Hollow, on its north-east side, in Whiterun Hold.
+Name:
+  TargetLanguage: English
+  Value: Killer Tree
+INAM: 0x00000000
+Flags:
+- MessageBox

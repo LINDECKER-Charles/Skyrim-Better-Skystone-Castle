@@ -1,0 +1,11 @@
+FormKey: 00096A:BetterSkystoneCastle-Skyshards.esp
+EditorID: BSC_SKY_HintTheRift15
+Description:
+  TargetLanguage: English
+  Value: This Skyshard waits a good walk west of Fort Greenwall, in the Rift.
+Name:
+  TargetLanguage: English
+  Value: Skyshard Arcanaeum
+INAM: 0x00000000
+Flags:
+- MessageBox

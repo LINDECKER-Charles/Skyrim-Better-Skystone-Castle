@@ -15,6 +15,20 @@ VirtualMachineAdapter:
     - MutagenObjectType: ScriptObjectProperty
       Name: Vault
       Object: 022394:BetterSkystoneCastle.esp
+  - Name: BSC_ReplicaPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0223A5:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptStringProperty
+      Name: OriginalName
+      Data: Haelga's Statue of Dibella
+    - MutagenObjectType: ScriptStringProperty
+      Name: ReplicaName
+      Data: Replica of Haelga's Statue of Dibella
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022394:BetterSkystoneCastle.esp
 ObjectBounds:
   First: -11, -9, -1
   Second: 10, 12, 73

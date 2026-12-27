@@ -1,0 +1,12 @@
+FormKey: 02597C:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_men_Hint_nightingale-boots
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. They wait at Nightingale Hall, near Riften, for whoever swears the oath to Nocturnal (Trinity Restored). Their strength is set when I receive them.
+Name:
+  TargetLanguage: English
+  Value: Nightingale Boots
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

@@ -1,0 +1,11 @@
+FormKey: 000A88:BetterSkystoneCastle-GoldenEggs.esp
+EditorID: BSC_EGG_Hint_000816
+Description:
+  TargetLanguage: English
+  Value: 'I do not carry it. Several of these eggs are hidden: one in Avanchnzel Boilery, in the Rift, and another in Volskygge Passages, in Haafingar.'
+Name:
+  TargetLanguage: English
+  Value: Citrine Egg
+INAM: 0x00000000
+Flags:
+- MessageBox

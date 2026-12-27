@@ -1,0 +1,11 @@
+FormKey: 000A24:BetterSkystoneCastle-HearthfireDolls.esp
+EditorID: BSC_HFD_Hint_00081D
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. This doll was left in the Dawnstar Barracks.
+Name:
+  TargetLanguage: English
+  Value: Dawnstar Guard Doll
+INAM: 0x00000000
+Flags:
+- MessageBox

@@ -1,0 +1,11 @@
+FormKey: 0008A7:BetterSkystoneCastle-StolenGoods.esp
+EditorID: BSC_ISG_Hint_00AF6D
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It stands in Ysolda's House, in Whiterun.
+Name:
+  TargetLanguage: English
+  Value: Dunmeri Skooma Pipe
+INAM: 0x00000000
+Flags:
+- MessageBox

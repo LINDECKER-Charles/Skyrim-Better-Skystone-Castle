@@ -1,0 +1,12 @@
+FormKey: 025A29:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_nord_Hint_drainspell-bow
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. The spectral dead of Labyrinthian, in Hjaalmarch, carry it (The Staff of Magnus).
+Name:
+  TargetLanguage: English
+  Value: Drainspell Bow
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

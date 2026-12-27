@@ -1,0 +1,11 @@
+FormKey: 0009F9:BetterSkystoneCastle-DemonSkulls.esp
+EditorID: BSC_DSK_Hint_001ED6
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Its chest is hidden right by the Statue to Meridia, on its south-east side, in Haafingar.
+Name:
+  TargetLanguage: English
+  Value: Demon Skull - 080
+INAM: 0x00000000
+Flags:
+- MessageBox

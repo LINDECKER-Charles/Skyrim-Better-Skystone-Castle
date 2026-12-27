@@ -1,0 +1,11 @@
+FormKey: 000FC2:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_00FCA1
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It lies in Bits and Pieces, in Solitude.
+Name:
+  TargetLanguage: English
+  Value: Jade Palace
+INAM: 0x00000000
+Flags:
+- MessageBox

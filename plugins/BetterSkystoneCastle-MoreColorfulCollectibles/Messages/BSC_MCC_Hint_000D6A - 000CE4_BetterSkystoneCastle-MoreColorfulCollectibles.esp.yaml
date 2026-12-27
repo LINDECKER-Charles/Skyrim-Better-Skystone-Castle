@@ -1,0 +1,11 @@
+FormKey: 000CE4:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+EditorID: BSC_MCC_Hint_000D6A
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It stands in Bleak Falls Sanctum, in Falkreath Hold.
+Name:
+  TargetLanguage: English
+  Value: Draugr in a Jar
+INAM: 0x00000000
+Flags:
+- MessageBox

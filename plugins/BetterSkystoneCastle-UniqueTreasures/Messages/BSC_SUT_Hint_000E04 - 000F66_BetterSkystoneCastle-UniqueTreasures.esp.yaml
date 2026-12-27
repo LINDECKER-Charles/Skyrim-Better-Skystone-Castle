@@ -1,0 +1,11 @@
+FormKey: 000F66:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_000E04
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It can be found in Amren's House, in Whiterun.
+Name:
+  TargetLanguage: English
+  Value: Copper Goblet
+INAM: 0x00000000
+Flags:
+- MessageBox

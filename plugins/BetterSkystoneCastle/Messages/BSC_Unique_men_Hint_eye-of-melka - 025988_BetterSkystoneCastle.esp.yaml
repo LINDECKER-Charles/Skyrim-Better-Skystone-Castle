@@ -1,0 +1,12 @@
+FormKey: 025988:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_men_Hint_eye-of-melka
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. The hagraven Melka gives it in Blind Cliff Bastion, in the Reach, if I take her side against Petra (The Affairs of Hagravens).
+Name:
+  TargetLanguage: English
+  Value: Eye of Melka
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

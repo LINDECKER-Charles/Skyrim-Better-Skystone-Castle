@@ -1,0 +1,11 @@
+FormKey: 000A91:BetterSkystoneCastle-GoldenEggs.esp
+EditorID: BSC_EGG_Hint_00081F
+Description:
+  TargetLanguage: English
+  Value: "I do not carry it. Several of these eggs are hidden: one close to Lost Tongue Overlook, to the east, in the Rift, and another right by Drelas' Cottage, on its north-east side, in Whiterun Hold."
+Name:
+  TargetLanguage: English
+  Value: Julianos Egg
+INAM: 0x00000000
+Flags:
+- MessageBox

@@ -1,0 +1,12 @@
+FormKey: 0259A5:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_men_Hint_emperors-robes
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. They are in the Emperor's quarters aboard the Katariah, off Solitude (Hail Sithis!). He wears them himself.
+Name:
+  TargetLanguage: English
+  Value: Emperor's Robes
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

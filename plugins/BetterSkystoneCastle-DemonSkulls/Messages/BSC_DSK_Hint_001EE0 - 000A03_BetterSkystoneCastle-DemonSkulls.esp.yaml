@@ -1,0 +1,11 @@
+FormKey: 000A03:BetterSkystoneCastle-DemonSkulls.esp
+EditorID: BSC_DSK_Hint_001EE0
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for a demon skull chest in High Hrothgar, in Whiterun Hold.
+Name:
+  TargetLanguage: English
+  Value: Demon Skull - 090
+INAM: 0x00000000
+Flags:
+- MessageBox

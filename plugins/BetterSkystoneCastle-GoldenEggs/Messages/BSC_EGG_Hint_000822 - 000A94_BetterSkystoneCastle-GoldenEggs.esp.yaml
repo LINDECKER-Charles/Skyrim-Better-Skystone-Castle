@@ -1,0 +1,11 @@
+FormKey: 000A94:BetterSkystoneCastle-GoldenEggs.esp
+EditorID: BSC_EGG_Hint_000822
+Description:
+  TargetLanguage: English
+  Value: 'I do not carry it. Several of these eggs are hidden: one in Rimerock Burrow, in Haafingar, and another in Reachwind Eyrie.'
+Name:
+  TargetLanguage: English
+  Value: Stendarr Egg
+INAM: 0x00000000
+Flags:
+- MessageBox

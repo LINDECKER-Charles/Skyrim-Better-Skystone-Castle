@@ -1,0 +1,11 @@
+FormKey: 000A75:BetterSkystoneCastle-GoldenEggs.esp
+EditorID: BSC_EGG_Hint_000803
+Description:
+  TargetLanguage: English
+  Value: 'I do not carry it. Several of these eggs are hidden: one in Cronvangr Cave, in Eastmarch, and another in Bloodlet Throne, in Falkreath Hold.'
+Name:
+  TargetLanguage: English
+  Value: Beryl Egg
+INAM: 0x00000000
+Flags:
+- MessageBox

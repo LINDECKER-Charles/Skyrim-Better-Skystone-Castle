@@ -1,0 +1,11 @@
+FormKey: 000CC2:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+EditorID: BSC_MCC_Hint_000878
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It can be found in Redwater Den, in the Rift.
+Name:
+  TargetLanguage: English
+  Value: Carousel Vale Deer
+INAM: 0x00000000
+Flags:
+- MessageBox

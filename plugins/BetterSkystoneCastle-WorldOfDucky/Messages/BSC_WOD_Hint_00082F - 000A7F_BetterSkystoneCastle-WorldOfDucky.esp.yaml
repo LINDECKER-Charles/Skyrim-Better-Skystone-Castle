@@ -1,0 +1,11 @@
+FormKey: 000A7F:BetterSkystoneCastle-WorldOfDucky.esp
+EditorID: BSC_WOD_Hint_00082F
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for this duck on the streets of Windhelm.
+Name:
+  TargetLanguage: English
+  Value: Stormclucky
+INAM: 0x00000000
+Flags:
+- MessageBox

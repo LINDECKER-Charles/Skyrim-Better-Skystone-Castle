@@ -1,0 +1,231 @@
+FormKey: 0F0480:BetterSkystoneCastle.esp
+EditorID: BSC_VipHoldQuest
+Name:
+  TargetLanguage: English
+  Value: Guests of the VIP Quarters who are called back
+Flags:
+- StartGameEnabled
+- 0x10
+Priority: 100
+QuestFormVersion: 0
+NextAliasID: 20
+Aliases:
+- Name: Held01
+  Flags:
+  - Optional
+  - AllowReuseInQuest
+  - AllowDisabled
+  - StoresText
+  - AllowReserved
+  PackageData:
+  - 0F0481:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 1
+  Name: Held02
+  Flags:
+  - Optional
+  - AllowReuseInQuest
+  - AllowDisabled
+  - StoresText
+  - AllowReserved
+  PackageData:
+  - 0F0481:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 2
+  Name: Held03
+  Flags:
+  - Optional
+  - AllowReuseInQuest
+  - AllowDisabled
+  - StoresText
+  - AllowReserved
+  PackageData:
+  - 0F0481:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 3
+  Name: Held04
+  Flags:
+  - Optional
+  - AllowReuseInQuest
+  - AllowDisabled
+  - StoresText
+  - AllowReserved
+  PackageData:
+  - 0F0481:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 4
+  Name: Held05
+  Flags:
+  - Optional
+  - AllowReuseInQuest
+  - AllowDisabled
+  - StoresText
+  - AllowReserved
+  PackageData:
+  - 0F0481:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 5
+  Name: Held06
+  Flags:
+  - Optional
+  - AllowReuseInQuest
+  - AllowDisabled
+  - StoresText
+  - AllowReserved
+  PackageData:
+  - 0F0481:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 6
+  Name: Held07
+  Flags:
+  - Optional
+  - AllowReuseInQuest
+  - AllowDisabled
+  - StoresText
+  - AllowReserved
+  PackageData:
+  - 0F0481:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 7
+  Name: Held08
+  Flags:
+  - Optional
+  - AllowReuseInQuest
+  - AllowDisabled
+  - StoresText
+  - AllowReserved
+  PackageData:
+  - 0F0481:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 8
+  Name: Held09
+  Flags:
+  - Optional
+  - AllowReuseInQuest
+  - AllowDisabled
+  - StoresText
+  - AllowReserved
+  PackageData:
+  - 0F0481:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 9
+  Name: Held10
+  Flags:
+  - Optional
+  - AllowReuseInQuest
+  - AllowDisabled
+  - StoresText
+  - AllowReserved
+  PackageData:
+  - 0F0481:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 10
+  Name: Held11
+  Flags:
+  - Optional
+  - AllowReuseInQuest
+  - AllowDisabled
+  - StoresText
+  - AllowReserved
+  PackageData:
+  - 0F0481:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 11
+  Name: Held12
+  Flags:
+  - Optional
+  - AllowReuseInQuest
+  - AllowDisabled
+  - StoresText
+  - AllowReserved
+  PackageData:
+  - 0F0481:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 12
+  Name: Held13
+  Flags:
+  - Optional
+  - AllowReuseInQuest
+  - AllowDisabled
+  - StoresText
+  - AllowReserved
+  PackageData:
+  - 0F0481:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 13
+  Name: Held14
+  Flags:
+  - Optional
+  - AllowReuseInQuest
+  - AllowDisabled
+  - StoresText
+  - AllowReserved
+  PackageData:
+  - 0F0481:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 14
+  Name: Held15
+  Flags:
+  - Optional
+  - AllowReuseInQuest
+  - AllowDisabled
+  - StoresText
+  - AllowReserved
+  PackageData:
+  - 0F0481:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 15
+  Name: Held16
+  Flags:
+  - Optional
+  - AllowReuseInQuest
+  - AllowDisabled
+  - StoresText
+  - AllowReserved
+  PackageData:
+  - 0F0481:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 16
+  Name: Held17
+  Flags:
+  - Optional
+  - AllowReuseInQuest
+  - AllowDisabled
+  - StoresText
+  - AllowReserved
+  PackageData:
+  - 0F0481:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 17
+  Name: Held18
+  Flags:
+  - Optional
+  - AllowReuseInQuest
+  - AllowDisabled
+  - StoresText
+  - AllowReserved
+  PackageData:
+  - 0F0481:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 18
+  Name: Held19
+  Flags:
+  - Optional
+  - AllowReuseInQuest
+  - AllowDisabled
+  - StoresText
+  - AllowReserved
+  PackageData:
+  - 0F0481:BetterSkystoneCastle.esp
+  VoiceTypes: Null
+- ID: 19
+  Name: Held20
+  Flags:
+  - Optional
+  - AllowReuseInQuest
+  - AllowDisabled
+  - StoresText
+  - AllowReserved
+  PackageData:
+  - 0F0481:BetterSkystoneCastle.esp
+  VoiceTypes: Null

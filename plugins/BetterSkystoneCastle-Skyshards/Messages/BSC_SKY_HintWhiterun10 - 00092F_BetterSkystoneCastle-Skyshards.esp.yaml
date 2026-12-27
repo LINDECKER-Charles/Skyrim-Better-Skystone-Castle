@@ -1,0 +1,11 @@
+FormKey: 00092F:BetterSkystoneCastle-Skyshards.esp
+EditorID: BSC_SKY_HintWhiterun10
+Description:
+  TargetLanguage: English
+  Value: This Skyshard rests some way south-west of the Throat of the World, in Whiterun Hold.
+Name:
+  TargetLanguage: English
+  Value: Skyshard Arcanaeum
+INAM: 0x00000000
+Flags:
+- MessageBox

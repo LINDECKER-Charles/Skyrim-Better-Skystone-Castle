@@ -1,0 +1,11 @@
+FormKey: 000CC4:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+EditorID: BSC_MCC_Hint_00087C
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for it in the Clan Shatter-Shield Office, in Windhelm.
+Name:
+  TargetLanguage: English
+  Value: Floating Fish Globe
+INAM: 0x00000000
+Flags:
+- MessageBox

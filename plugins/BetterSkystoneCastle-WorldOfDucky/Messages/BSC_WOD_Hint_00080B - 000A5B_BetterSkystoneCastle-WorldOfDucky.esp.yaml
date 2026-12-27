@@ -1,0 +1,11 @@
+FormKey: 000A5B:BetterSkystoneCastle-WorldOfDucky.esp
+EditorID: BSC_WOD_Hint_00080B
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for this duck in the Bards College, in Solitude.
+Name:
+  TargetLanguage: English
+  Value: Bardy
+INAM: 0x00000000
+Flags:
+- MessageBox

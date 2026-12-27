@@ -1,0 +1,11 @@
+FormKey: 000CB9:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+EditorID: BSC_MCC_Hint_000860
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It can be found in Drelas' Cottage, in Whiterun Hold.
+Name:
+  TargetLanguage: English
+  Value: Dragonfly Snowglobe
+INAM: 0x00000000
+Flags:
+- MessageBox

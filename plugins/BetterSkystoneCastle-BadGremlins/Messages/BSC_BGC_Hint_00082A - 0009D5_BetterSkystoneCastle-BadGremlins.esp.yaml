@@ -1,0 +1,11 @@
+FormKey: 0009D5:BetterSkystoneCastle-BadGremlins.esp
+EditorID: BSC_BGC_Hint_00082A
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for it in Understone Keep, in Markarth.
+Name:
+  TargetLanguage: English
+  Value: Abeclongfin
+INAM: 0x00000000
+Flags:
+- MessageBox

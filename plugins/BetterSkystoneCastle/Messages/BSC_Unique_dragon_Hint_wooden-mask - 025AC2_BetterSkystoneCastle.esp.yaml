@@ -1,0 +1,16 @@
+FormKey: 025AC2:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_dragon_Hint_wooden-mask
+Description:
+  TargetLanguage: English
+  Value: >-
+    I do not carry it. It lies beside a dead man in the ruins of Labyrinthian, in Hjaalmarch. It opens a place of the past.
+
+
+    It is wanted somewhere else as well. Once it has been mine, the workbench of this armory can make a replica of it for this place.
+Name:
+  TargetLanguage: English
+  Value: Wooden Mask
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

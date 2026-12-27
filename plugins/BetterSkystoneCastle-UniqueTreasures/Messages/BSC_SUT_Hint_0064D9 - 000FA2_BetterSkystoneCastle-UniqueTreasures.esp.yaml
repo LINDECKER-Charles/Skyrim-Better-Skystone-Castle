@@ -1,0 +1,11 @@
+FormKey: 000FA2:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_0064D9
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It can be found in Frostmere Crypt, in the Pale.
+Name:
+  TargetLanguage: English
+  Value: Mysterious Skull
+INAM: 0x00000000
+Flags:
+- MessageBox

@@ -1,0 +1,11 @@
+FormKey: 000952:BetterSkystoneCastle-Skyshards.esp
+EditorID: BSC_SKY_HintTheReach12
+Description:
+  TargetLanguage: English
+  Value: This Skyshard waits some way south-west of Bard's Leap Summit, in the Reach.
+Name:
+  TargetLanguage: English
+  Value: Skyshard Arcanaeum
+INAM: 0x00000000
+Flags:
+- MessageBox

@@ -1,0 +1,11 @@
+FormKey: 000902:BetterSkystoneCastle-Skyshards.esp
+EditorID: BSC_SKY_HintEastmarch03
+Description:
+  TargetLanguage: English
+  Value: This Skyshard rests far to the south of Hillgrund's Tomb, in Eastmarch.
+Name:
+  TargetLanguage: English
+  Value: Skyshard Arcanaeum
+INAM: 0x00000000
+Flags:
+- MessageBox

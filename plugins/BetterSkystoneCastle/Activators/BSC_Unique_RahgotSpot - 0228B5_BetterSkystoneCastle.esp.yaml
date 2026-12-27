@@ -6,7 +6,7 @@ VirtualMachineAdapter:
     Properties:
     - MutagenObjectType: ScriptObjectProperty
       Name: Item
-      Object: 061CC0:Skyrim.esm
+      Object: 025AAC:BetterSkystoneCastle.esp
     - MutagenObjectType: ScriptObjectProperty
       Name: NeededMessage
       Object: 0223B0:BetterSkystoneCastle.esp

@@ -1,0 +1,11 @@
+FormKey: 0009D8:BetterSkystoneCastle-DemonSkulls.esp
+EditorID: BSC_DSK_Hint_001EB5
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Its chest is hidden in Candlehearth Hall, in Windhelm.
+Name:
+  TargetLanguage: English
+  Value: Demon Skull - 047
+INAM: 0x00000000
+Flags:
+- MessageBox

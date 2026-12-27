@@ -1,0 +1,11 @@
+FormKey: 000A9A:BetterSkystoneCastle-GoldenEggs.esp
+EditorID: BSC_EGG_Hint_00082F
+Description:
+  TargetLanguage: English
+  Value: 'I do not carry it. Several of these eggs are hidden: one in Snow Veil Sanctum, in the hold of Winterhold, and another in Ravenscar Hollow, in Haafingar.'
+Name:
+  TargetLanguage: English
+  Value: Aqua Marble Egg
+INAM: 0x00000000
+Flags:
+- MessageBox

@@ -1,0 +1,11 @@
+FormKey: 0009B1:BetterSkystoneCastle-DemonSkulls.esp
+EditorID: BSC_DSK_Hint_0018B1
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Its chest is hidden in Mzinchaleft Gatehouse, in Hjaalmarch.
+Name:
+  TargetLanguage: English
+  Value: Demon Skull - 008
+INAM: 0x00000000
+Flags:
+- MessageBox

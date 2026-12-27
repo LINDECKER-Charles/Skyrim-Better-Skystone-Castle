@@ -1,0 +1,12 @@
+FormKey: 02598C:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_men_Hint_nettlebane
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. The hagraven of Orphan Rock, in Falkreath Hold, carries it. She is there once Danica Pure-Spring of Whiterun has sent me (The Blessings of Nature).
+Name:
+  TargetLanguage: English
+  Value: Nettlebane
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

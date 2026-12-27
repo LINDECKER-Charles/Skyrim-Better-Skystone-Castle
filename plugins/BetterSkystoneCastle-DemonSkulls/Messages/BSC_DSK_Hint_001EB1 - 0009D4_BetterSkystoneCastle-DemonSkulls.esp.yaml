@@ -1,0 +1,11 @@
+FormKey: 0009D4:BetterSkystoneCastle-DemonSkulls.esp
+EditorID: BSC_DSK_Hint_001EB1
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A demon skull chest holds it, in Blind Cliff Bastion, in the Reach.
+Name:
+  TargetLanguage: English
+  Value: Demon Skull - 043
+INAM: 0x00000000
+Flags:
+- MessageBox

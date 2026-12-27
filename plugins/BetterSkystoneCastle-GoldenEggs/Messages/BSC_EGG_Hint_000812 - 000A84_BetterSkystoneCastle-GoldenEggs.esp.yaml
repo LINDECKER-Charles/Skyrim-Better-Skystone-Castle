@@ -1,0 +1,11 @@
+FormKey: 000A84:BetterSkystoneCastle-GoldenEggs.esp
+EditorID: BSC_EGG_Hint_000812
+Description:
+  TargetLanguage: English
+  Value: 'I do not carry it. Several of these eggs are hidden: one in Raldbthar Deep Market, in the Pale, and another in Stillborn Cave, in the hold of Winterhold.'
+Name:
+  TargetLanguage: English
+  Value: Chaos Egg
+INAM: 0x00000000
+Flags:
+- MessageBox

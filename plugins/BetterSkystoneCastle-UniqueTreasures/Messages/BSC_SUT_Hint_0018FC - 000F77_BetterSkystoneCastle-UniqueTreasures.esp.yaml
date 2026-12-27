@@ -1,0 +1,11 @@
+FormKey: 000F77:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_0018FC
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A treasure chest of the wilds holds it, close to Hamvir's Rest, to the west. The chest is not there from the start.
+Name:
+  TargetLanguage: English
+  Value: Tanto
+INAM: 0x00000000
+Flags:
+- MessageBox

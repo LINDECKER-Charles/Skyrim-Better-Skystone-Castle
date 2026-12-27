@@ -1,0 +1,12 @@
+FormKey: 025AEB:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_daedra_Hint_spellbreaker
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Peryite gives it at his shrine in the Reach, for the death of his servant Orchendor in Bthardamz (The Only Cure).
+Name:
+  TargetLanguage: English
+  Value: Spellbreaker
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

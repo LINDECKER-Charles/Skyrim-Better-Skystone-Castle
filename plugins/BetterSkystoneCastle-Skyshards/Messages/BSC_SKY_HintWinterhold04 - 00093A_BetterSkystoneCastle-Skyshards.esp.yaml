@@ -1,0 +1,11 @@
+FormKey: 00093A:BetterSkystoneCastle-Skyshards.esp
+EditorID: BSC_SKY_HintWinterhold04
+Description:
+  TargetLanguage: English
+  Value: This Skyshard waits some way north of Driftshade Refuge, in the hold of Winterhold.
+Name:
+  TargetLanguage: English
+  Value: Skyshard Arcanaeum
+INAM: 0x00000000
+Flags:
+- MessageBox

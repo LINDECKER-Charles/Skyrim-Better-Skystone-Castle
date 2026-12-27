@@ -1,0 +1,11 @@
+FormKey: 000F98:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_005F62
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It lies in the Arcanaeum, at the College of Winterhold.
+Name:
+  TargetLanguage: English
+  Value: Golden Quill
+INAM: 0x00000000
+Flags:
+- MessageBox

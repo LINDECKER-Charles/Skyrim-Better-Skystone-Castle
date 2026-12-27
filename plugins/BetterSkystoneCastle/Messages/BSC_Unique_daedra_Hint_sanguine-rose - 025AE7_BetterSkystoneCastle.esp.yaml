@@ -1,0 +1,12 @@
+FormKey: 025AE7:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_daedra_Hint_sanguine-rose
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Sanguine gives it after a drinking contest that I shall not remember. Sam Guevenne starts it in some inn (A Night To Remember).
+Name:
+  TargetLanguage: English
+  Value: Sanguine Rose
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

@@ -1,0 +1,16 @@
+FormKey: 025A31:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_nord_Hint_pale-blade
+Description:
+  TargetLanguage: English
+  Value: >-
+    I do not carry it. It is in Frostmere Crypt, in the Pale, where the bandits stole it from its altar (The Pale Lady). Its strength is set when I first go in.
+
+
+    It is wanted somewhere else as well. Once it has been mine, the workbench of this armory can make a replica of it for this place.
+Name:
+  TargetLanguage: English
+  Value: The Pale Blade
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

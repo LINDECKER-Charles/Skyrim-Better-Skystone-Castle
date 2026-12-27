@@ -1,0 +1,11 @@
+FormKey: 000B71:BetterSkystoneCastle-LovecraftBooks.esp
+EditorID: BSC_HPL_Hint_009F4E
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. The chest of its collection stands in Dragonsreach, in Whiterun, and may hold it. Some merchants have it for sale too, such as the Riverwood Trader.
+Name:
+  TargetLanguage: English
+  Value: The Nameless City (2/2)
+INAM: 0x00000000
+Flags:
+- MessageBox

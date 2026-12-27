@@ -1,0 +1,11 @@
+FormKey: 0009CF:BetterSkystoneCastle-BadGremlins.esp
+EditorID: BSC_BGC_Hint_000830
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for it in the Jarl's quarters of Dragonsreach, in Whiterun.
+Name:
+  TargetLanguage: English
+  Value: Fishbowl 1
+INAM: 0x00000000
+Flags:
+- MessageBox

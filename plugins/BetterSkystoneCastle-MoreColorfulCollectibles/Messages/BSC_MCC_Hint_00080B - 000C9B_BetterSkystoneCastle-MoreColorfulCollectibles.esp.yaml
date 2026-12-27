@@ -1,0 +1,11 @@
+FormKey: 000C9B:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+EditorID: BSC_MCC_Hint_00080B
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It can be found in the Jarl's Longhouse, in the town of Falkreath.
+Name:
+  TargetLanguage: English
+  Value: Bonsai 5
+INAM: 0x00000000
+Flags:
+- MessageBox

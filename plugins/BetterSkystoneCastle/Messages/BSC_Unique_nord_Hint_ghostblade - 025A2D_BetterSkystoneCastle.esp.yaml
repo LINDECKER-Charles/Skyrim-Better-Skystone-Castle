@@ -1,0 +1,12 @@
+FormKey: 025A2D:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_nord_Hint_ghostblade
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It is a gift of the dead of Ansilvund, in Eastmarch, to whoever gives them peace.
+Name:
+  TargetLanguage: English
+  Value: Ghostblade
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

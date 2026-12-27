@@ -1,0 +1,11 @@
+FormKey: 000F94:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_005497
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for it in Silus Vesuius' House, in Dawnstar.
+Name:
+  TargetLanguage: English
+  Value: Golden Horn
+INAM: 0x00000000
+Flags:
+- MessageBox

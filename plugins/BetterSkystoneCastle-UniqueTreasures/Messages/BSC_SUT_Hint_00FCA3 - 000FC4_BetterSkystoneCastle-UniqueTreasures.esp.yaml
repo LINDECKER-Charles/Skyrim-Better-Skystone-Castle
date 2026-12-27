@@ -1,0 +1,11 @@
+FormKey: 000FC4:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_00FCA3
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A treasure chest of the wilds holds it, close to Katla's Farm, to the south-west. The chest is not there from the start.
+Name:
+  TargetLanguage: English
+  Value: Jade Skull
+INAM: 0x00000000
+Flags:
+- MessageBox

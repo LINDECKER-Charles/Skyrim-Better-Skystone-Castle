@@ -1,0 +1,12 @@
+FormKey: 025A6B:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_elves_Hint_visage-of-mzund
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It lies in the grand hall of Fahlbtharz, a Dwemer ruin of Solstheim.
+Name:
+  TargetLanguage: English
+  Value: Visage of Mzund
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

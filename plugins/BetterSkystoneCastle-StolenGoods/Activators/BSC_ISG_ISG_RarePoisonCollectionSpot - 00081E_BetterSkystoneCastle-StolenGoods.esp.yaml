@@ -20,28 +20,16 @@ Name:
   TargetLanguage: English
   Value: Rare Poison Collection
 Model:
-  File: ImmersiveStolenGoods\PotionsBox01.nif
+  File: BSC\Casts\Poisons.nif
   AlternateTextures:
-  - Name: Metal
+  - Name: PoisonDamageHealth01:0 0
     NewTexture: 000897:BetterSkystoneCastle.esp
-  - Name: Box
+  - Name: PoisonDamageHealth01:8 1
     NewTexture: 000897:BetterSkystoneCastle.esp
     Index: 1
-  - Name: Corks
+  - Name: Flat 2
     NewTexture: 000897:BetterSkystoneCastle.esp
     Index: 2
-  - Name: PoisonDamageHealth
-    NewTexture: 000897:BetterSkystoneCastle.esp
-    Index: 3
-  - Name: PoisonDamageStamina
-    NewTexture: 000897:BetterSkystoneCastle.esp
-    Index: 4
-  - Name: PoisonDamageMagicka
-    NewTexture: 000897:BetterSkystoneCastle.esp
-    Index: 5
-  - Name: PoisonDamage
-    NewTexture: 000897:BetterSkystoneCastle.esp
-    Index: 6
 ActivateTextOverride:
   TargetLanguage: English
   Value: Place

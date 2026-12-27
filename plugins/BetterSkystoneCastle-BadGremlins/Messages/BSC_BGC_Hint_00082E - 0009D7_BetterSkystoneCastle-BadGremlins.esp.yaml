@@ -1,0 +1,11 @@
+FormKey: 0009D7:BetterSkystoneCastle-BadGremlins.esp
+EditorID: BSC_BGC_Hint_00082E
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It stands in the White Hall, in Dawnstar.
+Name:
+  TargetLanguage: English
+  Value: Betta - Red
+INAM: 0x00000000
+Flags:
+- MessageBox

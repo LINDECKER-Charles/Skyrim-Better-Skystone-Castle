@@ -56,10 +56,10 @@ Persistent:
   Base: 000807:BetterSkystoneCastle.esp
   Scale: 0.8
   LinkedReferences:
-  - Reference: 000993:BetterSkystoneCastle-DemonSkulls.esp
+  - Reference: 000A0E:BetterSkystoneCastle-DemonSkulls.esp
   Placement:
     Position: 20930.9, 5628.8, 8192
-    Rotation: 0, 0, 2.3561945
+    Rotation: 0, 0, 5.497787
 - MutagenObjectType: PlacedObject
   FormKey: 000803:BetterSkystoneCastle-DemonSkulls.esp
   MajorRecordFlagsRaw: 536873984
@@ -1253,17 +1253,6 @@ Persistent:
     Position: 20768.26, 5420.91, 9311.278
     Rotation: 0, 0, 5.497787
 - MutagenObjectType: PlacedObject
-  FormKey: 000993:BetterSkystoneCastle-DemonSkulls.esp
-  MajorRecordFlagsRaw: 1024
-  EditorID: BSC_DSK_ChestSpot
-  SkyrimMajorRecordFlags:
-  - 0x400
-  Base: 000034:Skyrim.esm
-  Scale: 0.8
-  Placement:
-    Position: 20930.9, 5628.8, 8192
-    Rotation: 0, 0, 2.3561945
-- MutagenObjectType: PlacedObject
   FormKey: 000995:BetterSkystoneCastle-DemonSkulls.esp
   MajorRecordFlagsRaw: 1024
   EditorID: BSC_DSK_Register
@@ -1305,6 +1294,37 @@ Persistent:
   Placement:
     Position: 20893.48, 5810.4805, 8290.92
     Rotation: 0.37113482, -0.34792003, -2.4221516
+- MutagenObjectType: PlacedObject
+  FormKey: 0009A9:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_DSK_HintList
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_HintList
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Hints
+        Object: 0009A8:BetterSkystoneCastle-DemonSkulls.esp
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 20930.9, 5628.8, 8192
+    Rotation: 0, 0, 5.497787
+- MutagenObjectType: PlacedObject
+  FormKey: 000A0E:BetterSkystoneCastle-DemonSkulls.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_DSK_ChestSpot
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Scale: 0.8
+  LinkedReferences:
+  - KeywordOrReference: 0F04A0:BetterSkystoneCastle.esp
+    Reference: 0009A9:BetterSkystoneCastle-DemonSkulls.esp
+  Placement:
+    Position: 20930.9, 5628.8, 8192
+    Rotation: 0, 0, 5.497787
 Temporary:
 - MutagenObjectType: PlacedObject
   FormKey: 000804:BetterSkystoneCastle-DemonSkulls.esp

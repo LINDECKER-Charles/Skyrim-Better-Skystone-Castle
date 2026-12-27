@@ -1,0 +1,11 @@
+FormKey: 000FCB:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_012D02
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It lies in Northwind Mine, in the Rift.
+Name:
+  TargetLanguage: English
+  Value: Blood Soul Gem
+INAM: 0x00000000
+Flags:
+- MessageBox

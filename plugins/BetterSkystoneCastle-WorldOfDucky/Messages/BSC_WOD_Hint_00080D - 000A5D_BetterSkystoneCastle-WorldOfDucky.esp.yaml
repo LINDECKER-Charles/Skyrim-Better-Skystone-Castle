@@ -1,0 +1,11 @@
+FormKey: 000A5D:BetterSkystoneCastle-WorldOfDucky.esp
+EditorID: BSC_WOD_Hint_00080D
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. This duck hides in the Sleeping Giant Inn, in Riverwood.
+Name:
+  TargetLanguage: English
+  Value: Blady
+INAM: 0x00000000
+Flags:
+- MessageBox

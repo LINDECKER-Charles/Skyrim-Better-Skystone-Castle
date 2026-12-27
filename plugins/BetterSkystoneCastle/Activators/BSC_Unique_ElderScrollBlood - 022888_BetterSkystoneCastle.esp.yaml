@@ -6,12 +6,26 @@ VirtualMachineAdapter:
     Properties:
     - MutagenObjectType: ScriptObjectProperty
       Name: Item
-      Object: 0118F9:Dawnguard.esm
+      Object: 025AA4:BetterSkystoneCastle.esp
     - MutagenObjectType: ScriptObjectProperty
       Name: NotOwnedMessage
       Object: 000805:BetterSkystoneCastle.esp
     - MutagenObjectType: ScriptBoolProperty
       Name: Readable
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022875:BetterSkystoneCastle.esp
+  - Name: BSC_ReplicaPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 025AA4:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptStringProperty
+      Name: OriginalName
+      Data: Elder Scroll (Blood)
+    - MutagenObjectType: ScriptStringProperty
+      Name: ReplicaName
+      Data: Replica of the Elder Scroll (Blood)
     - MutagenObjectType: ScriptObjectProperty
       Name: Vault
       Object: 022875:BetterSkystoneCastle.esp

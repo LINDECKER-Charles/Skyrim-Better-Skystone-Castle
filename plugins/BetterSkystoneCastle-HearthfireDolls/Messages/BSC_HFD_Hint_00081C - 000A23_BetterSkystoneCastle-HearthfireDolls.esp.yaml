@@ -1,0 +1,11 @@
+FormKey: 000A23:BetterSkystoneCastle-HearthfireDolls.esp
+EditorID: BSC_HFD_Hint_00081C
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. This doll lies in High Hrothgar, in Whiterun Hold.
+Name:
+  TargetLanguage: English
+  Value: Graybeard Doll
+INAM: 0x00000000
+Flags:
+- MessageBox

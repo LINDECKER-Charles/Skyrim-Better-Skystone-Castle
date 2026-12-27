@@ -1,0 +1,11 @@
+FormKey: 0009F2:BetterSkystoneCastle-DemonSkulls.esp
+EditorID: BSC_DSK_Hint_001ECF
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A demon skull chest holds it, close to the Weynon Stones, to the east, in the Pale.
+Name:
+  TargetLanguage: English
+  Value: Demon Skull - 073
+INAM: 0x00000000
+Flags:
+- MessageBox

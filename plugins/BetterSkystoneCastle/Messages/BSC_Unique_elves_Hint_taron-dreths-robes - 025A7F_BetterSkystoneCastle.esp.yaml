@@ -1,0 +1,12 @@
+FormKey: 025A7F:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_elves_Hint_taron-dreths-robes
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Taron Dreth wears them. He comes for me on the roads, some time after I use the Aetherium Forge (Lost to the Ages).
+Name:
+  TargetLanguage: English
+  Value: Taron Dreth's Robes
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

@@ -1,0 +1,11 @@
+FormKey: 000A14:BetterSkystoneCastle-HearthfireDolls.esp
+EditorID: BSC_HFD_Hint_00080B
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. This doll lies in Helgen Keep, in Falkreath Hold.
+Name:
+  TargetLanguage: English
+  Value: Executioner Doll
+INAM: 0x00000000
+Flags:
+- MessageBox

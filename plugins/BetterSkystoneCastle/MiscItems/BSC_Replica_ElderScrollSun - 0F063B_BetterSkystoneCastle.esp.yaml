@@ -1,0 +1,14 @@
+FormKey: 0F063B:BetterSkystoneCastle.esp
+EditorID: BSC_Replica_ElderScrollSun
+ObjectBounds:
+  First: -77, -13, -7
+  Second: 77, 1, 7
+Name:
+  TargetLanguage: English
+  Value: Replica of the Elder Scroll (Sun)
+Model:
+  File: Clutter\ElderScroll\ElderScrollFurled.nif
+Keywords:
+- 0914E9:Skyrim.esm
+Value: 60
+Weight: 1

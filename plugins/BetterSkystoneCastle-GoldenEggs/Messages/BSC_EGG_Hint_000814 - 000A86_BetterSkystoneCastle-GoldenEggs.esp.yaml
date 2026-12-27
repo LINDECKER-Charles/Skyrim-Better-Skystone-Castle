@@ -1,0 +1,11 @@
+FormKey: 000A86:BetterSkystoneCastle-GoldenEggs.esp
+EditorID: BSC_EGG_Hint_000814
+Description:
+  TargetLanguage: English
+  Value: 'I do not carry it. Several of these eggs are hidden: one in Chillwind Depths, in Hjaalmarch, and another right by Bloodlet Throne, on its south-west side, in Falkreath Hold.'
+Name:
+  TargetLanguage: English
+  Value: Akatosh Egg
+INAM: 0x00000000
+Flags:
+- MessageBox

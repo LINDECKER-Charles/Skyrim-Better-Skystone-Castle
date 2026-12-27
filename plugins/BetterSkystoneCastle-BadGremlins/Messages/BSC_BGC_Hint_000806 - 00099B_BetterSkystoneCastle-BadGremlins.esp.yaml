@@ -1,0 +1,11 @@
+FormKey: 00099B:BetterSkystoneCastle-BadGremlins.esp
+EditorID: BSC_BGC_Hint_000806
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It stands in Movarth's Lair, in Hjaalmarch.
+Name:
+  TargetLanguage: English
+  Value: Mistress of the Dead
+INAM: 0x00000000
+Flags:
+- MessageBox

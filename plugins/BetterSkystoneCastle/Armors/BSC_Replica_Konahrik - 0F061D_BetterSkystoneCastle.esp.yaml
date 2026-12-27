@@ -1,0 +1,30 @@
+FormKey: 0F061D:BetterSkystoneCastle.esp
+VersionControl: 79128
+EditorID: BSC_Replica_Konahrik
+Version2: 14
+ObjectBounds:
+  First: -7, -4, -9
+  Second: 7, 4, 9
+Name:
+  TargetLanguage: English
+  Value: Replica of Konahrik
+WorldModel:
+  Male:
+    Model:
+      File: Armor\DragonPriestHelms\Dragonhelm_Ultra_GO.nif
+BodyTemplate:
+  FirstPersonFlags:
+  - Head
+  - Circlet
+  ArmorType: HeavyArmor
+  ActsLike44: True
+Race: 000019:Skyrim.esm
+Keywords:
+- 06BBD2:Skyrim.esm
+- 06C0EE:Skyrim.esm
+- 08F959:Skyrim.esm
+Armature:
+- 061CD5:Skyrim.esm
+Value: 90
+Weight: 7
+ArmorRating: 12

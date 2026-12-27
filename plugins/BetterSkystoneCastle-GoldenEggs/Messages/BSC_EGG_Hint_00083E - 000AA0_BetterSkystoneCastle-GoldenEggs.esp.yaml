@@ -1,0 +1,11 @@
+FormKey: 000AA0:BetterSkystoneCastle-GoldenEggs.esp
+EditorID: BSC_EGG_Hint_00083E
+Description:
+  TargetLanguage: English
+  Value: 'I do not carry it. Several of these eggs are hidden: one in Lost Prospect Mine, in the Rift, and another in Reachcliff Cave.'
+Name:
+  TargetLanguage: English
+  Value: Lime Marble Egg
+INAM: 0x00000000
+Flags:
+- MessageBox

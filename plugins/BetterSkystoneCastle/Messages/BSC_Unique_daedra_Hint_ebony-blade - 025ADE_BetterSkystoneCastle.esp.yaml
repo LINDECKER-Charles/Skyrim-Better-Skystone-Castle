@@ -1,0 +1,12 @@
+FormKey: 025ADE:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_daedra_Hint_ebony-blade
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It is locked away in Dragonsreach, in Whiterun. The Jarl's youngest son hears a voice behind the door (The Whispering Door).
+Name:
+  TargetLanguage: English
+  Value: Ebony Blade
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

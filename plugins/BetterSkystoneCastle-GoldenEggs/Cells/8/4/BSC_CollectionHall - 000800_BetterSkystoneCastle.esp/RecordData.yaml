@@ -60,16 +60,6 @@ Persistent:
   Placement:
     Position: 26056, 6476.2, 8192
 - MutagenObjectType: PlacedObject
-  FormKey: 000AB0:BetterSkystoneCastle-GoldenEggs.esp
-  MajorRecordFlagsRaw: 1024
-  EditorID: BSC_EGG_ChestSpot
-  SkyrimMajorRecordFlags:
-  - 0x400
-  Base: 000034:Skyrim.esm
-  Scale: 0.8
-  Placement:
-    Position: 26056, 6476.2, 8192
-- MutagenObjectType: PlacedObject
   FormKey: 000A02:BetterSkystoneCastle-GoldenEggs.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
@@ -699,6 +689,35 @@ Persistent:
   Placement:
     Position: 26136, 6486.122, 8290.915
     Rotation: 0.50312483, 0, -3.1415925
+- MutagenObjectType: PlacedObject
+  FormKey: 000A71:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_EGG_HintList
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_HintList
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Hints
+        Object: 000A70:BetterSkystoneCastle-GoldenEggs.esp
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 26056, 6476.2, 8192
+- MutagenObjectType: PlacedObject
+  FormKey: 000AB0:BetterSkystoneCastle-GoldenEggs.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_EGG_ChestSpot
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Scale: 0.8
+  LinkedReferences:
+  - KeywordOrReference: 0F04A0:BetterSkystoneCastle.esp
+    Reference: 000A71:BetterSkystoneCastle-GoldenEggs.esp
+  Placement:
+    Position: 26056, 6476.2, 8192
 Temporary:
 - MutagenObjectType: PlacedObject
   FormKey: 000917:BetterSkystoneCastle-GoldenEggs.esp

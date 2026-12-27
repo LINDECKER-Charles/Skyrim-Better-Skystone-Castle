@@ -1,0 +1,14 @@
+FormKey: 0F0638:BetterSkystoneCastle.esp
+EditorID: BSC_Replica_JarrinRoot
+ObjectBounds:
+  First: -5, -8, -14
+  Second: 8, 4, 4
+Name:
+  TargetLanguage: English
+  Value: Replica of a Jarrin Root
+Model:
+  File: Plants\JarrinRoot01.nif
+Keywords:
+- 0914E9:Skyrim.esm
+Value: 8
+Weight: 1

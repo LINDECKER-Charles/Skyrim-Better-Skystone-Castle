@@ -1,0 +1,16 @@
+FormKey: 025AC0:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_dragon_Hint_vokun
+Description:
+  TargetLanguage: English
+  Value: >-
+    I do not carry it. Vokun wears it in High Gate Ruins, in the Pale.
+
+
+    It is wanted somewhere else as well. Once it has been mine, the workbench of this armory can make a replica of it for this place.
+Name:
+  TargetLanguage: English
+  Value: Vokun
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

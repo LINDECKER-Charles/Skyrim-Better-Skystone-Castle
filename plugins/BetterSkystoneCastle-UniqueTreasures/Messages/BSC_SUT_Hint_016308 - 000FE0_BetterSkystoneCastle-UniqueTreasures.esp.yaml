@@ -1,0 +1,11 @@
+FormKey: 000FE0:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_016308
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It lies in the Half-Moon Mill, in Falkreath Hold.
+Name:
+  TargetLanguage: English
+  Value: Tenor Recorder
+INAM: 0x00000000
+Flags:
+- MessageBox

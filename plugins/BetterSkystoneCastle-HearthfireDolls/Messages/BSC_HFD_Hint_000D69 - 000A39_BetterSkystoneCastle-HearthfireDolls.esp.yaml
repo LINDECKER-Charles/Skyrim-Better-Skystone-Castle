@@ -1,0 +1,11 @@
+FormKey: 000A39:BetterSkystoneCastle-HearthfireDolls.esp
+EditorID: BSC_HFD_Hint_000D69
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. This doll was left in the Cistern of the Thieves Guild, in Riften.
+Name:
+  TargetLanguage: English
+  Value: Thief Doll
+INAM: 0x00000000
+Flags:
+- MessageBox

@@ -1,0 +1,11 @@
+FormKey: 0009CB:BetterSkystoneCastle-BadGremlins.esp
+EditorID: BSC_BGC_Hint_000827
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It stands in Dragonsreach, in Whiterun.
+Name:
+  TargetLanguage: English
+  Value: Histcarp
+INAM: 0x00000000
+Flags:
+- MessageBox

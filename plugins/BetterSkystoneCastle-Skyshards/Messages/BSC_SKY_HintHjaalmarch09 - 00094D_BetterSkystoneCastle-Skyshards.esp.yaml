@@ -1,0 +1,11 @@
+FormKey: 00094D:BetterSkystoneCastle-Skyshards.esp
+EditorID: BSC_SKY_HintHjaalmarch09
+Description:
+  TargetLanguage: English
+  Value: This Skyshard rests some way south of the Abandoned Shack, in Hjaalmarch.
+Name:
+  TargetLanguage: English
+  Value: Skyshard Arcanaeum
+INAM: 0x00000000
+Flags:
+- MessageBox

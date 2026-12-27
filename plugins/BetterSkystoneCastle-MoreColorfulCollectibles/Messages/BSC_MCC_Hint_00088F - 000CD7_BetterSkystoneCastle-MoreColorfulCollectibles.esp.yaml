@@ -1,0 +1,11 @@
+FormKey: 000CD7:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+EditorID: BSC_MCC_Hint_00088F
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It can be found in Ansilvund Burial Chambers, in Eastmarch.
+Name:
+  TargetLanguage: English
+  Value: Nightshade Globe
+INAM: 0x00000000
+Flags:
+- MessageBox

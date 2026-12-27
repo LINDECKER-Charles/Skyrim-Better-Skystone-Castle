@@ -1,0 +1,12 @@
+FormKey: 025ADD:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_daedra_Hint_dawnbreaker
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Meridia gives it in Kilkreath Temple, in Haafingar, once her beacon is back on her statue (The Break of Dawn).
+Name:
+  TargetLanguage: English
+  Value: Dawnbreaker
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

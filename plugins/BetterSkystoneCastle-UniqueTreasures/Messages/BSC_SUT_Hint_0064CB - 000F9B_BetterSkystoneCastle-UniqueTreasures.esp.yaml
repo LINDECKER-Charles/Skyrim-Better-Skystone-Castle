@@ -1,0 +1,11 @@
+FormKey: 000F9B:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_0064CB
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It lies in the Ragged Flagon, in Riften.
+Name:
+  TargetLanguage: English
+  Value: Golden Fork
+INAM: 0x00000000
+Flags:
+- MessageBox

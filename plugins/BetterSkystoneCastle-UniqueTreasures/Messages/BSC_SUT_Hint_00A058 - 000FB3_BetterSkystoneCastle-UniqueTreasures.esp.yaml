@@ -1,0 +1,11 @@
+FormKey: 000FB3:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_00A058
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It lies in the Blacksmith Quarters, in Windhelm.
+Name:
+  TargetLanguage: English
+  Value: Scepter of Banishment
+INAM: 0x00000000
+Flags:
+- MessageBox

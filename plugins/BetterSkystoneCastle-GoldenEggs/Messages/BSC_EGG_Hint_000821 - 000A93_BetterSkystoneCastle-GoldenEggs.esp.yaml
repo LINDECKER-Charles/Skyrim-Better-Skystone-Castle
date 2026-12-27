@@ -1,0 +1,11 @@
+FormKey: 000A93:BetterSkystoneCastle-GoldenEggs.esp
+EditorID: BSC_EGG_Hint_000821
+Description:
+  TargetLanguage: English
+  Value: 'I do not carry it. Several of these eggs are hidden: one in Reachwater Rock, and another close to Valthume, to the south.'
+Name:
+  TargetLanguage: English
+  Value: Mara Egg
+INAM: 0x00000000
+Flags:
+- MessageBox

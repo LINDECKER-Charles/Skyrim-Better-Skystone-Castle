@@ -1,0 +1,11 @@
+FormKey: 0009D2:BetterSkystoneCastle-BadGremlins.esp
+EditorID: BSC_BGC_Hint_000833
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for it in Highmoon Hall, in Morthal.
+Name:
+  TargetLanguage: English
+  Value: Fishbowl 4
+INAM: 0x00000000
+Flags:
+- MessageBox

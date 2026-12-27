@@ -1,0 +1,11 @@
+FormKey: 000F82:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_0049A7
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for it in Kolskeggr Mine, in the Reach.
+Name:
+  TargetLanguage: English
+  Value: Leviathan Amethyst
+INAM: 0x00000000
+Flags:
+- MessageBox

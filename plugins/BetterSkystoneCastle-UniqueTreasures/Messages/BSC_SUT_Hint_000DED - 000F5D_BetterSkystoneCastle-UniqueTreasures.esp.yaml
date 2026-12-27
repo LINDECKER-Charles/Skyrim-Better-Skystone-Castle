@@ -1,0 +1,11 @@
+FormKey: 000F5D:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_000DED
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It can be found in Sky Haven Temple, in the Reach.
+Name:
+  TargetLanguage: English
+  Value: Hammered Copper Urn 1
+INAM: 0x00000000
+Flags:
+- MessageBox

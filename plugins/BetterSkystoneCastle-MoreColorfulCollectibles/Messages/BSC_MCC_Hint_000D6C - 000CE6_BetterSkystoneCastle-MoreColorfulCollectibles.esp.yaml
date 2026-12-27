@@ -1,0 +1,11 @@
+FormKey: 000CE6:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+EditorID: BSC_MCC_Hint_000D6C
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It can be found in Understone Keep, in Markarth.
+Name:
+  TargetLanguage: English
+  Value: Dwarven Warrier in a Jar
+INAM: 0x00000000
+Flags:
+- MessageBox

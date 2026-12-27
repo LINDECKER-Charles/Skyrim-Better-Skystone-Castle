@@ -1,0 +1,12 @@
+FormKey: 0259D2:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_men_Hint_rundis-dagger
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It lies beside what is left of Rundi, a lost apprentice of the College, far to the east of Winterhold.
+Name:
+  TargetLanguage: English
+  Value: Rundi's Dagger
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

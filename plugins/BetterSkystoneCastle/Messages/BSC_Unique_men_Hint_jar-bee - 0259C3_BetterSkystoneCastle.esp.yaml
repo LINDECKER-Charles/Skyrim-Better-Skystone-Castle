@@ -1,0 +1,12 @@
+FormKey: 0259C3:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_men_Hint_jar-bee
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It stands on the second floor of Goldenglow Estate, near Riften.
+Name:
+  TargetLanguage: English
+  Value: Bee in a Jar
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

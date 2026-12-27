@@ -1,0 +1,12 @@
+FormKey: 0259EE:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_men_Hint_stormcloak-officer-bracers
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. The officers of the Stormcloaks wear them, and so does Galmar Stone-Fist in Windhelm.
+Name:
+  TargetLanguage: English
+  Value: Stormcloak Officer Bracers
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

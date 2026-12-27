@@ -1,0 +1,12 @@
+FormKey: 025997:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_men_Hint_windshear
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It is stuck in the bowsprit of the Katariah, the Emperor's ship off Solitude. The ship comes for Hail Sithis!, a quest of the Dark Brotherhood.
+Name:
+  TargetLanguage: English
+  Value: Windshear
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

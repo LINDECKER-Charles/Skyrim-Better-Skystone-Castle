@@ -1,0 +1,16 @@
+FormKey: 025A58:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_elves_Hint_aetherial-crown
+Description:
+  TargetLanguage: English
+  Value: >-
+    I do not carry it. It is forged at the Aetherium Forge, in the Rift, from the four shards that Katria seeks (Lost to the Ages). The shards make one piece only.
+
+
+    Its quest gives this piece or another one: either of them completes the collection.
+Name:
+  TargetLanguage: English
+  Value: Aetherial Crown
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

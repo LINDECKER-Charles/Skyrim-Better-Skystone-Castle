@@ -1,0 +1,11 @@
+FormKey: 000F6E:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_000E1E
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It lies in Alva's Cellar, in Morthal.
+Name:
+  TargetLanguage: English
+  Value: Oblivion Girl
+INAM: 0x00000000
+Flags:
+- MessageBox

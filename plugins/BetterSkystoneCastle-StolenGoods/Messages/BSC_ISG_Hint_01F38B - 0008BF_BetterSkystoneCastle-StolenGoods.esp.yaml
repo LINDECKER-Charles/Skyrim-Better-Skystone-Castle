@@ -1,0 +1,11 @@
+FormKey: 0008BF:BetterSkystoneCastle-StolenGoods.esp
+EditorID: BSC_ISG_Hint_01F38B
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It stands in the Markarth Stables.
+Name:
+  TargetLanguage: English
+  Value: Rearing Horse Sculpture
+INAM: 0x00000000
+Flags:
+- MessageBox

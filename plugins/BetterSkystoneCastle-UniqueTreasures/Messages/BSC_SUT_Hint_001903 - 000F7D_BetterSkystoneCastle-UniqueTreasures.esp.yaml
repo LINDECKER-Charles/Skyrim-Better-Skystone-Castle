@@ -1,0 +1,11 @@
+FormKey: 000F7D:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_001903
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It lies in Bilegulch Mine, in Falkreath Hold. The lore mode of its collection hides it.
+Name:
+  TargetLanguage: English
+  Value: Black Ninja Doll
+INAM: 0x00000000
+Flags:
+- MessageBox

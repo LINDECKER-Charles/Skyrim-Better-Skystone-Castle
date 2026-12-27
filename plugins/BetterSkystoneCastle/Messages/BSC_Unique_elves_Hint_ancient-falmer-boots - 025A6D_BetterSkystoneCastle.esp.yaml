@@ -1,0 +1,12 @@
+FormKey: 025A6D:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_elves_Hint_ancient-falmer-boots
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. The last two Snow Elves wear them, on the road to Auriel's Bow (Touching the Sky).
+Name:
+  TargetLanguage: English
+  Value: Ancient Falmer Boots
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

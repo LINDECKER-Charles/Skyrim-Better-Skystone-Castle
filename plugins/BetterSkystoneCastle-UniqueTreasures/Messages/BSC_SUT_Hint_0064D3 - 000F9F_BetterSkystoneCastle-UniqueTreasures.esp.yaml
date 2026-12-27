@@ -1,0 +1,11 @@
+FormKey: 000F9F:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_0064D3
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It can be found in Dragonsreach, in Whiterun.
+Name:
+  TargetLanguage: English
+  Value: Gold Model Ship
+INAM: 0x00000000
+Flags:
+- MessageBox

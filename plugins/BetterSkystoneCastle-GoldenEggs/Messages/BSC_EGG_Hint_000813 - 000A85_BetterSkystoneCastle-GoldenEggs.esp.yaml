@@ -1,0 +1,11 @@
+FormKey: 000A85:BetterSkystoneCastle-GoldenEggs.esp
+EditorID: BSC_EGG_Hint_000813
+Description:
+  TargetLanguage: English
+  Value: "I do not carry it. Several of these eggs are hidden: one in Bthardamz Upper District, in the Reach, and another in Haemar's Shame, in Falkreath Hold."
+Name:
+  TargetLanguage: English
+  Value: Molten Egg
+INAM: 0x00000000
+Flags:
+- MessageBox

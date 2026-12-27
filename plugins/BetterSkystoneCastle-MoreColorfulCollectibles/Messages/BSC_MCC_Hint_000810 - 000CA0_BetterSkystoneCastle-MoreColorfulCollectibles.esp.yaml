@@ -1,0 +1,11 @@
+FormKey: 000CA0:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+EditorID: BSC_MCC_Hint_000810
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for it in Eldergleam Sanctuary.
+Name:
+  TargetLanguage: English
+  Value: Caged Moth
+INAM: 0x00000000
+Flags:
+- MessageBox

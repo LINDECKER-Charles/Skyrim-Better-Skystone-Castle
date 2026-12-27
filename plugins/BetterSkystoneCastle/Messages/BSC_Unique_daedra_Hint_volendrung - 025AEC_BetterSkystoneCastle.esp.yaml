@@ -1,0 +1,12 @@
+FormKey: 025AEC:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_daedra_Hint_volendrung
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Malacath gives it in Largashbur, in the Rift, when the tribe is rid of its curse (The Cursed Tribe).
+Name:
+  TargetLanguage: English
+  Value: Volendrung
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

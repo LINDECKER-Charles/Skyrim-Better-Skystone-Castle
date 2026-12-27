@@ -15,6 +15,20 @@ VirtualMachineAdapter:
     - MutagenObjectType: ScriptObjectProperty
       Name: Vault
       Object: 022875:BetterSkystoneCastle.esp
+  - Name: BSC_ReplicaPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 022877:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptStringProperty
+      Name: OriginalName
+      Data: Elder Scroll (Dragon)
+    - MutagenObjectType: ScriptStringProperty
+      Name: ReplicaName
+      Data: Replica of the Elder Scroll (Dragon)
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 022875:BetterSkystoneCastle.esp
 ObjectBounds:
   First: -78, -14, -8
   Second: 78, 2, 8

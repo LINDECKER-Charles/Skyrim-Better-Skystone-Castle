@@ -1,0 +1,12 @@
+FormKey: 02597A:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_men_Hint_archmages-robes
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. The Archmage of the College of Winterhold wears them. They come with the title, after The Eye of Magnus.
+Name:
+  TargetLanguage: English
+  Value: Archmage's Robes
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

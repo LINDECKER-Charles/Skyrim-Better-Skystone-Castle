@@ -1,0 +1,11 @@
+FormKey: 000CBA:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+EditorID: BSC_MCC_Hint_000866
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It stands a good walk north-east of Red Road Pass.
+Name:
+  TargetLanguage: English
+  Value: Perfume
+INAM: 0x00000000
+Flags:
+- MessageBox

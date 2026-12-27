@@ -1,0 +1,11 @@
+FormKey: 000CDE:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+EditorID: BSC_MCC_Hint_000D63
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It stands in the Vilemyr Inn, in Ivarstead.
+Name:
+  TargetLanguage: English
+  Value: Bear in a Jar
+INAM: 0x00000000
+Flags:
+- MessageBox

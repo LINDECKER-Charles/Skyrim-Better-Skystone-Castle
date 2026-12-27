@@ -1,0 +1,11 @@
+FormKey: 000A7C:BetterSkystoneCastle-GoldenEggs.esp
+EditorID: BSC_EGG_Hint_00080A
+Description:
+  TargetLanguage: English
+  Value: 'I do not carry it. Several of these eggs are hidden: one in Duskglow Crevice, in the Pale, and another in Crystaldrift Cave, in the Rift.'
+Name:
+  TargetLanguage: English
+  Value: Red Swirling Egg
+INAM: 0x00000000
+Flags:
+- MessageBox

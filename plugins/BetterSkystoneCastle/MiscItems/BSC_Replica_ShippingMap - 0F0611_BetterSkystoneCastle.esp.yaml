@@ -1,0 +1,15 @@
+FormKey: 0F0611:BetterSkystoneCastle.esp
+VersionControl: 79128
+EditorID: BSC_Replica_ShippingMap
+Version2: 10
+ObjectBounds:
+  First: -19, -15, 0
+  Second: 22, 15, 2
+Name:
+  TargetLanguage: English
+  Value: Replica of the East Empire Shipping Map
+Model:
+  File: Clutter\Quest\TGShippingMap.nif
+Keywords:
+- 0914E9:Skyrim.esm
+Value: 4

@@ -1,0 +1,11 @@
+FormKey: 00091A:BetterSkystoneCastle-Skyshards.esp
+EditorID: BSC_SKY_HintWhiterun06
+Description:
+  TargetLanguage: English
+  Value: This Skyshard rests a good walk north-east of Swindler's Den, in Whiterun Hold.
+Name:
+  TargetLanguage: English
+  Value: Skyshard Arcanaeum
+INAM: 0x00000000
+Flags:
+- MessageBox

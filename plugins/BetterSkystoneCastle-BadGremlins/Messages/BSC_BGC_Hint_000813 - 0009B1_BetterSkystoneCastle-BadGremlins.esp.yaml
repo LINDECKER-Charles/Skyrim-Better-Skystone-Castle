@@ -1,0 +1,11 @@
+FormKey: 0009B1:BetterSkystoneCastle-BadGremlins.esp
+EditorID: BSC_BGC_Hint_000813
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for it a good walk south of the Guardian Stones.
+Name:
+  TargetLanguage: English
+  Value: Dragon in a Jar
+INAM: 0x00000000
+Flags:
+- MessageBox

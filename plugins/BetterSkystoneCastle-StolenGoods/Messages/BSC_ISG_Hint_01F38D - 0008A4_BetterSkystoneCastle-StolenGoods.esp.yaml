@@ -1,0 +1,11 @@
+FormKey: 0008A4:BetterSkystoneCastle-StolenGoods.esp
+EditorID: BSC_ISG_Hint_01F38D
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It stands in the Temple of Dibella, in Markarth.
+Name:
+  TargetLanguage: English
+  Value: Breton Lute
+INAM: 0x00000000
+Flags:
+- MessageBox

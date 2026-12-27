@@ -1,0 +1,11 @@
+FormKey: 0009A8:BetterSkystoneCastle-BadGremlins.esp
+EditorID: BSC_BGC_Hint_00080D
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for it close to Orphan's Tear, to the north.
+Name:
+  TargetLanguage: English
+  Value: Ship 1
+INAM: 0x00000000
+Flags:
+- MessageBox

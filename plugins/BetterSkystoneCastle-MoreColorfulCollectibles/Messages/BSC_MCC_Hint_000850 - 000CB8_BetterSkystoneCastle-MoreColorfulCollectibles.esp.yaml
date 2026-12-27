@@ -1,0 +1,11 @@
+FormKey: 000CB8:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+EditorID: BSC_MCC_Hint_000850
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for it in the Guard Barracks, in Whiterun.
+Name:
+  TargetLanguage: English
+  Value: Clownfish in a Jar
+INAM: 0x00000000
+Flags:
+- MessageBox

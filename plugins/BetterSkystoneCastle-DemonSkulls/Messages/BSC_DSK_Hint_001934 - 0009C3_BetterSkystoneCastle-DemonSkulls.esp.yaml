@@ -1,0 +1,11 @@
+FormKey: 0009C3:BetterSkystoneCastle-DemonSkulls.esp
+EditorID: BSC_DSK_Hint_001934
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Its chest is hidden in Bleak Falls Temple, in Falkreath Hold.
+Name:
+  TargetLanguage: English
+  Value: Demon Skull - 026
+INAM: 0x00000000
+Flags:
+- MessageBox

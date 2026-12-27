@@ -1,0 +1,11 @@
+FormKey: 000CB6:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+EditorID: BSC_MCC_Hint_000826
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It can be found in the Honningbrew Boilery, in Whiterun.
+Name:
+  TargetLanguage: English
+  Value: Cheesewoman
+INAM: 0x00000000
+Flags:
+- MessageBox

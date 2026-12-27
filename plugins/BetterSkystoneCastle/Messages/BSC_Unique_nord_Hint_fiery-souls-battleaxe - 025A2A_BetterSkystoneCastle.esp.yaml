@@ -1,0 +1,12 @@
+FormKey: 025A2A:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_nord_Hint_fiery-souls-battleaxe
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It lies in Ironbind Barrow, a tomb of the hold of Winterhold.
+Name:
+  TargetLanguage: English
+  Value: Steel Battleaxe of Fiery Souls
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

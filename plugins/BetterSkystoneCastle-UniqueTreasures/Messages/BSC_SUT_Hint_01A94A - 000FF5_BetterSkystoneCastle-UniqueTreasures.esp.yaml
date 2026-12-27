@@ -1,0 +1,11 @@
+FormKey: 000FF5:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_01A94A
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It lies in Castle Dour Dungeon, in Solitude.
+Name:
+  TargetLanguage: English
+  Value: Executioner's Great Axe
+INAM: 0x00000000
+Flags:
+- MessageBox

@@ -1,0 +1,11 @@
+FormKey: 0009FD:BetterSkystoneCastle-DemonSkulls.esp
+EditorID: BSC_DSK_Hint_001EDA
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for a demon skull chest in the Jarl's Longhouse, in the town of Winterhold.
+Name:
+  TargetLanguage: English
+  Value: Demon Skull - 084
+INAM: 0x00000000
+Flags:
+- MessageBox

@@ -1,0 +1,12 @@
+FormKey: 025986:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_men_Hint_champions-cudgel
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. General Falx Carius carries it in Fort Frostmoth, on Solstheim (March of the Dead).
+Name:
+  TargetLanguage: English
+  Value: Champion's Cudgel
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

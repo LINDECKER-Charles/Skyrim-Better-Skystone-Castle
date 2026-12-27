@@ -1,0 +1,11 @@
+FormKey: 000F8D:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_004F24
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It can be found in Burguk's Cellar, in Dushnikh Yal. The lore mode of its collection hides it.
+Name:
+  TargetLanguage: English
+  Value: 'Elder Scrolls Plate : KO9'
+INAM: 0x00000000
+Flags:
+- MessageBox

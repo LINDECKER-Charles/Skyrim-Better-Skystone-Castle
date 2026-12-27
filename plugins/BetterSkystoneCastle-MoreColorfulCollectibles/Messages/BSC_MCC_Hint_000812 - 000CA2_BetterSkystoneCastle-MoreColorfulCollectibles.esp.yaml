@@ -1,0 +1,11 @@
+FormKey: 000CA2:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+EditorID: BSC_MCC_Hint_000812
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It stands in Darkwater Pass.
+Name:
+  TargetLanguage: English
+  Value: Carousel Chaurus
+INAM: 0x00000000
+Flags:
+- MessageBox

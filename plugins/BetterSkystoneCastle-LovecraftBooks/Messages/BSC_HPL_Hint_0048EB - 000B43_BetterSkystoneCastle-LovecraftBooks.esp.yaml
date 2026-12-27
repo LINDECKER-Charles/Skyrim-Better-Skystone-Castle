@@ -1,0 +1,11 @@
+FormKey: 000B43:BetterSkystoneCastle-LovecraftBooks.esp
+EditorID: BSC_HPL_Hint_0048EB
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It lies in Dragonsreach, in Whiterun, beside the chest of its collection. Some merchants have it for sale too, such as the Riverwood Trader.
+Name:
+  TargetLanguage: English
+  Value: The Dream-Quest of Unknown Kadath (1/6)
+INAM: 0x00000000
+Flags:
+- MessageBox

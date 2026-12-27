@@ -1,0 +1,11 @@
+FormKey: 000CDD:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+EditorID: BSC_MCC_Hint_000D62
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It can be found in the Bee and Barb, in Riften.
+Name:
+  TargetLanguage: English
+  Value: Bar in a Jar
+INAM: 0x00000000
+Flags:
+- MessageBox

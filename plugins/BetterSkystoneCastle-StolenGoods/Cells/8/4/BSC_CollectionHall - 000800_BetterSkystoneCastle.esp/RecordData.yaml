@@ -462,38 +462,12 @@ Persistent:
   Base: 000034:Skyrim.esm
   Scale: 0.8
   LinkedReferences:
-  - Reference: 000888:BetterSkystoneCastle-StolenGoods.esp
+  - Reference: 0008C4:BetterSkystoneCastle-StolenGoods.esp
+  - KeywordOrReference: 0F04A0:BetterSkystoneCastle.esp
+    Reference: 0008A1:BetterSkystoneCastle-StolenGoods.esp
   Placement:
     Position: 21703, 6443, 8192
     Rotation: 0, 0, 3.1415927
-- MutagenObjectType: PlacedObject
-  FormKey: 000888:BetterSkystoneCastle-StolenGoods.esp
-  MajorRecordFlagsRaw: 1024
-  EditorID: BSC_ISG_HiddenShapes
-  SkyrimMajorRecordFlags:
-  - 0x400
-  VirtualMachineAdapter:
-    Scripts:
-    - Name: BSC_HiddenShapes
-      Properties:
-      - MutagenObjectType: ScriptObjectListProperty
-        Name: Casts
-        Objects:
-        - Name: ''
-          Object: 000806:BetterSkystoneCastle-StolenGoods.esp
-        - Name: ''
-          Object: 000806:BetterSkystoneCastle-StolenGoods.esp
-        - Name: ''
-          Object: 000806:BetterSkystoneCastle-StolenGoods.esp
-      - MutagenObjectType: ScriptStringListProperty
-        Name: Shapes
-        Data:
-        - Fx_Sphere03
-        - Fx_Sphere02
-        - Fx_Sphere01
-  Base: 00003B:Skyrim.esm
-  Placement:
-    Position: 21703, 6443, 8192
 - MutagenObjectType: PlacedObject
   FormKey: 00088A:BetterSkystoneCastle-StolenGoods.esp
   MajorRecordFlagsRaw: 1024
@@ -536,6 +510,81 @@ Persistent:
   Placement:
     Position: 21449.48, 6483.5195, 8290.92
     Rotation: -0.37113476, -0.34792012, -0.71944124
+- MutagenObjectType: PlacedObject
+  FormKey: 0008A1:BetterSkystoneCastle-StolenGoods.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_ISG_HintList
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_HintList
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Hints
+        Object: 0008A0:BetterSkystoneCastle-StolenGoods.esp
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 21703, 6443, 8192
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 0008C4:BetterSkystoneCastle-StolenGoods.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_ISG_HiddenShapes
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_HiddenShapes
+      Properties:
+      - MutagenObjectType: ScriptObjectListProperty
+        Name: Casts
+        Objects:
+        - Name: ''
+          Object: 000806:BetterSkystoneCastle-StolenGoods.esp
+        - Name: ''
+          Object: 000806:BetterSkystoneCastle-StolenGoods.esp
+        - Name: ''
+          Object: 000806:BetterSkystoneCastle-StolenGoods.esp
+        - Name: ''
+          Object: 000846:BetterSkystoneCastle-StolenGoods.esp
+        - Name: ''
+          Object: 000846:BetterSkystoneCastle-StolenGoods.esp
+        - Name: ''
+          Object: 000846:BetterSkystoneCastle-StolenGoods.esp
+        - Name: ''
+          Object: 000846:BetterSkystoneCastle-StolenGoods.esp
+        - Name: ''
+          Object: 000846:BetterSkystoneCastle-StolenGoods.esp
+        - Name: ''
+          Object: 000846:BetterSkystoneCastle-StolenGoods.esp
+        - Name: ''
+          Object: 000846:BetterSkystoneCastle-StolenGoods.esp
+        - Name: ''
+          Object: 000846:BetterSkystoneCastle-StolenGoods.esp
+        - Name: ''
+          Object: 00087E:BetterSkystoneCastle-StolenGoods.esp
+        - Name: ''
+          Object: 00087E:BetterSkystoneCastle-StolenGoods.esp
+      - MutagenObjectType: ScriptStringListProperty
+        Name: Shapes
+        Data:
+        - Fx_Sphere03
+        - Fx_Sphere02
+        - Fx_Sphere01
+        - EmeraldTop:0
+        - GarnetTop:0
+        - AmethystTop:0
+        - SapphireTop
+        - GarnetBottom01
+        - EmeraldBottom01
+        - RubyTop
+        - AmethystBottom01
+        - Eye02
+        - Eye01
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 21703, 6443, 8192
 Temporary:
 - MutagenObjectType: PlacedObject
   FormKey: 000804:BetterSkystoneCastle-StolenGoods.esp

@@ -1,0 +1,16 @@
+FormKey: 0F062F:BetterSkystoneCastle.esp
+VersionControl: 79128
+EditorID: BSC_Replica_ClawRuby
+Version2: 11
+ObjectBounds:
+  First: -23, -8, -17
+  Second: 8, 8, 14
+Name:
+  TargetLanguage: English
+  Value: Replica of the Ruby Dragon Claw
+Model:
+  File: Clutter\Ruins\RuinsDragonClawRuby.nif
+Keywords:
+- 0914E9:Skyrim.esm
+Value: 80
+Weight: 0.5

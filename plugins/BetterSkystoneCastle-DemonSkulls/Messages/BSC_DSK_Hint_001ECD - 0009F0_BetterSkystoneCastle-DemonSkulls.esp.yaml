@@ -1,0 +1,11 @@
+FormKey: 0009F0:BetterSkystoneCastle-DemonSkulls.esp
+EditorID: BSC_DSK_Hint_001ECD
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Its chest is hidden in Bthardamz Upper District, in the Reach.
+Name:
+  TargetLanguage: English
+  Value: Demon Skull - 071
+INAM: 0x00000000
+Flags:
+- MessageBox

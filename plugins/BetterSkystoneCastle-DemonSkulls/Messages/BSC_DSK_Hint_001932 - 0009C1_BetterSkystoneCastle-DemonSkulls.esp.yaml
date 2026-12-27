@@ -1,0 +1,11 @@
+FormKey: 0009C1:BetterSkystoneCastle-DemonSkulls.esp
+EditorID: BSC_DSK_Hint_001932
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for a demon skull chest in the Vilemyr Inn, in Ivarstead.
+Name:
+  TargetLanguage: English
+  Value: Demon Skull - 024
+INAM: 0x00000000
+Flags:
+- MessageBox

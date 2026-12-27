@@ -1,0 +1,12 @@
+FormKey: 025991:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_men_Hint_shield-of-solitude
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It is the reward of the court of Solitude for laying Potema to rest (The Wolf Queen Awakened). Its strength is set when I receive it.
+Name:
+  TargetLanguage: English
+  Value: Shield of Solitude
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

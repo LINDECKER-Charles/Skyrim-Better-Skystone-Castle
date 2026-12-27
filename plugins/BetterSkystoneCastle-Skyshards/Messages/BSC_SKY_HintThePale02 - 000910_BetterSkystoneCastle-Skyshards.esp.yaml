@@ -1,0 +1,11 @@
+FormKey: 000910:BetterSkystoneCastle-Skyshards.esp
+EditorID: BSC_SKY_HintThePale02
+Description:
+  TargetLanguage: English
+  Value: This Skyshard waits some way west of Korvanjund, in the Pale.
+Name:
+  TargetLanguage: English
+  Value: Skyshard Arcanaeum
+INAM: 0x00000000
+Flags:
+- MessageBox

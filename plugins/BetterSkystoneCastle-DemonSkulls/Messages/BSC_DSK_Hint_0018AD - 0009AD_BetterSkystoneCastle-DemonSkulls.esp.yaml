@@ -1,0 +1,11 @@
+FormKey: 0009AD:BetterSkystoneCastle-DemonSkulls.esp
+EditorID: BSC_DSK_Hint_0018AD
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A demon skull chest holds it, some way north of Winterhold.
+Name:
+  TargetLanguage: English
+  Value: Demon Skull - 004
+INAM: 0x00000000
+Flags:
+- MessageBox

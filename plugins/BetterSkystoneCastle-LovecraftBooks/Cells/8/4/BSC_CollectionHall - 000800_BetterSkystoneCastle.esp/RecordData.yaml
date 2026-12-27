@@ -61,17 +61,6 @@ Persistent:
     Position: 23500.791, 9583.473, 8192
     Rotation: 0, 0, 5.1050878
 - MutagenObjectType: PlacedObject
-  FormKey: 000B80:BetterSkystoneCastle-LovecraftBooks.esp
-  MajorRecordFlagsRaw: 1024
-  EditorID: BSC_HPL_ChestSpot
-  SkyrimMajorRecordFlags:
-  - 0x400
-  Base: 000034:Skyrim.esm
-  Scale: 0.8
-  Placement:
-    Position: 23500.791, 9583.473, 8192
-    Rotation: 0, 0, 5.1050878
-- MutagenObjectType: PlacedObject
   FormKey: 000A9A:BetterSkystoneCastle-LovecraftBooks.esp
   MajorRecordFlagsRaw: 536873984
   SkyrimMajorRecordFlags:
@@ -974,7 +963,7 @@ Persistent:
   LinkedReferences:
   - Reference: 000B2E:BetterSkystoneCastle-LovecraftBooks.esp
   Placement:
-    Position: 23389.683, 9903.375, 8290.92
+    Position: 23389.684, 9903.375, 8290.92
     Rotation: -0.47729474, -0.16566744, -0.30867475
 - MutagenObjectType: PlacedObject
   FormKey: 000B2E:BetterSkystoneCastle-LovecraftBooks.esp
@@ -984,8 +973,39 @@ Persistent:
   - 0x400
   Base: 000034:Skyrim.esm
   Placement:
-    Position: 23389.683, 9903.375, 8290.92
+    Position: 23389.684, 9903.375, 8290.92
     Rotation: -0.47729474, -0.16566744, -0.30867475
+- MutagenObjectType: PlacedObject
+  FormKey: 000B31:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_HPL_HintList
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_HintList
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Hints
+        Object: 000B30:BetterSkystoneCastle-LovecraftBooks.esp
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 23500.791, 9583.473, 8192
+    Rotation: 0, 0, 5.1050878
+- MutagenObjectType: PlacedObject
+  FormKey: 000B80:BetterSkystoneCastle-LovecraftBooks.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_HPL_ChestSpot
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Scale: 0.8
+  LinkedReferences:
+  - KeywordOrReference: 0F04A0:BetterSkystoneCastle.esp
+    Reference: 000B31:BetterSkystoneCastle-LovecraftBooks.esp
+  Placement:
+    Position: 23500.791, 9583.473, 8192
+    Rotation: 0, 0, 5.1050878
 Temporary:
 - MutagenObjectType: PlacedObject
   FormKey: 000981:BetterSkystoneCastle-LovecraftBooks.esp

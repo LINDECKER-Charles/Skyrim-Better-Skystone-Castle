@@ -1,0 +1,11 @@
+FormKey: 000FDD:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_013D4F
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It lies in the Jarl's Longhouse, in the town of Falkreath.
+Name:
+  TargetLanguage: English
+  Value: Hooka Pipe
+INAM: 0x00000000
+Flags:
+- MessageBox

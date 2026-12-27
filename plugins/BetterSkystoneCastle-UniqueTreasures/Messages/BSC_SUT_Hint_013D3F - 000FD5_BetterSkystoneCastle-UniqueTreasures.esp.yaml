@@ -1,0 +1,11 @@
+FormKey: 000FD5:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_013D3F
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It can be found in Bolli's House, in Riften.
+Name:
+  TargetLanguage: English
+  Value: Blue Sapphire Wine Glass
+INAM: 0x00000000
+Flags:
+- MessageBox

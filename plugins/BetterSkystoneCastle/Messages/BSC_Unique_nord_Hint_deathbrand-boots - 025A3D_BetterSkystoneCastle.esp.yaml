@@ -1,0 +1,12 @@
+FormKey: 025A3D:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_nord_Hint_deathbrand-boots
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. They are in one of the four chests that the Deathbrand Treasure Map marks on Solstheim (Deathbrand).
+Name:
+  TargetLanguage: English
+  Value: Deathbrand Boots
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

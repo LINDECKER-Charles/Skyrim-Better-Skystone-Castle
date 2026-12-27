@@ -1,0 +1,11 @@
+FormKey: 000CBD:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+EditorID: BSC_MCC_Hint_00086A
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It stands in Arcadia's Cauldron, in Whiterun.
+Name:
+  TargetLanguage: English
+  Value: Bee Snowglobe
+INAM: 0x00000000
+Flags:
+- MessageBox

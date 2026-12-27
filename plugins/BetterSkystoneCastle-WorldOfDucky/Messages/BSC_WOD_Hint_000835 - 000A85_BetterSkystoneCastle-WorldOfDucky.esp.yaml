@@ -1,0 +1,11 @@
+FormKey: 000A85:BetterSkystoneCastle-WorldOfDucky.esp
+EditorID: BSC_WOD_Hint_000835
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for this duck a good walk south of Pinewatch.
+Name:
+  TargetLanguage: English
+  Value: Staggy
+INAM: 0x00000000
+Flags:
+- MessageBox

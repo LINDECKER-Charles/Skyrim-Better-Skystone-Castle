@@ -1,0 +1,16 @@
+FormKey: 025A20:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_nord_Hint_claw-emerald
+Description:
+  TargetLanguage: English
+  Value: >-
+    I do not carry it. It lies in Reachwater Rock, in the Reach, near the door that it opens (Forbidden Legend).
+
+
+    It is wanted somewhere else as well. Once it has been mine, the workbench of this armory can make a replica of it for this place.
+Name:
+  TargetLanguage: English
+  Value: Emerald Dragon Claw
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

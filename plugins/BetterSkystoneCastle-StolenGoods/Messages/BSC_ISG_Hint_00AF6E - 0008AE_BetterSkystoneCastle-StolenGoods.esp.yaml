@@ -1,0 +1,11 @@
+FormKey: 0008AE:BetterSkystoneCastle-StolenGoods.esp
+EditorID: BSC_ISG_Hint_00AF6E
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Its owner keeps it in the Arcanaeum, at the College of Winterhold.
+Name:
+  TargetLanguage: English
+  Value: Old Tome of Shalidor
+INAM: 0x00000000
+Flags:
+- MessageBox

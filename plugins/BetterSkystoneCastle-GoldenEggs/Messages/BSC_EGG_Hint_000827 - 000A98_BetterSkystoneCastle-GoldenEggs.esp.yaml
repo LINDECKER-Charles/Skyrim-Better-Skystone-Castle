@@ -1,0 +1,11 @@
+FormKey: 000A98:BetterSkystoneCastle-GoldenEggs.esp
+EditorID: BSC_EGG_Hint_000827
+Description:
+  TargetLanguage: English
+  Value: 'I do not carry it. Several of these eggs are hidden: one in Irkngthand Grand Cavern, in the Pale, and another in Blind Cliff Bastion, in the Reach.'
+Name:
+  TargetLanguage: English
+  Value: Dwemer Puzzle Egg
+INAM: 0x00000000
+Flags:
+- MessageBox

@@ -1,0 +1,11 @@
+FormKey: 000A78:BetterSkystoneCastle-GoldenEggs.esp
+EditorID: BSC_EGG_Hint_000806
+Description:
+  TargetLanguage: English
+  Value: "I do not carry it. Several of these eggs are hidden: one in Potema's Catacombs, in Haafingar, and another in Broken Fang Cave, in Whiterun Hold."
+Name:
+  TargetLanguage: English
+  Value: Flame Egg
+INAM: 0x00000000
+Flags:
+- MessageBox

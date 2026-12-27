@@ -1,0 +1,11 @@
+FormKey: 0009E5:BetterSkystoneCastle-DemonSkulls.esp
+EditorID: BSC_DSK_Hint_001EC2
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for a demon skull chest in Bronze Water Cave, in the Pale.
+Name:
+  TargetLanguage: English
+  Value: Demon Skull - 060
+INAM: 0x00000000
+Flags:
+- MessageBox

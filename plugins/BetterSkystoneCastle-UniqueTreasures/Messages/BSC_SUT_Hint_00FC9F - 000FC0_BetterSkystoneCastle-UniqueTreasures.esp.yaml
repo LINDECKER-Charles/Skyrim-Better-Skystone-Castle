@@ -1,0 +1,11 @@
+FormKey: 000FC0:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_00FC9F
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It can be found in the Pawned Prawn, in Riften.
+Name:
+  TargetLanguage: English
+  Value: Jade Fighter 2
+INAM: 0x00000000
+Flags:
+- MessageBox

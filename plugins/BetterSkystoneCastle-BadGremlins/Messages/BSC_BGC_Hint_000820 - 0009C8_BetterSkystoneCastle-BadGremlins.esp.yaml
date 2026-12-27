@@ -1,0 +1,11 @@
+FormKey: 0009C8:BetterSkystoneCastle-BadGremlins.esp
+EditorID: BSC_BGC_Hint_000820
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It stands in Blackreach.
+Name:
+  TargetLanguage: English
+  Value: Dark Elf
+INAM: 0x00000000
+Flags:
+- MessageBox

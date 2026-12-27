@@ -1,0 +1,11 @@
+FormKey: 000CAD:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+EditorID: BSC_MCC_Hint_00081D
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It can be found in Haemar's Shame, in Falkreath Hold.
+Name:
+  TargetLanguage: English
+  Value: Carousel Mammoth
+INAM: 0x00000000
+Flags:
+- MessageBox

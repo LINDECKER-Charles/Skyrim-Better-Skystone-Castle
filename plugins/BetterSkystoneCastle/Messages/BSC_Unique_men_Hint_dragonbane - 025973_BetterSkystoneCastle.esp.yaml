@@ -1,0 +1,12 @@
+FormKey: 025973:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_men_Hint_dragonbane
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It lies in Sky Haven Temple, the old seat of the Blades in the Reach. Its strength is set when I first walk in.
+Name:
+  TargetLanguage: English
+  Value: Dragonbane
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

@@ -1,0 +1,16 @@
+FormKey: 0259AE:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_men_Hint_helmet-of-the-old-gods
+Description:
+  TargetLanguage: English
+  Value: >-
+    I do not carry it. Madanach gives it if I help him out of Cidhna Mine, in Markarth (No One Escapes Cidhna Mine).
+
+
+    Its quest gives this piece or another one: either of them completes the collection.
+Name:
+  TargetLanguage: English
+  Value: Helmet of the Old Gods
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

@@ -1,0 +1,12 @@
+FormKey: 025A1C:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_nord_Hint_bloodscythe
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It lies in Gyldenhul Barrow, on Solstheim, with Haknir's treasure (Deathbrand).
+Name:
+  TargetLanguage: English
+  Value: Bloodscythe
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

@@ -1,0 +1,11 @@
+FormKey: 000CD9:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+EditorID: BSC_MCC_Hint_0008A6
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for it in the Ulen Ancestral Tomb.
+Name:
+  TargetLanguage: English
+  Value: Moth Biosphere
+INAM: 0x00000000
+Flags:
+- MessageBox

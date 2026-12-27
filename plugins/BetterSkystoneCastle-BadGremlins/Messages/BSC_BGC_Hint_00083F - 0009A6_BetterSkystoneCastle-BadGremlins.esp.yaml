@@ -1,0 +1,11 @@
+FormKey: 0009A6:BetterSkystoneCastle-BadGremlins.esp
+EditorID: BSC_BGC_Hint_00083F
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Someone left it close to the Windhelm Docks, to the east.
+Name:
+  TargetLanguage: English
+  Value: Fairy 09
+INAM: 0x00000000
+Flags:
+- MessageBox

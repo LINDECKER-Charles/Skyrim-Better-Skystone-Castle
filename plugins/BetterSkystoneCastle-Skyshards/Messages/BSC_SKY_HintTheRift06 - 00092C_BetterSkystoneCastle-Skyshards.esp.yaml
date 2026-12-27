@@ -1,0 +1,11 @@
+FormKey: 00092C:BetterSkystoneCastle-Skyshards.esp
+EditorID: BSC_SKY_HintTheRift06
+Description:
+  TargetLanguage: English
+  Value: This Skyshard rests a good walk south-east of Autumnshade Clearing, in the Rift.
+Name:
+  TargetLanguage: English
+  Value: Skyshard Arcanaeum
+INAM: 0x00000000
+Flags:
+- MessageBox

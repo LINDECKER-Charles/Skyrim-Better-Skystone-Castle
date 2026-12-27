@@ -34,19 +34,19 @@ Model:
     NewTexture: 000897:BetterSkystoneCastle.esp
     Index: 2
   - Name: wing01:0
-    NewTexture: 000897:BetterSkystoneCastle.esp
+    NewTexture: 000898:BetterSkystoneCastle.esp
     Index: 3
   - Name: wing:0
-    NewTexture: 000897:BetterSkystoneCastle.esp
+    NewTexture: 000898:BetterSkystoneCastle.esp
     Index: 4
   - Name: Bee03:0
-    NewTexture: 000897:BetterSkystoneCastle.esp
+    NewTexture: 000898:BetterSkystoneCastle.esp
     Index: 5
   - Name: Plane04
     NewTexture: 000898:BetterSkystoneCastle.esp
     Index: 6
   - Name: Warp03
-    NewTexture: 000897:BetterSkystoneCastle.esp
+    NewTexture: 000898:BetterSkystoneCastle.esp
     Index: 7
 ActivateTextOverride:
   TargetLanguage: English

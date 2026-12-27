@@ -1,0 +1,11 @@
+FormKey: 000F72:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_00138C
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A treasure chest of the wilds holds it, close to the Guardian Stones, to the north-west, in Falkreath Hold.
+Name:
+  TargetLanguage: English
+  Value: Hook Sword
+INAM: 0x00000000
+Flags:
+- MessageBox

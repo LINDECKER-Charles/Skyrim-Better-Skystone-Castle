@@ -1,0 +1,11 @@
+FormKey: 000FA0:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_0064D5
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for it in the Jarl's chambers of Mistveil Keep, in Riften.
+Name:
+  TargetLanguage: English
+  Value: Drinking Horn
+INAM: 0x00000000
+Flags:
+- MessageBox

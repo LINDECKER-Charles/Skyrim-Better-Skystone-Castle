@@ -1,0 +1,11 @@
+FormKey: 000A72:BetterSkystoneCastle-GoldenEggs.esp
+EditorID: BSC_EGG_Hint_000800
+Description:
+  TargetLanguage: English
+  Value: "I do not carry it. Several of these eggs are hidden: one in Angarvunde, and another in Treva's Watch, both in the Rift."
+Name:
+  TargetLanguage: English
+  Value: Aventurine Egg
+INAM: 0x00000000
+Flags:
+- MessageBox

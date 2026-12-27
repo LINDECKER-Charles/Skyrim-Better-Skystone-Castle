@@ -1,0 +1,11 @@
+FormKey: 000A21:BetterSkystoneCastle-HearthfireDolls.esp
+EditorID: BSC_HFD_Hint_00081A
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. This doll was left a good walk south-west of Sundered Towers, in the Reach.
+Name:
+  TargetLanguage: English
+  Value: Forsworn Doll
+INAM: 0x00000000
+Flags:
+- MessageBox

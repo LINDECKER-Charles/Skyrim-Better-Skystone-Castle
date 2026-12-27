@@ -1,0 +1,11 @@
+FormKey: 000A72:BetterSkystoneCastle-WorldOfDucky.esp
+EditorID: BSC_WOD_Hint_000822
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. This duck hides close to Korvanjund, to the north.
+Name:
+  TargetLanguage: English
+  Value: Jaggy
+INAM: 0x00000000
+Flags:
+- MessageBox

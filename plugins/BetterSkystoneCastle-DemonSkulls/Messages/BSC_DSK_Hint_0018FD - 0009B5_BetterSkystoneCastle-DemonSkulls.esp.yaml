@@ -1,0 +1,11 @@
+FormKey: 0009B5:BetterSkystoneCastle-DemonSkulls.esp
+EditorID: BSC_DSK_Hint_0018FD
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for a demon skull chest some way north-east of the Half-Moon Mill.
+Name:
+  TargetLanguage: English
+  Value: Demon Skull - 012
+INAM: 0x00000000
+Flags:
+- MessageBox

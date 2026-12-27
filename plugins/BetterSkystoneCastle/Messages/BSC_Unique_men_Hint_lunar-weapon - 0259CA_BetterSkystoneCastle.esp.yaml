@@ -1,0 +1,12 @@
+FormKey: 0259CA:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_men_Hint_lunar-weapon
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. The bandits' forge at Silent Moons Camp, in Whiterun Hold, holds a few. Any lunar mace, sword or axe will do.
+Name:
+  TargetLanguage: English
+  Value: Lunar Weapon
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

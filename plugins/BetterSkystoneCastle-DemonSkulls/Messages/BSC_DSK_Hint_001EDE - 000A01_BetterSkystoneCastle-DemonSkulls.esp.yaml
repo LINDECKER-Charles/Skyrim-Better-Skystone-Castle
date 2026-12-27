@@ -1,0 +1,11 @@
+FormKey: 000A01:BetterSkystoneCastle-DemonSkulls.esp
+EditorID: BSC_DSK_Hint_001EDE
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A demon skull chest holds it, close to the Shor's Stone, to the south.
+Name:
+  TargetLanguage: English
+  Value: Demon Skull - 088
+INAM: 0x00000000
+Flags:
+- MessageBox

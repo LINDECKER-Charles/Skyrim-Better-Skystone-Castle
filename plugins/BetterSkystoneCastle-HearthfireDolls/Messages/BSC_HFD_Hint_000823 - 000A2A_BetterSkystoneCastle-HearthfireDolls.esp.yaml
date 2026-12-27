@@ -1,0 +1,11 @@
+FormKey: 000A2A:BetterSkystoneCastle-HearthfireDolls.esp
+EditorID: BSC_HFD_Hint_000823
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. This doll was left in the Guard Barracks, in Whiterun.
+Name:
+  TargetLanguage: English
+  Value: Whiterun Guard Doll
+INAM: 0x00000000
+Flags:
+- MessageBox

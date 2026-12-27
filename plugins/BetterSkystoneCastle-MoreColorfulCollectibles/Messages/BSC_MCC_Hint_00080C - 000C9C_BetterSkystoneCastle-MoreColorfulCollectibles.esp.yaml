@@ -1,0 +1,11 @@
+FormKey: 000C9C:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+EditorID: BSC_MCC_Hint_00080C
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It stands in Volkihar Keep.
+Name:
+  TargetLanguage: English
+  Value: Bonsai 6
+INAM: 0x00000000
+Flags:
+- MessageBox

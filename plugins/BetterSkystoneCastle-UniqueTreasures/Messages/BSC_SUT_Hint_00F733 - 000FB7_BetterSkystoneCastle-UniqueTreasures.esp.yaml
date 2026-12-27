@@ -1,0 +1,11 @@
+FormKey: 000FB7:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_00F733
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A treasure chest of the wilds holds it, close to Four Skull Lookout, to the north-west. The chest is not there from the start.
+Name:
+  TargetLanguage: English
+  Value: Elk Figurine
+INAM: 0x00000000
+Flags:
+- MessageBox

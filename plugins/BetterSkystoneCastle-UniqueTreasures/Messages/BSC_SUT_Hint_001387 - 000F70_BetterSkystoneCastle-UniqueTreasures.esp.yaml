@@ -1,0 +1,11 @@
+FormKey: 000F70:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_001387
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A treasure chest of the wilds holds it, right by Cradle Stone Tower, on its west side, in the Reach.
+Name:
+  TargetLanguage: English
+  Value: Galaxy Sword
+INAM: 0x00000000
+Flags:
+- MessageBox

@@ -1,0 +1,12 @@
+FormKey: 025985:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_men_Hint_bow-of-the-hunt
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It lies in Clearspring Cave, by Clearspring Tarn, in the Rift.
+Name:
+  TargetLanguage: English
+  Value: Bow of the Hunt
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

@@ -1,0 +1,11 @@
+FormKey: 000A86:BetterSkystoneCastle-WorldOfDucky.esp
+EditorID: BSC_WOD_Hint_000836
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. This duck was last seen close to Darklight Tower, to the south-west.
+Name:
+  TargetLanguage: English
+  Value: Witchy
+INAM: 0x00000000
+Flags:
+- MessageBox

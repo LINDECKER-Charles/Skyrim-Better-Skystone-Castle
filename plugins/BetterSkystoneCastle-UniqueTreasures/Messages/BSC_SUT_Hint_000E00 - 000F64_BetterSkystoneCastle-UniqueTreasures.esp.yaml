@@ -1,0 +1,11 @@
+FormKey: 000F64:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_000E00
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for it in Castle Dour, in Solitude. The lore mode of its collection hides it.
+Name:
+  TargetLanguage: English
+  Value: Cannon Model
+INAM: 0x00000000
+Flags:
+- MessageBox

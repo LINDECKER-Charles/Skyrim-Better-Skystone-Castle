@@ -1,0 +1,11 @@
+FormKey: 000A28:BetterSkystoneCastle-HearthfireDolls.esp
+EditorID: BSC_HFD_Hint_000821
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for this doll in the barracks of Mistveil Keep, in Riften.
+Name:
+  TargetLanguage: English
+  Value: Riften Guard Doll
+INAM: 0x00000000
+Flags:
+- MessageBox

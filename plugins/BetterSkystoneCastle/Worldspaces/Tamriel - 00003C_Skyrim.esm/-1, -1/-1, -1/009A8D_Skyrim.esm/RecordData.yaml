@@ -1780,6 +1780,22 @@ Temporary:
   Placement:
     Position: -12545, -25002, -5206
 - MutagenObjectType: PlacedObject
+  FormKey: 896CD0:SkystoneCastle.esp
+  Base: 0037DA:Dawnguard.esm
+  EnableParent:
+    Reference: 021407:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: -13101, -26468, -4796
+- MutagenObjectType: PlacedObject
+  FormKey: 896CD1:SkystoneCastle.esp
+  Base: 0037D9:Dawnguard.esm
+  EnableParent:
+    Reference: 021407:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: -13111, -26462, -4789
+- MutagenObjectType: PlacedObject
   FormKey: 896CD3:SkystoneCastle.esp
   Base: 896CD2:SkystoneCastle.esp
   Scale: 0.5

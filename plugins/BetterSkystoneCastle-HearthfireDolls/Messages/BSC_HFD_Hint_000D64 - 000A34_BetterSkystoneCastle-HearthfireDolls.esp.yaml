@@ -1,0 +1,11 @@
+FormKey: 000A34:BetterSkystoneCastle-HearthfireDolls.esp
+EditorID: BSC_HFD_Hint_000D64
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for this doll in High Hrothgar, in Whiterun Hold.
+Name:
+  TargetLanguage: English
+  Value: Dragonborn Doll
+INAM: 0x00000000
+Flags:
+- MessageBox

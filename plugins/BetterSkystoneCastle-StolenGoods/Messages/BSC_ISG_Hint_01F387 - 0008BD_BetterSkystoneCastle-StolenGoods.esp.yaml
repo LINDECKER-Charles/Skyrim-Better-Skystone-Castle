@@ -1,0 +1,11 @@
+FormKey: 0008BD:BetterSkystoneCastle-StolenGoods.esp
+EditorID: BSC_ISG_Hint_01F387
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Its owner keeps it in Klimmek's House, in Ivarstead.
+Name:
+  TargetLanguage: English
+  Value: Golden Fish Sculpture
+INAM: 0x00000000
+Flags:
+- MessageBox

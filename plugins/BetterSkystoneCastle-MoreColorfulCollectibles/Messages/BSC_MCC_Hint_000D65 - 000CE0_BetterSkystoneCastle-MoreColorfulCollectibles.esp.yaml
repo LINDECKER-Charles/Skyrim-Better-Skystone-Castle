@@ -1,0 +1,11 @@
+FormKey: 000CE0:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+EditorID: BSC_MCC_Hint_000D65
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It can be found in Lund's Hut, in Whiterun Hold.
+Name:
+  TargetLanguage: English
+  Value: Cow in a Jar
+INAM: 0x00000000
+Flags:
+- MessageBox

@@ -1,0 +1,11 @@
+FormKey: 000C96:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+EditorID: BSC_MCC_Hint_000806
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It stands in Haelga's Bunkhouse, in Riften.
+Name:
+  TargetLanguage: English
+  Value: Quicksilver Statuette
+INAM: 0x00000000
+Flags:
+- MessageBox

@@ -1,0 +1,12 @@
+FormKey: 025A3B:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_nord_Hint_ahzidals-ring-of-necromancy
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It lies in Kolbjorn Barrow, on Solstheim. Ralis Sedarys needs gold to dig his way in (Unearthed).
+Name:
+  TargetLanguage: English
+  Value: Ahzidal's Ring of Necromancy
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

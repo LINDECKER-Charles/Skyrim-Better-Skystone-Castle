@@ -1,0 +1,11 @@
+FormKey: 000C9F:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+EditorID: BSC_MCC_Hint_00080F
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It stands in Tel Mithryn Apothecary.
+Name:
+  TargetLanguage: English
+  Value: Nirnroot in a Basket
+INAM: 0x00000000
+Flags:
+- MessageBox

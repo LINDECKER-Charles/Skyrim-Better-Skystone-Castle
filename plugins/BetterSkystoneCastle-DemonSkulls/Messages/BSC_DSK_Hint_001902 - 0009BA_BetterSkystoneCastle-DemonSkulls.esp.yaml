@@ -1,0 +1,11 @@
+FormKey: 0009BA:BetterSkystoneCastle-DemonSkulls.esp
+EditorID: BSC_DSK_Hint_001902
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Its chest is hidden close to Pinefrost Tower, to the north, in Haafingar.
+Name:
+  TargetLanguage: English
+  Value: Demon Skull - 017
+INAM: 0x00000000
+Flags:
+- MessageBox

@@ -1,0 +1,12 @@
+FormKey: 025A72:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_elves_Hint_linwes-gloves
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Linwe wears them in Uttering Hills Cave, in Eastmarch. The Thieves Guild sends me after him (Summerset Shadows).
+Name:
+  TargetLanguage: English
+  Value: Linwe's Gloves
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

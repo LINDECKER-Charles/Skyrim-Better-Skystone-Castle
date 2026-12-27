@@ -1,0 +1,11 @@
+FormKey: 000CB7:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+EditorID: BSC_MCC_Hint_000827
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It stands in the Pelagius Wing, in Haafingar.
+Name:
+  TargetLanguage: English
+  Value: Dovah Cheese
+INAM: 0x00000000
+Flags:
+- MessageBox

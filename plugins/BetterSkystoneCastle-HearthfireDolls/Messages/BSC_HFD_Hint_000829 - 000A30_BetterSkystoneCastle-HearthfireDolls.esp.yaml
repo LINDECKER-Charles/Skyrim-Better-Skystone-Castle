@@ -1,0 +1,11 @@
+FormKey: 000A30:BetterSkystoneCastle-HearthfireDolls.esp
+EditorID: BSC_HFD_Hint_000829
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. This doll was left in the Saarthal Excavation, in the hold of Winterhold.
+Name:
+  TargetLanguage: English
+  Value: Psiijic Doll
+INAM: 0x00000000
+Flags:
+- MessageBox

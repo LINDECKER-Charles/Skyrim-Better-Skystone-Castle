@@ -1,0 +1,11 @@
+FormKey: 000F9E:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_0064D1
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It lies in the Sleeping Giant Inn, in Riverwood.
+Name:
+  TargetLanguage: English
+  Value: Golden Tankard
+INAM: 0x00000000
+Flags:
+- MessageBox

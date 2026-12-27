@@ -5742,7 +5742,8 @@ Persistent:
   - KeywordOrReference: 06D95F:Skyrim.esm
     Reference: 020C5B:BetterSkystoneCastle.esp
   Placement:
-    Position: 6116, 1417.6, -428
+    Position: 5518.2, 2303, -300
+    Rotation: 0, 0, 1.5707964
 - MutagenObjectType: PlacedObject
   FormKey: 020C5B:BetterSkystoneCastle.esp
   MajorRecordFlagsRaw: 3072
@@ -5754,7 +5755,8 @@ Persistent:
   - KeywordOrReference: 06D95E:Skyrim.esm
     Reference: 020C5A:BetterSkystoneCastle.esp
   Placement:
-    Position: 6116, 1417.6, -428
+    Position: 5518.2, 2303, -300
+    Rotation: 0, 0, 1.5707964
 - MutagenObjectType: PlacedObject
   FormKey: 020C5C:BetterSkystoneCastle.esp
   MajorRecordFlagsRaw: 1024
@@ -5765,7 +5767,8 @@ Persistent:
   - KeywordOrReference: 06D95F:Skyrim.esm
     Reference: 020C5D:BetterSkystoneCastle.esp
   Placement:
-    Position: 6148, 1417.6, -428
+    Position: 5518.2, 2271, -300
+    Rotation: 0, 0, 1.5707964
 - MutagenObjectType: PlacedObject
   FormKey: 020C5D:BetterSkystoneCastle.esp
   MajorRecordFlagsRaw: 3072
@@ -5777,7 +5780,8 @@ Persistent:
   - KeywordOrReference: 06D95E:Skyrim.esm
     Reference: 020C5C:BetterSkystoneCastle.esp
   Placement:
-    Position: 6148, 1417.6, -428
+    Position: 5518.2, 2271, -300
+    Rotation: 0, 0, 1.5707964
 - MutagenObjectType: PlacedObject
   FormKey: 020C5E:BetterSkystoneCastle.esp
   MajorRecordFlagsRaw: 1024
@@ -5788,7 +5792,8 @@ Persistent:
   - KeywordOrReference: 06D95F:Skyrim.esm
     Reference: 020C5F:BetterSkystoneCastle.esp
   Placement:
-    Position: 6180, 1417.6, -428
+    Position: 5518.2, 2239, -300
+    Rotation: 0, 0, 1.5707964
 - MutagenObjectType: PlacedObject
   FormKey: 020C5F:BetterSkystoneCastle.esp
   MajorRecordFlagsRaw: 3072
@@ -5800,7 +5805,8 @@ Persistent:
   - KeywordOrReference: 06D95E:Skyrim.esm
     Reference: 020C5E:BetterSkystoneCastle.esp
   Placement:
-    Position: 6180, 1417.6, -428
+    Position: 5518.2, 2239, -300
+    Rotation: 0, 0, 1.5707964
 - MutagenObjectType: PlacedObject
   FormKey: 020C60:BetterSkystoneCastle.esp
   MajorRecordFlagsRaw: 1024
@@ -5811,7 +5817,8 @@ Persistent:
   - KeywordOrReference: 06D95F:Skyrim.esm
     Reference: 020C61:BetterSkystoneCastle.esp
   Placement:
-    Position: 6212, 1417.6, -428
+    Position: 5518.2, 2207, -300
+    Rotation: 0, 0, 1.5707964
 - MutagenObjectType: PlacedObject
   FormKey: 020C61:BetterSkystoneCastle.esp
   MajorRecordFlagsRaw: 3072
@@ -5823,7 +5830,8 @@ Persistent:
   - KeywordOrReference: 06D95E:Skyrim.esm
     Reference: 020C60:BetterSkystoneCastle.esp
   Placement:
-    Position: 6212, 1417.6, -428
+    Position: 5518.2, 2207, -300
+    Rotation: 0, 0, 1.5707964
 - MutagenObjectType: PlacedObject
   FormKey: 020C62:BetterSkystoneCastle.esp
   MajorRecordFlagsRaw: 1024
@@ -5834,7 +5842,8 @@ Persistent:
   - KeywordOrReference: 06D95F:Skyrim.esm
     Reference: 020C63:BetterSkystoneCastle.esp
   Placement:
-    Position: 6244, 1417.6, -428
+    Position: 5518.2, 2175, -300
+    Rotation: 0, 0, 1.5707964
 - MutagenObjectType: PlacedObject
   FormKey: 020C63:BetterSkystoneCastle.esp
   MajorRecordFlagsRaw: 3072
@@ -5846,7 +5855,8 @@ Persistent:
   - KeywordOrReference: 06D95E:Skyrim.esm
     Reference: 020C62:BetterSkystoneCastle.esp
   Placement:
-    Position: 6244, 1417.6, -428
+    Position: 5518.2, 2175, -300
+    Rotation: 0, 0, 1.5707964
 - MutagenObjectType: PlacedObject
   FormKey: 020C6D:BetterSkystoneCastle.esp
   MajorRecordFlagsRaw: 1024
@@ -7561,6 +7571,142 @@ Persistent:
     Position: 1579, 4541, 292
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
+  FormKey: 025919:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_CompanyHall_pool
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 6000, 1760, -424
+- MutagenObjectType: PlacedObject
+  FormKey: 02593C:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_GuestPool
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 085FCC:Skyrim.esm
+  Placement:
+    Position: 6115, 1759, -320
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 02593F:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 5518.2, 2303, -300
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 025940:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 5518.2, 2271, -300
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 025941:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 5518.2, 2239, -300
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 025942:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 5518.2, 2207, -300
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 025943:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 5518.2, 2175, -300
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 025944:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 6180, 1417.6, -428
+- MutagenObjectType: PlacedObject
+  FormKey: 0F0440:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_PoolSurface
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 6123, 1773, -330
+- MutagenObjectType: PlacedObject
+  FormKey: 0F0441:BetterSkystoneCastle.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_PoolRacks
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_PoolRacks
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bath
+        Object: 025944:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectListProperty
+        Name: Racks
+        Objects:
+        - Name: ''
+          Object: 020C5B:BetterSkystoneCastle.esp
+        - Name: ''
+          Object: 020C5D:BetterSkystoneCastle.esp
+        - Name: ''
+          Object: 020C5F:BetterSkystoneCastle.esp
+        - Name: ''
+          Object: 020C61:BetterSkystoneCastle.esp
+        - Name: ''
+          Object: 020C63:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectListProperty
+        Name: Spots
+        Objects:
+        - Name: ''
+          Object: 02593F:BetterSkystoneCastle.esp
+        - Name: ''
+          Object: 025940:BetterSkystoneCastle.esp
+        - Name: ''
+          Object: 025941:BetterSkystoneCastle.esp
+        - Name: ''
+          Object: 025942:BetterSkystoneCastle.esp
+        - Name: ''
+          Object: 025943:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectListProperty
+        Name: Supports
+        Objects:
+        - Name: ''
+          Object: 020C5A:BetterSkystoneCastle.esp
+        - Name: ''
+          Object: 020C5C:BetterSkystoneCastle.esp
+        - Name: ''
+          Object: 020C5E:BetterSkystoneCastle.esp
+        - Name: ''
+          Object: 020C60:BetterSkystoneCastle.esp
+        - Name: ''
+          Object: 020C62:BetterSkystoneCastle.esp
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: -2400, 0, 0
+- MutagenObjectType: PlacedObject
   FormKey: 229AC9:SkystoneCastle.esp
   MajorRecordFlagsRaw: 1024
   SkyrimMajorRecordFlags:
@@ -8134,6 +8280,9 @@ Temporary:
 - MutagenObjectType: PlacedObject
   FormKey: 020C4A:BetterSkystoneCastle.esp
   Base: 2BDF0A:SkystoneCastle.esp
+  EnableParent:
+    Reference: 024907:BetterSkystoneCastle.esp
+    Unknown: 0x000000
   Placement:
     Position: 6030, 2836, -174.5
     Rotation: 0, 0, 0.6003933
@@ -8170,72 +8319,17 @@ Temporary:
   Placement:
     Position: 6090, 2868, -174.5
 - MutagenObjectType: PlacedObject
-  FormKey: 020C4F:BetterSkystoneCastle.esp
-  Base: 0DB894:Skyrim.esm
-  Placement:
-    Position: 6345, 1504, -428
-    Rotation: 0, 0, 1.5707964
-- MutagenObjectType: PlacedObject
-  FormKey: 020C50:BetterSkystoneCastle.esp
-  Base: 072E9F:Skyrim.esm
-  Placement:
-    Position: 6345, 1760, -428
-    Rotation: 0, 0, 1.5707964
-- MutagenObjectType: PlacedObject
-  FormKey: 020C51:BetterSkystoneCastle.esp
-  Base: 0DB895:Skyrim.esm
-  Placement:
-    Position: 6345, 2004, -428
-    Rotation: 0, 0, 1.5707964
-- MutagenObjectType: PlacedObject
   FormKey: 020C52:BetterSkystoneCastle.esp
   Base: 08E5FE:Skyrim.esm
   Placement:
-    Position: 6100, 1417.6, -428
+    Position: 5518.2, 2319, -300
+    Rotation: 0, 0, 1.5707964
 - MutagenObjectType: PlacedObject
   FormKey: 020C53:BetterSkystoneCastle.esp
   Base: 08E5FE:Skyrim.esm
   Placement:
-    Position: 6260, 1417.6, -428
-- MutagenObjectType: PlacedObject
-  FormKey: 020C54:BetterSkystoneCastle.esp
-  Base: 05B198:Skyrim.esm
-  Scale: 0.85
-  Placement:
-    Position: 6148, 2085, -428
-- MutagenObjectType: PlacedObject
-  FormKey: 020C55:BetterSkystoneCastle.esp
-  Base: 019B1A:Skyrim.esm
-  Placement:
-    Position: 6190, 1760, -427.5
-    Rotation: 0, 0, 0.39968038
-- MutagenObjectType: PlacedObject
-  FormKey: 020C56:BetterSkystoneCastle.esp
-  Base: 019B19:Skyrim.esm
-  Scale: 0.9
-  Placement:
-    Position: 6250, 1530, -427.35
-    Rotation: 0, 0, 1.2007866
-- MutagenObjectType: PlacedObject
-  FormKey: 020C57:BetterSkystoneCastle.esp
-  Base: 019B18:Skyrim.esm
-  Scale: 0.95
-  Placement:
-    Position: 6250, 1960, -427.2
-    Rotation: 0, 0, 2.2008603
-- MutagenObjectType: PlacedObject
-  FormKey: 020C58:BetterSkystoneCastle.esp
-  Base: 019B16:Skyrim.esm
-  Placement:
-    Position: 6330, 1755, -427.05
-    Rotation: 0, 0, 0.9005899
-- MutagenObjectType: PlacedObject
-  FormKey: 020C59:BetterSkystoneCastle.esp
-  Base: 019B15:Skyrim.esm
-  Scale: 1.1
-  Placement:
-    Position: 6200, 2000, -426.9
-    Rotation: 0, 0, 0.099483766
+    Position: 5518.2, 2159, -300
+    Rotation: 0, 0, 1.5707964
 - MutagenObjectType: PlacedObject
   FormKey: 020C64:BetterSkystoneCastle.esp
   Base: 000021:Skyrim.esm
@@ -8281,50 +8375,6 @@ Temporary:
   Placement:
     Position: 6090, 2868, -206
 - MutagenObjectType: PlacedObject
-  FormKey: 020C68:BetterSkystoneCastle.esp
-  Base: 000021:Skyrim.esm
-  Primitive:
-    Bounds: 50, 80, 90
-    Color: '#00CC4C33'
-    Unknown: 0.15
-    Type: Box
-  CollisionLayer: 49
-  Placement:
-    Position: 6345, 1504, -390
-- MutagenObjectType: PlacedObject
-  FormKey: 020C69:BetterSkystoneCastle.esp
-  Base: 000021:Skyrim.esm
-  Primitive:
-    Bounds: 50, 80, 90
-    Color: '#00CC4C33'
-    Unknown: 0.15
-    Type: Box
-  CollisionLayer: 49
-  Placement:
-    Position: 6345, 1760, -390
-- MutagenObjectType: PlacedObject
-  FormKey: 020C6A:BetterSkystoneCastle.esp
-  Base: 000021:Skyrim.esm
-  Primitive:
-    Bounds: 50, 80, 90
-    Color: '#00CC4C33'
-    Unknown: 0.15
-    Type: Box
-  CollisionLayer: 49
-  Placement:
-    Position: 6345, 2004, -390
-- MutagenObjectType: PlacedObject
-  FormKey: 020C6B:BetterSkystoneCastle.esp
-  Base: 000021:Skyrim.esm
-  Primitive:
-    Bounds: 148, 86, 90
-    Color: '#00CC4C33'
-    Unknown: 0.15
-    Type: Box
-  CollisionLayer: 49
-  Placement:
-    Position: 6148, 2085, -385
-- MutagenObjectType: PlacedObject
   FormKey: 020C6C:BetterSkystoneCastle.esp
   Base: 000021:Skyrim.esm
   Primitive:
@@ -8339,6 +8389,11 @@ Temporary:
   FormKey: 020CA5:BetterSkystoneCastle.esp
   Base: 01541C:Skyrim.esm
   Scale: 1.15
+  EnableParent:
+    Reference: 02591A:BetterSkystoneCastle.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
   Placement:
     Position: 5973.7, 1129.45, -162.4
     Rotation: 1.5707964, 0, 6.2535143
@@ -8349,25 +8404,26 @@ Temporary:
     - Name: BSC_Contract
       Properties:
       - MutagenObjectType: ScriptObjectProperty
-        Name: AwayMessage
-        Object: 020CA1:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
-        Name: MeetingPlace
-        Object: 020C6E:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
-        Name: Menu
-        Object: 020CA7:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
         Name: Person
         Object: 020CA4:BetterSkystoneCastle.esp
   Base: 020CA6:BetterSkystoneCastle.esp
   Scale: 0.68
+  EnableParent:
+    Reference: 02591A:BetterSkystoneCastle.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
   Placement:
     Position: 5973.7, 1127.2, -162.4
 - MutagenObjectType: PlacedObject
   FormKey: 020CAC:BetterSkystoneCastle.esp
   Base: 01541C:Skyrim.esm
   Scale: 1.15
+  EnableParent:
+    Reference: 02591B:BetterSkystoneCastle.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
   Placement:
     Position: 5940.7, 1129.45, -162.4
     Rotation: 1.5707964, 0, 0.040142573
@@ -8378,25 +8434,26 @@ Temporary:
     - Name: BSC_Contract
       Properties:
       - MutagenObjectType: ScriptObjectProperty
-        Name: AwayMessage
-        Object: 020CA1:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
-        Name: MeetingPlace
-        Object: 020C6E:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
-        Name: Menu
-        Object: 020CAE:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
         Name: Person
         Object: 020CAB:BetterSkystoneCastle.esp
   Base: 020CAD:BetterSkystoneCastle.esp
   Scale: 0.68
+  EnableParent:
+    Reference: 02591B:BetterSkystoneCastle.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
   Placement:
     Position: 5940.7, 1127.2, -162.4
 - MutagenObjectType: PlacedObject
   FormKey: 020CB3:BetterSkystoneCastle.esp
   Base: 01541C:Skyrim.esm
   Scale: 1.15
+  EnableParent:
+    Reference: 02591C:BetterSkystoneCastle.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
   Placement:
     Position: 5973.7, 1129.45, -191.6
     Rotation: 1.5707964, 0, 6.2325706
@@ -8407,25 +8464,26 @@ Temporary:
     - Name: BSC_Contract
       Properties:
       - MutagenObjectType: ScriptObjectProperty
-        Name: AwayMessage
-        Object: 020CA1:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
-        Name: MeetingPlace
-        Object: 020C6E:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
-        Name: Menu
-        Object: 020CB5:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
         Name: Person
         Object: 020CB2:BetterSkystoneCastle.esp
   Base: 020CB4:BetterSkystoneCastle.esp
   Scale: 0.68
+  EnableParent:
+    Reference: 02591C:BetterSkystoneCastle.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
   Placement:
     Position: 5973.7, 1127.2, -191.6
 - MutagenObjectType: PlacedObject
   FormKey: 020CBA:BetterSkystoneCastle.esp
   Base: 01541C:Skyrim.esm
   Scale: 1.15
+  EnableParent:
+    Reference: 02591D:BetterSkystoneCastle.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
   Placement:
     Position: 5940.7, 1129.45, -191.6
     Rotation: 1.5707964, 0, 0.019198623
@@ -8436,25 +8494,26 @@ Temporary:
     - Name: BSC_Contract
       Properties:
       - MutagenObjectType: ScriptObjectProperty
-        Name: AwayMessage
-        Object: 020CA1:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
-        Name: MeetingPlace
-        Object: 020C6E:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
-        Name: Menu
-        Object: 020CBC:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
         Name: Person
         Object: 020CB9:BetterSkystoneCastle.esp
   Base: 020CBB:BetterSkystoneCastle.esp
   Scale: 0.68
+  EnableParent:
+    Reference: 02591D:BetterSkystoneCastle.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
   Placement:
     Position: 5940.7, 1127.2, -191.6
 - MutagenObjectType: PlacedObject
   FormKey: 020CC1:BetterSkystoneCastle.esp
   Base: 01541C:Skyrim.esm
   Scale: 1.15
+  EnableParent:
+    Reference: 02591E:BetterSkystoneCastle.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
   Placement:
     Position: 5904.5, 1129.45, -162.4
     Rotation: 1.5707964, 0, 6.243043
@@ -8465,25 +8524,26 @@ Temporary:
     - Name: BSC_Contract
       Properties:
       - MutagenObjectType: ScriptObjectProperty
-        Name: AwayMessage
-        Object: 020CA1:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
-        Name: MeetingPlace
-        Object: 020C6E:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
-        Name: Menu
-        Object: 020CC3:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
         Name: Person
         Object: 020CC0:BetterSkystoneCastle.esp
   Base: 020CC2:BetterSkystoneCastle.esp
   Scale: 0.68
+  EnableParent:
+    Reference: 02591E:BetterSkystoneCastle.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
   Placement:
     Position: 5904.5, 1127.2, -162.4
 - MutagenObjectType: PlacedObject
   FormKey: 020CC8:BetterSkystoneCastle.esp
   Base: 01541C:Skyrim.esm
   Scale: 1.15
+  EnableParent:
+    Reference: 02591F:BetterSkystoneCastle.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
   Placement:
     Position: 5904.5, 1129.45, -191.6
     Rotation: 1.5707964, 0, 6.2535143
@@ -8494,25 +8554,26 @@ Temporary:
     - Name: BSC_Contract
       Properties:
       - MutagenObjectType: ScriptObjectProperty
-        Name: AwayMessage
-        Object: 020CA1:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
-        Name: MeetingPlace
-        Object: 020C6E:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
-        Name: Menu
-        Object: 020CCA:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
         Name: Person
         Object: 020CC7:BetterSkystoneCastle.esp
   Base: 020CC9:BetterSkystoneCastle.esp
   Scale: 0.68
+  EnableParent:
+    Reference: 02591F:BetterSkystoneCastle.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
   Placement:
     Position: 5904.5, 1127.2, -191.6
 - MutagenObjectType: PlacedObject
   FormKey: 020CCF:BetterSkystoneCastle.esp
   Base: 01541C:Skyrim.esm
   Scale: 1.15
+  EnableParent:
+    Reference: 025920:BetterSkystoneCastle.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
   Placement:
     Position: 5835.3, 1129.45, -162.4
     Rotation: 1.5707964, 0, 0.040142573
@@ -8523,25 +8584,26 @@ Temporary:
     - Name: BSC_Contract
       Properties:
       - MutagenObjectType: ScriptObjectProperty
-        Name: AwayMessage
-        Object: 020CA1:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
-        Name: MeetingPlace
-        Object: 020C6E:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
-        Name: Menu
-        Object: 020CD1:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
         Name: Person
         Object: 020CCE:BetterSkystoneCastle.esp
   Base: 020CD0:BetterSkystoneCastle.esp
   Scale: 0.68
+  EnableParent:
+    Reference: 025920:BetterSkystoneCastle.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
   Placement:
     Position: 5835.3, 1127.2, -162.4
 - MutagenObjectType: PlacedObject
   FormKey: 020CD7:BetterSkystoneCastle.esp
   Base: 01541C:Skyrim.esm
   Scale: 1.15
+  EnableParent:
+    Reference: 025921:BetterSkystoneCastle.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
   Placement:
     Position: 5835.3, 1129.45, -191.6
     Rotation: 1.5707964, 0, 0.019198623
@@ -8552,25 +8614,26 @@ Temporary:
     - Name: BSC_Contract
       Properties:
       - MutagenObjectType: ScriptObjectProperty
-        Name: AwayMessage
-        Object: 020CA1:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
-        Name: MeetingPlace
-        Object: 020C6E:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
-        Name: Menu
-        Object: 020CD9:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
         Name: Person
         Object: 020CD6:BetterSkystoneCastle.esp
   Base: 020CD8:BetterSkystoneCastle.esp
   Scale: 0.68
+  EnableParent:
+    Reference: 025921:BetterSkystoneCastle.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
   Placement:
     Position: 5835.3, 1127.2, -191.6
 - MutagenObjectType: PlacedObject
   FormKey: 020CDF:BetterSkystoneCastle.esp
   Base: 01541C:Skyrim.esm
   Scale: 1.15
+  EnableParent:
+    Reference: 025922:BetterSkystoneCastle.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
   Placement:
     Position: 5802.3, 1129.45, -162.4
     Rotation: 1.5707964, 0, 6.2325706
@@ -8581,25 +8644,26 @@ Temporary:
     - Name: BSC_Contract
       Properties:
       - MutagenObjectType: ScriptObjectProperty
-        Name: AwayMessage
-        Object: 020CA1:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
-        Name: MeetingPlace
-        Object: 020C6E:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
-        Name: Menu
-        Object: 020CE1:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
         Name: Person
         Object: 020CDE:BetterSkystoneCastle.esp
   Base: 020CE0:BetterSkystoneCastle.esp
   Scale: 0.68
+  EnableParent:
+    Reference: 025922:BetterSkystoneCastle.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
   Placement:
     Position: 5802.3, 1127.2, -162.4
 - MutagenObjectType: PlacedObject
   FormKey: 020CE6:BetterSkystoneCastle.esp
   Base: 01541C:Skyrim.esm
   Scale: 1.15
+  EnableParent:
+    Reference: 025923:BetterSkystoneCastle.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
   Placement:
     Position: 5802.3, 1129.45, -191.6
     Rotation: 1.5707964, 0, 6.243043
@@ -8610,25 +8674,26 @@ Temporary:
     - Name: BSC_Contract
       Properties:
       - MutagenObjectType: ScriptObjectProperty
-        Name: AwayMessage
-        Object: 020CA1:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
-        Name: MeetingPlace
-        Object: 020C6E:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
-        Name: Menu
-        Object: 020CE8:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
         Name: Person
         Object: 020CE5:BetterSkystoneCastle.esp
   Base: 020CE7:BetterSkystoneCastle.esp
   Scale: 0.68
+  EnableParent:
+    Reference: 025923:BetterSkystoneCastle.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
   Placement:
     Position: 5802.3, 1127.2, -191.6
 - MutagenObjectType: PlacedObject
   FormKey: 020CEE:BetterSkystoneCastle.esp
   Base: 015421:Skyrim.esm
   Scale: 1.15
+  EnableParent:
+    Reference: 025924:BetterSkystoneCastle.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
   Placement:
     Position: 6228.7, 1129.45, -162.4
     Rotation: 1.5707964, 0, 6.2535143
@@ -8639,25 +8704,26 @@ Temporary:
     - Name: BSC_Contract
       Properties:
       - MutagenObjectType: ScriptObjectProperty
-        Name: AwayMessage
-        Object: 020CA1:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
-        Name: MeetingPlace
-        Object: 020C6E:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
-        Name: Menu
-        Object: 020CF0:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
         Name: Person
         Object: 020CED:BetterSkystoneCastle.esp
   Base: 020CEF:BetterSkystoneCastle.esp
   Scale: 0.68
+  EnableParent:
+    Reference: 025924:BetterSkystoneCastle.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
   Placement:
     Position: 6228.7, 1127.2, -162.4
 - MutagenObjectType: PlacedObject
   FormKey: 020CF5:BetterSkystoneCastle.esp
   Base: 015421:Skyrim.esm
   Scale: 1.15
+  EnableParent:
+    Reference: 025925:BetterSkystoneCastle.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
   Placement:
     Position: 6195.7, 1129.45, -191.6
     Rotation: 1.5707964, 0, 0.019198623
@@ -8668,25 +8734,26 @@ Temporary:
     - Name: BSC_Contract
       Properties:
       - MutagenObjectType: ScriptObjectProperty
-        Name: AwayMessage
-        Object: 020CA1:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
-        Name: MeetingPlace
-        Object: 020C6E:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
-        Name: Menu
-        Object: 020CF7:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
         Name: Person
         Object: 020CF4:BetterSkystoneCastle.esp
   Base: 020CF6:BetterSkystoneCastle.esp
   Scale: 0.68
+  EnableParent:
+    Reference: 025925:BetterSkystoneCastle.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
   Placement:
     Position: 6195.7, 1127.2, -191.6
 - MutagenObjectType: PlacedObject
   FormKey: 020CFC:BetterSkystoneCastle.esp
   Base: 015421:Skyrim.esm
   Scale: 1.15
+  EnableParent:
+    Reference: 025926:BetterSkystoneCastle.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
   Placement:
     Position: 6195.7, 1129.45, -162.4
     Rotation: 1.5707964, 0, 0.040142573
@@ -8697,25 +8764,26 @@ Temporary:
     - Name: BSC_Contract
       Properties:
       - MutagenObjectType: ScriptObjectProperty
-        Name: AwayMessage
-        Object: 020CA1:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
-        Name: MeetingPlace
-        Object: 020C6E:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
-        Name: Menu
-        Object: 020CFE:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
         Name: Person
         Object: 020CFB:BetterSkystoneCastle.esp
   Base: 020CFD:BetterSkystoneCastle.esp
   Scale: 0.68
+  EnableParent:
+    Reference: 025926:BetterSkystoneCastle.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
   Placement:
     Position: 6195.7, 1127.2, -162.4
 - MutagenObjectType: PlacedObject
   FormKey: 020D03:BetterSkystoneCastle.esp
   Base: 015421:Skyrim.esm
   Scale: 1.15
+  EnableParent:
+    Reference: 025927:BetterSkystoneCastle.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
   Placement:
     Position: 5871.5, 1129.45, -162.4
     Rotation: 1.5707964, 0, 6.2325706
@@ -8726,25 +8794,26 @@ Temporary:
     - Name: BSC_Contract
       Properties:
       - MutagenObjectType: ScriptObjectProperty
-        Name: AwayMessage
-        Object: 020CA1:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
-        Name: MeetingPlace
-        Object: 020C6E:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
-        Name: Menu
-        Object: 020D05:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
         Name: Person
         Object: 020D02:BetterSkystoneCastle.esp
   Base: 020D04:BetterSkystoneCastle.esp
   Scale: 0.68
+  EnableParent:
+    Reference: 025927:BetterSkystoneCastle.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
   Placement:
     Position: 5871.5, 1127.2, -162.4
 - MutagenObjectType: PlacedObject
   FormKey: 020D0A:BetterSkystoneCastle.esp
   Base: 015421:Skyrim.esm
   Scale: 1.15
+  EnableParent:
+    Reference: 025928:BetterSkystoneCastle.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
   Placement:
     Position: 6159.5, 1129.45, -162.4
     Rotation: 1.5707964, 0, 6.243043
@@ -8755,25 +8824,26 @@ Temporary:
     - Name: BSC_Contract
       Properties:
       - MutagenObjectType: ScriptObjectProperty
-        Name: AwayMessage
-        Object: 020CA1:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
-        Name: MeetingPlace
-        Object: 020C6E:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
-        Name: Menu
-        Object: 020D0C:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
         Name: Person
         Object: 020D09:BetterSkystoneCastle.esp
   Base: 020D0B:BetterSkystoneCastle.esp
   Scale: 0.68
+  EnableParent:
+    Reference: 025928:BetterSkystoneCastle.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
   Placement:
     Position: 6159.5, 1127.2, -162.4
 - MutagenObjectType: PlacedObject
   FormKey: 020D11:BetterSkystoneCastle.esp
   Base: 015421:Skyrim.esm
   Scale: 1.15
+  EnableParent:
+    Reference: 025929:BetterSkystoneCastle.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
   Placement:
     Position: 6159.5, 1129.45, -191.6
     Rotation: 1.5707964, 0, 6.2535143
@@ -8784,25 +8854,26 @@ Temporary:
     - Name: BSC_Contract
       Properties:
       - MutagenObjectType: ScriptObjectProperty
-        Name: AwayMessage
-        Object: 020CA1:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
-        Name: MeetingPlace
-        Object: 020C6E:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
-        Name: Menu
-        Object: 020D13:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
         Name: Person
         Object: 020D10:BetterSkystoneCastle.esp
   Base: 020D12:BetterSkystoneCastle.esp
   Scale: 0.68
+  EnableParent:
+    Reference: 025929:BetterSkystoneCastle.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
   Placement:
     Position: 6159.5, 1127.2, -191.6
 - MutagenObjectType: PlacedObject
   FormKey: 020D18:BetterSkystoneCastle.esp
   Base: 015421:Skyrim.esm
   Scale: 1.15
+  EnableParent:
+    Reference: 02592A:BetterSkystoneCastle.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
   Placement:
     Position: 6090.3, 1129.45, -162.4
     Rotation: 1.5707964, 0, 0.040142573
@@ -8813,25 +8884,26 @@ Temporary:
     - Name: BSC_Contract
       Properties:
       - MutagenObjectType: ScriptObjectProperty
-        Name: AwayMessage
-        Object: 020CA1:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
-        Name: MeetingPlace
-        Object: 020C6E:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
-        Name: Menu
-        Object: 020D1A:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
         Name: Person
         Object: 020D17:BetterSkystoneCastle.esp
   Base: 020D19:BetterSkystoneCastle.esp
   Scale: 0.68
+  EnableParent:
+    Reference: 02592A:BetterSkystoneCastle.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
   Placement:
     Position: 6090.3, 1127.2, -162.4
 - MutagenObjectType: PlacedObject
   FormKey: 020D1F:BetterSkystoneCastle.esp
   Base: 015421:Skyrim.esm
   Scale: 1.15
+  EnableParent:
+    Reference: 02592B:BetterSkystoneCastle.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
   Placement:
     Position: 6057.3, 1129.45, -162.4
     Rotation: 1.5707964, 0, 6.2325706
@@ -8842,25 +8914,26 @@ Temporary:
     - Name: BSC_Contract
       Properties:
       - MutagenObjectType: ScriptObjectProperty
-        Name: AwayMessage
-        Object: 020CA1:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
-        Name: MeetingPlace
-        Object: 020C6E:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
-        Name: Menu
-        Object: 020D21:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
         Name: Person
         Object: 020D1E:BetterSkystoneCastle.esp
   Base: 020D20:BetterSkystoneCastle.esp
   Scale: 0.68
+  EnableParent:
+    Reference: 02592B:BetterSkystoneCastle.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
   Placement:
     Position: 6057.3, 1127.2, -162.4
 - MutagenObjectType: PlacedObject
   FormKey: 020D27:BetterSkystoneCastle.esp
   Base: 015421:Skyrim.esm
   Scale: 1.15
+  EnableParent:
+    Reference: 02592C:BetterSkystoneCastle.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
   Placement:
     Position: 6090.3, 1129.45, -191.6
     Rotation: 1.5707964, 0, 0.019198623
@@ -8871,25 +8944,26 @@ Temporary:
     - Name: BSC_Contract
       Properties:
       - MutagenObjectType: ScriptObjectProperty
-        Name: AwayMessage
-        Object: 020CA1:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
-        Name: MeetingPlace
-        Object: 020C6E:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
-        Name: Menu
-        Object: 020D29:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
         Name: Person
         Object: 020D26:BetterSkystoneCastle.esp
   Base: 020D28:BetterSkystoneCastle.esp
   Scale: 0.68
+  EnableParent:
+    Reference: 02592C:BetterSkystoneCastle.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
   Placement:
     Position: 6090.3, 1127.2, -191.6
 - MutagenObjectType: PlacedObject
   FormKey: 020D2E:BetterSkystoneCastle.esp
   Base: 015421:Skyrim.esm
   Scale: 1.15
+  EnableParent:
+    Reference: 02592D:BetterSkystoneCastle.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
   Placement:
     Position: 6057.3, 1129.45, -191.6
     Rotation: 1.5707964, 0, 6.243043
@@ -8900,25 +8974,26 @@ Temporary:
     - Name: BSC_Contract
       Properties:
       - MutagenObjectType: ScriptObjectProperty
-        Name: AwayMessage
-        Object: 020CA1:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
-        Name: MeetingPlace
-        Object: 020C6E:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
-        Name: Menu
-        Object: 020D30:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
         Name: Person
         Object: 020D2D:BetterSkystoneCastle.esp
   Base: 020D2F:BetterSkystoneCastle.esp
   Scale: 0.68
+  EnableParent:
+    Reference: 02592D:BetterSkystoneCastle.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
   Placement:
     Position: 6057.3, 1127.2, -191.6
 - MutagenObjectType: PlacedObject
   FormKey: 020D35:BetterSkystoneCastle.esp
   Base: 015421:Skyrim.esm
   Scale: 1.15
+  EnableParent:
+    Reference: 02592E:BetterSkystoneCastle.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
   Placement:
     Position: 6126.5, 1129.45, -162.4
     Rotation: 1.5707964, 0, 0.02094395
@@ -8929,25 +9004,26 @@ Temporary:
     - Name: BSC_Contract
       Properties:
       - MutagenObjectType: ScriptObjectProperty
-        Name: AwayMessage
-        Object: 020CA1:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
-        Name: MeetingPlace
-        Object: 020C6E:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
-        Name: Menu
-        Object: 020D37:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
         Name: Person
         Object: 020D34:BetterSkystoneCastle.esp
   Base: 020D36:BetterSkystoneCastle.esp
   Scale: 0.68
+  EnableParent:
+    Reference: 02592E:BetterSkystoneCastle.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
   Placement:
     Position: 6126.5, 1127.2, -162.4
 - MutagenObjectType: PlacedObject
   FormKey: 020D3C:BetterSkystoneCastle.esp
   Base: 015421:Skyrim.esm
   Scale: 1.15
+  EnableParent:
+    Reference: 02592F:BetterSkystoneCastle.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
   Placement:
     Position: 6126.5, 1129.45, -191.6
     Rotation: 1.5707964, 0, 6.258751
@@ -8958,25 +9034,26 @@ Temporary:
     - Name: BSC_Contract
       Properties:
       - MutagenObjectType: ScriptObjectProperty
-        Name: AwayMessage
-        Object: 020CA1:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
-        Name: MeetingPlace
-        Object: 020C6E:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
-        Name: Menu
-        Object: 020D3E:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
         Name: Person
         Object: 020D3B:BetterSkystoneCastle.esp
   Base: 020D3D:BetterSkystoneCastle.esp
   Scale: 0.68
+  EnableParent:
+    Reference: 02592F:BetterSkystoneCastle.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
   Placement:
     Position: 6126.5, 1127.2, -191.6
 - MutagenObjectType: PlacedObject
   FormKey: 020D43:BetterSkystoneCastle.esp
   Base: A4B144:SkystoneCastle.esp
   Scale: 1.15
+  EnableParent:
+    Reference: 025931:BetterSkystoneCastle.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
   Placement:
     Position: 6418.1, 1129.45, -162.4
     Rotation: 1.5707964, 0, 3.111922
@@ -8987,25 +9064,26 @@ Temporary:
     - Name: BSC_Contract
       Properties:
       - MutagenObjectType: ScriptObjectProperty
-        Name: AwayMessage
-        Object: 020CA1:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
-        Name: MeetingPlace
-        Object: 020C6E:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
-        Name: Menu
-        Object: 020D45:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
         Name: Person
         Object: 020D42:BetterSkystoneCastle.esp
   Base: 020D44:BetterSkystoneCastle.esp
   Scale: 0.68
+  EnableParent:
+    Reference: 025931:BetterSkystoneCastle.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
   Placement:
     Position: 6418.1, 1127.2, -162.4
 - MutagenObjectType: PlacedObject
   FormKey: 020D4A:BetterSkystoneCastle.esp
   Base: A4B144:SkystoneCastle.esp
   Scale: 1.15
+  EnableParent:
+    Reference: 025932:BetterSkystoneCastle.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
   Placement:
     Position: 6385.1, 1129.45, -162.4
     Rotation: 1.5707964, 0, 3.1817353
@@ -9016,25 +9094,26 @@ Temporary:
     - Name: BSC_Contract
       Properties:
       - MutagenObjectType: ScriptObjectProperty
-        Name: AwayMessage
-        Object: 020CA1:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
-        Name: MeetingPlace
-        Object: 020C6E:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
-        Name: Menu
-        Object: 020D4C:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
         Name: Person
         Object: 020D49:BetterSkystoneCastle.esp
   Base: 020D4B:BetterSkystoneCastle.esp
   Scale: 0.68
+  EnableParent:
+    Reference: 025932:BetterSkystoneCastle.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
   Placement:
     Position: 6385.1, 1127.2, -162.4
 - MutagenObjectType: PlacedObject
   FormKey: 020D51:BetterSkystoneCastle.esp
   Base: A4B144:SkystoneCastle.esp
   Scale: 1.15
+  EnableParent:
+    Reference: 025933:BetterSkystoneCastle.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
   Placement:
     Position: 6418.1, 1129.45, -191.6
     Rotation: 1.5707964, 0, 3.0909781
@@ -9045,25 +9124,26 @@ Temporary:
     - Name: BSC_Contract
       Properties:
       - MutagenObjectType: ScriptObjectProperty
-        Name: AwayMessage
-        Object: 020CA1:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
-        Name: MeetingPlace
-        Object: 020C6E:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
-        Name: Menu
-        Object: 020D53:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
         Name: Person
         Object: 020D50:BetterSkystoneCastle.esp
   Base: 020D52:BetterSkystoneCastle.esp
   Scale: 0.68
+  EnableParent:
+    Reference: 025933:BetterSkystoneCastle.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
   Placement:
     Position: 6418.1, 1127.2, -191.6
 - MutagenObjectType: PlacedObject
   FormKey: 020D58:BetterSkystoneCastle.esp
   Base: A4B144:SkystoneCastle.esp
   Scale: 1.15
+  EnableParent:
+    Reference: 025934:BetterSkystoneCastle.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
   Placement:
     Position: 6385.1, 1129.45, -191.6
     Rotation: 1.5707964, 0, 3.1607914
@@ -9074,25 +9154,26 @@ Temporary:
     - Name: BSC_Contract
       Properties:
       - MutagenObjectType: ScriptObjectProperty
-        Name: AwayMessage
-        Object: 020CA1:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
-        Name: MeetingPlace
-        Object: 020C6E:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
-        Name: Menu
-        Object: 020D5A:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
         Name: Person
         Object: 020D57:BetterSkystoneCastle.esp
   Base: 020D59:BetterSkystoneCastle.esp
   Scale: 0.68
+  EnableParent:
+    Reference: 025934:BetterSkystoneCastle.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
   Placement:
     Position: 6385.1, 1127.2, -191.6
 - MutagenObjectType: PlacedObject
   FormKey: 020D5F:BetterSkystoneCastle.esp
   Base: A4B144:SkystoneCastle.esp
   Scale: 1.15
+  EnableParent:
+    Reference: 025935:BetterSkystoneCastle.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
   Placement:
     Position: 6348.9, 1129.45, -162.4
     Rotation: 1.5707964, 0, 3.10145
@@ -9103,25 +9184,26 @@ Temporary:
     - Name: BSC_Contract
       Properties:
       - MutagenObjectType: ScriptObjectProperty
-        Name: AwayMessage
-        Object: 020CA1:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
-        Name: MeetingPlace
-        Object: 020C6E:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
-        Name: Menu
-        Object: 020D61:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
         Name: Person
         Object: 020D5E:BetterSkystoneCastle.esp
   Base: 020D60:BetterSkystoneCastle.esp
   Scale: 0.68
+  EnableParent:
+    Reference: 025935:BetterSkystoneCastle.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
   Placement:
     Position: 6348.9, 1127.2, -162.4
 - MutagenObjectType: PlacedObject
   FormKey: 020D66:BetterSkystoneCastle.esp
   Base: A4B144:SkystoneCastle.esp
   Scale: 1.15
+  EnableParent:
+    Reference: 025936:BetterSkystoneCastle.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
   Placement:
     Position: 6315.9, 1129.45, -162.4
     Rotation: 1.5707964, 0, 3.111922
@@ -9132,25 +9214,26 @@ Temporary:
     - Name: BSC_Contract
       Properties:
       - MutagenObjectType: ScriptObjectProperty
-        Name: AwayMessage
-        Object: 020CA1:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
-        Name: MeetingPlace
-        Object: 020C6E:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
-        Name: Menu
-        Object: 020D68:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
         Name: Person
         Object: 020D65:BetterSkystoneCastle.esp
   Base: 020D67:BetterSkystoneCastle.esp
   Scale: 0.68
+  EnableParent:
+    Reference: 025936:BetterSkystoneCastle.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
   Placement:
     Position: 6315.9, 1127.2, -162.4
 - MutagenObjectType: PlacedObject
   FormKey: 020D6F:BetterSkystoneCastle.esp
   Base: A4B144:SkystoneCastle.esp
   Scale: 1.15
+  EnableParent:
+    Reference: 025937:BetterSkystoneCastle.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
   Placement:
     Position: 6348.9, 1129.45, -191.6
     Rotation: 1.5707964, 0, 3.1136672
@@ -9161,25 +9244,26 @@ Temporary:
     - Name: BSC_Contract
       Properties:
       - MutagenObjectType: ScriptObjectProperty
-        Name: AwayMessage
-        Object: 020CA1:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
-        Name: MeetingPlace
-        Object: 020C6E:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
-        Name: Menu
-        Object: 020D71:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
         Name: Person
         Object: 020D6E:BetterSkystoneCastle.esp
   Base: 020D70:BetterSkystoneCastle.esp
   Scale: 0.68
+  EnableParent:
+    Reference: 025937:BetterSkystoneCastle.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
   Placement:
     Position: 6348.9, 1127.2, -191.6
 - MutagenObjectType: PlacedObject
   FormKey: 020D78:BetterSkystoneCastle.esp
   Base: A4B144:SkystoneCastle.esp
   Scale: 1.15
+  EnableParent:
+    Reference: 025938:BetterSkystoneCastle.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
   Placement:
     Position: 6315.9, 1129.45, -191.6
     Rotation: 1.5707964, 0, 3.1730087
@@ -9190,19 +9274,15 @@ Temporary:
     - Name: BSC_Contract
       Properties:
       - MutagenObjectType: ScriptObjectProperty
-        Name: AwayMessage
-        Object: 020CA1:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
-        Name: MeetingPlace
-        Object: 020C6E:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
-        Name: Menu
-        Object: 020D7A:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
         Name: Person
         Object: 020D77:BetterSkystoneCastle.esp
   Base: 020D79:BetterSkystoneCastle.esp
   Scale: 0.68
+  EnableParent:
+    Reference: 025938:BetterSkystoneCastle.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
   Placement:
     Position: 6315.9, 1127.2, -191.6
 - MutagenObjectType: PlacedObject
@@ -9278,6 +9358,8 @@ Temporary:
         Name: Summary
         Object: 020E25:BetterSkystoneCastle.esp
   Base: 020E24:BetterSkystoneCastle.esp
+  LinkedReferences:
+  - Reference: 020C6E:BetterSkystoneCastle.esp
   Placement:
     Position: 5559.5, 1473, -234.2
     Rotation: 0, 0, 4.712389
@@ -9302,6 +9384,11 @@ Temporary:
   FormKey: 0210C1:BetterSkystoneCastle.esp
   Base: 015421:Skyrim.esm
   Scale: 1.15
+  EnableParent:
+    Reference: 025930:BetterSkystoneCastle.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
   Placement:
     Position: 6228.7, 1129.45, -191.6
     Rotation: 1.5707964, 0, 0.010471975
@@ -9312,19 +9399,15 @@ Temporary:
     - Name: BSC_Contract
       Properties:
       - MutagenObjectType: ScriptObjectProperty
-        Name: AwayMessage
-        Object: 020CA1:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
-        Name: MeetingPlace
-        Object: 020C6E:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
-        Name: Menu
-        Object: 0210C3:BetterSkystoneCastle.esp
-      - MutagenObjectType: ScriptObjectProperty
         Name: Person
         Object: 0210C0:BetterSkystoneCastle.esp
   Base: 0210C2:BetterSkystoneCastle.esp
   Scale: 0.68
+  EnableParent:
+    Reference: 025930:BetterSkystoneCastle.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
   Placement:
     Position: 6228.7, 1127.2, -191.6
 - MutagenObjectType: PlacedObject
@@ -13959,6 +14042,211 @@ Temporary:
   Placement:
     Position: 3481.881, 2776.758, 62.399384
 - MutagenObjectType: PlacedObject
+  FormKey: 0258FD:BetterSkystoneCastle.esp
+  Base: 000062:Skyrim.esm
+  Scale: 0.01
+  Placement:
+    Position: 6115, 1759, -320
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 0258FE:BetterSkystoneCastle.esp
+  Base: 077773:Skyrim.esm
+  EnableParent:
+    Reference: 024907:BetterSkystoneCastle.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 6129, 1758, -249
+- MutagenObjectType: PlacedObject
+  FormKey: 0258FF:BetterSkystoneCastle.esp
+  Base: 078DED:Skyrim.esm
+  Scale: 1.28
+  Placement:
+    Position: 6469, 1505, -88
+    Rotation: 1.5707964, 1.5707964, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 025900:BetterSkystoneCastle.esp
+  Base: 02BCC8:Skyrim.esm
+  Scale: 0.48
+  Placement:
+    Position: 6435, 1505, -86
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 025901:BetterSkystoneCastle.esp
+  Base: 10F634:Skyrim.esm
+  Scale: 0.27
+  Placement:
+    Position: 6406, 1497, -321
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 025902:BetterSkystoneCastle.esp
+  Base: 1097C8:Skyrim.esm
+  Placement:
+    Position: 6429, 1494, -318
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 025903:BetterSkystoneCastle.esp
+  Base: 078DED:Skyrim.esm
+  Scale: 1.28
+  Placement:
+    Position: 6468, 1748, -87
+    Rotation: 1.5707964, 1.5707964, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 025904:BetterSkystoneCastle.esp
+  Base: 02BCC8:Skyrim.esm
+  Scale: 0.48
+  Placement:
+    Position: 6434, 1748, -85
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 025905:BetterSkystoneCastle.esp
+  Base: 10F634:Skyrim.esm
+  Scale: 0.27
+  Placement:
+    Position: 6406, 1737, -321
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 025906:BetterSkystoneCastle.esp
+  Base: 1097C8:Skyrim.esm
+  Placement:
+    Position: 6428, 1737, -317
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 025907:BetterSkystoneCastle.esp
+  Base: 078DED:Skyrim.esm
+  Scale: 1.28
+  Placement:
+    Position: 6479, 2005, -87
+    Rotation: 1.5707964, 1.5707964, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 025908:BetterSkystoneCastle.esp
+  Base: 02BCC8:Skyrim.esm
+  Scale: 0.48
+  Placement:
+    Position: 6445, 2005, -85
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 025909:BetterSkystoneCastle.esp
+  Base: 10F634:Skyrim.esm
+  Scale: 0.27
+  Placement:
+    Position: 6406, 2007, -321
+    Rotation: 0, 0, 2.3561945
+- MutagenObjectType: PlacedObject
+  FormKey: 02590A:BetterSkystoneCastle.esp
+  Base: 1097C8:Skyrim.esm
+  Placement:
+    Position: 6439, 1994, -317
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 02590B:BetterSkystoneCastle.esp
+  Base: 0E2172:Skyrim.esm
+  Placement:
+    Position: 6488, 1890, -236
+- MutagenObjectType: PlacedObject
+  FormKey: 02590C:BetterSkystoneCastle.esp
+  Base: 0E2172:Skyrim.esm
+  Placement:
+    Position: 6480, 1598, -236
+- MutagenObjectType: PlacedObject
+  FormKey: 02590D:BetterSkystoneCastle.esp
+  Base: 0C29E0:Skyrim.esm
+  Placement:
+    Position: 6475, 2278, -302
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 02590E:BetterSkystoneCastle.esp
+  Base: 83B625:SkystoneCastle.esp
+  Placement:
+    Position: 6518, 2277, -313
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 02590F:BetterSkystoneCastle.esp
+  Base: 0C841C:Skyrim.esm
+  Placement:
+    Position: 6495, 2318, -273
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 025910:BetterSkystoneCastle.esp
+  Base: 83B627:SkystoneCastle.esp
+  Placement:
+    Position: 6488, 2263, -256
+- MutagenObjectType: PlacedObject
+  FormKey: 025911:BetterSkystoneCastle.esp
+  Base: 83B628:SkystoneCastle.esp
+  Placement:
+    Position: 6477, 2261, -266
+- MutagenObjectType: PlacedObject
+  FormKey: 025912:BetterSkystoneCastle.esp
+  Base: 83B629:SkystoneCastle.esp
+  Placement:
+    Position: 6500, 2260, -266
+- MutagenObjectType: PlacedObject
+  FormKey: 025913:BetterSkystoneCastle.esp
+  Base: 83B62B:SkystoneCastle.esp
+  Placement:
+    Position: 6461, 2310, -268
+- MutagenObjectType: PlacedObject
+  FormKey: 025914:BetterSkystoneCastle.esp
+  Base: 20B168:SkystoneCastle.esp
+  Placement:
+    Position: 6462, 2310, -273
+    Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 025915:BetterSkystoneCastle.esp
+  Base: 83B62A:SkystoneCastle.esp
+  Placement:
+    Position: 6457, 2319, -268
+    Rotation: 6.1959186, 6.2482786, 6.265732
+- MutagenObjectType: PlacedObject
+  FormKey: 025916:BetterSkystoneCastle.esp
+  Base: 83B62C:SkystoneCastle.esp
+  Placement:
+    Position: 6464, 2300, -267
+    Rotation: 0.017453292, 0.05235988, 0.2617994
+- MutagenObjectType: PlacedObject
+  FormKey: 025917:BetterSkystoneCastle.esp
+  Base: 000021:Skyrim.esm
+  Primitive:
+    Bounds: 112, 62, 90
+    Color: '#00CC4C33'
+    Unknown: 0.15
+    Type: Box
+  CollisionLayer: 49
+  Placement:
+    Position: 5660, 2354, -268
+- MutagenObjectType: PlacedObject
+  FormKey: 025918:BetterSkystoneCastle.esp
+  Base: 000021:Skyrim.esm
+  Primitive:
+    Bounds: 64, 64, 90
+    Color: '#00CC4C33'
+    Unknown: 0.15
+    Type: Box
+  CollisionLayer: 49
+  Placement:
+    Position: 6486, 2292, -268
+- MutagenObjectType: PlacedObject
+  FormKey: 02593E:BetterSkystoneCastle.esp
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_BathWater
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Bath
+        Object: 020EA9:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Undressing
+        Object: 6EC950:SkystoneCastle.esp
+  Base: 02593D:BetterSkystoneCastle.esp
+  Primitive:
+    Bounds: 720, 706, 110
+    Color: '#00CC4C33'
+    Unknown: 0.15
+    Type: Box
+  CollisionLayer: 12
+  Placement:
+    Position: 6123, 1773, -385
+- MutagenObjectType: PlacedObject
   FormKey: 030031:BetterSkystoneCastle.esp
   Base: 059A93:Skyrim.esm
   Radius: -162
@@ -15413,7 +15701,7 @@ Temporary:
     Reference: 03012C:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 2141, 1087, 452
+    Position: 2141, 1087.5, 452.5
 - MutagenObjectType: PlacedObject
   FormKey: 03143C:BetterSkystoneCastle.esp
   Base: 077FA8:Skyrim.esm
@@ -15440,7 +15728,7 @@ Temporary:
     Reference: 03012C:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 2141, 2421, 452
+    Position: 2141, 2421.5, 452.5
 - MutagenObjectType: PlacedObject
   FormKey: 03143F:BetterSkystoneCastle.esp
   Base: 077FA8:Skyrim.esm
@@ -15467,7 +15755,7 @@ Temporary:
     Reference: 03012C:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 2653, 1087, 452
+    Position: 2653, 1087.5, 452.5
 - MutagenObjectType: PlacedObject
   FormKey: 031442:BetterSkystoneCastle.esp
   Base: 077FA8:Skyrim.esm
@@ -15494,7 +15782,7 @@ Temporary:
     Reference: 03012C:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 2653, 2421, 452
+    Position: 2653, 2421.5, 452.5
 - MutagenObjectType: PlacedObject
   FormKey: 031445:BetterSkystoneCastle.esp
   Base: 077FA8:Skyrim.esm
@@ -15521,7 +15809,7 @@ Temporary:
     Reference: 03012C:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 3165, 1087, 452
+    Position: 3165, 1087.5, 452.5
 - MutagenObjectType: PlacedObject
   FormKey: 031448:BetterSkystoneCastle.esp
   Base: 077FA8:Skyrim.esm
@@ -15548,7 +15836,7 @@ Temporary:
     Reference: 03012C:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 3165, 2421, 452
+    Position: 3165, 2421.5, 452.5
 - MutagenObjectType: PlacedObject
   FormKey: 03144B:BetterSkystoneCastle.esp
   Base: 077FA8:Skyrim.esm
@@ -15575,7 +15863,7 @@ Temporary:
     Reference: 03012C:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 3677, 1087, 452
+    Position: 3677, 1087.5, 452.5
 - MutagenObjectType: PlacedObject
   FormKey: 03144E:BetterSkystoneCastle.esp
   Base: 077FA8:Skyrim.esm
@@ -15602,7 +15890,7 @@ Temporary:
     Reference: 03012C:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 3677, 2421, 452
+    Position: 3677, 2421.5, 452.5
 - MutagenObjectType: PlacedObject
   FormKey: 031464:BetterSkystoneCastle.esp
   Base: 03FA65:Skyrim.esm
@@ -15610,7 +15898,7 @@ Temporary:
     Reference: 030135:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 6485.3, 1758, -30
+    Position: 6485.3, 1758, 10
     Rotation: 0, 0, 4.712389
 - MutagenObjectType: PlacedObject
   FormKey: 031465:BetterSkystoneCastle.esp
@@ -17145,7 +17433,7 @@ Temporary:
     Reference: 0301E5:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 6517.2, 1502, -60
+    Position: 6517.2, 1502, -14
 - MutagenObjectType: PlacedObject
   FormKey: 03164A:BetterSkystoneCastle.esp
   Base: 077285:Skyrim.esm
@@ -17153,7 +17441,7 @@ Temporary:
     Reference: 0301E5:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 6518.2, 2014, -60
+    Position: 6518.2, 2014, -14
 - MutagenObjectType: PlacedObject
   FormKey: 03164B:BetterSkystoneCastle.esp
   Base: 078020:Skyrim.esm
@@ -22373,7 +22661,7 @@ Temporary:
     Reference: 038265:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 189, 1939, -1
+    Position: 189.3, 1939.3, -1
 - MutagenObjectType: PlacedObject
   FormKey: 0397E9:BetterSkystoneCastle.esp
   Base: 06ABE0:Skyrim.esm
@@ -22390,7 +22678,7 @@ Temporary:
     Reference: 038265:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 189, 1570, -1
+    Position: 189.3, 1569.7, -1
 - MutagenObjectType: PlacedObject
   FormKey: 0397EB:BetterSkystoneCastle.esp
   Base: 06ABE0:Skyrim.esm
@@ -23683,7 +23971,7 @@ Temporary:
     Reference: 038265:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 189.5, 1939.5, 183
+    Position: 189.8, 1939.8, 183
 - MutagenObjectType: PlacedObject
   FormKey: 039E22:BetterSkystoneCastle.esp
   Base: 000021:Skyrim.esm
@@ -23697,7 +23985,7 @@ Temporary:
     Reference: 038265:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 189.5, 1570.5, 183
+    Position: 189.8, 1570.2, 183
 - MutagenObjectType: PlacedObject
   FormKey: 039E23:BetterSkystoneCastle.esp
   Base: 000021:Skyrim.esm
@@ -26306,7 +26594,7 @@ Temporary:
     Reference: 04029E:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 6478, 1530, -70
+    Position: 6478, 1629, -70
 - MutagenObjectType: PlacedObject
   FormKey: 041677:BetterSkystoneCastle.esp
   Base: 0E72CB:Skyrim.esm
@@ -26315,7 +26603,7 @@ Temporary:
     Reference: 04029E:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 6478, 1974, -70
+    Position: 6478, 1879, -70
 - MutagenObjectType: PlacedObject
   FormKey: 041678:BetterSkystoneCastle.esp
   Base: 08CC92:Skyrim.esm
@@ -26488,7 +26776,7 @@ Temporary:
     Reference: 04029E:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 5615.99, 2262, -256.96
+    Position: 5615.99, 2262, -250.96
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 04168B:BetterSkystoneCastle.esp
@@ -26498,7 +26786,7 @@ Temporary:
     Reference: 04029E:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 5524.6, 2209.81, -165
+    Position: 5524.6, 2209.81, -159
 - MutagenObjectType: PlacedObject
   FormKey: 04168C:BetterSkystoneCastle.esp
   Base: 068796:Skyrim.esm
@@ -26507,7 +26795,7 @@ Temporary:
     Reference: 04029E:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 5524.56, 2268.73, -159.02
+    Position: 5524.56, 2268.73, -153.02
     Rotation: 0, 0, 0.5235988
 - MutagenObjectType: PlacedObject
   FormKey: 04168D:BetterSkystoneCastle.esp
@@ -26517,7 +26805,7 @@ Temporary:
     Reference: 04029E:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 5524.56, 2319.24, -164.67
+    Position: 5524.56, 2319.24, -158.67
     Rotation: 0, 0, 1.0471976
 - MutagenObjectType: PlacedObject
   FormKey: 04168E:BetterSkystoneCastle.esp
@@ -33229,6 +33517,13 @@ Temporary:
     Unknown: 0x000000
   Placement:
     Position: 6143, 1147, -296
+- MutagenObjectType: PlacedObject
+  FormKey: 328D2E:SkystoneCastle.esp
+  EditorID: BSC_CastleMovedHallBench
+  Base: 0C2A03:Skyrim.esm
+  Placement:
+    Position: 5660, 2343, -300
+    Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 328D32:SkystoneCastle.esp
   Base: 03B4B5:Skyrim.esm

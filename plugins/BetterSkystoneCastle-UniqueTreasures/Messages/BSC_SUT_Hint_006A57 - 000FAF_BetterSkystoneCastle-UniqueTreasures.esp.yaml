@@ -1,0 +1,11 @@
+FormKey: 000FAF:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_006A57
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for it in the Hag's Cure, in Markarth.
+Name:
+  TargetLanguage: English
+  Value: Rainbow Butterfly in a Jar
+INAM: 0x00000000
+Flags:
+- MessageBox

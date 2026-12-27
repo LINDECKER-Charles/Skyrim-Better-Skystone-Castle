@@ -1,0 +1,11 @@
+FormKey: 000FED:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_0178AE
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It can be found in the Solitude Sawmill, in Haafingar.
+Name:
+  TargetLanguage: English
+  Value: Bear Figurine
+INAM: 0x00000000
+Flags:
+- MessageBox

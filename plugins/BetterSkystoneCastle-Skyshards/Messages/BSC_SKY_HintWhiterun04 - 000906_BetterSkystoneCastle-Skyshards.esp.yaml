@@ -1,0 +1,11 @@
+FormKey: 000906:BetterSkystoneCastle-Skyshards.esp
+EditorID: BSC_SKY_HintWhiterun04
+Description:
+  TargetLanguage: English
+  Value: Look for this Skyshard a good walk east of South Brittleshin Pass, in Whiterun Hold.
+Name:
+  TargetLanguage: English
+  Value: Skyshard Arcanaeum
+INAM: 0x00000000
+Flags:
+- MessageBox

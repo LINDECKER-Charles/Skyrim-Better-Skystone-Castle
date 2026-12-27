@@ -1,0 +1,11 @@
+FormKey: 00091B:BetterSkystoneCastle-Skyshards.esp
+EditorID: BSC_SKY_HintWhiterun07
+Description:
+  TargetLanguage: English
+  Value: Look for this Skyshard some way east of Fort Sungard, in Whiterun Hold.
+Name:
+  TargetLanguage: English
+  Value: Skyshard Arcanaeum
+INAM: 0x00000000
+Flags:
+- MessageBox

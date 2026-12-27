@@ -1,0 +1,12 @@
+FormKey: 025AD1:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_dragon_Hint_miraaks-gloves
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Miraak wears them. I can only take them from him at the Summit of Apocrypha.
+Name:
+  TargetLanguage: English
+  Value: Miraak's Gloves
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

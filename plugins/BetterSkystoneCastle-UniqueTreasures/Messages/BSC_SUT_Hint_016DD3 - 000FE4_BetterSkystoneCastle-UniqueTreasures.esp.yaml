@@ -1,0 +1,11 @@
+FormKey: 000FE4:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_016DD3
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It can be found in Erikur's House, in Solitude.
+Name:
+  TargetLanguage: English
+  Value: Ship in a Bottle
+INAM: 0x00000000
+Flags:
+- MessageBox

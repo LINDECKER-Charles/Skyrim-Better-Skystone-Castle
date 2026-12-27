@@ -1,0 +1,11 @@
+FormKey: 000A7C:BetterSkystoneCastle-WorldOfDucky.esp
+EditorID: BSC_WOD_Hint_00082C
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for this duck right by Driftshade Refuge, on its north-east side.
+Name:
+  TargetLanguage: English
+  Value: Handy
+INAM: 0x00000000
+Flags:
+- MessageBox

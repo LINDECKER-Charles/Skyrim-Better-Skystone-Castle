@@ -1,0 +1,11 @@
+FormKey: 0009CE:BetterSkystoneCastle-DemonSkulls.esp
+EditorID: BSC_DSK_Hint_001EAB
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A demon skull chest holds it, right by Deep Folk Crossing, on its south-east side, in the Reach.
+Name:
+  TargetLanguage: English
+  Value: Demon Skull - 037
+INAM: 0x00000000
+Flags:
+- MessageBox

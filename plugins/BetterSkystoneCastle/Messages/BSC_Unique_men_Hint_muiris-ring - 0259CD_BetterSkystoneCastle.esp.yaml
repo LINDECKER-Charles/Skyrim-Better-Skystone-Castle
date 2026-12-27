@@ -1,0 +1,12 @@
+FormKey: 0259CD:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_men_Hint_muiris-ring
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Muiri of Markarth gives it (Mourning Never Comes), but only if I grant her second wish too.
+Name:
+  TargetLanguage: English
+  Value: Muiri's Ring
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

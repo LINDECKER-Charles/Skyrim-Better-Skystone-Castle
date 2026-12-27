@@ -1,0 +1,11 @@
+FormKey: 0009DF:BetterSkystoneCastle-DemonSkulls.esp
+EditorID: BSC_DSK_Hint_001EBC
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for a demon skull chest in Cronvangr Cave, in Eastmarch.
+Name:
+  TargetLanguage: English
+  Value: Demon Skull - 054
+INAM: 0x00000000
+Flags:
+- MessageBox

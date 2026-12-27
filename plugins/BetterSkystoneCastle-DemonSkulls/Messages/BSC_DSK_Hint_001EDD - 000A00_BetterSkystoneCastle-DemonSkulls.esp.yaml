@@ -1,0 +1,11 @@
+FormKey: 000A00:BetterSkystoneCastle-DemonSkulls.esp
+EditorID: BSC_DSK_Hint_001EDD
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for a demon skull chest in Fort Kastav Prison, in the hold of Winterhold.
+Name:
+  TargetLanguage: English
+  Value: Demon Skull - 087
+INAM: 0x00000000
+Flags:
+- MessageBox

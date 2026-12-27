@@ -31,4 +31,7 @@ Flags:
 MenuButtons:
 - Text:
     TargetLanguage: English
+    Value: People I hired
+- Text:
+    TargetLanguage: English
     Value: Close

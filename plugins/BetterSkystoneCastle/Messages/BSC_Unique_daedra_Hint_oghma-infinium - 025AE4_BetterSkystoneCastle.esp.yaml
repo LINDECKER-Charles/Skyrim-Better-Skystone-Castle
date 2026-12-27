@@ -1,0 +1,16 @@
+FormKey: 025AE4:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_daedra_Hint_oghma-infinium
+Description:
+  TargetLanguage: English
+  Value: >-
+    I do not carry it. It lies in the great box of Septimus Signus, in his outpost north of Winterhold (Discerning the Transmundane).
+
+
+    Once I have it, I must not choose a path in it: the book would vanish.
+Name:
+  TargetLanguage: English
+  Value: Oghma Infinium
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

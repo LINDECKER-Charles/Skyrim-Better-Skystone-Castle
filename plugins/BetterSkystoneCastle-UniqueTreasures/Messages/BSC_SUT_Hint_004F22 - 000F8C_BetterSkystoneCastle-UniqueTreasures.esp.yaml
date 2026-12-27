@@ -1,0 +1,11 @@
+FormKey: 000F8C:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_004F22
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It lies in the Dawnstar Barracks. The lore mode of its collection hides it.
+Name:
+  TargetLanguage: English
+  Value: 'Elder Scrolls Plate : Daggerfall'
+INAM: 0x00000000
+Flags:
+- MessageBox

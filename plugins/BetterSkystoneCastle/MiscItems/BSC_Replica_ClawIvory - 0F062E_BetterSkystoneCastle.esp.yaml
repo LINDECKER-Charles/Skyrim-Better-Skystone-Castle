@@ -1,0 +1,16 @@
+FormKey: 0F062E:BetterSkystoneCastle.esp
+VersionControl: 79128
+EditorID: BSC_Replica_ClawIvory
+Version2: 7
+ObjectBounds:
+  First: -23, -8, -17
+  Second: 8, 8, 14
+Name:
+  TargetLanguage: English
+  Value: Replica of the Ivory Dragon Claw
+Model:
+  File: Clutter\Ruins\RuinsDragonClawIvory.nif
+Keywords:
+- 0914E9:Skyrim.esm
+Value: 28
+Weight: 0.5

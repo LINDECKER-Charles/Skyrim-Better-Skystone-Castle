@@ -1,0 +1,11 @@
+FormKey: 000A1F:BetterSkystoneCastle-HearthfireDolls.esp
+EditorID: BSC_HFD_Hint_000818
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for this doll in Understone Keep, in Markarth.
+Name:
+  TargetLanguage: English
+  Value: Elven Doll
+INAM: 0x00000000
+Flags:
+- MessageBox

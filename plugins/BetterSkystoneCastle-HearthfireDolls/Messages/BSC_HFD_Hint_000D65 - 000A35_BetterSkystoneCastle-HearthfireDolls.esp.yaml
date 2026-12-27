@@ -1,0 +1,11 @@
+FormKey: 000A35:BetterSkystoneCastle-HearthfireDolls.esp
+EditorID: BSC_HFD_Hint_000D65
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. This doll lies in the Dawnstar Sanctuary, in the Pale.
+Name:
+  TargetLanguage: English
+  Value: Jester Doll
+INAM: 0x00000000
+Flags:
+- MessageBox

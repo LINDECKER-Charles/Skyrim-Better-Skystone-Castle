@@ -1,0 +1,16 @@
+FormKey: 025ADB:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_daedra_Hint_azuras-star
+Description:
+  TargetLanguage: English
+  Value: >-
+    I do not carry it. It lies in Ilinalta's Deep, in Falkreath Hold. Azura sends me there from her shrine near Winterhold, and her priestess keeps it pure (The Black Star).
+
+
+    Its quest gives this piece or another one: either of them completes the collection.
+Name:
+  TargetLanguage: English
+  Value: Azura's Star
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

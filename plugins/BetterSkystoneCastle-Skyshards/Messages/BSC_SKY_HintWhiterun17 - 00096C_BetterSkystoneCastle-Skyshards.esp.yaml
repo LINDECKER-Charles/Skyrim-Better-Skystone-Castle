@@ -1,0 +1,11 @@
+FormKey: 00096C:BetterSkystoneCastle-Skyshards.esp
+EditorID: BSC_SKY_HintWhiterun17
+Description:
+  TargetLanguage: English
+  Value: Look for this Skyshard far to the south-east of Talking Stone Camp, in Whiterun Hold.
+Name:
+  TargetLanguage: English
+  Value: Skyshard Arcanaeum
+INAM: 0x00000000
+Flags:
+- MessageBox

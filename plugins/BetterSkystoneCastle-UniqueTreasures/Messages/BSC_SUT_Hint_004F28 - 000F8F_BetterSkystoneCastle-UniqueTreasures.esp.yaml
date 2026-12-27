@@ -1,0 +1,11 @@
+FormKey: 000F8F:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_004F28
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It lies in Dead Man's Drink, in the town of Falkreath. The lore mode of its collection hides it.
+Name:
+  TargetLanguage: English
+  Value: 'Elder Scrolls Plate : Oblivion'
+INAM: 0x00000000
+Flags:
+- MessageBox

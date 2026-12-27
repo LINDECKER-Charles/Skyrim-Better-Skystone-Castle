@@ -1,0 +1,11 @@
+FormKey: 0008C2:BetterSkystoneCastle-StolenGoods.esp
+EditorID: BSC_ISG_Hint_01F3AC
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It stands in the Argonian Assemblage, in Windhelm.
+Name:
+  TargetLanguage: English
+  Value: Argonian Windchimes
+INAM: 0x00000000
+Flags:
+- MessageBox

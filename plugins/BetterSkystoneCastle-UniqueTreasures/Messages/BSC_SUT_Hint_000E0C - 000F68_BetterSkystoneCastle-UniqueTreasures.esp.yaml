@@ -1,0 +1,11 @@
+FormKey: 000F68:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_000E0C
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It lies in Dead Man's Drink, in the town of Falkreath.
+Name:
+  TargetLanguage: English
+  Value: Daedra Drink
+INAM: 0x00000000
+Flags:
+- MessageBox

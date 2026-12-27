@@ -1,0 +1,11 @@
+FormKey: 000F58:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_000DE1
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for it in Mistwatch North Tower, in Eastmarch.
+Name:
+  TargetLanguage: English
+  Value: Hammered Copper Cup
+INAM: 0x00000000
+Flags:
+- MessageBox

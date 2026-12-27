@@ -1,0 +1,11 @@
+FormKey: 000FF1:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_018E48
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for it in the Morthal Jail.
+Name:
+  TargetLanguage: English
+  Value: Executioner's War Axe
+INAM: 0x00000000
+Flags:
+- MessageBox

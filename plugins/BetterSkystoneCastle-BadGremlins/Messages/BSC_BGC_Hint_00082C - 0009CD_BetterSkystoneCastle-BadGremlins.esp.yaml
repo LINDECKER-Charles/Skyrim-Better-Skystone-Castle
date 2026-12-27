@@ -1,0 +1,11 @@
+FormKey: 0009CD:BetterSkystoneCastle-BadGremlins.esp
+EditorID: BSC_BGC_Hint_00082C
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Someone left it in the Blue Palace, in Solitude.
+Name:
+  TargetLanguage: English
+  Value: Jellyfish
+INAM: 0x00000000
+Flags:
+- MessageBox

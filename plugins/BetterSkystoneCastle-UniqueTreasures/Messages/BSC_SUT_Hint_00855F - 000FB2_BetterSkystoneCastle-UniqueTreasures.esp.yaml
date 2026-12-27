@@ -1,0 +1,11 @@
+FormKey: 000FB2:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_00855F
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for it in the Honningbrew Meadery, in Whiterun. The lore mode of its collection hides it.
+Name:
+  TargetLanguage: English
+  Value: Alien Console
+INAM: 0x00000000
+Flags:
+- MessageBox

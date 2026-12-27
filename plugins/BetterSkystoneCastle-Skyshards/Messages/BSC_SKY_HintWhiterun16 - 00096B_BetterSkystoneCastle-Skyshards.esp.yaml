@@ -1,0 +1,11 @@
+FormKey: 00096B:BetterSkystoneCastle-Skyshards.esp
+EditorID: BSC_SKY_HintWhiterun16
+Description:
+  TargetLanguage: English
+  Value: This Skyshard rests close to Whiterun Stables, to the east, in Whiterun Hold.
+Name:
+  TargetLanguage: English
+  Value: Skyshard Arcanaeum
+INAM: 0x00000000
+Flags:
+- MessageBox

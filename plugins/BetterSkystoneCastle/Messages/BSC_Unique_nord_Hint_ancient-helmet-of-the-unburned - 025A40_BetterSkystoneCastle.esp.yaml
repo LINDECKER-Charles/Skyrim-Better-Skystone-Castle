@@ -1,0 +1,12 @@
+FormKey: 025A40:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_nord_Hint_ancient-helmet-of-the-unburned
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It lies in the last halls of Labyrinthian, in Hjaalmarch, near Morokei.
+Name:
+  TargetLanguage: English
+  Value: Ancient Helmet of the Unburned
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

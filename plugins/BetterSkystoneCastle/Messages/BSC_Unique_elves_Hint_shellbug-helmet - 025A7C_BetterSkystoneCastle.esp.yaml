@@ -1,0 +1,12 @@
+FormKey: 025A7C:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_elves_Hint_shellbug-helmet
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It is made at a forge, from chitin cut from the shellbugs of the Forgotten Vale.
+Name:
+  TargetLanguage: English
+  Value: Shellbug Helmet
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

@@ -1,0 +1,11 @@
+FormKey: 0008B1:BetterSkystoneCastle-StolenGoods.esp
+EditorID: BSC_ISG_Hint_01F393
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Its owner keeps it in Morvayn Manor Chambers, in Raven Rock.
+Name:
+  TargetLanguage: English
+  Value: Large Box of Gems
+INAM: 0x00000000
+Flags:
+- MessageBox

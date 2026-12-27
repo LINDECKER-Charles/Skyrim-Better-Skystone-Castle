@@ -1,0 +1,12 @@
+FormKey: 025AFB:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_daedra_Hint_mythic-dawn-boots
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. They lie in the museum of Silus Vesuius, in Dawnstar. He wears a pair too.
+Name:
+  TargetLanguage: English
+  Value: Mythic Dawn Boots
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

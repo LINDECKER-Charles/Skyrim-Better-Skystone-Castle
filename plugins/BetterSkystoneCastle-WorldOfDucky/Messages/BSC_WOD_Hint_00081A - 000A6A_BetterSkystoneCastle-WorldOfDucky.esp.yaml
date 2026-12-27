@@ -1,0 +1,11 @@
+FormKey: 000A6A:BetterSkystoneCastle-WorldOfDucky.esp
+EditorID: BSC_WOD_Hint_00081A
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for this duck in House Gray-Mane, in Whiterun.
+Name:
+  TargetLanguage: English
+  Value: Graymucky
+INAM: 0x00000000
+Flags:
+- MessageBox

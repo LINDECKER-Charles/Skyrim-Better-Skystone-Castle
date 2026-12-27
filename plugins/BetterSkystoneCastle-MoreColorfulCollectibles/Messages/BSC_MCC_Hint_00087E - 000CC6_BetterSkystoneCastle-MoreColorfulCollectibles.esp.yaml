@@ -1,0 +1,11 @@
+FormKey: 000CC6:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+EditorID: BSC_MCC_Hint_00087E
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It stands in the Riften Warehouse.
+Name:
+  TargetLanguage: English
+  Value: Stone Globe 01
+INAM: 0x00000000
+Flags:
+- MessageBox

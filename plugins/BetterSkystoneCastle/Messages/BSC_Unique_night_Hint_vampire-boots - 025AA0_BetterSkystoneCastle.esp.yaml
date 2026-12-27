@@ -1,0 +1,12 @@
+FormKey: 025AA0:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_night_Hint_vampire-boots
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. They lie in Volkihar Keep, the castle of Lord Harkon, and in the ruins beside it.
+Name:
+  TargetLanguage: English
+  Value: Vampire Boots
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

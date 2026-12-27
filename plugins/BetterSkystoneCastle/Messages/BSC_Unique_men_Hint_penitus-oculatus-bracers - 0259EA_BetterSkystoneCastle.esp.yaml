@@ -1,0 +1,12 @@
+FormKey: 0259EA:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_men_Hint_penitus-oculatus-bracers
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. The Emperor's agents wear them. Their outpost is in Dragon Bridge, in Haafingar, and the Dark Brotherhood often crosses them.
+Name:
+  TargetLanguage: English
+  Value: Penitus Oculatus Bracers
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

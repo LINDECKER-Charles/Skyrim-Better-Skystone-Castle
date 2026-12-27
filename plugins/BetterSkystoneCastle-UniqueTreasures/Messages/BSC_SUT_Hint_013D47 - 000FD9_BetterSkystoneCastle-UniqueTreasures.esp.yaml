@@ -1,0 +1,11 @@
+FormKey: 000FD9:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_013D47
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for it in Burguk's Longhouse, in Dushnikh Yal.
+Name:
+  TargetLanguage: English
+  Value: Green Emerald Skull
+INAM: 0x00000000
+Flags:
+- MessageBox

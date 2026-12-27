@@ -1,0 +1,11 @@
+FormKey: 000A70:BetterSkystoneCastle-WorldOfDucky.esp
+EditorID: BSC_WOD_Hint_000820
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for this duck some way north-east of the Windhelm Docks.
+Name:
+  TargetLanguage: English
+  Value: Tongy
+INAM: 0x00000000
+Flags:
+- MessageBox

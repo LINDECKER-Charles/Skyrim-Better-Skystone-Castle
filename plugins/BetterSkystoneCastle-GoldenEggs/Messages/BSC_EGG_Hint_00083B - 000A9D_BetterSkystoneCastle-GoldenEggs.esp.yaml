@@ -1,0 +1,11 @@
+FormKey: 000A9D:BetterSkystoneCastle-GoldenEggs.esp
+EditorID: BSC_EGG_Hint_00083B
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. This egg is hidden a good walk north-east of Sleeping Tree Camp.
+Name:
+  TargetLanguage: English
+  Value: Golden Egg
+INAM: 0x00000000
+Flags:
+- MessageBox

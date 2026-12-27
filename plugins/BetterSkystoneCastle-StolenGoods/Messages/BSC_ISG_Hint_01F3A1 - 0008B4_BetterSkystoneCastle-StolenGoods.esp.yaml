@@ -1,0 +1,11 @@
+FormKey: 0008B4:BetterSkystoneCastle-StolenGoods.esp
+EditorID: BSC_ISG_Hint_01F3A1
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Its owner keeps it in Sylgja's House, in Shor's Stone.
+Name:
+  TargetLanguage: English
+  Value: Redbelly Diamond
+INAM: 0x00000000
+Flags:
+- MessageBox

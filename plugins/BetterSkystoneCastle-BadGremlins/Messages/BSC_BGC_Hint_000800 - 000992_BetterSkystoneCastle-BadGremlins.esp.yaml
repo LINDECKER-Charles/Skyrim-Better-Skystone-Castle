@@ -1,0 +1,11 @@
+FormKey: 000992:BetterSkystoneCastle-BadGremlins.esp
+EditorID: BSC_BGC_Hint_000800
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It stands some way south-east of Fort Neugrad, in Falkreath Hold.
+Name:
+  TargetLanguage: English
+  Value: Mudcrab in a Jar
+INAM: 0x00000000
+Flags:
+- MessageBox

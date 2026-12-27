@@ -1,0 +1,11 @@
+FormKey: 000C98:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+EditorID: BSC_MCC_Hint_000808
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It can be found in Highmoon Hall, in Morthal.
+Name:
+  TargetLanguage: English
+  Value: Bonsai 2
+INAM: 0x00000000
+Flags:
+- MessageBox

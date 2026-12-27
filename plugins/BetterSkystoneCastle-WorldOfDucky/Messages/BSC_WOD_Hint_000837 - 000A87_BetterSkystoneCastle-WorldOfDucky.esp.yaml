@@ -1,0 +1,11 @@
+FormKey: 000A87:BetterSkystoneCastle-WorldOfDucky.esp
+EditorID: BSC_WOD_Hint_000837
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. This duck hides some way north of Winterhold.
+Name:
+  TargetLanguage: English
+  Value: Wizarducky
+INAM: 0x00000000
+Flags:
+- MessageBox

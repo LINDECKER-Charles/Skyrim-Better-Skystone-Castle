@@ -1,0 +1,12 @@
+FormKey: 025AC9:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_dragon_Hint_black-book-sallow-regent
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It lies in White Ridge Barrow, on Solstheim.
+Name:
+  TargetLanguage: English
+  Value: 'Black Book: The Sallow Regent'
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

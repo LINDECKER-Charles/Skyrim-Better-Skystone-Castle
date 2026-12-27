@@ -20,11 +20,11 @@ Name:
   TargetLanguage: English
   Value: Redbelly Diamond
 Model:
-  File: ImmersiveStolenGoods\RedDiamond.nif
+  File: BSC\Casts\Diamond.nif
   AlternateTextures:
-  - Name: DiamondBottom:0
-    NewTexture: 000898:BetterSkystoneCastle.esp
-  - Name: DiamondTop:1
+  - Name: DiamondBottom:0 0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: DiamondTop:1 1
     NewTexture: 000897:BetterSkystoneCastle.esp
     Index: 1
 ActivateTextOverride:

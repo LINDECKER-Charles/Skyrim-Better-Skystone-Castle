@@ -1,0 +1,12 @@
+FormKey: 025A83:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_elves_Hint_morag-tong-hood
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. The assassins of the Morag Tong wear it, in Ashfallow Citadel on Solstheim (Served Cold). One also lies there.
+Name:
+  TargetLanguage: English
+  Value: Morag Tong Hood
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

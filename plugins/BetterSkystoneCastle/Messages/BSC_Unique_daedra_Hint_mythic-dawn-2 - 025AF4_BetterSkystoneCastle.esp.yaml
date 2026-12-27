@@ -1,0 +1,12 @@
+FormKey: 025AF4:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_daedra_Hint_mythic-dawn-2
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It lies in the museum of Silus Vesuius, in Dawnstar.
+Name:
+  TargetLanguage: English
+  Value: Mythic Dawn Commentaries 2
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

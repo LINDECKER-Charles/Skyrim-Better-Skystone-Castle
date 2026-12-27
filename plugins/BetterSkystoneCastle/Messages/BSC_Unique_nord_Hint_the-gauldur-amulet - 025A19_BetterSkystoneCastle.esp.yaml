@@ -1,0 +1,12 @@
+FormKey: 025A19:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_nord_Hint_the-gauldur-amulet
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Its three pieces are joined again in Reachwater Rock, in the Reach, at the end of Forbidden Legend.
+Name:
+  TargetLanguage: English
+  Value: The Gauldur Amulet
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

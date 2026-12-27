@@ -1,0 +1,11 @@
+FormKey: 0009F1:BetterSkystoneCastle-DemonSkulls.esp
+EditorID: BSC_DSK_Hint_001ECE
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for a demon skull chest right by the Serpent Stone, on its south side, in the hold of Winterhold.
+Name:
+  TargetLanguage: English
+  Value: Demon Skull - 072
+INAM: 0x00000000
+Flags:
+- MessageBox

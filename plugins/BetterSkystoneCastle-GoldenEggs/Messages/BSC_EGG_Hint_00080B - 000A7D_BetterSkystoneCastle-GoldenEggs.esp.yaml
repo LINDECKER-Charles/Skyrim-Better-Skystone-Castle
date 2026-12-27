@@ -1,0 +1,11 @@
+FormKey: 000A7D:BetterSkystoneCastle-GoldenEggs.esp
+EditorID: BSC_EGG_Hint_00080B
+Description:
+  TargetLanguage: English
+  Value: 'I do not carry it. Several of these eggs are hidden: one in Bleak Falls Sanctum, in Falkreath Hold, and another in Broken Oar Grotto, in Haafingar.'
+Name:
+  TargetLanguage: English
+  Value: Hist Egg
+INAM: 0x00000000
+Flags:
+- MessageBox

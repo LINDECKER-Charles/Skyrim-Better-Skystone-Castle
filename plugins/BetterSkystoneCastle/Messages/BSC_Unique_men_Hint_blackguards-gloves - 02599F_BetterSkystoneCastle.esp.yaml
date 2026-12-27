@@ -1,0 +1,12 @@
+FormKey: 02599F:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_men_Hint_blackguards-gloves
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. They are in Glover Mallory's house, in Raven Rock on Solstheim.
+Name:
+  TargetLanguage: English
+  Value: Blackguard's Gloves
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

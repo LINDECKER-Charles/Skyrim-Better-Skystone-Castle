@@ -1,0 +1,11 @@
+FormKey: 000A99:BetterSkystoneCastle-GoldenEggs.esp
+EditorID: BSC_EGG_Hint_00082B
+Description:
+  TargetLanguage: English
+  Value: 'I do not carry it. Several of these eggs are hidden: one in Lost Echo Cave, in Falkreath Hold, and another in Harmugstahl, in the Reach.'
+Name:
+  TargetLanguage: English
+  Value: Opal Egg
+INAM: 0x00000000
+Flags:
+- MessageBox

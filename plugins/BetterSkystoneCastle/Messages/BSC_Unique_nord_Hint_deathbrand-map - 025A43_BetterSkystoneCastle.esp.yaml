@@ -1,0 +1,12 @@
+FormKey: 025A43:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_nord_Hint_deathbrand-map
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. The chief of the bandits at Haknir's Shoal, on Solstheim, carries it. The book Deathbrand puts me on its trail.
+Name:
+  TargetLanguage: English
+  Value: Deathbrand Treasure Map
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

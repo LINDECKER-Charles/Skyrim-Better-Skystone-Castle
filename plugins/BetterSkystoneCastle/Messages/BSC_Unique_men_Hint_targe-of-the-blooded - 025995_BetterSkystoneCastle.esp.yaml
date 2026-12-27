@@ -1,0 +1,12 @@
+FormKey: 025995:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_men_Hint_targe-of-the-blooded
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Umana carried it into the Dwemer ruin of Alftand. She stands in its cathedral.
+Name:
+  TargetLanguage: English
+  Value: Targe of the Blooded
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

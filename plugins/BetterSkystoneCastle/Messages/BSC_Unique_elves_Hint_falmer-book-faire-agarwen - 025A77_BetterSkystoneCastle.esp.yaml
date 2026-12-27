@@ -1,0 +1,12 @@
+FormKey: 025A77:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_elves_Hint_falmer-book-faire-agarwen
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It lies in the Forgotten Vale in the script of the Falmer. Urag gro-Shub, at the College of Winterhold, trades it for this copy that I can read.
+Name:
+  TargetLanguage: English
+  Value: Diary of Faire Agarwen
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

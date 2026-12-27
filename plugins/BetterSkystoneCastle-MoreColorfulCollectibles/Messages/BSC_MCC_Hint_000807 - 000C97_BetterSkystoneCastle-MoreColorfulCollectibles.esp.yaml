@@ -1,0 +1,11 @@
+FormKey: 000C97:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+EditorID: BSC_MCC_Hint_000807
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for it in the Blue Palace, in Solitude.
+Name:
+  TargetLanguage: English
+  Value: Bonsai 1
+INAM: 0x00000000
+Flags:
+- MessageBox

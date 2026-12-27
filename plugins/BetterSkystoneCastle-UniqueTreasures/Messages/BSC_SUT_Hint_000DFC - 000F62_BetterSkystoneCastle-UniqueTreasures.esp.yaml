@@ -1,0 +1,11 @@
+FormKey: 000F62:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_000DFC
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It lies in the Temple of the Divines, in Solitude.
+Name:
+  TargetLanguage: English
+  Value: Genie Lamp
+INAM: 0x00000000
+Flags:
+- MessageBox

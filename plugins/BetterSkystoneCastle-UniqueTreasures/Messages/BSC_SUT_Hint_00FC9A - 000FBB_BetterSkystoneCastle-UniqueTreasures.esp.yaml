@@ -1,0 +1,11 @@
+FormKey: 000FBB:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_00FC9A
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for it in the Riverwood Trader.
+Name:
+  TargetLanguage: English
+  Value: Jade Dragon 3
+INAM: 0x00000000
+Flags:
+- MessageBox

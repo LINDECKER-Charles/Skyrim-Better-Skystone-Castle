@@ -2,20 +2,20 @@ FormKey: 0257F6:BetterSkystoneCastle.esp
 EditorID: BSC_Section_thieves_men
 Items:
 - 022395:BetterSkystoneCastle.esp
-- 01994F:Skyrim.esm
+- 025964:BetterSkystoneCastle.esp
 - 022398:BetterSkystoneCastle.esp
 - 022399:BetterSkystoneCastle.esp
-- 1092B8:Skyrim.esm
+- 025965:BetterSkystoneCastle.esp
 - 02239B:BetterSkystoneCastle.esp
 - 02239C:BetterSkystoneCastle.esp
 - 02239D:BetterSkystoneCastle.esp
 - 02239E:BetterSkystoneCastle.esp
 - 02239F:BetterSkystoneCastle.esp
-- 019954:Skyrim.esm
-- 019952:Skyrim.esm
-- 05598C:Skyrim.esm
-- 019958:Skyrim.esm
-- 06F266:Skyrim.esm
+- 025966:BetterSkystoneCastle.esp
+- 025968:BetterSkystoneCastle.esp
+- 025969:BetterSkystoneCastle.esp
+- 02596A:BetterSkystoneCastle.esp
+- 02596B:BetterSkystoneCastle.esp
 - 0223A3:BetterSkystoneCastle.esp
 - 02AD33:Dragonborn.esm
 - 02AD34:Dragonborn.esm
@@ -26,7 +26,7 @@ Items:
 - 0E35D8:Skyrim.esm
 - 0E35D9:Skyrim.esm
 - 0223A5:BetterSkystoneCastle.esp
-- 060CC2:Skyrim.esm
+- 02596D:BetterSkystoneCastle.esp
 - 0223A9:BetterSkystoneCastle.esp
 - 0223AA:BetterSkystoneCastle.esp
 - 0223AB:BetterSkystoneCastle.esp

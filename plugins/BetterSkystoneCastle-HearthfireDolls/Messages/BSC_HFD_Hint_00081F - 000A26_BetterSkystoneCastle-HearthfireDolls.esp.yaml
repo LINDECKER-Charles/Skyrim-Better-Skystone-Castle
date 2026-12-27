@@ -1,0 +1,11 @@
+FormKey: 000A26:BetterSkystoneCastle-HearthfireDolls.esp
+EditorID: BSC_HFD_Hint_00081F
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. This doll lies in the Guardhouse, in Morthal.
+Name:
+  TargetLanguage: English
+  Value: Hjaalmarch Guard Doll
+INAM: 0x00000000
+Flags:
+- MessageBox

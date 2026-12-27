@@ -1,0 +1,11 @@
+FormKey: 000F7A:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_001900
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It lies in the warehouse, in Windhelm.
+Name:
+  TargetLanguage: English
+  Value: Battle Arm Sword
+INAM: 0x00000000
+Flags:
+- MessageBox

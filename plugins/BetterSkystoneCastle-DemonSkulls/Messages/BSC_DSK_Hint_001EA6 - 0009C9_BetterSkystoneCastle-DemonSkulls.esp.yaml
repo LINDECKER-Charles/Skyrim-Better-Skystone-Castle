@@ -1,0 +1,11 @@
+FormKey: 0009C9:BetterSkystoneCastle-DemonSkulls.esp
+EditorID: BSC_DSK_Hint_001EA6
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Its chest is hidden some way north-west of Lost Valkygg.
+Name:
+  TargetLanguage: English
+  Value: Demon Skull - 032
+INAM: 0x00000000
+Flags:
+- MessageBox

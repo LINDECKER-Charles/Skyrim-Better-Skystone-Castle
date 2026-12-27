@@ -1,0 +1,11 @@
+FormKey: 0009EA:BetterSkystoneCastle-DemonSkulls.esp
+EditorID: BSC_DSK_Hint_001EC7
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Its chest is hidden in Purewater Run, in the Reach.
+Name:
+  TargetLanguage: English
+  Value: Demon Skull - 065
+INAM: 0x00000000
+Flags:
+- MessageBox

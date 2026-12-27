@@ -1,0 +1,11 @@
+FormKey: 000F6A:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_000E12
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for it in the Vilemyr Inn, in Ivarstead.
+Name:
+  TargetLanguage: English
+  Value: Daedra Love
+INAM: 0x00000000
+Flags:
+- MessageBox

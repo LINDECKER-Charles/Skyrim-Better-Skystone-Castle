@@ -1,0 +1,11 @@
+FormKey: 000A83:BetterSkystoneCastle-GoldenEggs.esp
+EditorID: BSC_EGG_Hint_000811
+Description:
+  TargetLanguage: English
+  Value: 'I do not carry it. Several of these eggs are hidden: one in the Brinehammer, below deck, in the Pale, and another in Orotheim, in Hjaalmarch.'
+Name:
+  TargetLanguage: English
+  Value: Cosmic Egg
+INAM: 0x00000000
+Flags:
+- MessageBox

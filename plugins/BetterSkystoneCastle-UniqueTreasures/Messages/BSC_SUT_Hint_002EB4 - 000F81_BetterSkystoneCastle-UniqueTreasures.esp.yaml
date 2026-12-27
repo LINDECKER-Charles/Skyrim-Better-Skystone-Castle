@@ -1,0 +1,11 @@
+FormKey: 000F81:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_002EB4
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It can be found in the Falkreath Barracks, in the town of Falkreath.
+Name:
+  TargetLanguage: English
+  Value: Ronin Sword
+INAM: 0x00000000
+Flags:
+- MessageBox

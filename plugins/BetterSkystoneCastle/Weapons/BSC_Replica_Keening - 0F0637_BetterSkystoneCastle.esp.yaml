@@ -1,0 +1,46 @@
+FormKey: 0F0637:BetterSkystoneCastle.esp
+VersionControl: 79128
+EditorID: BSC_Replica_Keening
+Version2: 11
+ObjectBounds:
+  First: -5, -9, -1
+  Second: 5, 32, 1
+Name:
+  TargetLanguage: English
+  Value: Replica of Keening
+Model:
+  File: Weapons\Keening\Keening.nif
+EquipmentType: 013F42:Skyrim.esm
+BlockBashImpact: 0183FF:Skyrim.esm
+AlternateBlockMaterial: 018401:Skyrim.esm
+Keywords:
+- 01E713:Skyrim.esm
+- 08F958:Skyrim.esm
+ImpactDataSet: 013CAC:Skyrim.esm
+FirstPersonModel: 0E49B8:Skyrim.esm
+AttackFailSound: 03C730:Skyrim.esm
+EquipSound: 03C72E:Skyrim.esm
+UnequipSound: 03C72F:Skyrim.esm
+BasicStats:
+  Value: 25
+  Weight: 4
+  Damage: 4
+Data:
+  AnimationType: OneHandDagger
+  Unused: 0x000000
+  Speed: 1.3
+  Reach: 0.7
+  Flags:
+  - DontUseFirstPersonIsAnim
+  - NotUsedInNormalCombat
+  - DontUseThirdPersonISAnim
+  NumProjectiles: 1
+  AnimationAttackMult: 1
+  Unknown2: 1056964608
+  RumbleLeftMotorStrength: 0.5
+  RumbleRightMotorStrength: 1
+  RumbleDuration: 0.33
+  Unknown3: 0x000000000000000000000000
+  Skill: OneHanded
+  Stagger: 0.25
+DetectionSoundLevel: Normal

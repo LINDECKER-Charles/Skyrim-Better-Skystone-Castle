@@ -1,0 +1,12 @@
+FormKey: 025AE8:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_daedra_Hint_saviors-hide
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Hircine makes it from the skin of Sinding, the werewolf jailed in Falkreath, if I hunt him down (Ill Met By Moonlight).
+Name:
+  TargetLanguage: English
+  Value: Savior's Hide
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

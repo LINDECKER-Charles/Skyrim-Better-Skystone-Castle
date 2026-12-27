@@ -1,0 +1,11 @@
+FormKey: 000A2E:BetterSkystoneCastle-HearthfireDolls.esp
+EditorID: BSC_HFD_Hint_000827
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for this doll in Nightingale Hall.
+Name:
+  TargetLanguage: English
+  Value: Nightingale Doll
+INAM: 0x00000000
+Flags:
+- MessageBox

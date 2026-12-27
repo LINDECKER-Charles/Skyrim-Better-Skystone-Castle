@@ -1,0 +1,12 @@
+FormKey: 025ACC:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_dragon_Hint_black-book-winds-of-change
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It lies in the barrow behind Raven Rock Mine, on Solstheim (The Final Descent).
+Name:
+  TargetLanguage: English
+  Value: 'Black Book: The Winds of Change'
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

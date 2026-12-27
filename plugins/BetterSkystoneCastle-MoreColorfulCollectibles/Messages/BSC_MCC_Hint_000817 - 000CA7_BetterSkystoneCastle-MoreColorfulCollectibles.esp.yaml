@@ -1,0 +1,11 @@
+FormKey: 000CA7:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+EditorID: BSC_MCC_Hint_000817
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It can be found in the Hall of Countenance, at the College of Winterhold.
+Name:
+  TargetLanguage: English
+  Value: Carousel Elk
+INAM: 0x00000000
+Flags:
+- MessageBox

@@ -1,0 +1,16 @@
+FormKey: 0F0636:BetterSkystoneCastle.esp
+VersionControl: 79128
+EditorID: BSC_Replica_InitiatesEwer
+Version2: 5
+ObjectBounds:
+  First: -14, -14, 0
+  Second: 16, 14, 41
+Name:
+  TargetLanguage: English
+  Value: Replica of the Initiate's Ewer
+Model:
+  File: DLC01\Clutter\DLC01SnowElfPitcher.nif
+Keywords:
+- 0914E9:Skyrim.esm
+Value: 60
+Weight: 1.5

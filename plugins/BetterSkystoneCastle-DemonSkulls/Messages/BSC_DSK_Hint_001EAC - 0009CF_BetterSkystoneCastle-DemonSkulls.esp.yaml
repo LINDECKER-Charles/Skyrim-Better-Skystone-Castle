@@ -1,0 +1,11 @@
+FormKey: 0009CF:BetterSkystoneCastle-DemonSkulls.esp
+EditorID: BSC_DSK_Hint_001EAC
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Its chest is hidden some way east of the Dark Brotherhood Sanctuary, in the town of Falkreath.
+Name:
+  TargetLanguage: English
+  Value: Demon Skull - 038
+INAM: 0x00000000
+Flags:
+- MessageBox

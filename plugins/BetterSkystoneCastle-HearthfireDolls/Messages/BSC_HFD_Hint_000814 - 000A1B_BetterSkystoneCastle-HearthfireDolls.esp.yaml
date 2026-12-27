@@ -1,0 +1,11 @@
+FormKey: 000A1B:BetterSkystoneCastle-HearthfireDolls.esp
+EditorID: BSC_HFD_Hint_000814
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. This doll was left in the Arch-Mage's Quarters, at the College of Winterhold.
+Name:
+  TargetLanguage: English
+  Value: Archmage Doll
+INAM: 0x00000000
+Flags:
+- MessageBox

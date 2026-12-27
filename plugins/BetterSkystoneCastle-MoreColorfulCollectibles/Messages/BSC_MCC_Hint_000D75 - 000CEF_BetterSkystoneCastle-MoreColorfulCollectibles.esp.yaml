@@ -1,0 +1,11 @@
+FormKey: 000CEF:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+EditorID: BSC_MCC_Hint_000D75
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It can be found in Bloodskal Barrow, on Solstheim.
+Name:
+  TargetLanguage: English
+  Value: Spriggan in a Jar
+INAM: 0x00000000
+Flags:
+- MessageBox

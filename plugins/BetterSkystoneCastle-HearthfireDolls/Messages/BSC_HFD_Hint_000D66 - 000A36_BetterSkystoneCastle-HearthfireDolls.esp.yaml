@@ -1,0 +1,11 @@
+FormKey: 000A36:BetterSkystoneCastle-HearthfireDolls.esp
+EditorID: BSC_HFD_Hint_000D66
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. This doll was left in the Hall of Countenance, at the College of Winterhold.
+Name:
+  TargetLanguage: English
+  Value: Mage Doll
+INAM: 0x00000000
+Flags:
+- MessageBox

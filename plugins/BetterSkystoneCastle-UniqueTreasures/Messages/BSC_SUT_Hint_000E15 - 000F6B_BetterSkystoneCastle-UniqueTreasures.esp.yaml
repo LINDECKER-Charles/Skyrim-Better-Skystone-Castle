@@ -1,0 +1,11 @@
+FormKey: 000F6B:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_000E15
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It lies in the Old Hroldan Inn.
+Name:
+  TargetLanguage: English
+  Value: Dremora Gold Mead
+INAM: 0x00000000
+Flags:
+- MessageBox

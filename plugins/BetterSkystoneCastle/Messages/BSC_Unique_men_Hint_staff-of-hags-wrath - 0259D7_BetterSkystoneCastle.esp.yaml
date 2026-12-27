@@ -1,0 +1,12 @@
+FormKey: 0259D7:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_men_Hint_staff-of-hags-wrath
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Silvia carries it, at the top of Darklight Tower in the Rift (Repentance).
+Name:
+  TargetLanguage: English
+  Value: Staff of Hag's Wrath
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

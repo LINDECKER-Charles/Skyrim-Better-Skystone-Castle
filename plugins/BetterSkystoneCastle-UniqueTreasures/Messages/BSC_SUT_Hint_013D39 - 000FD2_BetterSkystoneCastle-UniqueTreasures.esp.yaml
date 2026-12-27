@@ -1,0 +1,11 @@
+FormKey: 000FD2:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_013D39
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It can be found in the Drunken Huntsman, in Whiterun.
+Name:
+  TargetLanguage: English
+  Value: Lime Emerald Wine glass
+INAM: 0x00000000
+Flags:
+- MessageBox

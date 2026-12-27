@@ -1,0 +1,16 @@
+FormKey: 025A16:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_nord_Hint_horn-of-jurgen-windcaller
+Description:
+  TargetLanguage: English
+  Value: >-
+    I do not carry it. Another hand took it from the tomb of Ustengrav, in Hjaalmarch, and left a note there for me. The Greybeards ask for it.
+
+
+    Its quest takes it back. Once it is gone, the workbench of this armory can make a replica of it for this place.
+Name:
+  TargetLanguage: English
+  Value: Horn of Jurgen Windcaller
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

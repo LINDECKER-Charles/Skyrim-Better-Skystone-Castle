@@ -1,0 +1,11 @@
+FormKey: 0009FA:BetterSkystoneCastle-DemonSkulls.esp
+EditorID: BSC_DSK_Hint_001ED7
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for a demon skull chest close to Orphan's Tear, to the north-east, in Haafingar.
+Name:
+  TargetLanguage: English
+  Value: Demon Skull - 081
+INAM: 0x00000000
+Flags:
+- MessageBox

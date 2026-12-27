@@ -1,0 +1,11 @@
+FormKey: 000F9A:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_0064C9
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for it in the Hall of Countenance, at the College of Winterhold.
+Name:
+  TargetLanguage: English
+  Value: Golden Bowl
+INAM: 0x00000000
+Flags:
+- MessageBox

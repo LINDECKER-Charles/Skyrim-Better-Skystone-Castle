@@ -1,0 +1,11 @@
+FormKey: 000A69:BetterSkystoneCastle-WorldOfDucky.esp
+EditorID: BSC_WOD_Hint_000819
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. This duck hides right by Karthspire Camp, on its south-east side.
+Name:
+  TargetLanguage: English
+  Value: Sworny
+INAM: 0x00000000
+Flags:
+- MessageBox

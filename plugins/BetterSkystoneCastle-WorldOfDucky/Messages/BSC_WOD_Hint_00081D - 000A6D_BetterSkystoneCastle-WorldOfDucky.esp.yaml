@@ -1,0 +1,11 @@
+FormKey: 000A6D:BetterSkystoneCastle-WorldOfDucky.esp
+EditorID: BSC_WOD_Hint_00081D
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for this duck close to Pilgrim's Trench, to the south-east.
+Name:
+  TargetLanguage: English
+  Value: Horky
+INAM: 0x00000000
+Flags:
+- MessageBox

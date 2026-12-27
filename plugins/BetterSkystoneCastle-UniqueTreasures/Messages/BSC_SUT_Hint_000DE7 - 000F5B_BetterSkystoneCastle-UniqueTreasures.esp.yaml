@@ -1,0 +1,11 @@
+FormKey: 000F5B:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_000DE7
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for it in the Temple of Kynareth, in Whiterun.
+Name:
+  TargetLanguage: English
+  Value: Hammered Copper Jug 1
+INAM: 0x00000000
+Flags:
+- MessageBox

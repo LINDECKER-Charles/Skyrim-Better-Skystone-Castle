@@ -1,0 +1,11 @@
+FormKey: 0008C0:BetterSkystoneCastle-StolenGoods.esp
+EditorID: BSC_ISG_Hint_01F385
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Its owner keeps it in Froki's Shack, in the Rift.
+Name:
+  TargetLanguage: English
+  Value: Copper Deer Sculpture
+INAM: 0x00000000
+Flags:
+- MessageBox

@@ -1,0 +1,11 @@
+FormKey: 0009C5:BetterSkystoneCastle-DemonSkulls.esp
+EditorID: BSC_DSK_Hint_001936
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A demon skull chest holds it, close to Gloombound Mine, to the south.
+Name:
+  TargetLanguage: English
+  Value: Demon Skull - 028
+INAM: 0x00000000
+Flags:
+- MessageBox

@@ -1,0 +1,12 @@
+FormKey: 025A5B:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_elves_Hint_auriels-shield
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A Falmer warmonger carries it in the Forgotten Vale. The Ruby Paragon opens the way to him.
+Name:
+  TargetLanguage: English
+  Value: Auriel's Shield
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

@@ -1,0 +1,11 @@
+FormKey: 000CC9:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+EditorID: BSC_MCC_Hint_000881
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It stands in the White Phial, in Windhelm.
+Name:
+  TargetLanguage: English
+  Value: Thistle Globe
+INAM: 0x00000000
+Flags:
+- MessageBox

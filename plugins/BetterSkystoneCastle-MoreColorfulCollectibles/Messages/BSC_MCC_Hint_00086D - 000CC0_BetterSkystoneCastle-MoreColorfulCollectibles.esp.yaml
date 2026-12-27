@@ -1,0 +1,11 @@
+FormKey: 000CC0:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+EditorID: BSC_MCC_Hint_00086D
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It stands in Anga's Mill Common House, in the Pale.
+Name:
+  TargetLanguage: English
+  Value: Torchbug Snowglobe
+INAM: 0x00000000
+Flags:
+- MessageBox

@@ -1,0 +1,12 @@
+FormKey: 0259D0:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_men_Hint_poachers-axe
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. The bandit who sharpens it at Halted Stream Camp, in Whiterun Hold, carries it.
+Name:
+  TargetLanguage: English
+  Value: Poacher's Axe
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

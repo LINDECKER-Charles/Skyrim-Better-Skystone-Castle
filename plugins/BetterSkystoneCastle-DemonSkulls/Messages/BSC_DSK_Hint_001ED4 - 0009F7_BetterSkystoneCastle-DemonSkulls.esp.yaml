@@ -1,0 +1,11 @@
+FormKey: 0009F7:BetterSkystoneCastle-DemonSkulls.esp
+EditorID: BSC_DSK_Hint_001ED4
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for a demon skull chest in Bloodlet Throne, in Falkreath Hold.
+Name:
+  TargetLanguage: English
+  Value: Demon Skull - 078
+INAM: 0x00000000
+Flags:
+- MessageBox

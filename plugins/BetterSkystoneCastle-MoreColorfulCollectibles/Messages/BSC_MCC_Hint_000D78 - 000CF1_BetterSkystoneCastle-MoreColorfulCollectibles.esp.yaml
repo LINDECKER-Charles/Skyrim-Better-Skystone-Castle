@@ -1,0 +1,11 @@
+FormKey: 000CF1:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+EditorID: BSC_MCC_Hint_000D78
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for it in the living quarters of Jorrvaskr, in Whiterun.
+Name:
+  TargetLanguage: English
+  Value: Werewolves in a Jar
+INAM: 0x00000000
+Flags:
+- MessageBox

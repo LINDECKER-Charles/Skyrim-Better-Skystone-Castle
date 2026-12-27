@@ -1,0 +1,11 @@
+FormKey: 0008BE:BetterSkystoneCastle-StolenGoods.esp
+EditorID: BSC_ISG_Hint_005E66
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It can be stolen in Grave Concoctions, in the town of Falkreath.
+Name:
+  TargetLanguage: English
+  Value: Dancing Spriggan Statue
+INAM: 0x00000000
+Flags:
+- MessageBox

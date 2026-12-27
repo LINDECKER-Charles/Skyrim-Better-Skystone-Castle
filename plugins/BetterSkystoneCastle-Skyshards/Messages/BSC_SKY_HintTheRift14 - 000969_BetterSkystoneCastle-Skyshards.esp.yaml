@@ -1,0 +1,11 @@
+FormKey: 000969:BetterSkystoneCastle-Skyshards.esp
+EditorID: BSC_SKY_HintTheRift14
+Description:
+  TargetLanguage: English
+  Value: Look for this Skyshard close to Broken Helm Hollow, to the north-west, in the Rift.
+Name:
+  TargetLanguage: English
+  Value: Skyshard Arcanaeum
+INAM: 0x00000000
+Flags:
+- MessageBox

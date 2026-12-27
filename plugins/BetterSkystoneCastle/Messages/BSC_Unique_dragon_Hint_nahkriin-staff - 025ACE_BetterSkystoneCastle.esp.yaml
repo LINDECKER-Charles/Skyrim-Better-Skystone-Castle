@@ -1,0 +1,12 @@
+FormKey: 025ACE:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_dragon_Hint_nahkriin-staff
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Nahkriin wields it in Skuldafn, where it holds the portal open (The World-Eater's Eyrie). Nobody goes there twice.
+Name:
+  TargetLanguage: English
+  Value: Dragon Priest Staff (Nahkriin)
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

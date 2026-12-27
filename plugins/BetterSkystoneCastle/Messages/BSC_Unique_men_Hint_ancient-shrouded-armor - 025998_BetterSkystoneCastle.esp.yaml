@@ -1,0 +1,12 @@
+FormKey: 025998:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_men_Hint_ancient-shrouded-armor
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. An assassin of the Dark Brotherhood wears it, in Hag's End, in the Reach.
+Name:
+  TargetLanguage: English
+  Value: Ancient Shrouded Armor
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

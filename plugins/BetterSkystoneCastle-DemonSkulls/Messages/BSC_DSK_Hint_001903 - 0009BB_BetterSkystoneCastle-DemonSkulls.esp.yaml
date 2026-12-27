@@ -1,0 +1,11 @@
+FormKey: 0009BB:BetterSkystoneCastle-DemonSkulls.esp
+EditorID: BSC_DSK_Hint_001903
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for a demon skull chest close to the Windhelm Stables, to the north-west.
+Name:
+  TargetLanguage: English
+  Value: Demon Skull - 018
+INAM: 0x00000000
+Flags:
+- MessageBox

@@ -1,0 +1,16 @@
+FormKey: 025992:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_men_Hint_ship-model
+Description:
+  TargetLanguage: English
+  Value: >-
+    I do not carry it. It lies in Snow Veil Catacombs, in the hold of Winterhold (Speaking With Silence). Delvin Mallory wants it for the Thieves Guild.
+
+
+    It is wanted somewhere else as well. Once it has been mine, the workbench of this armory can make a replica of it for this place.
+Name:
+  TargetLanguage: English
+  Value: Model Ship
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

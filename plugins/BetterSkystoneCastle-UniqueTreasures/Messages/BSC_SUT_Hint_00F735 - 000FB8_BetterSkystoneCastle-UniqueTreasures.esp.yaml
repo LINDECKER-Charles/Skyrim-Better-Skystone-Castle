@@ -1,0 +1,11 @@
+FormKey: 000FB8:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_00F735
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for it in the Ratway, in Riften.
+Name:
+  TargetLanguage: English
+  Value: Sai
+INAM: 0x00000000
+Flags:
+- MessageBox

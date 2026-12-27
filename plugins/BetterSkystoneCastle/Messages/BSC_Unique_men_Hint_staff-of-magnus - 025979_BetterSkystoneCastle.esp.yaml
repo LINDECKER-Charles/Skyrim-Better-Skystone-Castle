@@ -1,0 +1,12 @@
+FormKey: 025979:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_men_Hint_staff-of-magnus
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It is in Labyrinthian, in Hjaalmarch, in the hands of the dragon priest Morokei (The Staff of Magnus).
+Name:
+  TargetLanguage: English
+  Value: Staff of Magnus
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

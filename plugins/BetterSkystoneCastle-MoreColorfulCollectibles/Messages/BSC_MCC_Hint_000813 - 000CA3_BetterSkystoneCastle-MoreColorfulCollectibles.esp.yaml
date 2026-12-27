@@ -1,0 +1,11 @@
+FormKey: 000CA3:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+EditorID: BSC_MCC_Hint_000813
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for it in Dainty Sload, in Haafingar.
+Name:
+  TargetLanguage: English
+  Value: Carousel Clown Fish 1
+INAM: 0x00000000
+Flags:
+- MessageBox

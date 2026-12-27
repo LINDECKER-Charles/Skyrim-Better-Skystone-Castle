@@ -1,0 +1,16 @@
+FormKey: 025AF2:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_daedra_Hint_glenmoril-witch-head
+Description:
+  TargetLanguage: English
+  Value: >-
+    I do not carry it. The witches of Glenmoril Coven, in Falkreath Hold, wear theirs until I come (Blood's Honor). The Companions need some: I should take them all.
+
+
+    It is wanted somewhere else as well. Once it has been mine, the workbench of this armory can make a replica of it for this place.
+Name:
+  TargetLanguage: English
+  Value: Glenmoril Witch Head
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

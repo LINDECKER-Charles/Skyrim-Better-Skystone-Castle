@@ -1,0 +1,11 @@
+FormKey: 0009B4:BetterSkystoneCastle-DemonSkulls.esp
+EditorID: BSC_DSK_Hint_0018FC
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Its chest is hidden close to the Wreck of the Icerunner, to the north-east, in Hjaalmarch.
+Name:
+  TargetLanguage: English
+  Value: Demon Skull - 011
+INAM: 0x00000000
+Flags:
+- MessageBox

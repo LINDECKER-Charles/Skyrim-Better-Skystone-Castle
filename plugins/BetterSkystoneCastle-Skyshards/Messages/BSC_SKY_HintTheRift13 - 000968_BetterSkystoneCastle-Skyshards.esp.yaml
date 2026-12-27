@@ -1,0 +1,11 @@
+FormKey: 000968:BetterSkystoneCastle-Skyshards.esp
+EditorID: BSC_SKY_HintTheRift13
+Description:
+  TargetLanguage: English
+  Value: This Skyshard rests a good walk south-east of Heartwood Mill, in the Rift.
+Name:
+  TargetLanguage: English
+  Value: Skyshard Arcanaeum
+INAM: 0x00000000
+Flags:
+- MessageBox

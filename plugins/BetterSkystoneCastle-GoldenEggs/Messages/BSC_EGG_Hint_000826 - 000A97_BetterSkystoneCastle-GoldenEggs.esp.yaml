@@ -1,0 +1,11 @@
+FormKey: 000A97:BetterSkystoneCastle-GoldenEggs.esp
+EditorID: BSC_EGG_Hint_000826
+Description:
+  TargetLanguage: English
+  Value: 'I do not carry it. Two of these eggs are hidden: one a good walk west of Helgen, and another in Blackreach.'
+Name:
+  TargetLanguage: English
+  Value: Black Egg
+INAM: 0x00000000
+Flags:
+- MessageBox

@@ -1,0 +1,11 @@
+FormKey: 000925:BetterSkystoneCastle-Skyshards.esp
+EditorID: BSC_SKY_HintThePale03
+Description:
+  TargetLanguage: English
+  Value: This Skyshard waits a good walk north-east of Ustengrav, in the Pale.
+Name:
+  TargetLanguage: English
+  Value: Skyshard Arcanaeum
+INAM: 0x00000000
+Flags:
+- MessageBox

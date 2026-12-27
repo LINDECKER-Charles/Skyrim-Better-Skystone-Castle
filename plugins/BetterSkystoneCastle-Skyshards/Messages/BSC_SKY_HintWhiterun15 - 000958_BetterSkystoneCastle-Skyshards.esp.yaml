@@ -1,0 +1,11 @@
+FormKey: 000958:BetterSkystoneCastle-Skyshards.esp
+EditorID: BSC_SKY_HintWhiterun15
+Description:
+  TargetLanguage: English
+  Value: This Skyshard waits close to Lund's Hut, to the north-west, in Whiterun Hold.
+Name:
+  TargetLanguage: English
+  Value: Skyshard Arcanaeum
+INAM: 0x00000000
+Flags:
+- MessageBox

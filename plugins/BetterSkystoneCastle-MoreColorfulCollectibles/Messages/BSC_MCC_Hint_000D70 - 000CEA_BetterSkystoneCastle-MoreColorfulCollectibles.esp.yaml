@@ -1,0 +1,11 @@
+FormKey: 000CEA:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+EditorID: BSC_MCC_Hint_000D70
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It stands in the Brinehammer, below deck, in the Pale.
+Name:
+  TargetLanguage: English
+  Value: Horker in a Jar
+INAM: 0x00000000
+Flags:
+- MessageBox

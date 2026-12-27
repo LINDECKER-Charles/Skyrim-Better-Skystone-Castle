@@ -1,0 +1,12 @@
+FormKey: 025A74:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_elves_Hint_centurion-arrow
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It lies in the Dwemer Museum, in Markarth.
+Name:
+  TargetLanguage: English
+  Value: Dwarven Sphere Centurion Arrow
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

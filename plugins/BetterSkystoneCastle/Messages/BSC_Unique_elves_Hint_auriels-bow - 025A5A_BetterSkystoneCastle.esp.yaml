@@ -1,0 +1,16 @@
+FormKey: 025A5A:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_elves_Hint_auriels-bow
+Description:
+  TargetLanguage: English
+  Value: >-
+    I do not carry it. It waits beyond the Forgotten Vale, at the end of the wayshrines of the Snow Elves (Touching the Sky).
+
+
+    It is wanted somewhere else as well. Once it has been mine, the workbench of this armory can make a replica of it for this place.
+Name:
+  TargetLanguage: English
+  Value: Auriel's Bow
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

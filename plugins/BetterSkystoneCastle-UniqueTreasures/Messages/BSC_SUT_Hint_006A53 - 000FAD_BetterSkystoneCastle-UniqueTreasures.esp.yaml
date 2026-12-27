@@ -1,0 +1,11 @@
+FormKey: 000FAD:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_006A53
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It lies in the Temple of Mara, in Riften.
+Name:
+  TargetLanguage: English
+  Value: Love Bug in a Jar
+INAM: 0x00000000
+Flags:
+- MessageBox

@@ -1,0 +1,12 @@
+FormKey: 025AB1:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_dragon_Hint_ahzidal
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Ahzidal wears it in Kolbjorn Barrow, on Solstheim. Ralis Sedarys needs gold to dig his way in (Unearthed).
+Name:
+  TargetLanguage: English
+  Value: Ahzidal
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

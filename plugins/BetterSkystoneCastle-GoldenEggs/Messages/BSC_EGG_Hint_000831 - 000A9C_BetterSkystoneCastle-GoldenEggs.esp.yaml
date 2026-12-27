@@ -1,0 +1,11 @@
+FormKey: 000A9C:BetterSkystoneCastle-GoldenEggs.esp
+EditorID: BSC_EGG_Hint_000831
+Description:
+  TargetLanguage: English
+  Value: 'I do not carry it. Several of these eggs are hidden: one in the War Quarters, and another in Yngol Barrow, both in the hold of Winterhold.'
+Name:
+  TargetLanguage: English
+  Value: Dark Red Marble Egg
+INAM: 0x00000000
+Flags:
+- MessageBox

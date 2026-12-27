@@ -1,0 +1,11 @@
+FormKey: 000920:BetterSkystoneCastle-Skyshards.esp
+EditorID: BSC_SKY_HintTheReach06
+Description:
+  TargetLanguage: English
+  Value: This Skyshard rests close to Broken Tower Redoubt, to the west, in the Reach.
+Name:
+  TargetLanguage: English
+  Value: Skyshard Arcanaeum
+INAM: 0x00000000
+Flags:
+- MessageBox

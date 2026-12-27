@@ -1,0 +1,11 @@
+FormKey: 000995:BetterSkystoneCastle-BadGremlins.esp
+EditorID: BSC_BGC_Hint_000803
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It stands close to Witchmist Grove, to the south-east.
+Name:
+  TargetLanguage: English
+  Value: Scarecrow Goblin
+INAM: 0x00000000
+Flags:
+- MessageBox

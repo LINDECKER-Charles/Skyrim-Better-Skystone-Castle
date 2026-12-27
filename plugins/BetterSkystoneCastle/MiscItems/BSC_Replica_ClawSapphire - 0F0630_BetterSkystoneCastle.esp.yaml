@@ -1,0 +1,16 @@
+FormKey: 0F0630:BetterSkystoneCastle.esp
+VersionControl: 79128
+EditorID: BSC_Replica_ClawSapphire
+Version2: 11
+ObjectBounds:
+  First: -22, -8, -17
+  Second: 8, 8, 14
+Name:
+  TargetLanguage: English
+  Value: Replica of the Sapphire Dragon Claw
+Model:
+  File: Clutter\Ruins\RuinsDragonClawSapphire.nif
+Keywords:
+- 0914E9:Skyrim.esm
+Value: 50
+Weight: 0.5

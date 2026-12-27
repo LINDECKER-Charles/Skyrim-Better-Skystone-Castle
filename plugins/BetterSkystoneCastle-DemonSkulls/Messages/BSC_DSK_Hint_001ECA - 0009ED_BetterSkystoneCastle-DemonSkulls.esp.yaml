@@ -1,0 +1,11 @@
+FormKey: 0009ED:BetterSkystoneCastle-DemonSkulls.esp
+EditorID: BSC_DSK_Hint_001ECA
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Its chest is hidden in Volunruud, in the Pale.
+Name:
+  TargetLanguage: English
+  Value: Demon Skull - 068
+INAM: 0x00000000
+Flags:
+- MessageBox

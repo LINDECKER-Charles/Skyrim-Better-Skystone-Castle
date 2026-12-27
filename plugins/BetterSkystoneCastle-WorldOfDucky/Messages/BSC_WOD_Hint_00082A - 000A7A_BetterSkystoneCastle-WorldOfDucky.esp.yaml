@@ -1,0 +1,11 @@
+FormKey: 000A7A:BetterSkystoneCastle-WorldOfDucky.esp
+EditorID: BSC_WOD_Hint_00082A
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. This duck was last seen close to Bthardamz, to the south.
+Name:
+  TargetLanguage: English
+  Value: Sicky
+INAM: 0x00000000
+Flags:
+- MessageBox

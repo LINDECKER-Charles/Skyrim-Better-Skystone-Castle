@@ -1,0 +1,12 @@
+FormKey: 025AC7:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_dragon_Hint_black-book-filament-and-filigree
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It lies in Kolbjorn Barrow, on Solstheim, at the end of the dig of Ralis Sedarys (Unearthed).
+Name:
+  TargetLanguage: English
+  Value: 'Black Book: Filament and Filigree'
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

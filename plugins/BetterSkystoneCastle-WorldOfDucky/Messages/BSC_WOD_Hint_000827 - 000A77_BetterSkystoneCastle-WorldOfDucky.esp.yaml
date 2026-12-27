@@ -1,0 +1,11 @@
+FormKey: 000A77:BetterSkystoneCastle-WorldOfDucky.esp
+EditorID: BSC_WOD_Hint_000827
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. This duck was last seen some way south of the Throat of the World.
+Name:
+  TargetLanguage: English
+  Value: Psiducky
+INAM: 0x00000000
+Flags:
+- MessageBox

@@ -1,0 +1,12 @@
+FormKey: 025A3F:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_nord_Hint_deathbrand-helm
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It is in one of the four chests that the Deathbrand Treasure Map marks on Solstheim (Deathbrand).
+Name:
+  TargetLanguage: English
+  Value: Deathbrand Helm
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

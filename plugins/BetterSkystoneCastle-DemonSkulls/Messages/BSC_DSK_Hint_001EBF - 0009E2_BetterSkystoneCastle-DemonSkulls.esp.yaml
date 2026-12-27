@@ -1,0 +1,11 @@
+FormKey: 0009E2:BetterSkystoneCastle-DemonSkulls.esp
+EditorID: BSC_DSK_Hint_001EBF
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for a demon skull chest in Sunderstone Gorge, in Falkreath Hold.
+Name:
+  TargetLanguage: English
+  Value: Demon Skull - 057
+INAM: 0x00000000
+Flags:
+- MessageBox

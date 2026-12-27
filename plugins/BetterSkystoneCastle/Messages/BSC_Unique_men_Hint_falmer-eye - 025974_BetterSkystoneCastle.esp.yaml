@@ -1,0 +1,16 @@
+FormKey: 025974:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_men_Hint_falmer-eye
+Description:
+  TargetLanguage: English
+  Value: >-
+    I do not carry it. It is set in the great statue of Irkngthand Sanctuary, in the Pale, where the Thieves Guild sends me (Blindsighted).
+
+
+    It is wanted somewhere else as well. Once it has been mine, the workbench of this armory can make a replica of it for this place.
+Name:
+  TargetLanguage: English
+  Value: Left Eye of the Falmer
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

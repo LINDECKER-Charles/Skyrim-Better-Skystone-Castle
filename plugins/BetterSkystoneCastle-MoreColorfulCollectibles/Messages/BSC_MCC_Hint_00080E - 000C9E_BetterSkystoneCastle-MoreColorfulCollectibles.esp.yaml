@@ -1,0 +1,11 @@
+FormKey: 000C9E:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+EditorID: BSC_MCC_Hint_00080E
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It can be found in the Tower of Mzark, in the hold of Winterhold.
+Name:
+  TargetLanguage: English
+  Value: Crimson Nirnroot in a Basket
+INAM: 0x00000000
+Flags:
+- MessageBox

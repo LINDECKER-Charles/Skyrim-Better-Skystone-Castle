@@ -1,0 +1,11 @@
+FormKey: 0008BC:BetterSkystoneCastle-StolenGoods.esp
+EditorID: BSC_ISG_Hint_01F383
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It stands in the Penitus Oculatus Outpost, in Dragon Bridge.
+Name:
+  TargetLanguage: English
+  Value: Coffee Grinder
+INAM: 0x00000000
+Flags:
+- MessageBox

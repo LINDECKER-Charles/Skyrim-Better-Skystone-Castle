@@ -1,0 +1,16 @@
+FormKey: 0259F5:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_men_Hint_ulfrics-bracers
+Description:
+  TargetLanguage: English
+  Value: >-
+    I do not carry it. Ulfric Stormcloak wears them, in the Palace of the Kings in Windhelm.
+
+
+    Its quest gives this piece or another one: either of them completes the collection.
+Name:
+  TargetLanguage: English
+  Value: Ulfric's Bracers
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

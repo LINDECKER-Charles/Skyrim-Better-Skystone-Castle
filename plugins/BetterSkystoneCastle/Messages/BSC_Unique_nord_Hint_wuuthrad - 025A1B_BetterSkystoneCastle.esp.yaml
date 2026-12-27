@@ -1,0 +1,16 @@
+FormKey: 025A1B:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_nord_Hint_wuuthrad
+Description:
+  TargetLanguage: English
+  Value: >-
+    I do not carry it. The Companions of Whiterun forge it anew from its fragments (Glory of the Dead). It opens Ysgramor's Tomb.
+
+
+    It is wanted somewhere else as well. Once it has been mine, the workbench of this armory can make a replica of it for this place.
+Name:
+  TargetLanguage: English
+  Value: Wuuthrad
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

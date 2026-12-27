@@ -1,0 +1,12 @@
+FormKey: 025A61:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_elves_Hint_bow-of-the-stag-prince
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Falas Selvayn sells it, by the Ramshackle Trading Post on Solstheim.
+Name:
+  TargetLanguage: English
+  Value: Glass Bow of the Stag Prince
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

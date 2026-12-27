@@ -1,0 +1,11 @@
+FormKey: 0008B6:BetterSkystoneCastle-StolenGoods.esp
+EditorID: BSC_ISG_Hint_01F39B
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It stands in Valindor's House, in Riften.
+Name:
+  TargetLanguage: English
+  Value: Valenwood Vase
+INAM: 0x00000000
+Flags:
+- MessageBox

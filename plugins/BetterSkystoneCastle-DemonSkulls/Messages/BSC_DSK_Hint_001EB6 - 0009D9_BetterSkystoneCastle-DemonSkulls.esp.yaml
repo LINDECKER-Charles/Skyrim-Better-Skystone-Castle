@@ -1,0 +1,11 @@
+FormKey: 0009D9:BetterSkystoneCastle-DemonSkulls.esp
+EditorID: BSC_DSK_Hint_001EB6
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for a demon skull chest right by the Ritual Stone, on its south-east side, in Whiterun Hold.
+Name:
+  TargetLanguage: English
+  Value: Demon Skull - 048
+INAM: 0x00000000
+Flags:
+- MessageBox

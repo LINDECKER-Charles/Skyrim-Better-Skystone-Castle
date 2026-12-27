@@ -1,0 +1,12 @@
+FormKey: 025987:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_men_Hint_diadem-of-the-savant
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It is the prize of Shalidor's Maze, in Labyrinthian. Another one lies in the wilds north-west of Froki's Shack, in the Rift.
+Name:
+  TargetLanguage: English
+  Value: Diadem of the Savant
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

@@ -13431,7 +13431,7 @@ Temporary:
     Reference: 03826E:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: -664, -768, 0
+    Position: -664.4, -768, -0.4
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 03982A:BetterSkystoneCastle.esp
@@ -13449,7 +13449,7 @@ Temporary:
     Reference: 03826E:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 664, -768, 0
+    Position: 664.4, -768, -0.4
 - MutagenObjectType: PlacedObject
   FormKey: 03982C:BetterSkystoneCastle.esp
   Base: 05D6E5:Skyrim.esm
@@ -13465,7 +13465,7 @@ Temporary:
     Reference: 03826E:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: -664, -1280, 0
+    Position: -664.4, -1280, -0.4
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 03982E:BetterSkystoneCastle.esp
@@ -13483,7 +13483,7 @@ Temporary:
     Reference: 03826E:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 664, -1280, 0
+    Position: 664.4, -1280, -0.4
 - MutagenObjectType: PlacedObject
   FormKey: 039830:BetterSkystoneCastle.esp
   Base: 05D6E5:Skyrim.esm
@@ -17899,7 +17899,7 @@ Temporary:
     Reference: 040295:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: -512, -1729, 0
+    Position: -512, -1729.4, 0
 - MutagenObjectType: PlacedObject
   FormKey: 0415C5:BetterSkystoneCastle.esp
   Base: 06DBD3:Skyrim.esm
@@ -17947,7 +17947,7 @@ Temporary:
     Reference: 040295:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 512, -1729, 0
+    Position: 512, -1729.4, 0
 - MutagenObjectType: PlacedObject
   FormKey: 0415CA:BetterSkystoneCastle.esp
   Base: 03F94E:Skyrim.esm
@@ -20015,7 +20015,7 @@ Temporary:
     Reference: 040295:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: -610.49, -1729, 156.48001
+    Position: -610.49, -1729.4, 156.48001
 - MutagenObjectType: PlacedObject
   FormKey: 041AD5:BetterSkystoneCastle.esp
   Base: 000021:Skyrim.esm
@@ -20029,7 +20029,7 @@ Temporary:
     Reference: 040295:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: -412.53, -1729, 156.48001
+    Position: -412.53, -1729.4, 156.48001
 - MutagenObjectType: PlacedObject
   FormKey: 041ADB:BetterSkystoneCastle.esp
   Base: 000021:Skyrim.esm

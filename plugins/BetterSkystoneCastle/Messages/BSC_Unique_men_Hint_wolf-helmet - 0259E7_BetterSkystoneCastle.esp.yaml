@@ -1,0 +1,12 @@
+FormKey: 0259E7:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_men_Hint_wolf-helmet
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Few of the Companions wear it. Eorlund Gray-Mane sells it at the Skyforge, in Whiterun, to those who belong to them.
+Name:
+  TargetLanguage: English
+  Value: Wolf Helmet
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

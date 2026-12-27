@@ -1,0 +1,12 @@
+FormKey: 025AE0:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_daedra_Hint_mace-of-molag-bal
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Molag Bal gives it in an abandoned house of Markarth (The House of Horrors).
+Name:
+  TargetLanguage: English
+  Value: Mace of Molag Bal
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

@@ -1,0 +1,16 @@
+FormKey: 025ADC:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_daedra_Hint_black-star
+Description:
+  TargetLanguage: English
+  Value: >-
+    I do not carry it. It is Azura's Star, once Nelacar of Winterhold has turned it to his own use (The Black Star).
+
+
+    Its quest gives this piece or another one: either of them completes the collection.
+Name:
+  TargetLanguage: English
+  Value: The Black Star
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

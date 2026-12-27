@@ -1,0 +1,11 @@
+FormKey: 000CC3:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+EditorID: BSC_MCC_Hint_00087B
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It stands in the Solitude Catacombs.
+Name:
+  TargetLanguage: English
+  Value: Floating Amethyst Globe
+INAM: 0x00000000
+Flags:
+- MessageBox

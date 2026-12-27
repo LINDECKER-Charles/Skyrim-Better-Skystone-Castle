@@ -1,0 +1,11 @@
+FormKey: 000A31:BetterSkystoneCastle-HearthfireDolls.esp
+EditorID: BSC_HFD_Hint_00083E
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for this doll in Fellglow Keep, in Whiterun Hold.
+Name:
+  TargetLanguage: English
+  Value: Frost Atronach Doll
+INAM: 0x00000000
+Flags:
+- MessageBox

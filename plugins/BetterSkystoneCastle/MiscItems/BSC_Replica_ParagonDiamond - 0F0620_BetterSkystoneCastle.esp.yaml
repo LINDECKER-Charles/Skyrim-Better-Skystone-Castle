@@ -1,0 +1,13 @@
+FormKey: 0F0620:BetterSkystoneCastle.esp
+VersionControl: 79128
+EditorID: BSC_Replica_ParagonDiamond
+Version2: 4
+Name:
+  TargetLanguage: English
+  Value: Replica of the Diamond Paragon
+Model:
+  File: DLC01\Clutter\Animated\PortalGem01\PortalGemWhite01.nif
+Keywords:
+- 0914E9:Skyrim.esm
+Value: 60
+Weight: 0.3

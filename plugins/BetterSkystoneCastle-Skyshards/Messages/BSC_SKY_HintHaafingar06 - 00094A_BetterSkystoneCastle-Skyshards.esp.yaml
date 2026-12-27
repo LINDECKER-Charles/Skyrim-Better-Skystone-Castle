@@ -1,0 +1,11 @@
+FormKey: 00094A:BetterSkystoneCastle-Skyshards.esp
+EditorID: BSC_SKY_HintHaafingar06
+Description:
+  TargetLanguage: English
+  Value: This Skyshard rests a good walk south of Broken Oar Grotto, in Haafingar.
+Name:
+  TargetLanguage: English
+  Value: Skyshard Arcanaeum
+INAM: 0x00000000
+Flags:
+- MessageBox

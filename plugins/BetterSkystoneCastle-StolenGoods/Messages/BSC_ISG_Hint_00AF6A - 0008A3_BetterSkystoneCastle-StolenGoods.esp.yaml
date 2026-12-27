@@ -1,0 +1,11 @@
+FormKey: 0008A3:BetterSkystoneCastle-StolenGoods.esp
+EditorID: BSC_ISG_Hint_00AF6A
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It can be stolen in Tel Mithryn.
+Name:
+  TargetLanguage: English
+  Value: Telvanni Crystal
+INAM: 0x00000000
+Flags:
+- MessageBox

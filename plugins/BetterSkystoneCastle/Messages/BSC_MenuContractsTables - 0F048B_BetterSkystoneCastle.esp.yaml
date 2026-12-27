@@ -1,0 +1,113 @@
+FormKey: 0F048B:BetterSkystoneCastle.esp
+EditorID: BSC_MenuContractsTables
+Description:
+  TargetLanguage: English
+  Value: Whom?
+Name:
+  TargetLanguage: English
+  Value: People of the Castle
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Chef
+  Conditions:
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: GetGlobalValueConditionData
+      Global: 020CEA:BetterSkystoneCastle.esp
+    ComparisonValue: 1
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: GetGlobalValueConditionData
+      Global: 020005:BetterSkystoneCastle.esp
+    ComparisonValue: 1
+- Text:
+    TargetLanguage: English
+    Value: Server
+  Conditions:
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: GetGlobalValueConditionData
+      Global: 020CF2:BetterSkystoneCastle.esp
+    ComparisonValue: 1
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: GetGlobalValueConditionData
+      Global: 020005:BetterSkystoneCastle.esp
+    ComparisonValue: 1
+- Text:
+    TargetLanguage: English
+    Value: Waitress
+  Conditions:
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: GetGlobalValueConditionData
+      Global: 0210BE:BetterSkystoneCastle.esp
+    ComparisonValue: 1
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: GetGlobalValueConditionData
+      Global: 020005:BetterSkystoneCastle.esp
+    ComparisonValue: 1
+- Text:
+    TargetLanguage: English
+    Value: Baker
+  Conditions:
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: GetGlobalValueConditionData
+      Global: 020CF9:BetterSkystoneCastle.esp
+    ComparisonValue: 1
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: GetGlobalValueConditionData
+      Global: 020005:BetterSkystoneCastle.esp
+    ComparisonValue: 1
+- Text:
+    TargetLanguage: English
+    Value: Barmaid
+  Conditions:
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: GetGlobalValueConditionData
+      Global: 020D39:BetterSkystoneCastle.esp
+    ComparisonValue: 1
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: GetGlobalValueConditionData
+      Global: 020C1A:BetterSkystoneCastle.esp
+    ComparisonValue: 1
+- Text:
+    TargetLanguage: English
+    Value: Canteen
+  Conditions:
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: GetGlobalValueConditionData
+      Global: 020D00:BetterSkystoneCastle.esp
+    ComparisonValue: 1
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: GetGlobalValueConditionData
+      Global: 02002D:BetterSkystoneCastle.esp
+    ComparisonValue: 1
+- Text:
+    TargetLanguage: English
+    Value: Bard
+  Conditions:
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: GetGlobalValueConditionData
+      Global: 020D07:BetterSkystoneCastle.esp
+    ComparisonValue: 1
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: GetGlobalValueConditionData
+      Global: 020005:BetterSkystoneCastle.esp
+    ComparisonValue: 1
+- Text:
+    TargetLanguage: English
+    Value: Leave

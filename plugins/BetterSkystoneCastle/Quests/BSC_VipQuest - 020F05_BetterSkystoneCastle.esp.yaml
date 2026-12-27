@@ -16,9 +16,6 @@ VirtualMachineAdapter:
     - MutagenObjectType: ScriptObjectProperty
       Name: FullMessage
       Object: 021090:BetterSkystoneCastle.esp
-    - MutagenObjectType: ScriptObjectProperty
-      Name: LaterMessage
-      Object: 02108D:BetterSkystoneCastle.esp
     - MutagenObjectType: ScriptObjectListProperty
       Name: Nights
       Objects:

@@ -1,0 +1,11 @@
+FormKey: 000A12:BetterSkystoneCastle-HearthfireDolls.esp
+EditorID: BSC_HFD_Hint_000809
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. This doll was left in Warmaiden's, in Whiterun.
+Name:
+  TargetLanguage: English
+  Value: Blacksmith Doll
+INAM: 0x00000000
+Flags:
+- MessageBox

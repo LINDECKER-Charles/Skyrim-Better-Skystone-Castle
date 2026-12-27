@@ -1,0 +1,11 @@
+FormKey: 00094E:BetterSkystoneCastle-Skyshards.esp
+EditorID: BSC_SKY_HintThePale07
+Description:
+  TargetLanguage: English
+  Value: Look for this Skyshard close to Stonehill Bluff, to the north-east, in the Pale.
+Name:
+  TargetLanguage: English
+  Value: Skyshard Arcanaeum
+INAM: 0x00000000
+Flags:
+- MessageBox

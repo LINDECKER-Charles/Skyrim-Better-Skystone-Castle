@@ -1,0 +1,11 @@
+FormKey: 000A29:BetterSkystoneCastle-HearthfireDolls.esp
+EditorID: BSC_HFD_Hint_000822
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. This doll lies in Castle Dour, in Solitude.
+Name:
+  TargetLanguage: English
+  Value: Solitude Guard Doll
+INAM: 0x00000000
+Flags:
+- MessageBox

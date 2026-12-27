@@ -1,0 +1,12 @@
+FormKey: 025ACA:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_dragon_Hint_black-book-untold-legends
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It lies in the great hall of Benkongerike, on Solstheim.
+Name:
+  TargetLanguage: English
+  Value: 'Black Book: Untold Legends'
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

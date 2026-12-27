@@ -1,0 +1,11 @@
+FormKey: 000CBE:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+EditorID: BSC_MCC_Hint_00086B
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for it in Karthwasten Hall.
+Name:
+  TargetLanguage: English
+  Value: Fish Snowglobe
+INAM: 0x00000000
+Flags:
+- MessageBox

@@ -1,0 +1,11 @@
+FormKey: 000A07:BetterSkystoneCastle-DemonSkulls.esp
+EditorID: BSC_DSK_Hint_001EE4
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A demon skull chest holds it, right by Geirmund's Hall, on its north-east side, in the Rift.
+Name:
+  TargetLanguage: English
+  Value: Demon Skull - 094
+INAM: 0x00000000
+Flags:
+- MessageBox

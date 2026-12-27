@@ -1,0 +1,16 @@
+FormKey: 0F0639:BetterSkystoneCastle.esp
+VersionControl: 79128
+EditorID: BSC_Replica_GlenmorilWitchHead
+Version2: 14
+ObjectBounds:
+  First: -6, -9, -1
+  Second: 6, 9, 13
+Name:
+  TargetLanguage: English
+  Value: Replica of a Glenmoril Witch Head
+Model:
+  File: Actors\Hagraven\glenmorilhead.nif
+Keywords:
+- 0914E9:Skyrim.esm
+Value: 22
+Weight: 4

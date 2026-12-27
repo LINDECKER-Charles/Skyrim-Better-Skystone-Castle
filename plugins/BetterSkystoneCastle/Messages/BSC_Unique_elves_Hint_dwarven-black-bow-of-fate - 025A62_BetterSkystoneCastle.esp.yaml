@@ -1,0 +1,12 @@
+FormKey: 025A62:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_elves_Hint_dwarven-black-bow-of-fate
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It is a prize of Kagrumez, on Solstheim, for whoever sets the resonance gems right.
+Name:
+  TargetLanguage: English
+  Value: Dwarven Black Bow of Fate
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

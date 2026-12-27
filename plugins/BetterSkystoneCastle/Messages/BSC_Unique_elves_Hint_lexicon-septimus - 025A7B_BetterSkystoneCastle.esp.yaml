@@ -1,0 +1,16 @@
+FormKey: 025A7B:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_elves_Hint_lexicon-septimus
+Description:
+  TargetLanguage: English
+  Value: >-
+    I do not carry it. Septimus Signus gives it blank. The great machine of the Tower of Mzark, reached through Blackreach, fills it (Discerning the Transmundane).
+
+
+    Its quest takes it back. Once it is gone, the workbench of this armory can make a replica of it for this place.
+Name:
+  TargetLanguage: English
+  Value: Lexicon (Septimus)
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

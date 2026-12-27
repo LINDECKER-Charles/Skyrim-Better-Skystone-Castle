@@ -1,0 +1,11 @@
+FormKey: 000CC1:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+EditorID: BSC_MCC_Hint_000877
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for it close to the Wreck of The Pride of Tel Vos, to the north-east, in the hold of Winterhold.
+Name:
+  TargetLanguage: English
+  Value: Fish Bowl
+INAM: 0x00000000
+Flags:
+- MessageBox

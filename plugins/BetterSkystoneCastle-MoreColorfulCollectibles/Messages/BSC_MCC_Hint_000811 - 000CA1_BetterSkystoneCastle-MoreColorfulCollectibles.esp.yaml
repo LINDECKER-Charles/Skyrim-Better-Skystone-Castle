@@ -1,0 +1,11 @@
+FormKey: 000CA1:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+EditorID: BSC_MCC_Hint_000811
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It can be found in Fellglow Keep Ritual Chamber, in Whiterun Hold.
+Name:
+  TargetLanguage: English
+  Value: Carousel Bear
+INAM: 0x00000000
+Flags:
+- MessageBox

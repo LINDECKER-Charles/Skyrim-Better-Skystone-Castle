@@ -1,0 +1,11 @@
+FormKey: 0009AD:BetterSkystoneCastle-BadGremlins.esp
+EditorID: BSC_BGC_Hint_000842
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It stands close to the Wreck of The Pride of Tel Vos, to the west, in the hold of Winterhold.
+Name:
+  TargetLanguage: English
+  Value: Fairy 10
+INAM: 0x00000000
+Flags:
+- MessageBox

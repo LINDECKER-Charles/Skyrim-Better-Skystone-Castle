@@ -1,0 +1,11 @@
+FormKey: 000949:BetterSkystoneCastle-Skyshards.esp
+EditorID: BSC_SKY_HintFalkreath09
+Description:
+  TargetLanguage: English
+  Value: This Skyshard waits close to the Lady Stone, to the south, in Falkreath Hold.
+Name:
+  TargetLanguage: English
+  Value: Skyshard Arcanaeum
+INAM: 0x00000000
+Flags:
+- MessageBox

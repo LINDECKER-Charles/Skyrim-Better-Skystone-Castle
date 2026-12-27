@@ -1,0 +1,11 @@
+FormKey: 000FC1:BetterSkystoneCastle-UniqueTreasures.esp
+EditorID: BSC_SUT_Hint_00FCA0
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A treasure chest of the wilds holds it, close to Mixwater Mill, to the north-east. The chest is not there from the start.
+Name:
+  TargetLanguage: English
+  Value: Jade Lady
+INAM: 0x00000000
+Flags:
+- MessageBox

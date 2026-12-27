@@ -1,0 +1,12 @@
+FormKey: 025A33:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_nord_Hint_soulrender
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. The ghost of Haknir Death-Brand wields it in Gyldenhul Barrow, on Solstheim (Deathbrand).
+Name:
+  TargetLanguage: English
+  Value: Soulrender
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

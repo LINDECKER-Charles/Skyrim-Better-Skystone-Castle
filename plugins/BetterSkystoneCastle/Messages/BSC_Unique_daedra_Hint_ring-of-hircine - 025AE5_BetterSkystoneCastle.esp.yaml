@@ -1,0 +1,12 @@
+FormKey: 025AE5:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_daedra_Hint_ring-of-hircine
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Hircine lifts the curse from it if I side with Sinding, the werewolf jailed in Falkreath (Ill Met By Moonlight).
+Name:
+  TargetLanguage: English
+  Value: Ring of Hircine
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

@@ -1,0 +1,11 @@
+FormKey: 000A17:BetterSkystoneCastle-HearthfireDolls.esp
+EditorID: BSC_HFD_Hint_00080E
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. This doll lies in Burguk's Longhouse, in Dushnikh Yal.
+Name:
+  TargetLanguage: English
+  Value: Orc Doll
+INAM: 0x00000000
+Flags:
+- MessageBox

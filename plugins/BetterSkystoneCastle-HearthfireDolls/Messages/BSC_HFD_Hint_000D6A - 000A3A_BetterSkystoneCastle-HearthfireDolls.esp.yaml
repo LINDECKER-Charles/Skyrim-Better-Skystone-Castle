@@ -1,0 +1,11 @@
+FormKey: 000A3A:BetterSkystoneCastle-HearthfireDolls.esp
+EditorID: BSC_HFD_Hint_000D6A
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Look for this doll in the living quarters of Jorrvaskr, in Whiterun.
+Name:
+  TargetLanguage: English
+  Value: Companion Doll
+INAM: 0x00000000
+Flags:
+- MessageBox

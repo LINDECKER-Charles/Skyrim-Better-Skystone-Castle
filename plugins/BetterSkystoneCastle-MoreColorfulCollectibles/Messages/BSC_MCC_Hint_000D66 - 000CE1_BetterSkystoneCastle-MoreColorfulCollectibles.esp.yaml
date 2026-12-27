@@ -1,0 +1,11 @@
+FormKey: 000CE1:BetterSkystoneCastle-MoreColorfulCollectibles.esp
+EditorID: BSC_MCC_Hint_000D66
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. It stands in Deepwood Vale, in the Reach.
+Name:
+  TargetLanguage: English
+  Value: Deer in a Jar
+INAM: 0x00000000
+Flags:
+- MessageBox

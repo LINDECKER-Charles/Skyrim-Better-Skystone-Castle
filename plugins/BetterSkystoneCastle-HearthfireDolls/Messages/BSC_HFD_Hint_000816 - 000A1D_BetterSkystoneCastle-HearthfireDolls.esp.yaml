@@ -1,0 +1,11 @@
+FormKey: 000A1D:BetterSkystoneCastle-HearthfireDolls.esp
+EditorID: BSC_HFD_Hint_000816
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. This doll lies in the Farm Overseer's House, in the hold of Winterhold.
+Name:
+  TargetLanguage: English
+  Value: Dwarven Doll
+INAM: 0x00000000
+Flags:
+- MessageBox

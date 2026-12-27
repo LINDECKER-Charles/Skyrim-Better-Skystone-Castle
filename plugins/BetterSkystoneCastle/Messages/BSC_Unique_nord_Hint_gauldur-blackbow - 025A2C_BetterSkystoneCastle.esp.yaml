@@ -1,0 +1,12 @@
+FormKey: 025A2C:BetterSkystoneCastle.esp
+EditorID: BSC_Unique_nord_Hint_gauldur-blackbow
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Sigdis Gauldurson wields it in Geirmund's Hall, in the Rift (Forbidden Legend). Its strength is set when I first go in.
+Name:
+  TargetLanguage: English
+  Value: Gauldur Blackbow
+INAM: 0x00000000
+Flags:
+- MessageBox
+DisplayTime: 2

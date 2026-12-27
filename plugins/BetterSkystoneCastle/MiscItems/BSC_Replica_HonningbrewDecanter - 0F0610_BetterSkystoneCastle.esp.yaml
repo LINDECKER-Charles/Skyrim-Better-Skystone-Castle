@@ -1,0 +1,15 @@
+FormKey: 0F0610:BetterSkystoneCastle.esp
+VersionControl: 79128
+EditorID: BSC_Replica_HonningbrewDecanter
+Version2: 4
+ObjectBounds:
+  First: -7, -7, 0
+  Second: 7, 7, 24
+Name:
+  TargetLanguage: English
+  Value: Replica of the Honningbrew Decanter
+Model:
+  File: Clutter\Ingredients\TG03MeadHonningBrew01.nif
+Keywords:
+- 0914E9:Skyrim.esm
+Value: 60
