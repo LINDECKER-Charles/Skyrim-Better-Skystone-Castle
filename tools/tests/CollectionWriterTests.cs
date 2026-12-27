@@ -227,6 +227,20 @@ public sealed class CollectionWriterTests : IDisposable
         Assert.Empty(made.Problems());
     }
 
+    /// <summary>A save keeps the marker of the chest as well: a second place needs a second one.</summary>
+    [Fact]
+    public void A_chest_that_moved_has_another_marker()
+    {
+        FormKey Spot(bool moved)
+        {
+            var made = Write(Gremlins, l => l with { Chest = l.Chest with { Moved = moved } });
+            Assert.Equal((made.Placed("Chest").Placement.Position, made.Placed("Chest").Placement.Rotation), (made.Placed("ChestSpot").Placement.Position, made.Placed("ChestSpot").Placement.Rotation));
+            made.Keys.Save();
+            return made.Placed("ChestSpot").FormKey;
+        }
+        Assert.NotEqual(Spot(false), Spot(true));
+    }
+
     /// <summary>The first bottled ship has sails 21 units under its bottle: the bottle rests on the pedestal, and they go into it.</summary>
     [Fact]
     public void A_piece_stands_on_its_foot_and_not_on_what_was_left_under_it()

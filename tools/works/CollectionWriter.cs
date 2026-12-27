@@ -75,7 +75,7 @@ static class CollectionWriter
             chest.VirtualMachineAdapter = Scripts.Attach("BSC_CollectionVault",
                 Scripts.Of("Items", plugin.FormList("Items", name + "Items", layout.Pieces.Select(p => layout.Item(p, mod.Plugin)))), Scripts.Of("Pieces", plugin.FormList("Pieces", name + "Pieces", pieces)));
 
-            var spot = Exhibits.ChestSpot(plugin, cell, "chestspot", name + "ChestSpot", chest);
+            var spot = Exhibits.ChestSpot(plugin, cell, DeepArmoryWriter.MarkerOf("chestspot", layout.Chest.Moved ? 2 : 1), name + "ChestSpot", chest);
             spot.Scale = ChestScale;
             if (hidden.Count > 0)
                 Exhibits.Hide(plugin.Place(cell, Exhibits.HidingKey("hidden", hidden), PluginBuilder.Marker, chestAt, default, editorId: name + "HiddenShapes", persistent: true), spot, hidden);

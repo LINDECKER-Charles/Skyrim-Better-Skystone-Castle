@@ -1,6 +1,6 @@
 {
   "patch": "DemonSkulls", "tag": "DSK", "title": "100 Demon Skulls",
-  "chest": {"at": [-3645.1, -2563.2, 0], "turn": 135},
+  "chest": {"at": [-3645.1, -2563.2, 0], "turn": 315, "moved": true},
   "lectern": {"at": [-3686.0, -2385.0, 0], "turn": 225, "moved": true},
   "supports": [
   ],

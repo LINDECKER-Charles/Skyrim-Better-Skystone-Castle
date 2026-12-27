@@ -108,11 +108,12 @@ public class RegroupTests
         {
             string folder = Path.Combine(Repository.Plugins, "BetterSkystoneCastle-" + collection);
             var files = Directory.GetFiles(folder, "*.yaml", SearchOption.AllDirectories).ToDictionary(f => f, File.ReadAllText);
-            var result = Regroup.Move(table, files, collection, GalleryWriter.Room.Read().OriginInCell);
-            Assert.Empty(result.Files);
             var spent = retired.Single(r => r.Key.Name == "BetterSkystoneCastle-" + collection).Value;
+            var result = Regroup.Move(table, files, collection, GalleryWriter.Room.Read().OriginInCell, spent);
+            Assert.Empty(result.Files);
             Assert.All(result.Numbers.Keys, n => Assert.Contains(n, spent));
-            Assert.DoesNotContain(result.Numbers.Values, spent.Contains);
+            // The marker of its chest had to be given another one since.
+            Assert.Equal(Convert.ToUInt32(table.First[collection], 16), Assert.Single(result.Numbers.Values, spent.Contains));
         }
     }
 }
