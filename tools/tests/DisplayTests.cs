@@ -218,6 +218,43 @@ public class DisplayTests
         }
     }
 
+    /// <summary>The chests of the collections were turned around once, on the same spot: a save made before keeps their backs to the visitor until the script looks at the turn as well.</summary>
+    [Theory]
+    [InlineData(0, 180, 1)]
+    [InlineData(0, 0, 0)]
+    [InlineData(0, 360, 0)]
+    [InlineData(40, 0, 1)]
+    public void A_chest_of_an_older_save_faces_the_visitor(double away, double turned, int moves)
+    {
+        var game = new OldChest(away, turned);
+        for (int visit = 0; visit < 2; visit++) game.Of("BSC_CollectionVault").Call("ReturnToSpot");
+        Assert.Equal((moves, 0.0), (game.Moves, game.Away));
+    }
+
+    sealed class OldChest(double away, double turned) : Papyrus.IHost
+    {
+        readonly object spot = new();
+        public double Away { get; private set; } = away;
+        double turned = turned;
+        public int Moves { get; private set; }
+
+        public Papyrus.Instance Of(string name) => new(File.ReadAllText(Path.Combine(Repository.Scripts, name + ".psc")), this);
+
+        public object Call(object target, string function, object[] arguments)
+        {
+            switch (function)
+            {
+                case "GoBack": return Of("BSC_Fixture").Call(function, arguments);
+                case "GetLinkedRef": return spot;
+                case "GetDistance": return Away;
+                case "GetAngleZ": return target == spot ? 0.0 : turned;
+                case "abs" or "Abs": return Math.Abs(Convert.ToDouble(arguments[0]));
+                case "MoveTo": (Away, turned, Moves) = (0, 0, Moves + 1); return null;
+                default: throw new InvalidOperationException($"{function} is not for a chest that goes back");
+            }
+        }
+    }
+
     [Fact]
     public void A_mannequin_that_starts_hidden()
     {

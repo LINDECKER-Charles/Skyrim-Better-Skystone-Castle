@@ -27,6 +27,10 @@ sealed class UniqueWriter
     /// How many times what stands in each bay changed place.
     IReadOnlyDictionary<string, int> moved;
 
+    /// What each empty place says, and what leads a chest to it.
+    readonly Hints.Book hints;
+    FormKey hintLink;
+
     /// What stands for each item in its chest.
     readonly Dictionary<string, FormKey> entries = new();
 
@@ -43,8 +47,9 @@ sealed class UniqueWriter
 
     /// <param name="origin">Where the room of the layout stands in the cell.</param>
     /// <param name="marks">The quests that mark an item (<see cref="QuestMarks.Of"/>).</param>
-    public UniqueWriter(PluginBuilder plugin, Cell cell, P3Float origin, Uniques.Catalogue catalogue, StandModels models, Func<FormKey, IReadOnlyList<FormKey>> marks) =>
-        (this.plugin, this.cell, this.origin, this.catalogue, this.models, this.marks) = (plugin, cell, origin, catalogue, models, marks);
+    /// <param name="hints">Where to find each item. Null to look at the poses alone.</param>
+    public UniqueWriter(PluginBuilder plugin, Cell cell, P3Float origin, Uniques.Catalogue catalogue, StandModels models, Func<FormKey, IReadOnlyList<FormKey>> marks, Hints.Book hints = null) =>
+        (this.plugin, this.cell, this.origin, this.catalogue, this.models, this.marks, this.hints) = (plugin, cell, origin, catalogue, models, marks, hints);
 
     /// <summary>To look at the poses alone: it writes nothing.</summary>
     public static UniqueWriter ToLook(IReadOnlyList<ISkyrimModGetter> masters, Uniques.Catalogue catalogue, StandModels models)
@@ -67,6 +72,7 @@ sealed class UniqueWriter
         Template(Plain, "BSC_UniquePlainRef", PlainId, origin + glass);
         Template(Glass, "BSC_UniqueGlassRef", GlassId, origin + glass + new P3Float(160, 0, 0));
         var vaults = new Dictionary<string, FormKey>();
+        hintLink = Hints.WriteLink(plugin);
         foreach (var stratum in catalogue.Strata.Where(s => items.Any(i => i.Stratum == s.Key)))
             vaults.Add(stratum.Key, Write(stratum, shaft.Coffers.SingleOrDefault(c => c.Stratum == stratum.Key) ?? throw new InvalidOperationException($"the room has no place for the chest of {stratum.Key}"),
                 FormerRegister + new P3Float(Apart * vaults.Count, 0, 0), shown.Placed.Where(p => p.Item.Stratum == stratum.Key).ToList()));
@@ -136,15 +142,17 @@ sealed class UniqueWriter
     /// Of the marker that takes them there.
     const int Retired = 2;
 
-    static readonly ObjectBounds CofferBounds = PluginBuilder.Bounds(-42, -18, 0, 42, 18, 78);
-    const string CofferModel = @"BSC\Containers\Spoils.nif";
+    static readonly ObjectBounds CofferBounds = PluginBuilder.Bounds(-44, -28, 0, 44, 36, 98);
+
+    /// <summary>Each people has its chest, under its arms and its helmets. Only the look comes from here: a save knows the chest and what it holds, not its model.</summary>
+    public static string CofferModel(string stratum) => $@"BSC\Containers\Coffer{char.ToUpperInvariant(stratum[0])}{stratum[1..]}.nif";
 
     /// <param name="former">Where its former register is put away.</param>
     FormKey Write(Uniques.Stratum stratum, DeepArmoryWriter.Coffer coffer, P3Float former, IReadOnlyList<UniquePacker.Placed> shown)
     {
         string name = $"BSC_Unique_{stratum.Key}";
         var goods = new GoodsFactory(plugin);
-        var chest = goods.Chest("Unique_" + stratum.Key + "_ChestBase", $"Collection Chest: {stratum.Title}", CofferModel, CofferBounds);
+        var chest = goods.Chest("Unique_" + stratum.Key + "_ChestBase", $"Collection Chest: {stratum.Title}", CofferModel(stratum.Key), CofferBounds);
         var vault = plugin.Place(cell, "unique", new Layout.Piece("chest:" + stratum.Key, null, coffer.At, coffer.Turn), origin, chest, persistent: true);
         vault.EditorID = name + "_Chest";
 
@@ -167,6 +175,8 @@ sealed class UniqueWriter
         // As in the Collection Hall: a save keeps the chest where it first met it, and the marker says where it stands now.
         var spot = Exhibits.ChestSpot(plugin, cell, DeepArmoryWriter.MarkerOf("unique:chestspot:" + stratum.Key, coffer.Moved), name + "_ChestSpot", vault);
         if (hidden.Count > 0) Exhibits.Hide(plugin.PlaceHidden(cell, origin, Exhibits.HidingKey("unique:hidden:" + stratum.Key, hidden), name + "_HiddenShapes"), spot, hidden);
+
+        Hints.Write(plugin, cell, origin, hintLink, spot, stratum.Key, name, hints, pieces.Select(p => p.Item));
 
         var lectern = plugin.Place(cell, "unique:lectern:" + stratum.Key, StandBase(), origin + former, default, Lectern.SmallScale, name + "_RegisterStand", disabled: true);
         var (position, rotation, scale) = Lectern.Book(lectern.Placement.Position, lectern.Placement.Rotation.Z, Lectern.SmallScale);
@@ -281,7 +291,9 @@ sealed class UniqueWriter
         var shapes = models.Shapes(path);
         var nodes = models.Nodes(path) ?? throw new InvalidOperationException($"{item.Key}: {path} is missing");
         hidden = GlassShapes.After(nodes, []).Opaque.Select(s => s.Name).Where(n => n.Length > 0).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+        hidden = hidden.Union(item.Drops ?? [], StringComparer.OrdinalIgnoreCase).ToList();
         var left = GlassShapes.After(nodes, hidden);
+        if (left.Unknown.Count > 0) throw new InvalidOperationException($"{item.Key}: {path} has nothing named {string.Join(", ", left.Unknown)}");
         if (left.Opaque.Count > 0) throw new InvalidOperationException($"{item.Key}: {path} cannot be glass, {string.Join(", ", left.Opaque.Select(s => $"'{s.Name}' ({s.Opaque})"))} would show");
         if (item.Unseen?.Except(shapes, StringComparer.OrdinalIgnoreCase).FirstOrDefault() is { } unknown) throw new InvalidOperationException($"{item.Key}: {path} has no shape {unknown}");
         // What only wears the clear texture stays unseen through the glazing: BSC_Glass keeps it.
@@ -302,7 +314,7 @@ sealed class UniqueWriter
 
     FormKey NotCarried(Uniques.Item item) =>
         item.Warning != null ? Say(Clean(item.Key), "I do not carry it. " + item.Warning)
-        : item.Copy != null ? Say("Replica", "I do not carry it. Its quest takes it back: once it is gone, I can make a replica at the workbench of this armory.")
+        : item.Copy != null && !item.Kept ? Say("Replica", "I do not carry it. Its quest takes it back: once it is gone, I can make a replica at the workbench of this armory.")
         : item.Optional ? Say("Optional", "I do not carry it. It does not count in the total: the only way to keep it is to leave its quest unfinished.")
         : item.Pair != null ? Say("Choice", "I do not carry it. Its quest gives this piece or another one: either of them completes the collection.")
         : Named("BSC_CollectionNotCarried");

@@ -36,7 +36,7 @@ public partial class SceneryTests
         Assert.Equal([-128, -52, 0, 129, 52, 200], SolidFile.FeetOf(corners));
     }
 
-    const string Shelf = @"meshes\shelf.nif", Painting = @"meshes\painting.nif", Sword = @"meshes\sword.nif", Chandelier = @"meshes\chandelier.nif", Flame = @"meshes\flame.nif", Banner = @"meshes\banner.nif", Coat = @"meshes\coat.nif", Moss = @"meshes\moss.nif", Plinth = @"meshes\plinth.nif";
+    const string Shelf = @"meshes\shelf.nif", Painting = @"meshes\painting.nif", Sword = @"meshes\sword.nif", Chandelier = @"meshes\chandelier.nif", Flame = @"meshes\flame.nif", Banner = @"meshes\banner.nif", Coat = @"meshes\coat.nif", Moss = @"meshes\moss.nif", Plinth = @"meshes\plinth.nif", Shield = @"meshes\shield.nif", Spit = @"meshes\spit.nif";
     /// Inner size of the room, and distance from its middle to its walls.
     const float Half = 400, Ceiling = 300;
     static readonly Vector3 Door = new(0, 0, 0);
@@ -54,6 +54,8 @@ public partial class SceneryTests
         [Bone] = new(Mount.Hung, Up: null),
         [Pipe] = new(Mount.Span, Up: null),
         [Coat] = new(Mount.Worn, "-Y"),
+        [Shield] = new(Mount.Wall, "-Y", Skew: 10),
+        [Spit] = new(Mount.Stands, Bears: true),
     });
 
     static readonly Dictionary<string, Mesh> Models = new()
@@ -69,6 +71,9 @@ public partial class SceneryTests
         [Bone] = Block(new(-10, -10, -40), new(10, 10, 0)),
         [Pipe] = Block(new(-100, -10, -10), new(100, 10, 10)),
         [Coat] = Block(new(-20, -10, 10), new(20, 10, 110)),
+        // Its back runs ten degrees askew, as on the shield of Ysgramor.
+        [Shield] = MiniModels.MeshOf(Solid.Box(new(-30, -2, -20), new(30, 2, 20)).Select(p => Vector3.Transform(p, Matrix4x4.CreateRotationZ(10 * MathF.PI / 180))).ToArray()),
+        [Spit] = Blocks((new(-100, -5, 0), new(-90, 5, 200)), (new(90, -5, 0), new(100, 5, 200)), (new(-100, -1, 200), new(100, 1, 202))),
         [@"meshes\new.nif"] = Block(new(-5, -5, 0), new(5, 5, 10)),
     };
 
@@ -93,11 +98,34 @@ public partial class SceneryTests
     [Fact]
     public void A_shelf_above_the_floor_floats() => Assert.Contains("floats", Placement(Shelf, new(0, Half - 15, 20)));
 
+    /// The author of a bottled ship forgot three sails 20 units under the bottle.
+    [Theory, InlineData(20, "floats: 20 units under it"), InlineData(0, null)]
+    public void A_ship_does_not_stand_on_the_sails_left_under_its_bottle(float height, string problem)
+    {
+        MeshPart Part(Vector3 low, Vector3 high) => Block(low, high).Parts[0];
+        var ship = new Mesh([Part(new(-12, -12, 0), new(12, 12, 30)), Part(new(-8, -8, 4), new(8, 8, 26)), Part(new(-3, -3, -20), new(3, 3, -10))], []);
+        var said = new PlacementCheck([.. Room(), Piece(Shelf, new(0, 0, height)) with { Mesh = ship }], Seen).Problems().SingleOrDefault();
+        if (problem == null) Assert.Null(said); else Assert.Contains(problem, said);
+    }
+
+    /// The bottled fishes stand on their jar, not on the cork that floats above it.
+    [Theory, InlineData(-20, -10, 0f), InlineData(-40, -5, null)]
+    public void The_foot_is_that_of_the_bigger_part(float low, float high, float? foot) =>
+        Assert.Equal(foot, new Mesh([Block(new(-12, -12, 0), new(12, 12, 30)).Parts[0], Block(new(-3, -3, low), new(3, 3, high)).Parts[0]], []).Foot);
+
     [Fact]
     public void A_painting_on_the_wall_is_fine() => Assert.Null(Placement(Painting, new(0, Half - 2, 150)));
 
     [Fact]
     public void A_painting_in_the_middle_of_the_room_hangs_in_the_air() => Assert.Contains("hangs in the air", Placement(Painting, new(0, 0, 150)));
+
+    /// <summary>The shield of Ysgramor: its axes were square to the wall, and its back was not.</summary>
+    [Theory, InlineData(0, false), InlineData(10, true), InlineData(20, false)]
+    public void A_shield_made_askew_is_turned_until_its_back_lies_on_the_wall(float turn, bool isFlush)
+    {
+        var said = Placement(Shield, new(0, Half - 6, 150), z: turn);
+        if (isFlush) Assert.Null(said); else Assert.Contains("10 degrees askew", said);
+    }
 
     /// Both hang 20 units from the wall.
     [Fact]

@@ -10,8 +10,9 @@ namespace CastleScenery;
 /// BSC_GlassPiece. The two templates of the script must hold what it copies. Models are read as the mod that ships them has them; a mesh replacer of the player is not looked at.</summary>
 static class GlassCheck
 {
-    /// <summary>What an engine lookup by name leaves of a model: opaque shapes still showing, names that reach nothing, shapes that were glass and go with the others.</summary>
-    public sealed record Leftover(IReadOnlyList<GlassShapes.Shape> Opaque, IReadOnlyList<string> Unknown, IReadOnlyList<string> AlsoHidden);
+    /// <summary>What an engine lookup by name leaves of a model: opaque shapes still showing, names that reach nothing, shapes that were glass and go with the others, and shapes that turn to
+    /// glass and look odd in it (<see cref="GlassShapes.Shape.Odd"/>).</summary>
+    public sealed record Leftover(IReadOnlyList<GlassShapes.Shape> Opaque, IReadOnlyList<string> Unknown, IReadOnlyList<string> AlsoHidden, IReadOnlyList<GlassShapes.Shape> Odd);
 
     /// <param name="Hidden">Opaque shapes that are hidden.</param>
     /// <param name="Accepted">Opaque shapes that stay, on purpose.</param>
@@ -30,6 +31,9 @@ static class GlassCheck
         ["BSC_MCC_RLGGiantJarQ01Spot"] = ("deathbell|bug", 5, "glows of the fireflies; 'bug' would reach the fifth, but take its firefly along"),
         ["BSC_BGC_1aBGfairyLantern02Spot"] = ("Jar04", 1, "a small light that shares its name with the wall of the jar"),
         ["BSC_BGC_1aBGfairyLantern06Spot"] = ("Jar04", 1, "a small light that shares its name with the wall of the jar"),
+        ["BSC_ISG_ISG_GemboxLargeSpot"] = ("end|Open|start", 11, "gems of the large box: they share three names, and only the first of each is found"),
+        ["BSC_MCC_RLGAmethystGlobeSpot"] = ("AmethystTop:0|AmethystBottom01", 18, "the amethysts of the globe share two names, and are all that it holds"),
+        ["BSC_MCC_RLGGemstoneGlobeSpot"] = ("AmethystTop:0|AmethystBottom01|EmeraldTop:0|EmeraldBottom01|SapphireTop|SapphireBottom:1|GarnetTop:0|GarnetBottom01|RubyTop", 15, "the gems of the globe share their names, and are all that it holds"),
         ["BSC_SUT_aaahookapipeSpot"] = ("GlazedJugSmall01:5", 1, "embers in the bowl, of the name of the pipe itself"),
     };
 
@@ -43,7 +47,7 @@ static class GlassCheck
         int pieces = 0, hidden = 0, kept = 0;
         var (notes, skipped, problems) = (new List<string>(), new List<string>(), new List<string>());
         CheckTemplates(ours, shapes, problems);
-        foreach (var (label, model, names) in Pieces(ours, find))
+        foreach (var (label, model, names, isCollected) in Pieces(ours, find))
         {
             string path = GameFiles.ModelPath(model);
             if (shapes(path) is not { } nodes)
@@ -58,15 +62,16 @@ static class GlassCheck
             foreach (var name in left.Unknown) problems.Add($"{label} hides '{name}', which {path} does not have");
             if (left.AlsoHidden.Count > 0) notes.Add($"{label}: {string.Join(", ", left.AlsoHidden)} could be glass, hidden with the rest");
 
-            var opaque = left.Opaque;
+            var opaque = left.Opaque.Concat(isCollected ? left.Odd : []).ToList();
+            if (!isCollected && left.Odd.Count > 0) notes.Add($"{label}: {string.Join(", ", left.Odd.Select(s => $"'{s.Name}', {s.Odd}"))}");
             if (accepted.TryGetValue(label, out var stays))
             {
                 var expected = opaque.Where(s => stays.Shape.Split('|').Contains(s.Name)).ToList();
                 if (expected.Count != stays.Count) problems.Add($"{label}: {expected.Count} shapes named {stays.Shape} stay opaque, {stays.Count} were accepted ({stays.Why})");
-                else opaque = opaque.Except(expected).ToList();
+                else opaque.RemoveAll(expected.Contains);
                 kept += expected.Count;
             }
-            foreach (var shape in opaque) problems.Add($"{label}: '{shape.Name}' of {path} cannot turn to glass ({shape.Opaque}): hide it by name, or take another model");
+            foreach (var shape in opaque) problems.Add($"{label}: '{shape.Name}' of {path} {(shape.Opaque != null ? $"cannot turn to glass ({shape.Opaque})" : $"looks odd in glass ({shape.Odd})")}: hide it by name, or take another model");
         }
         return new(pieces, hidden, kept, notes, skipped, problems);
     }
@@ -84,17 +89,18 @@ static class GlassCheck
         }
     }
 
-    /// Bases of the empty places, with the names of the lists; then the references that glaze themselves.
-    static IEnumerable<(string Label, string Model, IReadOnlyList<string> Names)> Pieces(IReadOnlyList<ISkyrimModGetter> ours, Func<FormKey, IMajorRecordGetter> find)
+    /// Bases of the empty places, with the names of the lists; then the references that glaze themselves. What looks odd is a fault in a collection only. It is told of the others: the unique items are
+    /// their colours, claws and rings of gold, and the showroom has a label or a rug painted by its points.
+    static IEnumerable<(string Label, string Model, IReadOnlyList<string> Names, bool IsCollected)> Pieces(IReadOnlyList<ISkyrimModGetter> ours, Func<FormKey, IMajorRecordGetter> find)
     {
         var placed = ours.SelectMany(m => m.EnumerateMajorRecords<IPlacedObjectGetter>()).ToList();
         var names = placed.Select(r => Script(r, "BSC_HiddenShapes")).Where(s => s != null)
             .SelectMany(s => Objects(s, "Casts").Zip(Texts(s, "Shapes"))).ToLookup(e => e.First, e => e.Second);
         foreach (var cast in ours.SelectMany(m => m.EnumerateMajorRecords<IActivatorGetter>()).Where(a => a.Model != null && Spots.Any(s => Script(a, s) != null)))
-            yield return (cast.EditorID, cast.Model.File.GivenPath, names[cast.FormKey].ToList());
+            yield return (cast.EditorID, cast.Model.File.GivenPath, names[cast.FormKey].ToList(), Script(cast, Spots[0]) != null);
         foreach (var piece in placed)
             if (Script(piece, "BSC_GlassPiece") is { } script && find(piece.Base.FormKey) is IModeledGetter { Model: { } model })
-                yield return (piece.EditorID ?? piece.FormKey.ToString(), model.File.GivenPath, Texts(script, "HiddenShapes"));
+                yield return (piece.EditorID ?? piece.FormKey.ToString(), model.File.GivenPath, Texts(script, "HiddenShapes"), false);
     }
 
     /// <summary>Whether a script turns a piece to glass: an empty place of a collection, or a reference that glazes itself.</summary>

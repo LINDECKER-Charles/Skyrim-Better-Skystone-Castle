@@ -72,8 +72,9 @@ sealed record Recipe(IReadOnlyList<Part> Parts = null, IReadOnlyList<float[]> Co
         .Concat(Turned.Select(t => t.Skin)).Concat(Hangings.Select(h => h.Skin)).Concat(Domes.Select(d => d.Skin)).Concat(Flats.Select(f => f.Skin)).Concat(Glows.Select(g => g.Skin)).Concat(Parts.SelectMany(p => p.Skins?.Values ?? Enumerable.Empty<string>())).Where(s => s != null).Distinct();
 }
 
-/// <summary>Materials of the game: the value is the hash of their name, in lower case.</summary>
-enum Material : uint { Wood = 500811281, Stone = 3741512247, Metal = 1288358971 }
+/// <summary>Materials of the game: the value is the hash of their name, in lower case. The game carries whoever walks on stairs as on a slope:
+/// a flight to climb is of <see cref="StoneStairs"/>, as every one of its own.</summary>
+enum Material : uint { Wood = 500811281, Stone = 3741512247, Metal = 1288358971, StoneStairs = 899511101 }
 
 /// <summary>A box that goes up or down, that the player walks on: stairs climb as smoothly as a slope.</summary>
 /// <param name="From">x, y, z of the middle of one end of its upper face.</param>
@@ -177,9 +178,11 @@ sealed record Flight(float[][] Edges, float Depth)
 /// <param name="Glass">All of the model becomes one see-through shape, that shows as it is, without a script.</param>
 /// <param name="Within">Box of the model to keep, in its own coordinates: x, y, z of two opposite corners. All of it when left out.</param>
 /// <param name="Stretch">Times it is longer along each of its own axes, before it is turned: a bay of railing as long as the way it closes.</param>
+/// <param name="Colours">False: the colours of its points, that the game paints gems and potions with, become white.</param>
 /// <param name="Slope">How much it rises for each unit along x, and along y, once turned: a railing that follows a stair. What stood upright still does.</param>
+/// <param name="Loose">Lies as it fell, or turns in the air: any of its sides may show (<see cref="Fronts"/>).</param>
 sealed record Part(string Mesh, float[] At, float[] Turn = null, float Scale = 1, string[] Without = null, Dictionary<string, string> Skins = null, bool Own = false, float Detail = 1, bool Mannequin = false, float[] Within = null, GlassLook Glass = null,
-    float[] Stretch = null, float[] Slope = null)
+    float[] Stretch = null, float[] Slope = null, bool Loose = false, bool Colours = true)
 {
     public string File => GameFiles.ModelPath(Mesh + ".nif");
 

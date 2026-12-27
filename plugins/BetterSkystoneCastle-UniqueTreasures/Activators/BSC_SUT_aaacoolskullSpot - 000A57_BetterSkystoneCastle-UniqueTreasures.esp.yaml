@@ -20,11 +20,11 @@ Name:
   TargetLanguage: English
   Value: Mysterious Skull
 Model:
-  File: UniqueTreasures\bones\coolskull.nif
+  File: BSC\Casts\Skull.nif
   AlternateTextures:
-  - Name: SarcophagusSkullFetishKey01:7
+  - Name: SarcophagusSkullFetishKey01:7 0
     NewTexture: 000897:BetterSkystoneCastle.esp
-  - Name: SarcophagusSkullFetishKey01:8
+  - Name: SarcophagusSkullFetishKey01:8 1
     NewTexture: 000897:BetterSkystoneCastle.esp
     Index: 1
 ActivateTextOverride:

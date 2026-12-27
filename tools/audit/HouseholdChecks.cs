@@ -54,6 +54,7 @@ sealed class HouseholdChecks
         if (checks.household.Many("Caterers") is not { Count: > 0 } caterers || caterers.Except(staff).Any()) report.Problem("nobody who can be hired sells food and drink to the guests");
         checks.CheckServices(staff);
         checks.CheckMenus();
+        checks.CheckAccounts(staff);
         report.Note($"{staff.Count} people for hire, {people.Count - staff.Count} guests, {checks.quest.Aliases.Count} of them with a day of their own");
     }
 
@@ -64,10 +65,70 @@ sealed class HouseholdChecks
         var actor = script.One("Who");
         if (script.One("Shown") != actor) report.Problem($"hiring {script.Title()} shows someone else");
         if (!PurchaseChecks.StartsDisabled(plugins, actor)) report.Problem($"{script.Title()} is there before being hired");
-        if (scripted["BSC_Contract"].Count(c => c.Script.One("Person") == key) != 1) report.Problem($"{script.Title()} does not have one contract");
+        CheckContract(key, script);
         if (script.One("Quarters").IsNull != script.One("NoQuartersMessage").IsNull) report.Problem($"{script.Title()} waits for quarters without a word, or the other way round");
         return actor;
     }
+
+    /// Units between a page and its contract, whose trigger stands in front of it.
+    const float PageReach = 32;
+
+    /// The page and what is activated over it leave the boards together, with the marker that BSC_Person finds by its link.
+    void CheckContract(FormKey key, IScriptEntryGetter person)
+    {
+        var contracts = scripted["BSC_Contract"].Where(c => c.Script.One("Person") == key).Select(c => c.Placed).ToList();
+        if (contracts.Count != 1)
+        {
+            report.Problem($"{person.Title()} does not have one contract");
+            return;
+        }
+        var linked = ((IPlacedObjectGetter)plugins.Records[key]).LinkedReferences.Where(l => l.KeywordOrReference.IsNull).Select(l => l.Reference.FormKey).ToList();
+        if (linked.Count != 1 || !plugins.Records.ContainsKey(linked[0]))
+        {
+            report.Problem($"{person.Title()} has no marker that takes the page off the boards");
+            return;
+        }
+        var pieces = plugins.Followers[linked[0]].ToList();
+        if (!PurchaseChecks.StartsDisabled(plugins, linked[0])) report.Problem($"{person.Title()} cannot be hired: the page is off the boards from the start");
+        if (pieces.All(p => p.FormKey != contracts[0].FormKey) || pieces.Any(p => p.EnableParent.Flags.HasFlag(EnableParent.Flag.SetEnableStateToOppositeOfParent) != true)) report.Problem($"{person.Title()} still has a page on the boards once hired");
+        // The activator shows nothing: what is seen is another piece, right behind it.
+        var at = contracts[0].Placement.Position;
+        if (!pieces.Any(p => p.FormKey != contracts[0].FormKey && p.Placement != null && (p.Placement.Position - at).Magnitude < PageReach && plugins.Links.TryResolve<ISkyrimMajorRecordGetter>(p.Base.FormKey, out var sheet) && sheet is IModeledGetter { Model: not null } and not IActivatorGetter))
+            report.Problem($"{person.Title()} still has a page to see on the boards once hired: nothing there but the contract follows its marker");
+    }
+
+    /// The pages of the people hired are gone: the book is the only way to call them or to end their contract.
+    void CheckAccounts(IReadOnlyList<FormKey> staff)
+    {
+        const string Book = "BSC_AccountBook";
+        var books = scripted[Book].ToList();
+        if (books.Count != 1)
+        {
+            report.Problem($"{books.Count} books of accounts, not one");
+            return;
+        }
+        var (placed, script) = books[0];
+        CheckMenu(placed, script, "Summary", 2);
+        if (placed.LinkedReferences.Count != 1 || !plugins.Records.ContainsKey(placed.LinkedReferences[0].Reference.FormKey)) report.Problem($"{placed} has nowhere to call people to");
+
+        var (lists, questions) = (plugins.Sources.LookedUpIn(Book, "PeopleOf"), plugins.Sources.LookedUpIn(Book, "QuestionAbout"));
+        if (lists.Count != questions.Count || plugins.Sources.LookedUpIn(Book, "OpenContracts") is not [var trades]) report.Problem($"{Book} does not look for as many menus as lists");
+        else
+        {
+            CheckButtons(placed, Own(trades), lists.Count + 1);
+            var named = new List<FormKey>();
+            foreach (var (list, question) in lists.Zip(questions))
+            {
+                var items = (plugins.Records.GetValueOrDefault(Own(list)) as IFormListGetter)?.Items.Select(i => i.FormKey).ToList() ?? [];
+                CheckButtons(placed, Own(question), items.Count / 2 + 1);
+                named.AddRange(items.Where((_, i) => i % 2 == 0));
+                foreach (var menu in items.Where((_, i) => i % 2 == 1)) CheckButtons(placed, menu, 3);
+            }
+            if (named.Count != staff.Count || !named.ToHashSet().SetEquals(staff)) report.Problem($"{placed} does not name everyone for hire once");
+        }
+    }
+
+    FormKey Own(uint id) => new(plugins.Main.ModKey, id);
 
     /// <returns>The guests.</returns>
     IReadOnlyList<FormKey> CheckRoom(FormKey key)
@@ -183,7 +244,6 @@ sealed class HouseholdChecks
 
     void CheckMenus()
     {
-        foreach (var (placed, script) in scripted["BSC_Contract"]) CheckMenu(placed, script, "Menu", 3);
         foreach (var (placed, script) in scripted["BSC_Kitchen"])
         {
             CheckChoices(placed, script, script.Numbers("Prices").Count, script.Many("Meals").Count, script.Many("Dishes").Count);
@@ -219,7 +279,11 @@ sealed class HouseholdChecks
 
     void CheckButtons(object owner, FormKey menu, int buttons)
     {
-        var message = (IMessageGetter)plugins.Records[menu];
+        if (plugins.Records.GetValueOrDefault(menu) is not IMessageGetter message)
+        {
+            report.Problem($"{owner}: no message at {menu}");
+            return;
+        }
         if (message.MenuButtons.Count != buttons) report.Problem($"{owner}: {message} has {message.MenuButtons.Count} buttons, not {buttons}");
     }
 }

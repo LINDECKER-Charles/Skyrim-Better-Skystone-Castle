@@ -22,6 +22,18 @@ sealed class MiniHousehold
     public PlacedNpc Cook { get; }
     public PlacedObject CookHired { get; }
     public PlacedObject Contract { get; }
+
+    /// <summary>What the player sees on the board, behind the contract.</summary>
+    public PlacedObject Page { get; }
+
+    /// <summary>On while the cook is hired: takes the contract and the page off the boards.</summary>
+    public PlacedObject PageGone { get; }
+
+    /// <summary>The castle accounts, that call the people hired and end their contracts.</summary>
+    public PlacedObject Accounts { get; }
+
+    /// <summary>For each menu of the accounts, the purchase of someone, then the menu about them.</summary>
+    public IReadOnlyList<FormKey> Hired { get; }
     public PlacedNpc Guest { get; }
     public PlacedObject GuestRoom { get; }
     public PlacedObject Register { get; }
@@ -53,8 +65,13 @@ sealed class MiniHousehold
         {
             Scripts.Of("Shown", Cook.FormKey), Scripts.Of("Who", Cook.FormKey), Scripts.Of("Quarters", section), Scripts.Of("NoQuartersMessage", wait),
         }).ToArray());
-        Contract = Place("contract", "BSC_Contract", Scripts.Of("Person", CookHired.FormKey), Scripts.Of("Menu", plugin.Message("BSC_MenuCook", "The cook.", "Cook", "Send for them", "Let them go", "Leave")),
-            Scripts.Of("MeetingPlace", Table.FormKey), Scripts.Of("AwayMessage", plugin.Message("BSC_Away", "Away.")));
+        Contract = Place("contract", "BSC_Contract", Scripts.Of("Person", CookHired.FormKey));
+        PageGone = plugin.PlaceHidden(hall, here, "marker:hired:Cook", "BSC_HiredCook", disabled: true);
+        Lead(CookHired, PageGone);
+        Contract.EnableParent = PluginBuilder.Follow(PageGone.FormKey, opposite: true);
+        var sheet = plugin.Add(new Static(plugin.Key("stat:Page"), Release) { EditorID = "BSC_PageOfTheCook", Model = new Model { File = "thing.nif" }, ObjectBounds = PluginBuilder.Bounds(-1, -1, -1, 1, 1, 1) });
+        Page = plugin.Place(hall, "page:Cook", sheet.FormKey, here, default);
+        Page.EnableParent = PluginBuilder.Follow(PageGone.FormKey, opposite: true);
 
         Guest = plugin.PlacePerson(hall, "guest:Bed", "BSC_GuestBed", npc, here, 0);
         GuestRoom = Place("room", "BSC_GuestRoom", Scripts.Of("Quarters", section), Scripts.Of("NoQuartersMessage", wait), Scripts.Of("Guests", new[] { Guest.FormKey }), Scripts.Of("Rents", new[] { 10 }), Scripts.Of("Spendings", new[] { 5 }), Scripts.Of("Tips", new[] { 0 }),
@@ -75,6 +92,9 @@ sealed class MiniHousehold
         Quest = plugin.Add(new Quest(plugin.Key("household"), Release) { EditorID = "BSC_HouseholdQuest", VirtualMachineAdapter = new QuestAdapter() });
         Quest.VirtualMachineAdapter.Scripts.Add(Scripts.Entry("BSC_Household", Scripts.Of("Staff", new[] { CookHired.FormKey }), Scripts.Of("Rooms", new[] { GuestRoom.FormKey }),
             Scripts.Of("Entertainer", CookHired.FormKey), Scripts.Of("Strongbox", chest.FormKey), Scripts.Of("GiftChest", chest.FormKey), Scripts.Of("Caterers", new[] { CookHired.FormKey })));
+        Accounts = Place("accounts", "BSC_AccountBook", Scripts.Of("Household", Quest.FormKey), Scripts.Of("Summary", plugin.Message("BSC_MenuAccounts", "%.0f in all.", "Accounts", "People", "Close")));
+        Lead(Accounts, Table);
+        Hired = AddContracts(plugin.Message("BSC_MenuCook", "The cook.", "Cook", "Send for them", "Let them go", "Leave"));
         // After the aliases that saves already know.
         var alias = new QuestAlias { ID = 50, Name = "Guest", Flags = QuestAlias.Flag.Optional };
         alias.ForcedReference.SetTo(Guest);
@@ -106,6 +126,19 @@ sealed class MiniHousehold
             Scripts.Of("Menu", plugin.Message("BSC_MenuWaitress", "What?", "Waitress", "Order", "Plate", "Drink", "Leave")),
             Scripts.Of("DrinkMenu", plugin.Message("BSC_MenuDrinks", "What?", "Waitress", "Soup", "Leave")),
             Scripts.Of("Drinks", new[] { meal.FormKey }), Scripts.Of("DrinkPrices", new[] { 10 }), Scripts.Of("TooPoorMessage", wait), Scripts.Of("NothingServedMessage", wait));
+    }
+
+    /// The cook is alone in the first menu of the accounts.
+    List<FormKey> AddContracts(FormKey menu)
+    {
+        plugin.Message(plugin.Fixed("msg:BSC_MenuContracts", 0x0F0483), "BSC_MenuContracts", "Whom?", "People", "Kitchen", "Second", "Third", "Fourth", "Leave");
+        plugin.Message(plugin.Fixed("msg:BSC_PersonAway", 0x0F0484), "BSC_PersonAway", "Away.");
+        return Enumerable.Range(0, 4).Select(i =>
+        {
+            string[] buttons = i == 0 ? ["Cook", "Leave"] : ["Leave"];
+            plugin.Message(plugin.Fixed("msg:Contracts" + i, 0x0F0489 + (uint)i), "BSC_MenuContracts" + i, "Whom?", "People", buttons);
+            return plugin.FormList(plugin.Fixed("flst:Contracts" + i, 0x0F0485 + (uint)i), "BSC_Contracts" + i, i == 0 ? [CookHired.FormKey, menu] : []);
+        }).ToList();
     }
 
     static void Lead(PlacedObject from, PlacedObject to)

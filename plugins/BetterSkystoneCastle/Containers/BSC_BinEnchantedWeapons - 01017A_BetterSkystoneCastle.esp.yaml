@@ -2,7 +2,7 @@ FormKey: 01017A:BetterSkystoneCastle.esp
 EditorID: BSC_BinEnchantedWeapons
 ObjectBounds:
   First: -64, -22, 0
-  Second: 64, 15, 152
+  Second: 64, 48, 152
 Name:
   TargetLanguage: English
   Value: Enchanted Weapons

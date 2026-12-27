@@ -281,6 +281,17 @@ public partial class SceneryTests
     public void A_bone_30_units_from_anything_hangs_in_the_air() =>
         Assert.Contains("hangs in the air: nothing of its own holds it", Assert.Single(Hanging(HeldChandelier, Hung("000011", Ceiling - 110))));
 
+    /// <summary>The pot of the Crafting Wing hung from nothing, beside its fire: its line said that nothing had to hold it.</summary>
+    [Theory]
+    [InlineData(0, 0, 202, true)] // Its hook on the rod.
+    [InlineData(0, 42, 202, false)] // The spit was put where the pot has its origin.
+    [InlineData(30, 0, 232, false)] // The spit stands on nothing.
+    public void A_pot_hangs_from_a_spit_that_stands(float foot, float aside, float top, bool held)
+    {
+        var problems = Hanging(Piece(Spit, new(0, aside, foot)) with { Id = "000010", Parent = "" }, Hung("000011", top, parent: ""));
+        Assert.Equal(held, problems.All(p => !p.Contains("nothing of its own holds it")));
+    }
+
     /// <summary>A chandelier that hangs low has a second length of chain above its own.</summary>
     [Fact]
     public void A_chandelier_may_hang_from_another_piece_that_the_ceiling_holds()

@@ -5,7 +5,7 @@ namespace CastleTests;
 /// <summary>Who leaves for the VIP Quarters, who stays, and who learns to send them there: played on the text of the real scripts.</summary>
 public class VipScriptTests
 {
-    const string Sent = "Sent", Later = "Later", Refused = "Refused", Resident = "Resident", Full = "Full";
+    const string Sent = "Sent", Posted = "Posted", Refused = "Refused", Resident = "Resident", Full = "Full";
 
     // ---- The one who is hit, and nobody else
 
@@ -43,32 +43,181 @@ public class VipScriptTests
         Assert.Equal([Sent], game.Said);
     }
 
-    /// <summary>Serana, or one with a mod of their own: nobody knows how to dismiss them, and nobody else may leave in their place.</summary>
-    [Theory, InlineData(false, false), InlineData(true, false), InlineData(true, true)]
-    public void Someone_with_a_way_of_their_own_keeps_following(bool framework, bool imported)
+    // ---- Whatever makes them follow
+
+    /// <summary>Someone that a mod nobody knows here makes follow, up to the highest priority a quest of a follower system was seen with: they leave on the spot, nobody leaves in
+    /// their place, and they stay once their mod asks again.</summary>
+    [Theory, InlineData(false, false, 60), InlineData(true, false, 60), InlineData(true, true, 60), InlineData(true, false, 99)]
+    public void Someone_with_a_way_of_their_own_leaves_too(bool framework, bool imported, int priority)
     {
         var game = new VipGame(framework);
         var known = game.Follow("Known");
-        var own = game.Meet("Serana", teammate: true);
+        var own = game.Meet("Own", teammate: true);
+        own.CalledBy = priority;
         if (imported) game.Import(own);
         game.Cast(own);
-        Assert.Equal([Later], game.Said);
+
+        Assert.Equal([Sent], game.Said);
         Assert.Empty(game.Dismissed);
-        Assert.True(known.Teammate && own.Teammate);
-        Assert.Equal("road", own.Place);
-        Assert.Same(own, game.OwnerOf(0));
+        Assert.True(known.Teammate && known.Place == "road");
+        Assert.True(game.IsHeld(own));
+        Gone(game, own);
+        game.Notice(own);
+        game.Later();
+        for (int load = 0; load < 2; load++) game.Load();
+        Gone(game, own);
     }
 
-    /// <summary>A version of the framework whose alias means something else: nobody is dismissed by mistake.</summary>
+    static void Gone(VipGame game, VipGame.Person who)
+    {
+        Assert.False(who.Teammate);
+        Assert.False(game.Follows(who));
+        Assert.Equal("bed 0", who.Place);
+        Assert.Same(who, game.OwnerOf(0));
+    }
+
+    /// <summary>Their mod makes them a teammate again from afar, as it does at each load: they stay all the same.</summary>
     [Fact]
-    public void A_framework_that_changed_dismisses_nobody()
+    public void One_that_their_mod_takes_back_at_each_load_stays()
+    {
+        var game = new VipGame();
+        var own = game.Meet("Own", teammate: true);
+        own.CalledBy = 60;
+        game.Cast(own);
+        for (int load = 0; load < 3; load++)
+        {
+            (own.Teammate, own.Place) = (true, "beside the player, far away");
+            game.Load();
+            Gone(game, own);
+        }
+    }
+
+    /// <summary>A mod that brings its follower back two seconds after they are out of sight, though they are dismissed.</summary>
+    [Fact]
+    public void One_who_is_brought_back_is_sent_again()
+    {
+        var game = new VipGame(framework: true);
+        var one = game.Follow("One");
+        game.Cast(one);
+        Assert.False(game.IsHeld(one));
+        (one.Place, one.CalledBy) = ("road", 60);
+        game.Later();
+        Assert.True(game.IsHeld(one));
+        Gone(game, one);
+    }
+
+    /// <summary>Asked along in the room, whatever way their mod has: the hold lets go, and they are on the road like before.</summary>
+    [Theory, InlineData(false), InlineData(true)]
+    public void One_who_is_held_can_be_taken_along_again(bool toldToFollow)
+    {
+        var game = new VipGame();
+        var own = game.Meet("Own", teammate: true);
+        own.CalledBy = 60;
+        game.Cast(own);
+        game.Later();
+        own.Place = "road"; // where the player is
+        if (toldToFollow) own.Waits = 0;
+        else own.Teammate = true;
+        game.Notice(own);
+        Assert.False(game.IsHeld(own));
+        Assert.True(own.Teammate && game.Follows(own));
+        Assert.Equal(0, own.Waits);
+        game.Load();
+        Assert.True(own.Teammate);
+
+        game.Cast(own);
+        Gone(game, own);
+    }
+
+    [Fact]
+    public void A_bed_given_back_holds_nobody()
+    {
+        var game = new VipGame();
+        var own = game.Meet("Own", teammate: true);
+        own.CalledBy = 60;
+        game.Cast(own);
+        game.Quarters.Call("Release", 0);
+        Assert.False(game.IsHeld(own));
+        Assert.Null(game.OwnerOf(0));
+        Assert.True(own.Teammate);
+    }
+
+    /// <summary>Leo Belmont: his quest lets go of him, as when he is told farewell, and he can be hired again.</summary>
+    [Fact]
+    public void Leo_leaves_the_quest_that_makes_him_follow()
+    {
+        var game = new VipGame(framework: true);
+        var leo = game.MeetLeo();
+        game.Cast(leo);
+        Assert.Equal([Sent], game.Said);
+        Assert.False(game.LeoIsRecruited);
+        Assert.False(game.IsHeld(leo));
+        Gone(game, leo);
+    }
+
+    /// <summary>The story of Dawnguard may keep her from being dismissed: she stops following all the same.</summary>
+    [Theory, InlineData(true), InlineData(false)]
+    public void Serana_leaves_the_way_of_her_own_quest(bool canBeDismissed)
+    {
+        var game = new VipGame(framework: true);
+        var serana = game.MeetSerana(canBeDismissed);
+        game.Cast(serana);
+        Assert.Equal([Sent], game.Said);
+        Assert.Equal([serana], game.Dismissed);
+        Assert.False(game.IsHeld(serana));
+        Gone(game, serana);
+    }
+
+    /// <summary>A version of the framework whose alias means something else: nobody else is dismissed by mistake, and the one who is sent leaves all the same.</summary>
+    [Fact]
+    public void A_framework_that_changed_dismisses_nobody_else()
     {
         var game = new VipGame(framework: true) { SpeakerName = "somethingElse" };
         var (first, second) = (game.Follow("First"), game.Follow("Second"));
         game.TalkTo(first);
         game.Cast(second);
-        Assert.Equal([Later], game.Said);
+        Assert.Equal([Sent], game.Said);
         Assert.Empty(game.Dismissed);
+        Assert.True(first.Teammate);
+        Assert.True(game.IsHeld(second));
+        Gone(game, second);
+    }
+
+    // ---- The people of the castle
+
+    /// <summary>A guard of the gate hired in the castle, then asked along with the framework.</summary>
+    [Theory, InlineData(false), InlineData(true)]
+    public void Someone_of_the_castle_who_follows_leaves_like_anyone_else(bool power)
+    {
+        var game = new VipGame(framework: true);
+        var guard = game.Follow(game.Hire("Guard"));
+        if (power) game.UsePower(guard);
+        else game.Cast(guard);
+        Assert.Equal([Sent], game.Said);
+        Assert.Equal([guard], game.Dismissed);
+        Gone(game, guard);
+    }
+
+    [Theory, InlineData(true, "post"), InlineData(false, "home")]
+    public void Someone_of_the_castle_who_does_not_follow_goes_back_to_work(bool post, string place)
+    {
+        var game = new VipGame(framework: true);
+        var guard = game.Hire("Guard", post: post);
+        game.Cast(guard);
+        Assert.Equal([Posted], game.Said);
+        Assert.Same(guard, game.Chosen);
+        Assert.Equal(place, guard.Place);
+        Assert.Null(game.OwnerOf(0));
+    }
+
+    [Fact]
+    public void Someone_whose_contract_ended_has_no_post()
+    {
+        var game = new VipGame(framework: true);
+        var guard = game.Hire("Guard", paid: false);
+        game.Cast(guard);
+        Assert.Equal([Resident], game.Said);
+        Assert.Equal("road", guard.Place);
     }
 
     [Fact]
@@ -147,7 +296,9 @@ public class VipScriptTests
         var one = game.Follow("One too many");
         game.Cast(one);
         Assert.Equal([Full], game.Said);
-        Assert.True(one.Teammate);
+        Assert.True(one.Teammate && one.Place == "road");
+        Assert.Empty(game.Dismissed);
+        Assert.Equal(VipGame.Beds, game.Owners.Distinct().Count(o => o != one));
     }
 
     /// <summary>A dog on the road is a companion like another. The game keeps its animal apart: dismissing its follower instead would send the wrong one away.</summary>
@@ -204,7 +355,7 @@ public class VipScriptTests
     }
 
     /// <summary>One companion, then another before the first has left: each goes to a bed of their own, and each message names the right one.</summary>
-    [Theory, InlineData("IsDead"), InlineData("IsPlayerTeammate"), InlineData("ForceRefTo"), InlineData("GetName"), InlineData("IsInFaction"), InlineData("DismissFollower"), InlineData("MoveTo"), InlineData("Show")]
+    [Theory, InlineData("IsDead"), InlineData("IsPlayerTeammate"), InlineData("ForceRefTo"), InlineData("GetName"), InlineData("IsChild"), InlineData("DismissFollower"), InlineData("MoveTo"), InlineData("Show")]
     public void Two_companions_hit_in_a_row_both_leave(string during)
     {
         var game = new VipGame(framework: true);
@@ -291,7 +442,21 @@ public class VipScriptTests
         var one = game.Follow("One");
         game.Cast(one);
         Assert.Equal([Sent], game.Said);
-        Assert.InRange(game.Time.Frames, 1, ScriptTime.FramesPerSecond);
+        Assert.InRange(game.Answered.Value, 1, ScriptTime.FramesPerSecond);
+        Assert.InRange(game.Time.Frames, 1, 2 * ScriptTime.FramesPerSecond);
+    }
+
+    /// <summary>The tome of the room asks for it: whoever lost the spell, the power or both has them again, and hears nothing when there is nothing to give back.</summary>
+    [Theory, InlineData(true, true), InlineData(true, false), InlineData(false, true), InlineData(false, false)]
+    public void The_tome_gives_back_what_was_lost(bool spell, bool power)
+    {
+        var game = new VipGame();
+        if (spell) game.Player.Spells.Add(game.Aimed);
+        if (power) game.Player.Spells.Add(game.Power);
+        Assert.Equal(!spell || !power, game.Quarters.Call("GiveSpells"));
+        Assert.Equal(2, game.Player.Spells.Distinct().Count());
+        Assert.Equal(2, game.Player.Spells.Count);
+        Assert.Equal(false, game.Quarters.Call("GiveSpells"));
     }
 
     // ---- Who has the spell

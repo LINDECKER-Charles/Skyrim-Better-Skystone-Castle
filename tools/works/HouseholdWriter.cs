@@ -100,9 +100,13 @@ sealed class HouseholdWriter
         var activator = plugin.Activator("accounts", "BSC_Accounts", "Castle Accounts", "Read", book.Object);
         var summary = plugin.Message("BSC_AccountsSummary",
             "People hired: %.0f\nGuests: %.0f\nRents: %.0f gold per day\nFood and drink sold to the guests: %.0f gold per day\n\n" +
-            "Since the last reading\nRents: %.0f gold\nTips: %.0f gold\nFood and drink: %.0f gold\n\nIn the strongbox: %.0f gold", "Castle Accounts", "Close");
-        plugin.Place(rooms.CellOf(hall), hall, book, default, activator).VirtualMachineAdapter =
-            Scripts.Attach("BSC_AccountBook", Scripts.Of("Household", Key), Scripts.Of("Summary", summary));
+            "Since the last reading\nRents: %.0f gold\nTips: %.0f gold\nFood and drink: %.0f gold\n\nIn the strongbox: %.0f gold", "Castle Accounts", "People I hired", "Close");
+        var accounts = plugin.Place(rooms.CellOf(hall), hall, book, default, activator);
+        accounts.VirtualMachineAdapter = Scripts.Attach("BSC_AccountBook", Scripts.Of("Household", Key), Scripts.Of("Summary", summary));
+        // Where whoever is called arrives. A link, not a property: a save would leave a new one empty.
+        var arrival = new LinkedReferences();
+        arrival.Reference.SetTo(rooms.Marker(hall, "meeting"));
+        accounts.LinkedReferences.Add(arrival);
     }
 
     // ---- What everyone does

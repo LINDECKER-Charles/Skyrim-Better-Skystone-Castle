@@ -37,6 +37,9 @@ sealed record Collectibles(string Plugin, Collectibles.Item[] Items)
         /// <summary>Light added to what is behind it: a shine, a halo, coloured water, bubbles. It goes too.</summary>
         Glow,
 
+        /// <summary>A picture on a flat pane, that only its texture cuts out. In glass the whole pane would show, so it goes, by its name.</summary>
+        Card,
+
         /// <summary>Particles, an effect shader or no vertex normals: no script turns it to glass, so it is hidden by its name.</summary>
         Opaque,
     }
@@ -45,7 +48,7 @@ sealed record Collectibles(string Plugin, Collectibles.Item[] Items)
     public sealed record Shape(string Name, Kind Kind = Kind.Solid)
     {
         /// <summary>True when the cast does without it.</summary>
-        [JsonIgnore] public bool Goes => Kind is Kind.Leaf or Kind.Glow or Kind.Opaque;
+        [JsonIgnore] public bool Goes => Kind is Kind.Leaf or Kind.Glow or Kind.Card or Kind.Opaque;
     }
 
     /// <param name="Texture">The texture set of the mod that the item puts on that shape.</param>
@@ -57,11 +60,12 @@ sealed record Collectibles(string Plugin, Collectibles.Item[] Items)
     /// <param name="Shapes">Every shape in the order of the Creation Kit, which numbers them for the alternate textures.</param>
     /// <param name="Moves">What moves by itself: <c>turns</c>, <c>shines</c>, <c>particles</c>, <c>behaviour</c>.</param>
     /// <param name="Loose">Nothing for the crosshair to meet: no collision.</param>
-    /// <param name="Hide">Names that the cast hides, those of its opaque shapes.</param>
-    /// <param name="Left">Opaque shapes that no name reaches: they stay on the cast.</param>
+    /// <param name="Hide">Names that the cast hides: those of its opaque shapes, and of those that look odd in glass (<see cref="GlassShapes.Shape.Odd"/>).</param>
+    /// <param name="Left">Such shapes that no name reaches: they stay on the cast.</param>
+    /// <param name="Foot">Its height, when there is nothing between it and shapes that the author left further down (<see cref="Mesh.Foot"/>). They go into the pedestal.</param>
     /// <param name="Shown">The scales at which the mod itself places the item.</param>
     public sealed record Item(string Id, string EditorId, string Name, string Mesh, float[] Low, float[] High, Shape[] Shapes, Skin[] Skins = null, string[] Moves = null, bool Loose = false,
-        string[] Hide = null, string[] Left = null, float[] Shown = null)
+        string[] Hide = null, string[] Left = null, float[] Shown = null, float? Foot = null)
     {
         [JsonIgnore] public Vector3 Bottom => new(Low[0], Low[1], Low[2]);
         [JsonIgnore] public Vector3 Top => new(High[0], High[1], High[2]);
@@ -109,13 +113,15 @@ sealed record Collectibles(string Plugin, Collectibles.Item[] Items)
         var (low, high) = Solid.Bounds(model.Body);
         var (shapes, moves) = Look(bytes);
         var nodes = GlassShapes.Read(bytes);
-        var opaque = GlassShapes.After(nodes, []).Opaque;
+        var wrong = Wrong([]);
         // The first object of a name is the one that goes: a name that only reaches the glass before the light hides nothing worth hiding.
-        var hide = opaque.Select(s => s.Name).Where(n => n.Length > 0).Distinct(StringComparer.OrdinalIgnoreCase).Where(n => GlassShapes.After(nodes, [n]).Opaque.Count < opaque.Count).ToArray();
-        var left = GlassShapes.After(nodes, hide).Opaque.Select(s => $"{s.Name} ({s.Opaque})").ToArray();
+        var hide = wrong.Select(s => s.Name).Where(n => n.Length > 0).Distinct(StringComparer.OrdinalIgnoreCase).Where(n => Wrong([n]).Count < wrong.Count).ToArray();
+        var left = Wrong(hide).Select(s => $"{s.Name} ({s.Opaque ?? s.Odd})").ToArray();
         var skins = item.Model.AlternateTextures?.Select(t => new Skin(t.Name, t.Index, t.NewTexture.FormKey.ToString())).ToArray();
         return new($"{item.FormKey.ID:X6}", item.EditorID, item.Name?.String, mesh, Rounded(low), Rounded(high), shapes, skins is { Length: > 0 } ? skins : null, Some(moves), model.Collision.Count == 0,
-            Some(hide), Some(left), Some(shown));
+            Some(hide), Some(left), Some(shown), model.Foot is { } foot ? MathF.Round(foot, 3) : null);
+
+        List<GlassShapes.Shape> Wrong(string[] names) => GlassShapes.After(nodes, names) is var after ? [.. after.Opaque, .. after.Odd] : null;
 
         static T[] Some<T>(T[] found) => found.Length > 0 ? found : null;
 
@@ -158,7 +164,7 @@ sealed record Collectibles(string Plugin, Collectibles.Item[] Items)
         if (nif.GetAlphaProperty(shape) is not { } alpha) return lit.alpha < 1 ? Kind.Glass : Kind.Solid;
         if ((alpha.flags & Blended) != 0 && ((alpha.flags >> 5) & 15) == One) return Path.GetFileName(diffuse).Equals("black.dds", StringComparison.OrdinalIgnoreCase) ? Kind.Wall : Kind.Glow;
         if ((alpha.flags & Tested) != 0) return Growing.IsMatch(diffuse) ? Kind.Leaf : Kind.Solid;
-        return (alpha.flags & Blended) != 0 ? Kind.Glass : Kind.Solid;
+        return (alpha.flags & Blended) == 0 ? Kind.Solid : GlassShapes.IsCard(nif, shape) ? Kind.Card : Kind.Glass;
     }
 
     /// <summary>Everything that <see cref="KindOf"/> looks at, to judge it by eye.</summary>

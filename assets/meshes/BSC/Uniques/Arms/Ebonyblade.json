@@ -1,5 +1,6 @@
 {
   "parts": [
     {"mesh": "weapons/ebonyblade/ebonyblade", "at": [0, 0, 0], "own": true}
-  ]
+  ],
+  "collision": [[-10, -24, -9, 14, 92, 9]]
 }

@@ -20,7 +20,7 @@ register and a chest: **a player who has the mod enables the patch, and that par
 ## In game
 
 - **Every collectible has its own spot**, marked by a glass cast of the piece itself. Activate it while carrying the piece:
-  *Place Bee Snowglobe*. The cast gives way to the real thing. The glass is see-through with
+  *Place Bee Snowglobe*. Without the piece, a box says [where to look for it](../HINTS.md). The cast gives way to the real thing. The glass is see-through with
   [powerofthree's Papyrus Extender](papyrus-extender.md), opaque without it.
 - **Register of the Whole Hall**, on the lectern in sight of both doors: *Place everything I carry* puts one of each piece on display, whatever its collection, then says how many went where
   and what stayed. It also tells how far each collection is, and shows or hides every missing piece at once. Without any patch it names the mods that this hall is for.
@@ -105,11 +105,12 @@ The first patches were made in the Creation Kit. From 0.4.0 on, a new one is wri
   ```
 
 `at` is where the middle of the foot of a piece rests, the top of its pedestal: the writer works out the rest from the size of the model. With `"hangs": true`, it is where the middle of its top hangs from.
+A shape that the author left under a piece, with nothing in between, does not carry it: `foot` in the measures is the height it stands on, and what is lower goes into the pedestal (the sails under *Ship 1*). `"cast": {"mesh": "BSC\\Casts\\Poisons.nif", "shapes": [...]}` puts a model of ours in the place of the glass of a piece.
 Every item of the mod has one place, or the works refuse the file. The FormIDs are kept in `tools/works/formkeys/patches/<Patch>.json`, so the order of the pieces may change. A piece that a published version had elsewhere takes
 `"moved": true`: a save would keep it there. Its cast follows the same marker. The `lectern` takes it too, for its register. The chest is always `000800`. `tools/works.ps1 -Replace` writes the patch again, and what was done to it in the Creation Kit is lost.
 
 A cast wears `BSC_CastStone` on its solid shapes and its gems, and `BSC_CastClear` on what goes: plants and insects cut out by their texture, additive glows, and the shapes that no script turns to glass, which it hides by name
-too. The wall of a jar, a globe or a bottle, an additive shape with a black diffuse, keeps its own look. Coloured water and bubbles are glows: nothing in a model tells one from the other. A skull wears the textures of its own item, for a hundred of them are one model: the audit rule `collections` refuses a piece that does not look
+too. So does a picture on a flat pane (the logo behind the fish of a bowl), whose whole pane would show, and a detail painted by the points of its model, whose colour would stay (gems, eyes). The wall of a jar, a globe or a bottle, an additive shape with a black diffuse, keeps its own look. Coloured water and bubbles are glows: nothing in a model tells one from the other. A skull wears the textures of its own item, for a hundred of them are one model: the audit rule `collections` refuses a piece that does not look
 like its item.
 
 ## Layout
@@ -174,6 +175,8 @@ The register of a collection lies on `NobleLectern01`, at the place and turn tha
 `registers on their lectern` refuses any other lectern under it. A register is persistent: once it moves, it needs a marker and `BSC_Fixture`, as the one of the Lovecraft
 library, which 0.3.0 had flat on the pointed top of a lectern of Apocrypha.
 Whoever comes into a room sees the book, never the back of the lectern nor its side: the audit rule `rooms of the hall` measures it from the doorway one comes through. In 0.4.0 two lecterns stood the other way round, and one sideways.
+Until 1.0.0 the rule took a lectern at 77 degrees for well turned, forgot the one of the whole hall, that is an activator, and did not know the doors of the castle: three lecterns showed their side. The reader who comes in by the main way, the
+stairs of the castle for the exhibition and the doorway of the room before for the others, now looks at the book within 45 degrees. Whoever comes by another way may see it from the side, never from behind.
 
 Small pieces are shown larger than life, but only as far as
 their mesh allows: a coarse model stays close to its own size, so that its facets do not show. Every piece turns its front to the visitor.
@@ -197,6 +200,8 @@ no longer line up.
   torchbug, the love bug) borrow the mesh of another piece: see [Papyrus Extender](papyrus-extender.md#what-cannot-turn-to-glass). Eight small lights in three casts stay: Bonsai 1, the Giant jar, the hookah. So does one in two lanterns of BadGremlins, *Fairy 02* and *Fairy 06*: it shares its name with another shape, and only the first of a name is found.
 - How see-through a cast looks depends on each shape of the collectible's mesh: the extender copies the material and the shader flags of
   the glass, never the blending of a shape. Every shape becomes one-sided. Not seen in game yet.
+- The glass keeps the colours painted on the points of a shape: the phials of the crate of poisons were red and green. Eight casts are colourless copies of ours, and eight lose the painted detail. Three keep coloured gems, all that they hold or under one name:
+  the Large Box of Gems, the amethyst globe and the gemstone globe.
 - The textures of a cast are numbered for the mesh of the collection mod. A mesh replacer in the load order (gems, jars) changes the
   shapes: with Papyrus Extender every shape still turns to glass, but a leaf that should vanish may stay or another shape vanish; without
   it, the original textures of the replaced mesh show.

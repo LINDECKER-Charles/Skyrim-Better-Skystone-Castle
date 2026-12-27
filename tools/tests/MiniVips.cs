@@ -29,6 +29,17 @@ sealed class MiniVips
     public MagicEffect PowerEffect { get; }
     public MagicEffect AimedEffect { get; }
 
+    /// <summary>What keeps whoever another mod calls back.</summary>
+    public Quest Hold { get; }
+    public Package Held { get; }
+
+    /// <summary>The plate of the first bed.</summary>
+    public PlacedObject Plaque { get; private set; }
+
+    /// <summary>The spell in a book.</summary>
+    public PlacedObject Tome { get; }
+    public Book Book { get; }
+
     /// <summary>Alias of whoever has the first bed.</summary>
     public QuestAlias Owner => Quest.Aliases[0];
 
@@ -55,13 +66,27 @@ sealed class MiniVips
         (Aimed, AimedEffect) = AddSending(plugin.Fixed("spel:VipAimed", 0x0F0300), plugin.Key("mgef:VipAimed"), "BSC_VipAiming", SpellType.Spell, TargetType.Aimed);
         Projectile = plugin.Add(new Projectile(plugin.Key("proj:VipAimed"), Release) { EditorID = "BSC_VipAimedProjectile", SoundLevel = (uint)SoundLevel.Silent });
         AimedEffect.Projectile.SetTo(Projectile);
-        foreach (var (id, reason) in new[] { (0x0F0301u, "BSC_VipDead"), (0x0F0302u, "BSC_VipSummoned"), (0x0F0303u, "BSC_VipAnimal") })
+        foreach (var (id, reason) in new[] { (0x0F0301u, "BSC_VipDead"), (0x0F0302u, "BSC_VipSummoned"), (0x0F0303u, "BSC_VipAnimal"), (0x0F0482u, "BSC_VipPosted") })
             plugin.MessageAbout(plugin.Fixed("msg:" + reason, id), Quest.FormKey, "Chosen", reason, "<Alias=Chosen> stays.");
         Quest.VirtualMachineAdapter.Scripts.Add(Scripts.Entry("BSC_VipQuarters", Scripts.Of("Spots", spots), Scripts.Of("Plaques", plaques), Scripts.Of("Nights", nights), Scripts.Of("Stay", Stay.FormKey),
             Scripts.Of("Room", hall.FormKey), Scripts.Of("Sending", Power.FormKey), Scripts.Of("FollowerQuest", followers), Scripts.Of("Candidates", faction.FormKey), Scripts.Of("Residents", faction.FormKey),
-            Scripts.Of("SentMessage", plugin.MessageAbout(Quest.FormKey, "Chosen", "BSC_VipSent", "<Alias=Chosen> left.")),
-            Scripts.Of("LaterMessage", plugin.MessageAbout(Quest.FormKey, "Chosen", "BSC_VipLater", "<Alias=Chosen> will leave.")), Scripts.Of("RefusedMessage", told)));
+            Scripts.Of("SentMessage", plugin.MessageAbout(Quest.FormKey, "Chosen", "BSC_VipSent", "<Alias=Chosen> left.")), Scripts.Of("RefusedMessage", told)));
         Section = AddSection(office);
+
+        Held = plugin.Add(PackageFactory.Sandbox(plugin.Fixed("pack:VipHeld", 0x0F0481), "BSC_PackVipHeld", PackageArea.Near(spots[0], 500), conditions: [PackageCondition.NotFollowing(), PackageCondition.Waiting()]));
+        Hold = plugin.Add(new Quest(plugin.Fixed("vip:hold", 0x0F0480), Release) { EditorID = "BSC_VipHoldQuest", Flags = Quest.Flag.StartGameEnabled, Priority = 100 });
+        foreach (uint bed in new uint[] { 0, 1 })
+        {
+            var alias = new QuestAlias { ID = bed, Name = $"Held0{bed + 1}", Flags = QuestAlias.Flag.Optional | QuestAlias.Flag.StoresText };
+            alias.PackageData.Add(Held);
+            Hold.Aliases.Add(alias);
+        }
+
+        var lesson = new BookSpell();
+        lesson.Spell.SetTo(Aimed);
+        Book = plugin.Add(new Book(plugin.Key("book:VipTome"), Release) { EditorID = "BSC_VipTome", Name = "Tome", Flags = Book.Flag.CantBeTaken, Teaches = lesson });
+        Tome = plugin.Place(hall, "vip:tome", Book.FormKey, here, default, persistent: true);
+        Tome.VirtualMachineAdapter = Scripts.Attach("BSC_VipTome", Scripts.Of("House", Quest.FormKey), Scripts.Of("KnownMessage", told));
     }
 
     /// <summary>Property of the script of the quest.</summary>
@@ -106,6 +131,8 @@ sealed class MiniVips
         var placed = plugin.Place(hall, "ref:vip:plaque" + bed, activator, here, default, persistent: true);
         placed.VirtualMachineAdapter = Scripts.Attach("BSC_VipPlaque", Scripts.Of("House", Quest.FormKey), Scripts.Of("Bed", bed),
             Scripts.Of("Menu", plugin.MessageAbout(Quest.FormKey, $"Vip0{bed + 1}", "BSC_MenuVip" + (bed + 1), $"The bed of <Alias=Vip0{bed + 1}>.", "Bed", "Send for them", "End their stay", "Leave")));
+        plugin.Fix(hall, placed, "vip:spot:plaque" + bed);
+        Plaque ??= placed;
         return placed.FormKey;
     }
 

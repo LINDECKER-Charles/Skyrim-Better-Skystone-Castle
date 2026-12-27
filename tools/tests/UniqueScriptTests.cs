@@ -100,6 +100,74 @@ public sealed class UniqueScriptTests
         Assert.Equal(Skyrim.Horn.Name, game.HornLabel);
     }
 
+    /// <summary>He made the replica to leave it here, and to take the original where it is wanted: only he can tell.</summary>
+    [Fact]
+    public void The_player_who_carries_both_chooses()
+    {
+        game.Give(Skyrim.HornCopy);
+        game.Give(Skyrim.Horn);
+        game.Chosen = 2;
+        game.Activate("Horn");
+        Assert.Empty(game.Chest);
+        game.Chosen = 1;
+        game.Activate("Horn");
+        Assert.Equal([Skyrim.HornCopy], game.Chest.Select(t => t.Form));
+        Assert.Equal([Skyrim.Horn], game.Bag.Select(t => t.Form));
+        Assert.Equal(["Which", "Which"], game.Said);
+        Assert.Equal((1, Skyrim.HornCopy.Name), (game.Count(), game.HornLabel));
+    }
+
+    [Fact]
+    public void Nothing_is_asked_with_one_of_them()
+    {
+        game.Give(Skyrim.HornCopy);
+        game.Activate("Horn");
+        game.TakeBack("Horn");
+        game.Give(Skyrim.Chillrend40);
+        game.Give(Skyrim.Chillrend46);
+        game.Activate("Chillrend");
+        Assert.DoesNotContain("Which", game.Said);
+    }
+
+    // ---- Where to find what is missing
+
+    [Fact]
+    public void An_empty_place_says_where_to_look()
+    {
+        game.HintsCome();
+        game.Activate("Claw");
+        game.Activate("Horn");
+        Assert.Equal(["Hint Claw", "Hint Horn"], game.Said);
+        game.Give(Skyrim.Claw);
+        game.Activate("Claw");
+        Assert.Equal(2, game.Said.Count);
+    }
+
+    /// <summary>A save made before its item had a replica: its place, and its piece, still name the item alone.</summary>
+    [Fact]
+    public void A_place_of_an_older_save_knows_its_item_and_its_replica()
+    {
+        game.HintsCome();
+        game.PlacesAreOlder("Horn", Skyrim.Horn);
+        game.Activate("Horn");
+        Assert.Equal(["Hint Horn"], game.Said);
+        var copy = game.Give(Skyrim.HornCopy);
+        game.Activate("Horn");
+        Assert.Same(copy, Assert.Single(game.Chest));
+        Assert.True(game.TakeBack("Horn"));
+        Assert.Same(copy, Assert.Single(game.Bag));
+    }
+
+    [Theory]
+    [InlineData(false, 0)]
+    [InlineData(true, 3)]
+    public void Without_a_hint_the_place_says_what_it_always_said(bool come, int kept)
+    {
+        if (come) game.HintsCome(kept);
+        game.Activate("Horn");
+        Assert.Equal(["NotCarried"], game.Said);
+    }
+
     /// <summary>By the register: the replica comes back, nothing is lost, and the place never empties.</summary>
     [Fact]
     public void The_original_takes_the_place_of_the_replica()
@@ -257,7 +325,9 @@ public sealed class UniqueScriptTests
     {
         var scripts = Directory.GetFiles(Repository.Scripts, "BSC_Unique*.psc").Append(Path.Combine(Repository.Scripts, "BSC_QuestItems.psc")).ToDictionary(f => Path.GetFileNameWithoutExtension(f), f => Regex.Replace(File.ReadAllText(f), ";[^\n]*", ""));
         var takes = scripts.SelectMany(s => Regex.Matches(s.Value, @"\w+\.(?:RemoveItem|RemoveAllItems|DropObject|UnequipItem)\(", RegexOptions.IgnoreCase).Select(m => (s.Key, m.Value))).ToList();
-        Assert.Equal([("BSC_UniqueVault", "akActor.RemoveItem(")], takes);
+        Assert.Equal([("BSC_UniqueSpot", "Player.RemoveItem("), ("BSC_UniqueVault", "akActor.RemoveItem(")], takes.Order());
+        // The place itself only takes a replica, that no quest holds.
+        Assert.Contains("Player.RemoveItem(Copy, 1, False, Chest)", scripts["BSC_UniqueSpot"]);
         Assert.Matches(new Regex(@"If BSC_QuestItems\.IsNeeded\(Record, akForQuests, abByHand\)\s+Answer = Needed\s+ElseIf [^\n]*\n\s*akActor\.RemoveItem\("), scripts["BSC_UniqueVault"]);
     }
 
@@ -477,6 +547,22 @@ public sealed class UniqueScriptTests
         public HashSet<Item> Favorites { get; } = [];
         public List<string> Said { get; } = [];
         public bool Extender { get; set; } = true;
+
+        /// <summary>What he answers when he is asked which one goes in.</summary>
+        public int Chosen { get; set; }
+
+        sealed class Marker { public Papyrus.Instance Hints { get; set; } }
+        readonly Marker chestSpot = new();
+        static readonly object HintLink = new();
+
+        /// <summary>The version that has the hints, or one that knows only the first ones.</summary>
+        public void HintsCome(int known = int.MaxValue)
+        {
+            chestSpot.Hints = new(Source("BSC_HintList"), this);
+            chestSpot.Hints["Hints"] = new List(entries.Keys.Take(known).Select(k => (object)new Text("Hint " + k)).ToArray());
+        }
+
+        public void PlacesAreOlder(string place, Item item) => entries[place] = item;
         public bool Previewing { get; set; }
         public IEnumerable<string> Shown => pieces.Items.Cast<Piece>().Where(p => p.On).Select(p => p.Name);
 
@@ -574,6 +660,9 @@ public sealed class UniqueScriptTests
         {
             "formlist" => value as List,
             "quest" => value as Mission,
+            "keyword" => value,
+            "message" => value as Text,
+            "bsc_hintlist" => value,
             "bsc_uniquevault" => value == Vault ? value : null,
             "objectreference" => value as Piece,
             "bsc_replicapiece" => value is Piece { Name: "Horn" } ? HornPiece : null,
@@ -588,7 +677,7 @@ public sealed class UniqueScriptTests
             {
                 case (Papyrus.Library { Name: "Game" }, "GetPlayer"): return Player;
                 case (Papyrus.Library { Name: "Game" }, "IsObjectFavorited"): return Favorites.Contains(arguments[0]);
-                case (Papyrus.Library { Name: "Game" }, "GetFormFromFile"): return (int)arguments[0] switch { 0x0F0052 => new Setting(), 0x0F0053 => guards, 0x0F0075 or 0x0F0077 => null, var id => throw new NotSupportedException($"{id:X6}") };
+                case (Papyrus.Library { Name: "Game" }, "GetFormFromFile"): return (int)arguments[0] switch { 0x0F04A0 => HintLink, 0x0F04A1 => new Text("Which"), 0x0F0052 => new Setting(), 0x0F0053 => guards, 0x0F0075 or 0x0F0077 => null, var id => throw new NotSupportedException($"{id:X6}") };
                 case (Papyrus.Library { Name: "SKSE" }, "GetPluginVersion"): return Extender ? 6 : -1;
                 case (Papyrus.Library { Name: "PO3_SKSEFunctions" }, "GetQuestItems"): return Extender ? marked.Where(m => Of(arguments[0]).Any(t => t.Form == m)).ToArray<object>() : throw new InvalidOperationException("the extender is not there");
                 case (Papyrus.Library { Name: "BSC_Works" or "BSC_Progress" }, "Get"): return null;
@@ -607,7 +696,8 @@ public sealed class UniqueScriptTests
                 case (Setting, "GetValueInt"): return Previewing ? 1 : 0;
                 case (Text { Name: "Menu" }, "Show"): Said.Add($"Menu {string.Join(' ', arguments)}"); return 3;
                 case (Papyrus.Instance, "GoToState"): return null;
-                case (Text text, "Show"): Said.Add(text.Name); return 0;
+                case (Text text, "Show"): Said.Add(text.Name); return text.Name == "Which" ? Chosen : 0;
+                case (Marker marker, "GetLinkedRef"): return arguments[0] == HintLink ? marker.Hints : null;
                 case (Piece piece, "EnableNoWait" or "DisableNoWait"): piece.On = function[0] == 'E'; return null;
                 case (Papyrus.Instance named, "SetDisplayName") when named == HornPiece: pieces.Items.Cast<Piece>().Single(p => p.Name == "Horn").Label = (string)arguments[0]; return null;
                 case (string, "IsEquipped"): return Worn.Contains(arguments[0]);
@@ -615,7 +705,10 @@ public sealed class UniqueScriptTests
                 case (_, "RemoveItem"): Move(Of(target).First(t => t.Form == arguments[0]), Of(target), Of(arguments[3])); return null;
                 case (Papyrus.Instance, "GetNumItems"): return Chest.Select(t => t.Form).Distinct().Count();
                 case (Papyrus.Instance, "GetNthForm"): return Chest.Select(t => t.Form).Distinct().ElementAtOrDefault((int)arguments[0]);
-                case (Papyrus.Instance, "GetLinkedRef"): return null;
+                case (Papyrus.Instance chest, "GetDistance") when chest == Vault: return 0.0; // the chest is where its marker stands
+                case (Papyrus.Instance or Marker, "GetAngleZ"): return 0.0; // and turned as it is
+                case (Papyrus.Library { Name: "Math" }, "abs"): return Math.Abs(Convert.ToDouble(arguments[0]));
+                case (Papyrus.Instance chest, "GetLinkedRef") when chest == Vault: return chestSpot;
                 default: throw new NotSupportedException($"{target}.{function}");
             }
         }

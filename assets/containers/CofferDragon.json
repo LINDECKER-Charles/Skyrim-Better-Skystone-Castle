@@ -1,0 +1,12 @@
+{
+  "parts": [
+    {"mesh": "clutter/ruins/ruins_largechest", "at": [0, 0, 0], "scale": 0.66},
+    {"mesh": "dlc01/weapons/dragonbone/greatsword", "at": [-3, 32.5, 2], "turn": [90, 32, 0], "scale": 0.95},
+    {"mesh": "dlc01/weapons/dragonbone/battleaxe", "at": [3, 27.5, 2], "turn": [90, -32, 0], "scale": 0.95},
+    {"mesh": "clutter/deadanimals/dragonbonesskull01", "at": [0, -3], "turn": [28, 0, 180], "scale": 0.29},
+    {"mesh": "armor/dragonpriesthelms/dragonhelm_bronze_go", "at": [-28, -4], "turn": [18, 0, 170], "scale": 1.35},
+    {"mesh": "armor/dragonpriesthelms/dragonhelm_steel_go", "at": [28, -4], "turn": [18, 0, 190], "scale": 1.35}
+  ],
+  "collision": [[-43, -22, 0, 43, 24, 56], [-34, 24, 0, 34, 34, 90]],
+  "material": "Wood"
+}

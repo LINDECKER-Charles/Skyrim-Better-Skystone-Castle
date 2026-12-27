@@ -241,7 +241,7 @@ Form[] Function AddArmory(BSC_ConfigMenu akMenu) Global
 	EndIf
 	Form[] Vaults = BSC_Uniques.Vaults().ToArray()
 	AddSum(akMenu, "Unique items", BSC_Tally.Uniques(Vaults), "On display in the Deep Armory. Of the items that a quest gives a choice between, one counts.")
-	AddSum(akMenu, "Replicas", BSC_Tally.Replicas(Vaults), "Copies of the items that a quest takes back, made at the Replica Workbench of the Deep Armory. The original takes the place of its replica: you may never need them all.")
+	AddSum(akMenu, "Replicas", BSC_Tally.Replicas(Vaults), "Copies of the items that a quest takes back, or that are wanted elsewhere too, made at the Replica Workbench of the Deep Armory. The original takes the place of its replica: you may never need them all.")
 	Return Vaults
 EndFunction
 
@@ -394,7 +394,7 @@ EndFunction
 
 String Function AboutPerson(BSC_Person akPerson) Global
 	If akPerson.IsOwned()
-		Return "Hired for good: nobody asks for wages. The page on the notice boards of the Company Hall calls them there, or ends the contract."
+		Return "Hired for good: nobody asks for wages. The castle accounts, on the desk of the Company Hall, call them there or end the contract."
 	ElseIf akPerson.Quarters && !akPerson.Quarters.IsOwned()
 		Return "Works or sleeps in a section that is not built. First build the " + akPerson.Quarters.GetTitle() + "."
 	EndIf

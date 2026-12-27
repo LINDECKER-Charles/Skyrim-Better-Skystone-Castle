@@ -21,6 +21,23 @@ sealed record Mesh(IReadOnlyList<MeshPart> Parts, IReadOnlyList<Vector3> Collisi
     /// <summary>A plant that is nothing but leaves: they bend around what they meet, and hang over the pot that they grow in.</summary>
     public bool IsLeaves { get; } = Parts.Any(p => p.IsLeaf) && Parts.All(p => p.IsLeaf || p.IsGlow);
 
+    /// <summary>Height of its foot, where a level cut goes through it and meets nothing: under it there are only shapes that its author left behind, as the sails 21 units under a bottled ship. Null when
+    /// its lowest point is its foot: it is of one piece, or the smaller part is on top, as the cork of a jar.</summary>
+    public float? Foot { get; } = FootOf(Parts.Where(p => !p.IsGlow && p.Corners.Length > 0).Select(p => (Low: p.Corners.Min(c => c.Z), High: p.Corners.Max(c => c.Z))).OrderBy(p => p.Low).ToList());
+
+    static float? FootOf(IReadOnlyList<(float Low, float High)> parts)
+    {
+        for (int i = 1; i < parts.Count; i++)
+        {
+            float under = parts.Take(i).Max(p => p.High);
+            if (parts[i].Low - under > Cut && parts.Skip(i).Max(p => p.High) - parts[i].Low > under - parts[0].Low) return parts[i].Low;
+        }
+        return null;
+    }
+
+    /// What nobody sees between two shapes of one thing.
+    const float Cut = 3;
+
     /// <summary>The corners of what sways in it, at each moment. Empty when nothing does.</summary>
     public IReadOnlyList<Vector3[]> Sway { get; } = Parts.Where(p => p.Sway != null).SelectMany(p => p.Sway).ToList();
 

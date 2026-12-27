@@ -17,9 +17,13 @@ namespace CastleScenery;
 /// <param name="IsSeat">People sit on it.</param>
 sealed record Piece(string Id, string Name, string Model, Mesh Mesh, Vector3 Position, Matrix4x4 Turn, float Scale, bool IsOurs, bool IsUsed, bool IsDoor, bool IsBox = false, string Parent = null, bool IsSeat = false)
 {
-    IReadOnlyList<Vector3> body, collision;
+    IReadOnlyList<Vector3> body, standing, collision;
 
     public IReadOnlyList<Vector3> Body => body ??= Mesh.Body.Select(ToRoom).ToList();
+
+    /// <summary>What it stands with: its body without the loose shapes that its author left under its foot. They may be sunk in what holds it, never carry it.</summary>
+    public IReadOnlyList<Vector3> Standing => standing ??= Mesh.Foot is { } foot ? Mesh.Body.Chunk(3).Where(t => t.All(p => p.Z >= foot)).SelectMany(t => t).Select(ToRoom).ToList() : Body;
+
     public IReadOnlyList<Vector3> Collision => collision ??= Mesh.Collision.Select(ToRoom).ToList();
 
     /// <summary>The triangles of the collision that the crosshair meets.</summary>

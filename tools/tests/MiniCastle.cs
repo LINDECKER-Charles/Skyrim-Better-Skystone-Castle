@@ -178,6 +178,7 @@ sealed class MiniCastle
         AddGlass();
         AddArcanaeum();
         AddShards();
+        AddHints();
         AddPage();
         AddVendor();
         Progress = ProgressWriter.Write(Main, keys);
@@ -280,6 +281,8 @@ sealed class MiniCastle
         game.Quests.Add(new Quest(Id(game, 0x0750BA), Release) { EditorID = "DialogueFollower" });
         // What the VIP Quarters look up, to know an animal.
         game.Keywords.Add(new Keyword(Id(game, 0x013798), Release) { EditorID = "ActorTypeAnimal" });
+        // What a follower with a mod of his own is given and loses when he is told farewell.
+        foreach (var (id, name) in new[] { (0x05C84Cu, "DismissedFollowerFaction"), (0x0BD738u, "CurrentHireling") }) game.Factions.Add(new Faction(Id(game, id), Release) { EditorID = name });
         // What the loading sign looks up: the black screen of the game, and the location of the castle.
         foreach (var (id, name) in new[] { (0x0F756Du, "FadeToBlackImod"), (0x0F756Eu, "FadeToBlackHoldImod"), (0x0F756Fu, "FadeToBlackBackImod") })
             game.ImageSpaceAdapters.Add(new ImageSpaceAdapter(Id(game, id), Release) { EditorID = name });
@@ -595,6 +598,16 @@ sealed class MiniCastle
         shown = Place(Patch, ShardRoom, id + 0x10, name + "Light", piece.FormKey, false);
         shown.EnableParent = PluginBuilder.Follow(marker.FormKey);
         return marker;
+    }
+
+    /// <summary>Where the duck and the shards are, by the real writer.</summary>
+    public static readonly Hints.Book DuckHints = new("Ducks", new() { ["000805"] = new("On the pond.", "the pond", 0) }, "C00"),
+        YardHints = new("Skyshards", new() { ["Yard01"] = new("Behind the barn.", "the barn", 0), ["Yard02"] = new("On the roof.", "the roof", 1) }, "900");
+
+    void AddHints()
+    {
+        Hints.WriteCollection(Patch, DuckHints, Hints.WriteLink(Builder));
+        Hints.WriteShards(Patch, YardHints);
     }
 
     void AddPage()

@@ -50,7 +50,7 @@ sealed class OverlapCheck
     /// Part of the points of a piece that are inside another one.
     float Share(int index, int other)
     {
-        var points = Solid.Points(pieces[index].Body).ToList();
+        var points = Solid.Points(pieces[index].Standing).ToList();
         int step = Math.Max(1, points.Count / Samples), inside = 0, tried = 0;
         for (int i = 0; i < points.Count; i += step, tried++)
             if (IsInside(points[i], other)) inside++;

@@ -20,6 +20,7 @@ static class Audit
         Check("menus", MenuChecks.Run);
         Check("configuration menu", ConfigMenuChecks.Run);
         Check("collections", CollectionChecks.Run);
+        Check("hints of the empty places", HintChecks.Run);
         Check("glass", GlassChecks.Run);
         Check("unique items", UniqueChecks.Run);
         Check("sections of the Deep Armory", SectionChecks.Run);
@@ -49,6 +50,7 @@ static class Audit
         Check("Terraced Gardens", (p, r) => GardenChecks.Run(p, draft, r));
         Check("locks", LockChecks.Run);
         Check("boxes", BoxChecks.Run);
+        Check("furniture that shares a container", SharedShelfChecks.Run);
         Check("room markers", ZoneChecks.Run);
         Check("displays", DisplayChecks.Run);
         Check("fixtures", FixtureChecks.Run);

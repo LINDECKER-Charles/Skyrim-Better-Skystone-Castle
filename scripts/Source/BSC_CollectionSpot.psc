@@ -95,7 +95,7 @@ EndFunction
 
 Event OnActivate(ObjectReference akActionRef)
 	Actor Player = Game.GetPlayer()
-	If akActionRef == Player && !Vault.Store(Item, Player)
+	If akActionRef == Player && !Vault.Store(Item, Player) && !BSC_Hints.Tell(Vault, Item)
 		NotCarriedMessage.Show()
 	EndIf
 EndEvent

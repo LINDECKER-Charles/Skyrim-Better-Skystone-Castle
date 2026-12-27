@@ -24,8 +24,11 @@ static class HallRoomsChecks
 
     const float SameSpot = .5f, SameTurn = .001f, SameScale = .001f;
 
-    /// <summary>Cosine between the way someone comes in and the way the reader of a lectern looks. Closest of those that read well: the Lovecraft library, 77 degrees.</summary>
-    const float Facing = .2f;
+    /// <summary>Cosine between the way someone comes in and the way the reader of a lectern looks: 45 degrees at most by the main way in, a quarter turn by the others. The book of the whole hall was at 54
+    /// degrees from the stairs of the castle, and looked turned away.</summary>
+    const float Facing = .7f, Side = 0;
+
+    const string RegisterStand = "BSC_RegisterStand";
 
     static readonly HashSet<string> Tiles = ["0056EB:Dawnguard.esm", "0056EA:Dawnguard.esm", "00F3EF:Dawnguard.esm"];
     const float HalfTile = 256;
@@ -128,20 +131,38 @@ static class HallRoomsChecks
             }
     }
 
-    /// <summary>Whoever comes into a room sees the book of its register, not the back of the lectern nor its side. The way in is the doorway from the room before it: one that leads round from another room is not looked at.</summary>
+    /// <summary>Whoever comes into a room sees the book of its register: nearly straight on from the way in, the doorway from the room before it, or for the first room the stairs of the castle. Any other way
+    /// in, another door of the castle or a doorway that leads round, may see it from the side, never from behind. What comes back from a room further on is not looked at.</summary>
     static void CheckLecterns(PluginSet plugins, Report report, HallPlan plan, FormKey cell, P3Float origin)
     {
         foreach (var plugin in plugins.Ours)
             foreach (var lectern in plugin.EnumerateMajorRecords<ICellGetter>().Where(c => c.FormKey == cell).SelectMany(c => c.Persistent.Concat(c.Temporary)).OfType<IPlacedObjectGetter>()
-                .Where(p => p.Placement != null && !p.IsDeleted && p.Base.FormKey == Lectern.Model))
+                .Where(p => p.Placement != null && !p.IsDeleted && IsLectern(p)))
             {
                 var at = lectern.Placement.Position - origin;
-                if (plan.RoomAt(at.X, at.Y) is not { } room || plan.Doorways.FirstOrDefault(d => d.Rooms.Contains(room) && d.Rooms.Contains(plan[room].Parent)) is not { } way) continue;
-                // The reader stands at -Y of the model, and looks the other way.
-                var (sin, cos) = MathF.SinCos(lectern.Placement.Rotation.Z);
-                float x = at.X - way.At[0], y = at.Y - way.At[1];
-                if (x * sin + y * cos < Facing * MathF.Sqrt(x * x + y * y)) report.Problem($"{lectern}, a lectern of {plugin.ModKey}, does not show its book to whoever comes into the room {room}");
+                if (plan.RoomAt(at.X, at.Y) is not { } room) continue;
+                bool first = true;
+                foreach (var (key, way) in WaysInto(plan, room))
+                {
+                    // The reader stands at -Y of the model, and looks the other way.
+                    var (sin, cos) = MathF.SinCos(lectern.Placement.Rotation.Z);
+                    float x = at.X - way[0], y = at.Y - way[1];
+                    if (x * sin + y * cos < (first ? Facing : Side) * MathF.Sqrt(x * x + y * y))
+                        report.Problem($"{lectern}, a lectern of {plugin.ModKey}, {(first ? "does not show its book" : "turns its back")} to whoever comes into the room {room} by {key}");
+                    first = false;
+                }
             }
+    }
+
+    /// The one of the whole hall is an activator that looks like the others: its script tells it.
+    static bool IsLectern(IPlacedObjectGetter placed) => placed.Base.FormKey == Lectern.Model || placed.VirtualMachineAdapter?.Scripts.Any(s => s.Name == RegisterStand) == true;
+
+    /// <returns>The main one first.</returns>
+    static IEnumerable<(string Key, float[] At)> WaysInto(HallPlan plan, string room)
+    {
+        string Other(HallPlan.Doorway doorway) => doorway.Rooms[0] == room ? doorway.Rooms[1] : doorway.Rooms[0];
+        return plan.Entrances.Where(e => e.Room == room).Select(e => (e.Key, e.At))
+            .Concat(plan.Doorways.Where(d => d.Rooms.Contains(room) && plan[Other(d)].Parent != room).OrderBy(d => Other(d) == plan[room].Parent ? 0 : 1).Select(d => (d.Key, d.At)));
     }
 
     static void CheckWalls(Report report, HallRooms hall, HallPlan plan, IReadOnlyList<IPlacedObjectGetter> placed, P3Float origin)

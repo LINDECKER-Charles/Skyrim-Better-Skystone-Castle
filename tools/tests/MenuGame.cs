@@ -18,6 +18,9 @@ sealed class MenuGame : Papyrus.IHost
     sealed class Bed { public Follower Owner; }
     sealed record Text(string Name);
 
+    /// <summary>The quest that holds the followers another mod calls back: none here.</summary>
+    static readonly Text Nobody = new("Hold");
+
     /// <summary>What SkyUI does for one line, from its script: about fifteen instructions, and no wait.</summary>
     const int PerLine = 20;
 
@@ -83,6 +86,7 @@ sealed class MenuGame : Papyrus.IHost
         (Works["Household"], Works["Vips"], Works["AllFree"], Works["Session"]) = (household, vips, free, 1);
 
         Record(0x0F000B, new List(later.Select(k => this.sections[k])));
+        Record(0x0F0480, Nobody);
         Record(0x0F0005, this.sections[Catalog.DeepArmory]);
         Record(0x0F0063, this.sections[Catalog.GreatLibrary]);
         Record(0x0F000A, Bath);
@@ -421,6 +425,7 @@ sealed class MenuGame : Papyrus.IHost
             Follower => ["Actor", "ObjectReference"],
             Shelf => ["ObjectReference"],
             Bed => ["ReferenceAlias"],
+            Text when value == (object)Nobody => ["Quest"],
             Text => ["Message"],
             Item => ["MiscObject"],
             _ => throw new NotSupportedException($"{value} as {type}"),
@@ -469,6 +474,7 @@ sealed class MenuGame : Papyrus.IHost
             case (Follower, "IsDead"): return false;
             case (Papyrus.Instance, "GetAliases"): return beds.ToArray<object>();
             case (Papyrus.Instance, "GetAlias"): return beds[(int)arguments[0]];
+            case (Text hold, "GetAlias") when hold == Nobody: return new Bed();
             case (Bed bed, "GetReference"): return bed.Owner;
             case (Bed bed, "Clear"): bed.Owner = null; break;
             case (Papyrus.Instance chest, "GetContainerForms"): return chests[chest].Distinct().ToArray<object>();

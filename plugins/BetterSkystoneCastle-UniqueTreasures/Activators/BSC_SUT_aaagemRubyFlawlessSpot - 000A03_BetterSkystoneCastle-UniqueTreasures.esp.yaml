@@ -20,9 +20,11 @@ Name:
   TargetLanguage: English
   Value: Leviathan Ruby
 Model:
-  File: Clutter\Gemstones\Ruby.nif
+  File: BSC\Casts\Ruby.nif
   AlternateTextures:
-  - Name: RubyBottom:1
+  - Name: RubyTop 0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: RubyBottom:1 1
     NewTexture: 000897:BetterSkystoneCastle.esp
     Index: 1
 ActivateTextOverride:

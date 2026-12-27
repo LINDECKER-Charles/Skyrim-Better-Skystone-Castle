@@ -537,8 +537,8 @@ public class MasterRegisterPlaceTests
         Assert.InRange(MathF.Sqrt(way.X * way.X + way.Y * way.Y), 150, 700);
         // The view of the game is about 80 degrees wide on a wide screen.
         Assert.InRange(Apart(MathF.Atan2(way.X, way.Y), arrival.Rotation.Z), 0, 38);
-        // The lectern shows its book at -Y, half a turn from its angle.
-        Assert.InRange(Apart(MathF.Atan2(-way.X, -way.Y), register.Lectern.Rotation.Z + MathF.PI), 0, 60);
+        // The lectern shows its book at -Y, half a turn from its angle: to the stairs of the castle first. Whoever comes from the Deep Armory has read the other one, and sees this one from the side.
+        Assert.InRange(Apart(MathF.Atan2(-way.X, -way.Y), register.Lectern.Rotation.Z + MathF.PI), 0, door switch { "stairs" => 45, "armory" => 90, _ => 60 });
     }
 
     [Theory]

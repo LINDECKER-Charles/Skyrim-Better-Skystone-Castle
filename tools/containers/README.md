@@ -38,13 +38,28 @@ Models and textures come from the base game and its three expansions, read from 
 | `within` | Box of the model to keep, in its own coordinates: two opposite corners. The faces are cut along it. For a piece placed with `own`, whole: one arch of a wall that comes with a staircase |
 | `stretch` | Times it is longer along each of its own axes, before it is turned: `[0.98, 1, 1]`. For a bay of railing or a slab as long as the way it closes: the texture stretches with it, so stay near 1 |
 | `slope` | How much it rises for each unit along x and along y, once turned: `[0, 0.96]` makes a railing follow a stair. Its posts stay upright, but their tops slope: cut them off with `within`, and put level ones |
+| `loose` | `true`: the piece lies as it fell, or turns in the air, and any of its sides may show. Without it, a piece with a face shows it ([below](#fronts)) |
+| `colours` | `false`: the colours that the points of the model bring become white. The game paints gems and potions with them, and a script that turns the piece to glass cannot take them away |
 | `without` | Shapes of the model to leave out, by the start of their name |
 | `collision` | Boxes that stop the player and the crosshair: two opposite corners each. One box around the parts when left out, none when the recipe has no part |
 | `ramps` | Tilted boxes, for stairs: `{ "from": [0, 64, 0], "to": [0, 832, -488], "width": 256, "depth": 75 }`. `from` and `to` are the middles of the two ends of the upper face, `width` is level, `depth` goes under it. The player climbs a slope, whatever the steps look like. Two ramps wide enough to walk on that meet with a lip of more than 2 are refused: it stops the player |
 | `flights` | Floors that turn as they climb, for curved stairs: `{ "edges": [[1000, 0, 0, 1160, 0, 0], [998, 61, 44, 1158, 71, 44]], "depth": 18 }`. Each edge is level: x, y, z of its two ends, the same side first. One solid goes from each edge to the next, and they share it whole |
-| `material` | `Wood` when left out, or `Stone`: the sound of steps and blows |
+| `material` | `Wood` when left out, `Stone`, `Metal`, or `StoneStairs` for a flight to climb: the sound of steps and blows, and the game carries whoever walks on stairs |
 
 The floor is at z = 0, the front faces -Y and the back, for the wall, +Y.
+
+### Fronts
+
+A container is one model once it is built: `tools/scenery.ps1` judges it as a whole, and does not see that the breastplate on it hangs upside down, or that its helmets look at the wall.
+The recipe is where it shows. [`assets/fronts.json`](../../assets/fronts.json) says which axis of a model is its front, and which one is its top:
+
+```json
+{ "armor/steel/shield": { "front": "-Z", "up": "+Y" }, "armor/steel/gauntletssteelgo": { "up": "+Z" } }
+```
+
+`Fronts.cs` refuses a recipe when a piece that has a line does not stand up (30 degrees at most) or does not face the visitor (45 degrees at most), and when a piece of armour or of clothing, a skull or a
+board for weapons has no line. Never guess one: draw the model from its six sides first, the game draws its armours on the ground in every direction. Leave `front` out when every side will do.
+A piece placed with `own` is not judged: it follows the body or the model that it is drawn on.
 
 A model may also have flat faces and glows, that nothing collides with:
 

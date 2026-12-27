@@ -1,0 +1,13 @@
+FormKey: 010480:BetterSkystoneCastle.esp
+EditorID: BSC_BooksShelf
+ObjectBounds:
+  First: -42, -15, 0
+  Second: 42, 18, 202
+Name:
+  TargetLanguage: English
+  Value: Books and Notes
+Model:
+  File: BSC\Containers\Books.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Open

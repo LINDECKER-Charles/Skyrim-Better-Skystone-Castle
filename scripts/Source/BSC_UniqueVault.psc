@@ -84,6 +84,22 @@ Int Function FindSlot(Form akRecord)
 	Return Slot
 EndFunction
 
+Int Function SlotOf(Form akItem)
+	Return FindSlot(akItem)
+EndFunction
+
+; What stands for an item in the installed version. An item that was given a replica since is a list there, while a save keeps, in its place and its piece, the record that stood for it before.
+Form Function CurrentEntry(Form akEntry)
+	If akEntry as FormList
+		Return akEntry
+	EndIf
+	Int Slot = FindSlot(akEntry)
+	If Slot < 0
+		Return akEntry
+	EndIf
+	Return Items.GetAt(Slot)
+EndFunction
+
 ; The count follows at once, but for an entry of a choice: that one takes a look at the others.
 Function Mark(Int aiSlot, Bool abHeld)
 	If !Held || aiSlot >= Held.Length || Held[aiSlot] == abHeld
@@ -159,19 +175,46 @@ Bool Function Store(Form akItem, Actor akActor)
 EndFunction
 
 ; Puts one item on display, asked for by hand: what is worn or marked as a favorite goes too. An item that a quest still needs never does.
-Int Function Offer(Form akEntry, Actor akActor)
-	Bool Full = GetItemCount(akEntry) > 0
-	If Full && !ReplicaIn(akEntry)
+Int Function Offer(Form akKnownAs, Actor akActor)
+	Form Entry = CurrentEntry(akKnownAs)
+	Bool Full = GetItemCount(Entry) > 0
+	If Full && !ReplicaIn(Entry)
 		Return Placed
 	EndIf
 	Int Answer = Missing
-	If akActor.GetItemCount(akEntry) > 0
-		Answer = Take(akEntry, akActor, BSC_QuestItems.HeldBy(akActor), True, False)
+	If akActor.GetItemCount(Entry) > 0
+		Answer = Take(Entry, akActor, BSC_QuestItems.HeldBy(akActor), True, False)
 	EndIf
 	If Full && Answer == Missing
 		Return Placed ; by the replica that is there
 	EndIf
 	Return Answer
+EndFunction
+
+; The replica that he carries along with the original that it stands for: only he knows which one this place is for.
+Form Function CopyBeside(Form akKnownAs, Actor akActor)
+	FormList Group = CurrentEntry(akKnownAs) as FormList
+	If !Group || !Replicas
+		Return None
+	EndIf
+	Form Copy = None
+	Bool Original = False
+	Int Index = Group.GetSize()
+	While Index > 0
+		Index -= 1
+		Form Record = Group.GetAt(Index)
+		If Record && akActor.GetItemCount(Record) > 0
+			If Replicas.Find(Record) >= 0
+				Copy = Record
+			Else
+				Original = True
+			EndIf
+		EndIf
+	EndWhile
+	If Original
+		Return Copy
+	EndIf
+	Return None
 EndFunction
 
 ; Everything the actor carries, except what is worn, marked as a favorite or still needed by a quest.
@@ -283,9 +326,10 @@ EndFunction
 ; ---- From the chest to the player
 
 Bool Function ReturnTo(Form akItem, Actor akActor)
-	FormList Group = akItem as FormList
+	Form Entry = CurrentEntry(akItem)
+	FormList Group = Entry as FormList
 	If !Group
-		Return Parent.ReturnTo(akItem, akActor)
+		Return Parent.ReturnTo(Entry, akActor)
 	EndIf
 	Int Index = 0
 	While Index < Group.GetSize()

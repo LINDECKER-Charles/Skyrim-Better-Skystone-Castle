@@ -33,6 +33,8 @@ Requires [SKSE64](mods/skse64.md). Not tested in game yet.
 - **Containers** show what they hold, so that nobody has to read their name: swords in a basket, red potions on a shelf, a rack of
   staves, crates of ore. They are ordinary containers with no respawn flag, and can be filled and emptied by hand. What they show is
   only their look: it does not change with the content.
+- **Books and Notes** is the whole library: every bookcase of the corner opens the same storage. One of them is the container, where it always was with what it holds, and the others
+  open it for the player. The cart, the register and the Great Library know that one only.
 - **Register** on each counter: *Hand me the materials* gives everything the room's crafts need, *Put the materials back* sends
   what is left to its containers. The stations themselves only see what the player carries.
   Every piece of those kinds that the player carries goes back, not only what was lent. Gold is never taken.
@@ -101,6 +103,13 @@ The base game has no basket of swords and no shelf of red potions. Each containe
 its place. [`tools/containers`](../tools/containers/README.md) merges them into one model, so the player points at one thing. No asset of another mod is
 used. The built models are never versioned, but the mod needs them: they go into the released archive.
 
+A merged model hides what is wrong inside it: 0.4.2 had a cuirass upside down and helmets that looked at the wall. `assets/fronts.json` says where the front and the top of
+each piece of armor are, and [a recipe that turns one the wrong way is refused](../tools/containers/README.md#fronts).
+
+The cooking pot of the game hangs 42 units in front of its own origin, where the cook stands. The hearth and its fire are under the pot, not under the origin, and a spit
+(`Spit01`) goes through its hook: move the four together. The hearth is the campfire of the game (`Campfire01Off`) at 0.4, the size of the pot; the flames, at 0.24, end
+under the soup.
+
 The recipe `HubFloor` replaces the floor of the middle of the hub. The piece of the base game is one solid block: an invisible wall that kept the player
 away from the sorting chest.
 
@@ -134,6 +143,7 @@ A container stands on an `XMarkerHeading` it is linked to. A save keeps a contai
 | `BSC_ShowCart`, `BSC_ShowCart_<Good>` | What runs the show over the cart, `0F0340`, and its goods, initially disabled |
 | `BSC_ShowCart_Closing`, `BSC_ClosingLid`, `BSC_ClosingCover` | The sound that ends a show, whose number is the one of the place plus `10` (`0F0350` for the cart), and the two that they play |
 | `BSC_Bin<Kind>`, `BSC_Bin<Kind>Ref` | A container and its placed reference |
+| `BSC_BooksShelf`, `BSC_BooksShelf<N>Ref` | The other bookcases of the library: the model of `BSC_BinBooks`, and `BSC_RegisterStand` that opens `BSC_BinBooksRef` |
 | `BSC_HubFloor` | Floor and ceiling of the middle of the hub |
 | `BSC_Sort<Kind>` | Form lists used as filters |
 | `BSC_Register<Room>Ref`, `BSC_Lent<Room>` | Register, and the list of what it lent (empty in the plugin, filled during play) |

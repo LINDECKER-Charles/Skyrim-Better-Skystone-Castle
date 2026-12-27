@@ -304,6 +304,60 @@ public sealed class ContainersTests : IDisposable
         Recipe.Load(file);
     }
 
+    /// <summary>The player climbed the shaft in jerks: the flight stopped him at each step, and nothing told the game that it is a stair.</summary>
+    [Fact]
+    public void The_flights_of_the_deep_armory_climb_as_a_slope()
+    {
+        var recipe = Recipe.Load(Path.Combine(Assets, "meshes", "BSC", "Deep", "Flight.json"));
+        Assert.Equal(Material.StoneStairs, recipe.Material);
+        const float Floor = 0, Head = 375, Rise = 360;
+        // The floor at its foot, and the slab at its head.
+        var around = new[] { Solid.Box(new(-400, -400, -20), new(400, 0, Floor)), Solid.Box(new(-400, Head, Rise - 80), new(400, Head + 400, Rise)) }.SelectMany(b => b);
+        var steps = recipe.Collision.SelectMany(b => Solid.Box(new(b[0], b[1], b[2]), new(b[3], b[4], b[5])));
+        var space = new Space([(0, recipe.Ramps.SelectMany(r => r.Body).Concat(steps).Concat(around).ToList())]);
+        foreach (float x in new[] { -100f, 0f, 100f })
+        {
+            float before = Floor;
+            for (float y = -40.3f; y < Head + 20; y++)
+            {
+                float height = 500 - space.Cast(new(x, y, 500), -Vector3.UnitZ, 1000).Distance;
+                Assert.InRange(height - before, -.1f, 1);
+                before = height;
+            }
+            Assert.Equal(Rise, before, 1f);
+        }
+    }
+
+    /// <summary>The flights of the tower go from ring to ring: from the edge of the floor, over the well, to the edge of the ring on the other side.</summary>
+    [Theory]
+    [InlineData("TowerFlight")]
+    [InlineData("TowerFlightGround")]
+    public void The_flights_of_the_tower_climb_as_a_slope(string name)
+    {
+        var recipe = Recipe.Load(Path.Combine(Assets, "meshes", "BSC", "Tower", name + ".json"));
+        Assert.Equal(Material.StoneStairs, recipe.Material);
+        // Its twenty steps are seen from above: a face the wrong way round does not show.
+        var treads = recipe.Flats.Where(f => f.Texture.EndsWith("castlestairstone01")).Select(f => f.Corners.Select(c => new Vector3(c[0], c[1], c[2])).ToArray()).Where(c => c.All(p => p.Z == c[0].Z)).ToList();
+        Assert.Equal(20, treads.Count);
+        Assert.All(treads, c => Assert.True(Vector3.Cross(c[1] - c[0], c[2] - c[0]).Z > 0));
+        const float Edge = 460, Rise = 340;
+        // Seen by who climbs it: towards -Y.
+        var around = new[] { Solid.Box(new(-400, Edge, -20), new(400, Edge + 300, 0)), Solid.Box(new(-400, -Edge - 300, Rise - 20), new(400, -Edge, Rise)) }.SelectMany(b => b);
+        var boxes = recipe.Collision.SelectMany(b => Solid.Box(new(b[0], b[1], b[2]), new(b[3], b[4], b[5])));
+        var space = new Space([(0, recipe.Ramps.SelectMany(r => r.Body).Concat(boxes).Concat(around).ToList())]);
+        foreach (float x in new[] { -80f, 0f, 80f })
+        {
+            float before = 0;
+            for (float y = Edge + 40.3f; y > -Edge - 40; y--)
+            {
+                float height = 800 - space.Cast(new(x, y, 800), -Vector3.UnitZ, 1000).Distance;
+                Assert.InRange(height - before, -.1f, .5f);
+                before = height;
+            }
+            Assert.Equal(Rise, before, 1f);
+        }
+    }
+
     /// <summary>A quarter turn in six solids: no foot meets anything from one to the next, and nothing is turned by its node.</summary>
     [Fact]
     public void A_flight_climbs_a_curve_without_a_lip()
@@ -774,6 +828,34 @@ public sealed class ContainersTests : IDisposable
         Assert.All(opacity.Where(o => o.Sides >= 2), o => Assert.InRange(o.Seen, 0.79f, 0.81f));
         Assert.Contains(opacity, o => o.Sides == 1 && MathF.Abs(o.Seen - 0.2f) < 0.01f);
         Assert.All(opacity, o => Assert.InRange(o.Seen, 0.19f, 0.81f));
+    }
+
+    /// <summary>The points of a gem are painted, and the glass of a cast would keep their colour. How opaque they are stays.</summary>
+    [Theory]
+    [InlineData(true, 1, .1f, .2f)]
+    [InlineData(false, 1, 1, 1)]
+    public void A_piece_may_lose_the_colours_of_its_points(bool keeps, float red, float green, float blue)
+    {
+        WriteModel("gem", ("Gem", new(-5, -5, 0), new(5, 5, 10)));
+        string file = Path.Combine(folder, "meshes", "gem.nif");
+        using (var nif = new NifFile(new vectoruchar(File.ReadAllBytes(file))))
+        {
+            var shape = nif.GetShapes().Single();
+            shape.SetVertexColors(true);
+            var painted = new vectorColor4();
+            for (int i = 0; i < shape.GetNumVertices(); i++) painted.Add(new Color4(1, .1f, .2f, .5f));
+            nif.SetColorsForShape(shape, painted);
+            nif.Save(file);
+        }
+        Written(new([new("gem", P(0, 0, 0), Colours: keeps)]));
+        using var built = Read(null);
+        var tints = MeshReader.Tints(built, built.GetShapes().Single());
+        Assert.All(tints, t =>
+        {
+            Assert.Equal((red, green, blue), (t.r, t.g, t.b), (a, b) => MathF.Abs(a.Item1 - b.Item1) + MathF.Abs(a.Item2 - b.Item2) + MathF.Abs(a.Item3 - b.Item3) < .02f);
+            Assert.Equal(.5f, t.a, .01f);
+        });
+        Assert.Equal(!keeps, GlassShapes.Read(File.ReadAllBytes(BuiltFile)).Select(n => n.Shape).Single(s => s != null).Colour < GlassShapes.Shape.Coloured);
     }
 
     [Theory]

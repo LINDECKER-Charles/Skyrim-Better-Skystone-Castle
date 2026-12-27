@@ -56,7 +56,7 @@
     {"key": "dagon:mythic-dawn-2:stand", "base": "0D5ACE:Skyrim.esm", "at": [780.0, 378.0, -1202], "turn": [0, 0, 180], "scale": 0.9},
     {"key": "dagon:mythic-dawn-1:stand", "base": "0D5ACE:Skyrim.esm", "at": [640.0, 378.0, -1202], "turn": [0, 0, 180], "scale": 0.9},
     {"key": "god:vaermina", "base": "0AA93D:Skyrim.esm", "at": [-1416.0, 1040.0, -1200], "turn": [0, 0, 270.0], "scale": 0.92},
-    {"key": "vaermina:claw", "base": "clutter\\skullpedestal\\skullpedestalempty.nif", "at": [-1374.0, 1022.0, -1202]},
+    {"key": "vaermina:claw", "base": "clutter\\skullpedestal\\skullpedestalempty.nif", "at": [-1374.0, 1022.0, -1202], "turn": [0, 0, 269.9]},
     {"key": "light:princes:vaermina", "base": "0DB9D2:Skyrim.esm", "at": [-1365.0, 1040.0, -997.0], "radius": 84, "fade": 2.4},
     {"key": "god:peryite", "base": "089B82:Skyrim.esm", "at": [-768.0, 1181.0, -1200], "scale": 0.6},
     {"key": "light:princes:peryite", "base": "0F7CC2:Skyrim.esm", "at": [-768.0, 1130.0, -977.0], "radius": 26, "fade": 1.2},
@@ -171,7 +171,7 @@
     {"key": "hircine:pelt", "base": "clutter\\pelts\\peltfloor01.nif", "at": [768.0, 1457.0, -1201.5], "turn": [0.0, 0.0, 180.0], "scale": 0.8}
   ],
   "bays": [
-    {"key": "axis:dawnbreaker", "kind": "niche", "section": "daedra", "at": [0.0, 2186.0, -1065.8], "size": [17, 12, 78], "holds": ["dawnbreaker"], "moved": 2},
+    {"key": "axis:dawnbreaker", "kind": "niche", "section": "daedra", "at": [0.0, 2182.5, -1119.03], "size": [17, 12, 78], "holds": ["dawnbreaker"], "moved": 3},
     {"key": "axis:beacon", "kind": "pedestal", "section": "daedra", "at": [215.0, 2110.0, -1136.5], "size": [70, 60, 110], "holds": ["meridias-beacon"], "moved": 2},
     {"key": "mora:oghma", "kind": "pedestal", "section": "daedra", "at": [-1398.0, 528.0, -1110], "size": [28, 34, 14], "holds": ["oghma-infinium"], "turn": [0, 0, 270], "moved": 2},
     {"key": "mora:filament-and-filigree", "kind": "case", "section": "daedra", "at": [-590.0, 357.0, -1136.9], "turn": [0, 0, 180], "size": [26, 34, 14], "holds": ["black-book-filament-and-filigree"], "moved": 2},
@@ -189,7 +189,7 @@
     {"key": "dagon:mythic-dawn-3", "kind": "case", "section": "daedra", "at": [920.0, 361.0, -1144.8], "turn": [0, 0, 180], "size": [26, 34, 14], "holds": ["mythic-dawn-3"], "moved": 2},
     {"key": "dagon:mythic-dawn-2", "kind": "case", "section": "daedra", "at": [780.0, 361.0, -1144.8], "turn": [0, 0, 180], "size": [26, 34, 14], "holds": ["mythic-dawn-2"], "moved": 2},
     {"key": "dagon:mythic-dawn-1", "kind": "case", "section": "daedra", "at": [640.0, 361.0, -1144.8], "turn": [0, 0, 180], "size": [26, 34, 14], "holds": ["mythic-dawn-1"], "moved": 2},
-    {"key": "vaermina:skull", "kind": "niche", "section": "daedra", "at": [-1394.0, 1022.0, -1197], "size": [22, 41, 130], "holds": ["skull-of-corruption"], "turn": [0, 0, 269.9], "moved": 2},
+    {"key": "vaermina:skull", "kind": "niche", "section": "daedra", "at": [-1380.82, 1022.0, -1196.68], "size": [42, 41, 130], "holds": ["skull-of-corruption"], "turn": [0, 0, 269.9], "moved": 3},
     {"key": "peryite", "kind": "niche", "section": "daedra", "at": [-768.1, 1169.0, -1144], "size": [50, 26, 62], "holds": ["spellbreaker"], "moved": 2},
     {"key": "vaermina:book", "kind": "case", "section": "daedra", "at": [-963.0, 1207.0, -1144.8], "size": [26, 34, 14], "holds": ["dreamstride"], "moved": 2},
     {"key": "namira", "kind": "pedestal", "section": "daedra", "at": [-878.0, 888.0, -1145.7], "size": [16, 16, 10], "holds": ["ring-of-namira"], "turn": [0, 0, 180], "moved": 2},

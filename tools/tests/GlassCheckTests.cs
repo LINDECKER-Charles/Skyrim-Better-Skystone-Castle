@@ -14,6 +14,12 @@ public class GlassCheckTests
     static readonly ModKey Patch = ModKey.FromFileName("BetterSkystoneCastle-Jars.esp");
     readonly SkyrimMod patch = new(Patch, Release);
 
+    /// A bowl of glass with a logo on a card behind it, and a red fish.
+    static readonly Node[] Bowl =
+    [
+        Group("Bowl", 1, 2, 3), Lit("Glass"), new("Logo", true, new("Logo", null, IsCard: true), []), new("Fish", true, new("Fish", null, Colour: .8f), []),
+    ];
+
     /// A jar: glass, soil without normals, two fireflies with the same names, and a marker that the model hides.
     static readonly Node[] Jar =
     [
@@ -71,6 +77,34 @@ public class GlassCheckTests
         Assert.Equal(2, Check().Problems.Count);
     }
 
+    /// <summary>What the player saw in the fishbowls and in the crate of poisons: a pane at the back, and phials that kept their colours.</summary>
+    [Theory]
+    [InlineData("BSC_CollectionSpot", 2)]
+    [InlineData("BSC_UniqueSpot", 0)] // only told: a claw is its gem
+    public void A_shape_that_turns_to_glass_and_looks_odd_in_it(string script, int problems)
+    {
+        var cast = Cast();
+        cast.Model.File = "bowl.nif";
+        cast.VirtualMachineAdapter = Scripts.Attach(script);
+        var result = Check();
+        Assert.Equal(problems, result.Problems.Count);
+        Assert.Contains(result.Problems.Concat(result.Notes), p => p.Contains("'Logo'") && p.Contains("a flat pane that only its texture cuts out"));
+        Assert.Contains(result.Problems.Concat(result.Notes), p => p.Contains("'Fish'") && p.Contains("painted by its points"));
+    }
+
+    [Fact]
+    public void What_would_look_odd_may_be_hidden_or_accepted()
+    {
+        Cast("Logo").Model.File = "bowl.nif";
+        Assert.Contains("'Fish'", Assert.Single(Check().Problems));
+        Assert.Empty(Check(("BSC_JAR_JarSpot", ("Fish", 1, "a gem"))).Problems);
+    }
+
+    [Theory]
+    [InlineData(.45f, false)] // gilding
+    [InlineData(.72f, true)]  // a phial
+    public void Only_a_strong_colour_shows_on_the_glass(float colour, bool isOdd) => Assert.Equal(isOdd, new GlassShapes.Shape("Phial", null, Colour: colour).Odd != null);
+
     [Fact]
     public void A_model_that_no_installed_mod_ships_is_skipped_and_said_so()
     {
@@ -114,7 +148,7 @@ public class GlassCheckTests
     void Template(string model) => patch.Statics.Add(new Static(new(Patch, 0x820), Release) { EditorID = "BSC_GlassTemplate", Model = new Model { File = model } });
 
     GlassCheck.Result Check(params (string Cast, (string, int, string) Kept)[] accepted) =>
-        GlassCheck.Run([patch], key => patch.Statics.FirstOrDefault(s => s.FormKey == key), path => path == @"meshes\jar.nif" ? Jar : null, accepted.ToDictionary(a => a.Cast, a => a.Kept));
+        GlassCheck.Run([patch], key => patch.Statics.FirstOrDefault(s => s.FormKey == key), path => path switch { @"meshes\jar.nif" => Jar, @"meshes\bowl.nif" => Bowl, _ => null }, accepted.ToDictionary(a => a.Cast, a => a.Kept));
 
     Activator Cast(params string[] hidden)
     {

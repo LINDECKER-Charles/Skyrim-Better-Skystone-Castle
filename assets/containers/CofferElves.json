@@ -1,0 +1,12 @@
+{
+  "parts": [
+    {"mesh": "clutter/dwemer/dwechest01", "at": [0, 0, 0], "scale": 0.76},
+    {"mesh": "weapons/elven/elvengreatsword", "at": [-3, 32.5, 2], "turn": [90, 32, 0], "scale": 0.85},
+    {"mesh": "weapons/dwarven/dwarvenbattleaxe", "at": [3, 27.5, 2], "turn": [90, -32, 0], "scale": 0.98},
+    {"mesh": "armor/orcish/orcishshield", "at": [0, 13], "turn": [76, 0, 180], "scale": 0.7},
+    {"mesh": "armor/dwarven/dwarvenhelmetgo", "at": [-27, -1], "turn": [0, 0, 168], "scale": 0.85},
+    {"mesh": "armor/elven/m/helmetgnd", "at": [27, -1], "turn": [0, 0, 192]}
+  ],
+  "collision": [[-43, -22, 0, 43, 24, 40], [-34, 24, 0, 34, 34, 90]],
+  "material": "Wood"
+}

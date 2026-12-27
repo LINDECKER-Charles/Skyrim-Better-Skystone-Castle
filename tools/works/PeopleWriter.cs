@@ -26,7 +26,8 @@ sealed class PeopleWriter
     readonly Dictionary<string, FormKey> noQuarters = new();
     readonly Dictionary<string, FormKey> persons = new();
     readonly Dictionary<string, FormKey> controllers = new();
-    readonly FormKey following, away, dismiss;
+    readonly Dictionary<string, FormKey> menus = new();
+    readonly FormKey following, dismiss;
 
     /// <param name="office">Cell that holds the controllers.</param>
     /// <param name="sections">Purchase of each section.</param>
@@ -39,7 +40,6 @@ sealed class PeopleWriter
         this.officeOrigin = officeOrigin;
         this.sections = sections;
         following = plugin.Message("BSC_StillFollowing", "They are on the road with me. We should part ways first.");
-        away = plugin.Message("BSC_StillAway", "They are on an expedition.");
         dismiss = plugin.Message("BSC_EndContract", "End this contract?\n\nWhat was paid is not given back. Hiring them again would cost %.0f gold.", "Contract", "End it", "Keep them");
     }
 
@@ -52,6 +52,7 @@ sealed class PeopleWriter
     public void Write()
     {
         foreach (var person in People.All) Write(person);
+        ContractsWriter.Write(plugin, controllers, menus);
         Console.WriteLine($"{controllers.Count} people for hire");
     }
 
@@ -73,7 +74,7 @@ sealed class PeopleWriter
         var control = plugin.PlaceHidden(office, officeOrigin, "ref:" + key, $"BSC_{key}Ref");
         control.VirtualMachineAdapter = Scripts.Attach(person is People.Adventurer ? "BSC_Adventurer" : "BSC_Person", properties.ToArray());
         controllers[person.Key] = control.FormKey;
-        PlaceContract(person, control.FormKey);
+        PlaceContract(person, control);
     }
 
     FormKey PlaceNewcomer(People.Hire person)
@@ -85,15 +86,22 @@ sealed class PeopleWriter
         return plugin.PlacePerson(rooms.CellOf(room), "person:" + person.Key, "BSC_Person_" + person.Key, npc.FormKey, post.Position, post.Rotation.Z).FormKey;
     }
 
-    /// The pages have nothing the player could point at: an invisible click trigger over each one does.
-    void PlaceContract(People.Hire person, FormKey control)
+    /// The pages have nothing the player could point at: an invisible click trigger over each one does. Both go once the person is hired: BSC_Person turns on the marker linked
+    /// to its controller. A save knows neither the marker nor the link, and reads them from here.
+    void PlaceContract(People.Hire person, PlacedObject control)
     {
+        var hired = plugin.PlaceHidden(office, officeOrigin, "marker:hired:" + person.Key, "BSC_Hired" + person.Key, disabled: true);
+        var link = new LinkedReferences();
+        link.Reference.SetTo(hired.FormKey);
+        control.LinkedReferences.Add(link);
+
         var page = rooms.Use(Hall, "page:" + person.Key);
-        rooms.PlaceUse(Hall, page);
+        rooms.PlaceUse(Hall, page).EnableParent = PluginBuilder.Follow(hired.FormKey, opposite: true);
         var activator = plugin.Activator("page:" + person.Key, "BSC_Page" + person.Key, person.Title, "Read", PluginBuilder.ClickTrigger);
-        var menu = plugin.Message("BSC_MenuPerson" + person.Key, person.Duties, person.Title, "Send for them", "End the contract", "Leave");
-        plugin.Place(rooms.CellOf(Hall), "contract:person:" + person.Key, activator, page.Position + PageTrigger, default, PageScale).VirtualMachineAdapter =
-            Scripts.Attach("BSC_Contract", Scripts.Of("Person", control), Scripts.Of("Menu", menu), Scripts.Of("MeetingPlace", rooms.Marker(Hall, "meeting")), Scripts.Of("AwayMessage", away));
+        menus[person.Key] = plugin.Message("BSC_MenuPerson" + person.Key, person.Duties, person.Title, "Send for them", "End the contract", "Leave");
+        var contract = plugin.Place(rooms.CellOf(Hall), "contract:person:" + person.Key, activator, page.Position + PageTrigger, default, PageScale);
+        contract.VirtualMachineAdapter = Scripts.Attach("BSC_Contract", Scripts.Of("Person", control.FormKey));
+        contract.EnableParent = PluginBuilder.Follow(hired.FormKey, opposite: true);
     }
 
     /// <summary>Tells that a section must be built first.</summary>

@@ -1,5 +1,6 @@
 {
   "parts": [
     {"mesh": "weapons/nightingale/nightingalesword", "at": [0, 0, 0], "own": true}
-  ]
+  ],
+  "collision": [[-12, -14, -9, 12, 73, 9]]
 }

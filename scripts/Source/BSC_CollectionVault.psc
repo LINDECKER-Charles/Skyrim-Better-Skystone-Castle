@@ -61,19 +61,16 @@ Event OnItemRemoved(Form akBaseItem, Int aiItemCount, ObjectReference akItemRefe
 	EndIf
 EndEvent
 
+; Never moves the player: this runs while the game brings them in through a door. BSC_Works does it, once a game is loaded.
 Function Prepare()
-	BSC_Hall.BringPlayerBack()
 	ReturnToSpot()
 	BSC_Hall.SignUp(Self)
 	RefreshFor(None)
 EndFunction
 
-; A save keeps the chest where it first met it. The linked marker is where the installed version of the hall wants it.
+; A save keeps the chest where it first met it, turned as it was. The linked marker is where the installed version of the room wants it.
 Function ReturnToSpot()
-	ObjectReference Spot = GetLinkedRef()
-	If Spot && GetDistance(Spot) > 1.0
-		MoveTo(Spot)
-	EndIf
+	BSC_Fixture.GoBack(Self)
 EndFunction
 
 Int Function GetCollectionSize()
@@ -147,6 +144,11 @@ Function Note(Int aiEntry, Form akItem)
 EndFunction
 
 ; ---- Comings and goings
+
+; The entry that shows a collectible, below 0 when it has none here.
+Int Function SlotOf(Form akItem)
+	Return Items.Find(akItem)
+EndFunction
 
 ; Puts one collectible on display. Returns False when the actor does not carry it.
 Bool Function Store(Form akItem, Actor akActor)
