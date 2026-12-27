@@ -7,6 +7,18 @@ public class UniqueThemeTests
 {
     static readonly Uniques.Catalogue Delivered = Uniques.Read();
 
+    /// <summary>A shield drawn for an arm is askew on its own axes: turned by them alone, one side of its back leaves the wall.</summary>
+    [Fact]
+    public void A_model_made_askew_lies_flat_on_its_wall()
+    {
+        var reviews = CastleScenery.Reviews.Load(Path.Combine(Repository.Tools, "scenery", "models.json"));
+        const string Shield = @"meshes\armor\shieldofysgramor\shieldofysgramor.nif";
+        var look = Delivered.Families["shield"].Hangs.With(Delivered.Models[Shield]);
+        var back = -System.Numerics.Vector3.TransformNormal(reviews[Shield].FrontAxis.Value, look.Turn);
+        Assert.True(back.Y > .9999f, $"its back points to {back}");
+        Assert.True(-System.Numerics.Vector3.TransformNormal(reviews[Shield].FrontAxis.Value, Delivered.Families["shield"].Hangs.Turn).Y < .99f);
+    }
+
     [Fact]
     public void Every_item_has_a_section_and_every_section_has_items()
     {

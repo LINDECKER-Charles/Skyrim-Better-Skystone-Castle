@@ -64,17 +64,20 @@ static class Uniques
     /// <param name="Up">Axis that points up.</param>
     /// <param name="Lean">Degrees that its top leans back.</param>
     /// <param name="Scale">Small pieces may be shown larger than they are.</param>
-    public sealed record Look(string Front = null, string Up = null, float? Lean = null, float? Scale = null)
+    /// <param name="Skew">Degrees that the model is made askew around its top, as in <see cref="Review.Skew"/>: its back would not lie flat on its wall.</param>
+    public sealed record Look(string Front = null, string Up = null, float? Lean = null, float? Scale = null, float? Skew = null)
     {
         /// <summary>A model that stands as the people of the game do: on its feet, facing +Y.</summary>
         public static readonly Look Upright = new("+Y", "+Z");
 
-        public Look With(Look own) => new(own.Front ?? Front, own.Up ?? Up, own.Lean ?? Lean, own.Scale ?? Scale);
+        public Look With(Look own) => new(own.Front ?? Front, own.Up ?? Up, own.Lean ?? Lean, own.Scale ?? Scale, own.Skew ?? Skew);
 
         public float Size => Scale ?? 1;
 
         /// <summary>What turns the model so that it faces a visitor on the side of -Y.</summary>
-        public Matrix4x4 Turn => Poses.Facing(Axis(Front), Axis(Up)) * Matrix4x4.CreateRotationX(-(Lean ?? 0) * Geometry.Degree);
+        public Matrix4x4 Turn => Poses.Facing(Face, Axis(Up)) * Matrix4x4.CreateRotationX(-(Lean ?? 0) * Geometry.Degree);
+
+        Vector3 Face => new Review(Mount.Stands, Front, Up, Skew: Skew ?? 0).FrontAxis ?? Axis(Front);
 
         static Vector3 Axis(string name) => new Review(Mount.Stands, name).FrontAxis ?? throw new InvalidOperationException("a look needs the front and the top of the model");
     }

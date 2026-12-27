@@ -33,7 +33,7 @@ public sealed class FrontsTests
     [InlineData(@"armor\steel\gauntletssteelgo", 0, 0, 0)] // Its front does not matter.
     public void What_the_player_found_right_passes(string mesh, float x, float y, float z) => Known.Check(Of(mesh, x, y, z));
 
-    [Theory, InlineData(@"armor\daedric\daedrichelmetgo"), InlineData(@"dlc02\clothes\skaal\m\go_skaalboots"), InlineData(@"clutter\bones\trollskull")]
+    [Theory, InlineData(@"armor\daedric\daedriccuirassgo"), InlineData(@"dlc02\clothes\skaal\m\go_skaalboots"), InlineData(@"clutter\bones\trollskull")]
     public void A_piece_that_nobody_has_looked_at_is_refused(string mesh) => Assert.Contains("has no line in fronts.json", Refused(Of(mesh, 0, 0, 0)));
 
     [Theory, InlineData(@"armor\amuletsandrings\goldringsapphirego"), InlineData(@"clutter\basket06")]
