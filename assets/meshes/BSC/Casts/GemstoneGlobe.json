@@ -1,0 +1,15 @@
+{
+  "parts": [
+    {"mesh": "clutter/gemstones/amethyst", "at": [3.0, -2.0, 20.0], "turn": [148.7, 3.51, 103.67], "scale": 0.7, "own": true, "colours": false},
+    {"mesh": "clutter/gemstones/diamond", "at": [-6.0, -7.0, 12.0], "turn": [78.83, 28.02, -157.2], "scale": 0.7, "own": true, "colours": false},
+    {"mesh": "clutter/gemstones/emerald", "at": [-3.0, -0.0, 13.0], "turn": [64.14, -24.95, -166.06], "scale": 0.7, "own": true, "colours": false},
+    {"mesh": "clutter/gemstones/sapphire", "at": [-0.0, 5.0, 10.0], "turn": [23.21, 11.57, -128.83], "scale": 0.7, "own": true, "colours": false},
+    {"mesh": "clutter/gemstones/sapphire", "at": [-5.0, 7.0, 15.0], "turn": [66.04, -33.95, -114.57], "scale": 0.7, "own": true, "colours": false},
+    {"mesh": "clutter/gemstones/emerald", "at": [3.0, -2.0, 6.0], "turn": [29.82, -10.57, -34.49], "scale": 0.7, "own": true, "colours": false},
+    {"mesh": "clutter/gemstones/ruby", "at": [-5.0, 2.0, 8.0], "turn": [10.0, -20.0, 180.0], "scale": 0.7, "own": true, "colours": false},
+    {"mesh": "clutter/gemstones/garnet", "at": [-6.0, -5.0, 18.0], "turn": [81.28, -20.38, -147.88], "scale": 0.7, "own": true, "colours": false},
+    {"mesh": "clutter/gemstones/garnet", "at": [4.0, -1.0, 12.0], "turn": [122.18, -75.04, -67.79], "scale": 0.7, "own": true, "colours": false},
+    {"mesh": "dungeons/dwemer/animated/blackreachlock/atunementsphere01", "at": [-0.29, -0.25, 13.55], "scale": 4.4, "own": true, "glass": {"opacity": 0.24, "texture": "effects/icespellbacklight", "reflection": "cubemaps/shinyglass_e"}}
+  ],
+  "material": "Stone"
+}
