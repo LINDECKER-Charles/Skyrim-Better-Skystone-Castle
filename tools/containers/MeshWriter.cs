@@ -44,7 +44,7 @@ sealed partial class MeshWriter
         using var nif = Started(name, assembly.Boxes.Count + assembly.Ramps.Count + assembly.Flights.Count > 0 || own?.IsSolid == true);
         foreach (var (low, high) in assembly.Boxes) AddCollision(nif, new() { translation = Of((low + high) / 2) }, high - low, assembly.Material);
         if (assembly.Ramps.Select(r => r.Body).Concat(assembly.Flights.SelectMany(f => f.Bodies)).ToList() is { Count: > 0 } slopes) AddHulls(nif, slopes, assembly.Material);
-        foreach (var sameModel in assembly.Placed.Where(p => p.Part.Glass == null).GroupBy(p => (p.Part.File, Skins: p.Part.SkinNames, p.Part.Detail, p.Part.Mannequin, Box: string.Join(";", p.Part.Within ?? []))))
+        foreach (var sameModel in assembly.Placed.Where(p => p.Part.Glass == null).GroupBy(p => (p.Part.File, Skins: p.Part.SkinNames, p.Part.Detail, p.Part.Mannequin, p.Part.Colours, Box: string.Join(";", p.Part.Within ?? []))))
         {
             using var source = new NifFile(new vectoruchar(files.Read(sameModel.Key.File)));
             var outline = sameModel.Key.Detail < 1 ? new Outline() : null;
@@ -58,7 +58,7 @@ sealed partial class MeshWriter
                     foreach (var place in places) AddWood(nif, source, shape, place);
                     continue;
                 }
-                var copies = AddShapes(nif, source, shape, places, sameModel.Key.Detail, outline, sameModel.First().Part.Within);
+                var copies = AddShapes(nif, source, shape, places, sameModel.Key.Detail, outline, sameModel.First().Part.Within, sameModel.Key.Colours);
                 if (sameModel.First().Part.SkinOf(source.GetTexturePathByIndex(shape, 0)) is { } skin) foreach (var copy in copies) Dress(nif, copy, own.Library.Tiled(skin));
             }
             outline?.Check(sameModel.Key.File, sameModel.Key.Detail);
@@ -158,15 +158,16 @@ sealed partial class MeshWriter
         }
     }
 
-    static IReadOnlyList<NiShape> AddShapes(NifFile nif, NifFile source, NiShape shape, IReadOnlyList<Matrix4x4> places, float detail, Outline outline, float[] within)
+    static IReadOnlyList<NiShape> AddShapes(NifFile nif, NifFile source, NiShape shape, IReadOnlyList<Matrix4x4> places, float detail, Outline outline, float[] within, bool isPainted)
     {
         if (shape.GetBlockName() != "BSTriShape") throw new InvalidOperationException($"{shape.name.get()} is a {shape.GetBlockName()}, that changes with the character who wears it: use the model of the item on the ground");
         int each = Math.Max(1, MostOfEach / (int)Math.Max(shape.GetNumVertices(), shape.GetNumTriangles()));
-        return places.Chunk(each).Select(some => AddShape(nif, source, shape, some, detail, outline, within)).Where(s => s != null).ToList();
+        return places.Chunk(each).Select(some => AddShape(nif, source, shape, some, detail, outline, within, isPainted)).Where(s => s != null).ToList();
     }
 
     /// One shape that holds the model at each of its places.
-    static NiShape AddShape(NifFile nif, NifFile source, NiShape shape, IReadOnlyList<Matrix4x4> places, float detail, Outline outline, float[] within)
+    /// <param name="isPainted">Keeps the colours of its points. How opaque each point is stays anyway.</param>
+    static NiShape AddShape(NifFile nif, NifFile source, NiShape shape, IReadOnlyList<Matrix4x4> places, float detail, Outline outline, float[] within, bool isPainted)
     {
         var inModel = MeshReader.Place(source, shape);
         var (corners, normals, uvs) = (source.GetVertsForShape(shape), source.GetNormalsForShape(shape), source.GetUvsForShape(shape));
@@ -195,7 +196,7 @@ sealed partial class MeshWriter
                 allCorners.Add(Moved(inModel.ApplyTransform(corners[i]), place));
                 allNormals.Add(Turned(inModel.ApplyTransformToDir(normals[i]), place));
                 if (uvs.Count > 0) allUvs.Add(uvs[i]);
-                if (colours != null) allColours.Add(colours[i]);
+                if (colours != null) allColours.Add(isPainted ? colours[i] : new Color4(1, 1, 1, colours[i].a));
             }
             for (int i = 0; i < left.Length; i += 3)
                 allFaces.Add(new Triangle((ushort)(start + number[left[i]]), (ushort)(start + number[left[i + 1]]), (ushort)(start + number[left[i + 2]])));

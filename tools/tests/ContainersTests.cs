@@ -830,6 +830,34 @@ public sealed class ContainersTests : IDisposable
         Assert.All(opacity, o => Assert.InRange(o.Seen, 0.19f, 0.81f));
     }
 
+    /// <summary>The points of a gem are painted, and the glass of a cast would keep their colour. How opaque they are stays.</summary>
+    [Theory]
+    [InlineData(true, 1, .1f, .2f)]
+    [InlineData(false, 1, 1, 1)]
+    public void A_piece_may_lose_the_colours_of_its_points(bool keeps, float red, float green, float blue)
+    {
+        WriteModel("gem", ("Gem", new(-5, -5, 0), new(5, 5, 10)));
+        string file = Path.Combine(folder, "meshes", "gem.nif");
+        using (var nif = new NifFile(new vectoruchar(File.ReadAllBytes(file))))
+        {
+            var shape = nif.GetShapes().Single();
+            shape.SetVertexColors(true);
+            var painted = new vectorColor4();
+            for (int i = 0; i < shape.GetNumVertices(); i++) painted.Add(new Color4(1, .1f, .2f, .5f));
+            nif.SetColorsForShape(shape, painted);
+            nif.Save(file);
+        }
+        Written(new([new("gem", P(0, 0, 0), Colours: keeps)]));
+        using var built = Read(null);
+        var tints = MeshReader.Tints(built, built.GetShapes().Single());
+        Assert.All(tints, t =>
+        {
+            Assert.Equal((red, green, blue), (t.r, t.g, t.b), (a, b) => MathF.Abs(a.Item1 - b.Item1) + MathF.Abs(a.Item2 - b.Item2) + MathF.Abs(a.Item3 - b.Item3) < .02f);
+            Assert.Equal(.5f, t.a, .01f);
+        });
+        Assert.Equal(!keeps, GlassShapes.Read(File.ReadAllBytes(BuiltFile)).Select(n => n.Shape).Single(s => s != null).Colour < GlassShapes.Shape.Coloured);
+    }
+
     [Theory]
     [InlineData("""{ "mesh": "rod", "at": [0, 0, 0], "glass": { "opacity": 0.4, "edge": 0.3, "reflection": "map", "texture": "stone" } }""")]
     [InlineData("""{ "mesh": "rod", "at": [0, 0, 0], "glass": { "opacity": 0.4, "edge": 0.8, "rim": 0, "reflection": "map", "texture": "stone" } }""")]

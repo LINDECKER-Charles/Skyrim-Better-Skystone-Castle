@@ -38,6 +38,7 @@ Models and textures come from the base game and its three expansions, read from 
 | `within` | Box of the model to keep, in its own coordinates: two opposite corners. The faces are cut along it. For a piece placed with `own`, whole: one arch of a wall that comes with a staircase |
 | `stretch` | Times it is longer along each of its own axes, before it is turned: `[0.98, 1, 1]`. For a bay of railing or a slab as long as the way it closes: the texture stretches with it, so stay near 1 |
 | `slope` | How much it rises for each unit along x and along y, once turned: `[0, 0.96]` makes a railing follow a stair. Its posts stay upright, but their tops slope: cut them off with `within`, and put level ones |
+| `colours` | `false`: the colours that the points of the model bring become white. The game paints gems and potions with them, and a script that turns the piece to glass cannot take them away |
 | `without` | Shapes of the model to leave out, by the start of their name |
 | `collision` | Boxes that stop the player and the crosshair: two opposite corners each. One box around the parts when left out, none when the recipe has no part |
 | `ramps` | Tilted boxes, for stairs: `{ "from": [0, 64, 0], "to": [0, 832, -488], "width": 256, "depth": 75 }`. `from` and `to` are the middles of the two ends of the upper face, `width` is level, `depth` goes under it. The player climbs a slope, whatever the steps look like. Two ramps wide enough to walk on that meet with a lip of more than 2 are refused: it stops the player |

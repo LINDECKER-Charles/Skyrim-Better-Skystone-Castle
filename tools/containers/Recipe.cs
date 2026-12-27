@@ -178,9 +178,10 @@ sealed record Flight(float[][] Edges, float Depth)
 /// <param name="Glass">All of the model becomes one see-through shape, that shows as it is, without a script.</param>
 /// <param name="Within">Box of the model to keep, in its own coordinates: x, y, z of two opposite corners. All of it when left out.</param>
 /// <param name="Stretch">Times it is longer along each of its own axes, before it is turned: a bay of railing as long as the way it closes.</param>
+/// <param name="Colours">False: the colours of its points, that the game paints gems and potions with, become white.</param>
 /// <param name="Slope">How much it rises for each unit along x, and along y, once turned: a railing that follows a stair. What stood upright still does.</param>
 sealed record Part(string Mesh, float[] At, float[] Turn = null, float Scale = 1, string[] Without = null, Dictionary<string, string> Skins = null, bool Own = false, float Detail = 1, bool Mannequin = false, float[] Within = null, GlassLook Glass = null,
-    float[] Stretch = null, float[] Slope = null)
+    float[] Stretch = null, float[] Slope = null, bool Colours = true)
 {
     public string File => GameFiles.ModelPath(Mesh + ".nif");
 
