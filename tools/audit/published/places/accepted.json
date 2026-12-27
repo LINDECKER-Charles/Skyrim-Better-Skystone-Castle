@@ -24,5 +24,20 @@
     "what": [
       "023312:BetterSkystoneCastle.esp"
     ]
+  },
+  {
+    "why": "The racks of the Company Hall that stood in its bath while it was dry: BSC_PoolRacks brings each one to a marker of this version, after the weapon that hangs on it. BathChecks sees that the markers stand where the racks do.",
+    "what": [
+      "020C5A:BetterSkystoneCastle.esp",
+      "020C5B:BetterSkystoneCastle.esp",
+      "020C5C:BetterSkystoneCastle.esp",
+      "020C5D:BetterSkystoneCastle.esp",
+      "020C5E:BetterSkystoneCastle.esp",
+      "020C5F:BetterSkystoneCastle.esp",
+      "020C60:BetterSkystoneCastle.esp",
+      "020C61:BetterSkystoneCastle.esp",
+      "020C62:BetterSkystoneCastle.esp",
+      "020C63:BetterSkystoneCastle.esp"
+    ]
   }
 ]

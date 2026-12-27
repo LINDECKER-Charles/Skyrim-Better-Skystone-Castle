@@ -51,6 +51,17 @@ public class WaterAuditTests
         Assert.Single(Problems());
     }
 
+    /// <summary>In the bath of the Company Hall the water begins 24 units before the mouth of its spout, and the lamp of a theme hangs closer.</summary>
+    [Fact]
+    public void A_spout_behind_the_lamp_of_a_theme()
+    {
+        statue.EnableParent = PluginBuilder.Follow(castle.SectionMarker.FormKey);
+        var spout = new Static(Key(lazz), Release) { EditorID = "Spout", ObjectBounds = PluginBuilder.Bounds(24, -5, -5, 40, 5, 5), Model = Of("Spout") };
+        lazz.Statics.Add(spout);
+        court.Persistent.Add(Placed(lazz, spout, Jug));
+        Assert.Empty(Problems());
+    }
+
     /// <summary>The bounds of the great stairs of the courtyard hold the jug too: that hid the fault of the first fountain.</summary>
     [Fact]
     public void Neither_a_large_neighbour_nor_a_splash_stands_for_the_statue()

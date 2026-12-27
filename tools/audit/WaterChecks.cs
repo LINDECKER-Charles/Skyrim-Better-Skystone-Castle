@@ -14,8 +14,8 @@ static class WaterChecks
     const string Fall = @"effects\fxwaterfall";
     static readonly string[] NotSolid = [@"effects\", @"water\", "marker"];
 
-    /// How far from its spout the water may begin.
-    const float Reach = 20;
+    /// How far from its spout the water may begin: 24 in the bath of the Company Hall, as Lazz placed it.
+    const float Reach = 25;
 
     /// The walls and the stairs around hold the same spot in their bounds: the spout is the smallest piece there, and its copies.
     const float SameSize = 1.02f;

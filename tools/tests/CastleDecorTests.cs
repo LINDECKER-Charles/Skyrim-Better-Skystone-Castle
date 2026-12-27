@@ -5,6 +5,7 @@ using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Plugins.Cache;
 using Mutagen.Bethesda.Skyrim;
 using Noggog;
+using Activator = Mutagen.Bethesda.Skyrim.Activator;
 
 namespace CastleTests;
 
@@ -279,6 +280,21 @@ public class CastleDecorTests
         var decor = Classifier().Castle("Keep", cell, _ => false);
         Assert.Equal(new[] { inside }, Assert.Single(decor.Pieces).Held);
         Assert.DoesNotContain(decor.Pieces, p => p.Placed == onTheFloor || p.Held.Contains(onTheFloor));
+    }
+
+    /// The cave worms by the entrance of the castle are activators: they stayed in the air where their pot was hidden.
+    [Fact]
+    public void A_plant_that_moves_follows_its_pot()
+    {
+        var pot = Place(Base(castle, 0x900004, @"Lazz\Planters\Planter04Base.nif"), new(0, 0, 0));
+        var worm = new FormKey(game.ModKey, 0x900005);
+        var lever = new FormKey(game.ModKey, 0x900006);
+        game.Activators.Add(new Activator(worm, Release) { Model = new Model { File = @"DLC01\Plants\Caveworm\CavewormLarge.nif" } });
+        game.Activators.Add(new Activator(lever, Release) { Model = new Model { File = @"Traps\Lever01.nif" } });
+        var inside = Place(worm, new(0, 0, 10));
+        Place(lever, new(0, 0, 10));
+
+        Assert.Equal(new[] { inside }, Assert.Single(Classifier().Castle("Keep", cell, _ => false).Pieces, p => p.Placed == pot).Held);
     }
 
     FormKey Item<T>(Func<FormKey, T> make, Action<SkyrimMod, T> add, uint id)

@@ -47,6 +47,18 @@ public class DefectCheckTests
         Assert.Empty(Flickers(floor, Stands(Board(), new(50, 0, 0))));
     }
 
+    /// <summary>Two walls a hair apart share no X, or no Y: the walls and the pillars beside the doors of the armory.</summary>
+    [Theory]
+    [InlineData(0)]
+    [InlineData(1)]
+    public void Two_walls_a_hair_apart_flicker(int axis)
+    {
+        LitShape Wall(string texture) => new(0, "Wall", Board().Corners.Select(c => axis == 0 ? new Vector3(0, c.X, c.Y) : new Vector3(c.Y, 0, c.X)).ToArray(), Board().TextureAt, Board().Normals, new(), Slots(texture, Relief));
+        var away = axis == 0 ? Vector3.UnitX : Vector3.UnitY;
+        Assert.Equal(10000, Assert.Single(Flickers(Stands(Wall(Wood), Vector3.Zero), Stands(Wall(Stone), away * 0.001f))).Size, 1f);
+        Assert.Empty(Flickers(Stands(Wall(Wood), Vector3.Zero), Stands(Wall(Stone), away * 0.08f)));
+    }
+
     [Fact]
     public void What_comes_near_a_flicker()
     {

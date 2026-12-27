@@ -14,11 +14,25 @@ public class PoolRacksTests
         Assert.Equal([0, 3], game.Placed); // Once.
     }
 
+    /// <summary>A save made elsewhere than in the hall does not say where the racks stand: they are by the wall as it loads, and what hung on them is still in the bath.</summary>
+    [Fact]
+    public void Racks_that_came_without_their_weapons()
+    {
+        var game = new Game(hung: [1, 4]);
+        game.Load();
+        game.Visit();
+        game.AssertMoved();
+        Assert.Equal([1, 4], game.Placed);
+        game.Visit();
+        Assert.Equal([1, 4], game.Placed);
+    }
+
     /// <summary>The rack remembers a weapon that the player took back: in his bag, in his hand elsewhere, or laid on a table of the same room.</summary>
     [Theory]
     [InlineData(null, 0)]
     [InlineData("elsewhere", 0)]
     [InlineData("hall", 900)]
+    [InlineData("hall", -900)]
     public void A_weapon_taken_since(string cell, double at)
     {
         var game = new Game(hung: [1]);
@@ -81,7 +95,7 @@ public class PoolRacksTests
             (spots, supports, racks) = (Row(Wall), Row(moved ? Wall : 0), Row(moved ? Wall : 0));
             Weapons = [.. supports.Select(s => new Thing("hall", s.At + 5))];
             scripts = [.. Enumerable.Range(0, Count).Select(i => new Papyrus.Instance("ScriptName Rack\nObjectReference Property PlayersDroppedWeapon Auto", this) { ["PlayersDroppedWeapon"] = hung.Contains(i) ? Weapons[i] : null })];
-            move = new(File.ReadAllText(Path.Combine(Repository.Scripts, "BSC_PoolRacks.psc")), this) { ["Supports"] = supports, ["Racks"] = scripts, ["Spots"] = spots };
+            move = new(File.ReadAllText(Path.Combine(Repository.Scripts, "BSC_PoolRacks.psc")), this) { ["Supports"] = supports, ["Racks"] = scripts, ["Spots"] = spots, ["Bath"] = new Thing("hall", 32 * (Count - 1) / 2) };
             Hung = hung;
         }
 
@@ -89,6 +103,12 @@ public class PoolRacksTests
         int[] Hung { get; }
         public List<int> Placed { get; } = [];
         public int CutAt { get; set; }
+
+        /// The racks as the plugin has them.
+        public void Load()
+        {
+            for (int i = 0; i < Count; i++) supports[i].At = racks[i].At = spots[i].At;
+        }
 
         public int Visit()
         {

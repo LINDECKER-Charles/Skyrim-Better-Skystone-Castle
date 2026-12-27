@@ -97,7 +97,7 @@ static class FlickerCheck
                     var (one, other) = (faces[held[i]], faces[held[j]]);
                     if (one.Owner == other.Owner) continue;
                     if (Vector3.Dot(one.Normal, other.Normal) < Aligned || MathF.Abs(Vector3.Dot(one.Normal, other.A - one.A)) > 4 * Apart) continue;
-                    if (one.Low.X > other.High.X || other.Low.X > one.High.X || one.Low.Y > other.High.Y || other.Low.Y > one.High.Y || one.Low.Z - Apart > other.High.Z || other.Low.Z - Apart > one.High.Z) continue;
+                    if (IsPast(one.Low, other.High) || IsPast(other.Low, one.High)) continue;
                     bool alike = IsSame(room[one.Owner], room[other.Owner]);
                     // One model is as its author drew it.
                     if (alike && room[one.Owner].Piece.Id == room[other.Owner].Piece.Id) continue;
@@ -110,6 +110,9 @@ static class FlickerCheck
                 }
         }
     }
+
+    /// Further apart than two faces that fight, along any axis: two walls a hair apart share no X, or no Y.
+    static bool IsPast(Vector3 low, Vector3 high) => low.X - Apart > high.X || low.Y - Apart > high.Y || low.Z - Apart > high.Z;
 
     static Vector3 Middle(List<Vector3> shape) => shape.Aggregate(Vector3.Zero, (s, p) => s + p) / shape.Count;
 
