@@ -7,6 +7,49 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-27
+
+The first full release: the development versions end here. It goes over the whole castle after a last visit of its author, made without any decoration theme bought. Checked outside the game, on the saves of
+that visit.
+
+### Added
+
+- **Find what is missing.** Activate an empty place of the Deep Armory or of the Collection Hall without having its item: a message tells you where to look for it. So does every missing Skyshard on the map of
+  the arcanaeum. 1,123 places have their own hint, and none gives the end of a quest away.
+- **The Replica Workbench copies 57 more items** that something else in Skyrim wants too: both Eyes of the Falmer, the dragon priest masks, the claws, the Elder Scrolls and more. Their recipes open once you
+  have the original. If you carry both, the empty place asks which one to display.
+- **A spell tome near the door of the VIP Quarters** gives back the spell and the power that send a follower there, as often as needed.
+- **The castle accounts**, on the desk of the Company Hall, call the people you hired or end their contracts.
+
+### Changed
+
+- **Once someone is hired, their page leaves the notice boards**, in existing saves too. It comes back if they are dismissed or die. Someone who died can be hired again: what they carried waits in the sideboard
+  of gifts.
+- **Followers sent to the VIP Quarters leave your service and arrive at once**, whichever mod they come from. People of the castle who follow you can be sent there too; the others go back to their post.
+- **Deep Armory: each of the six collection chests is a real chest** with its own decoration, from Imperial helmets to Daedric arms. What you stored is untouched.
+- **Every bookcase of the Crafting Wing library opens the same Books and Notes storage.** What you stored is untouched.
+- **The bath of the Company Hall is filled again.** Guests bathe there, and clothes come off by themselves, with or without the undressing mods. Its weapon racks stand by the wall, with the weapons that hung on
+  them.
+- The cooking pot of the Crafting Wing hangs from a spit, over a campfire of its own size.
+- The tower of the demon skulls has real stairs and balustrades, like those of the Deep Armory.
+
+### Fixed
+
+- **Deep Armory:** the stairs are smooth to climb, and the dragon skeleton no longer blocks the foot of the last ones. Dawnbreaker stands in Meridia's pedestal and the Skull of Corruption in its own. The bookcase
+  holds real books, the keys hang on a backed board, the portcullises stand against a wall, and Talos stands on the floor between the two suits of armor.
+- **Pieces turned the wrong way face you:** the armor, helmets, boots and weapon plaque on the storage furniture of the Crafting Wing, the shields and helmets on the shelves of the Deep Armory, the Stone of
+  Barenziah, the amethyst claws, the registers of the Collection Hall, of the Lovecraft library and of the treasury.
+- **Glass casts:** no flat pane at the back of the fish bowls, the bug jars and the Falmer Eye, and no more colors on the crate of poisons, the red diamond, several gems and a skull before you find them.
+- **The chests of seven collections turned their back to the room**: they face it now, in existing saves too. What is in them does not move.
+- Ship 1 no longer floats above its pedestal, and the Shield of Ysgramor lies flat against its wall.
+- The Bloodskal Blade and four other thin blades are easier to target.
+- In games begun with an early version, the name plates over the beds of the VIP Quarters face the room again.
+- The game no longer moves you when you walk into the Collection Hall. An early version needed it; nothing does any more.
+- **The room of the three doors:** no more flicker where the walls meet the doors, the three daggers lie as a fan, and the statue of Talos no longer blocks the stairs. Several walls of the decoration themes no
+  longer flicker either.
+- **Fountains:** no lamp, beam or shield of the decoration hangs on a spout any more.
+- The pink cave plants by the castle entrance no longer float: they come with their planter.
+
 ## [0.4.2] - 2026-12-27
 
 A pre-release that goes over the Deep Armory with a fine comb, after its author's second visit. Checked outside the game, on the saves of that visit.
@@ -193,7 +236,8 @@ the stairs of the Great Library, the last visit to the Display Hall. The rest wa
   of the configuration menu, puts them right.
 - Without powerofthree's Papyrus Extender the glass of the empty places is an opaque pale stone.
 
-[Unreleased]: https://github.com/LINDECKER-Charles/Skyrim-Better-Skystone-Castle/compare/v0.4.2...HEAD
+[Unreleased]: https://github.com/LINDECKER-Charles/Skyrim-Better-Skystone-Castle/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/LINDECKER-Charles/Skyrim-Better-Skystone-Castle/compare/v0.4.2...v1.0.0
 [0.4.2]: https://github.com/LINDECKER-Charles/Skyrim-Better-Skystone-Castle/compare/v0.4.1...v0.4.2
 [0.4.1]: https://github.com/LINDECKER-Charles/Skyrim-Better-Skystone-Castle/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/LINDECKER-Charles/Skyrim-Better-Skystone-Castle/compare/v0.3.0...v0.4.0

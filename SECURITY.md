@@ -30,7 +30,7 @@ issues (use the [issue template](https://github.com/LINDECKER-Charles/Skyrim-Bet
 
 ## Supported versions
 
-Only the latest release gets fixes. There are no backports. The releases so far are pre-releases.
+Only the latest release gets fixes. There are no backports.
 
 ## How the repository protects itself
 
