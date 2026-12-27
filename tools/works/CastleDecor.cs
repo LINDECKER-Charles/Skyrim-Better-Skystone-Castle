@@ -173,7 +173,7 @@ static class CastleDecor
     static readonly Kind PotteryKind = new("Pottery", @"clutter\glazed02pottery", @"clutter\glazedpot", @"clutter\ruins\ruinspot", @"clutter\basket05", @"loliceptresource\basket\");
 
     /// <summary>Parts of the paths of the pots that things grow in, among all the kinds.</summary>
-    public static readonly string[] Pots = [@"clutter\glazed02pottery", @"clutter\glazedpot", @"clutter\ruins\ruinspot", @"clutter\basket05", @"loliceptresource\basket\", @"\sbigplanter"];
+    public static readonly string[] Pots = [@"clutter\glazed02pottery", @"clutter\glazedpot", @"clutter\ruins\ruinspot", @"clutter\basket05", @"loliceptresource\basket\", @"\sbigplanter", @"\planter04base"];
 
     static readonly Kind PlantKind = new("Plants",
         @"lazz\planters\", @"snowelf\planters\", @"\da13vine", @"\norvinefloor", @"farmhouse\ivy", @"\sbigplanter", @"blackreachtinymushroom", @"blackreachsmallmushroom", @"meshes\plants\")
