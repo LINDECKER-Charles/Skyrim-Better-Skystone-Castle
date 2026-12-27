@@ -47,13 +47,15 @@ public class UniqueThemeTests
         Assert.All(models, m => Assert.True(File.Exists(Path.Combine(Repository.Tools, "..", "assets", "containers", m + ".json")), m));
     }
 
-    /// <summary>The jars of the game hold an insect and a second skin of the glass, that bends the light: as glass, two skins on one place flicker.</summary>
+    /// <summary>The jars of the game hold an insect and a second skin of the glass: as glass, two skins on one place flicker. The mods that replace them name their shapes in
+    /// another way, so hiding some by name does nothing there: the cast is a model of ours.</summary>
     [Fact]
     public void The_cast_of_a_jar_is_the_jar_alone()
     {
         var jars = Delivered.Items.Where(i => i.Key.StartsWith("jar-")).ToList();
         Assert.Equal(5, jars.Count);
-        Assert.All(jars, j => Assert.Contains(j.Drops ?? [], d => d.StartsWith("Warp")));
+        string[] casts = Delivered.Casts.Where(c => c.Key.EndsWith("injar.nif")).Select(c => c.Value).ToArray();
+        Assert.Equal(Enumerable.Repeat(@"meshes\bsc\casts\jar.nif", jars.Count), casts);
     }
 
     /// <summary>The page that people read says the same as the file: docs/ARMORY-SECTIONS.md.</summary>

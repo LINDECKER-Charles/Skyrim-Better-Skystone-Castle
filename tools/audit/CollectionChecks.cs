@@ -13,6 +13,7 @@ static class CollectionChecks
 
     /// Casts with the mesh of a sibling, in the same jar, globe or stand: the figure of their own piece has no vertex normals or an effect shader,
     /// and would stay opaque, or be missing once hidden. Ours, of <c>assets/meshes/BSC/Casts</c>, stand for gems, alone, in a box or in a globe, a skull and a crate of poisons whose points are painted. The ghostly arms of the draugr are an effect from end to end: the plain ones stand for them.
+    /// The jars of the game are often replaced by the mods of a player, with shapes of other names: theirs is empty, and ours.
     static readonly IReadOnlyDictionary<string, string> Siblings = new Dictionary<string, string>
     {
         ["BSC_ISG_ISG_GemboxLargeSpot"] = @"BSC\Casts\GemBox.nif",
@@ -37,6 +38,11 @@ static class CollectionChecks
         ["BSC_Unique_DrainheartSwordSpot"] = @"BSC\Uniques\Arms\Draugrsword.nif",
         ["BSC_Unique_DrainspellBowSpot"] = @"weapons\draugr\draugrbowskinned.nif",
         ["BSC_Unique_GhostbladeSpot"] = @"BSC\Uniques\Arms\Draugrsword.nif",
+        ["BSC_Unique_JarBeeSpot"] = @"BSC\Casts\Jar.nif",
+        ["BSC_Unique_JarButterflySpot"] = @"BSC\Casts\Jar.nif",
+        ["BSC_Unique_JarDragonflySpot"] = @"BSC\Casts\Jar.nif",
+        ["BSC_Unique_JarMothSpot"] = @"BSC\Casts\Jar.nif",
+        ["BSC_Unique_JarTorchbugSpot"] = @"BSC\Casts\Jar.nif",
     };
 
     /// BSC_Tally looks for the chest of a patch by this number.

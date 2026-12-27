@@ -28,6 +28,7 @@
   "meshes\\bsc\\casts\\gembox.nif": { "mount": "Stands" },
   "meshes\\bsc\\casts\\gemstoneglobe.nif": { "mount": "Stands", "up": null },
   "meshes\\bsc\\casts\\poisons.nif": { "mount": "Stands" },
+  "meshes\\bsc\\casts\\jar.nif": { "mount": "Stands", "up": null },
   "meshes\\bsc\\casts\\ruby.nif": { "mount": "Stands", "up": null },
   "meshes\\bsc\\casts\\sapphire.nif": { "mount": "Stands", "up": null },
   "meshes\\bsc\\casts\\skull.nif": { "mount": "Stands" },

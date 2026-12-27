@@ -336,6 +336,7 @@ public class AuditTests
     [InlineData("BSC_MCC_RLGCarouselClownSpot", @"RLG\CarossellClown02.nif", @"RLG\CarossellClown03.nif")]
     [InlineData("BSC_Unique_GhostbladeSpot", @"bsc\uniques\arms\draugrsword.nif", @"bsc\uniques\arms\draugrbattleaxe.nif")]
     [InlineData("BSC_Unique_DrainspellBowSpot", @"weapons\draugr\draugrbowskinned.nif", @"weapons\draugr\draugrmagicbowskinned.nif")]
+    [InlineData("BSC_Unique_JarMothSpot", @"BSC\Casts\Jar.nif", @"critters\moths\mothlunarinjar.nif")]
     public void A_cast_with_the_mesh_of_another_piece_unless_it_is_a_named_sibling(string name, string sibling, string another)
     {
         var cast = castle.Base("BSC_DUCK_Spot");

@@ -11,7 +11,8 @@ static class Uniques
     /// <param name="Strata">Parts of the collection, each with its chest and its register.</param>
     /// <param name="Families">How the items of a kind are shown.</param>
     /// <param name="Models">What differs for one model, by its path.</param>
-    /// <param name="Casts">The model that a cast is made of, by the one of the piece: what glows from end to end cannot be glass, and has a solid twin.</param>
+    /// <param name="Casts">The model that a cast is made of, by the one of the piece: what glows from end to end cannot be glass, and has a solid twin. A jar of
+    /// the game has a second skin and an insect, and many players replace it: its cast is a model of ours, that no other mod touches.</param>
     /// <param name="Themes">Sections of the room, by who or what a visitor thinks of. A chest holds a stratum, whatever the section: a save knows the chests.</param>
     public sealed record Catalogue(bool Enabled, Stratum[] Strata, Dictionary<string, Family> Families, Dictionary<string, Look> Models, Item[] Items, Dictionary<string, string> Casts = null,
         Stratum[] Themes = null)
@@ -99,8 +100,8 @@ static class Uniques
     /// <param name="Theme">Section of the room where a visitor looks for it. What could go in two goes where the quest that gives it belongs.</param>
     /// <param name="Why">Why that section, when another one was possible. For who reads the file.</param>
     /// <param name="Unseen">Shapes of its model that its cast does without: an emblem drawn on a plate would be a plate of glass.</param>
-    /// <param name="Drops">Shapes and nodes of its model that its cast hides by name: what stands inside a glass, or a second skin of it, would be glass in glass.</param>
     /// <param name="Kept">Never in the file: it has a replica because it is wanted elsewhere too, and no quest has to take it.</param>
+    /// <param name="Drops">Shapes and nodes of its model that its cast hides by name: what stands inside a glass, or a second skin of it, would be glass in glass.</param>
     /// <param name="Replica">Never in the file: the copy that the player can make once a quest took the item, the last of its records (<see cref="Replicas.Add"/>).</param>
     public sealed record Item(string Key, string Name, string[] Records, string Shows, string Family, string Origin, string Stratum, int Tier, string Set = null, string Mesh = null,
         string Pair = null, string Side = null, bool Optional = false, bool QuestItem = false, string Warning = null, string Replica = null, string ReplicaName = null,

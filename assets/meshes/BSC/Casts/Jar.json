@@ -1,0 +1,6 @@
+{
+  "parts": [
+    {"mesh": "critters/bee/beeinjar", "at": [0, 0, 0], "own": true, "without": ["Dirt", "Wings", "Bee", "Warp", "Plane"], "glass": {"opacity": 0.42, "texture": "effects/icespellbacklight", "reflection": "cubemaps/shinyglass_e"}}
+  ],
+  "material": "Stone"
+}

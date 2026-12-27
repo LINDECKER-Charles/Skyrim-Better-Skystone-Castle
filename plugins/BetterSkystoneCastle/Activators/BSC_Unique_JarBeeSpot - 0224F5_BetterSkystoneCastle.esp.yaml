@@ -23,31 +23,10 @@ Name:
   TargetLanguage: English
   Value: Bee in a Jar
 Model:
-  File: critters\bee\beeinjar.nif
+  File: bsc\casts\jar.nif
   AlternateTextures:
-  - Name: Dirt
+  - Name: Glass 0
     NewTexture: 000897:BetterSkystoneCastle.esp
-  - Name: Jar
-    NewTexture: 000897:BetterSkystoneCastle.esp
-    Index: 1
-  - Name: Cork
-    NewTexture: 000897:BetterSkystoneCastle.esp
-    Index: 2
-  - Name: Wings:1
-    NewTexture: 000898:BetterSkystoneCastle.esp
-    Index: 3
-  - Name: Bee:0
-    NewTexture: 000898:BetterSkystoneCastle.esp
-    Index: 4
-  - Name: Bee:2
-    NewTexture: 000898:BetterSkystoneCastle.esp
-    Index: 5
-  - Name: Warp
-    NewTexture: 000898:BetterSkystoneCastle.esp
-    Index: 6
-  - Name: Plane01
-    NewTexture: 000898:BetterSkystoneCastle.esp
-    Index: 7
 ActivateTextOverride:
   TargetLanguage: English
   Value: Place

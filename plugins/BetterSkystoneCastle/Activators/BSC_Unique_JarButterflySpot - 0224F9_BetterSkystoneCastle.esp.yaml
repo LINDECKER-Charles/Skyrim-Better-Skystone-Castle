@@ -23,31 +23,10 @@ Name:
   TargetLanguage: English
   Value: Butterfly in a Jar
 Model:
-  File: critters\moths\mothmonarchinjar.nif
+  File: bsc\casts\jar.nif
   AlternateTextures:
-  - Name: Dirt03
+  - Name: Glass 0
     NewTexture: 000897:BetterSkystoneCastle.esp
-  - Name: Jar03
-    NewTexture: 000897:BetterSkystoneCastle.esp
-    Index: 1
-  - Name: Cork03
-    NewTexture: 000897:BetterSkystoneCastle.esp
-    Index: 2
-  - Name: wing01:0
-    NewTexture: 000898:BetterSkystoneCastle.esp
-    Index: 3
-  - Name: wing:0
-    NewTexture: 000898:BetterSkystoneCastle.esp
-    Index: 4
-  - Name: Bee03:0
-    NewTexture: 000898:BetterSkystoneCastle.esp
-    Index: 5
-  - Name: Plane04
-    NewTexture: 000898:BetterSkystoneCastle.esp
-    Index: 6
-  - Name: Warp03
-    NewTexture: 000898:BetterSkystoneCastle.esp
-    Index: 7
 ActivateTextOverride:
   TargetLanguage: English
   Value: Place

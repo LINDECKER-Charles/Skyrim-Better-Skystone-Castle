@@ -23,28 +23,10 @@ Name:
   TargetLanguage: English
   Value: Dragonfly in a Jar
 Model:
-  File: critters\dragonfly\dragonflyinjar.nif
+  File: bsc\casts\jar.nif
   AlternateTextures:
-  - Name: Dirt02
+  - Name: Glass 0
     NewTexture: 000897:BetterSkystoneCastle.esp
-  - Name: Jar02
-    NewTexture: 000897:BetterSkystoneCastle.esp
-    Index: 1
-  - Name: Cork02
-    NewTexture: 000897:BetterSkystoneCastle.esp
-    Index: 2
-  - Name: Wings03
-    NewTexture: 000898:BetterSkystoneCastle.esp
-    Index: 3
-  - Name: Bee02:2
-    NewTexture: 000898:BetterSkystoneCastle.esp
-    Index: 4
-  - Name: Plane03
-    NewTexture: 000898:BetterSkystoneCastle.esp
-    Index: 5
-  - Name: Warp02
-    NewTexture: 000898:BetterSkystoneCastle.esp
-    Index: 6
 ActivateTextOverride:
   TargetLanguage: English
   Value: Place
