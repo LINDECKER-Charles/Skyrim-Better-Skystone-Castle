@@ -127,6 +127,8 @@ sealed class VipWriter
             Scripts.Of("FreeMessage", Tell("BSC_VipBedIsFree", "Nobody has this bed. I can send a follower here with a spell, with a power, or with the register near the door.")),
             Scripts.Of("Menu", About(name, "BSC_MenuVip" + number, $"This is the bed of <Alias={name}>.", $"Bed {number}", "Send for them", "End their stay", "Leave")),
             Scripts.Of("FollowingMessage", Tell("BSC_VipIsFollowing", "They are on the road with me. They will come back here once we part ways.")));
+        // Builds before 0.1.0 had them face the wall, and a save made then keeps them so.
+        plugin.Fix(cell, placed["plaque:" + number], $"vip:plaque:{number}:spot");
         return night;
     }
 
