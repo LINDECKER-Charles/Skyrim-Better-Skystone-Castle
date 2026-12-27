@@ -230,7 +230,8 @@ mechanism of decision 8. Their day comes from packages on the aliases of one que
   the furniture: only the merchants and the followers of the player use them. Three meshes of the castle are overridden, to know the doors to our rooms.
 - Vanilla followers: the housecarl and the adventurers use the faction and the words of the base game. The mod never disables someone who follows the player.
 - VIP Quarters: one alias per bed on a quest of their own (priority 55), because an alias is the only way to give a home to a follower of any mod without a change to
-  their record. The mod dismisses a follower only when it knows for sure who the game, or Nether's Follower Framework, would dismiss.
+  their record. The mod dismisses a follower only when it knows for sure who the game, or Nether's Follower Framework, would dismiss. Whoever still follows afterwards is held by a second quest
+  (priority 100): a quest has one priority for all its aliases, and the ones who were dismissed for good must stay within reach of the stories that need them.
 - The placed references of the people of the castle are overridden: their enable parent is dropped, because a contract decides instead.
 - Gatherings (a meal on the table, the war council) are a global that a package waits for, set by the object the player uses and cleared by a timer
   that catches up when it was missed. A package only re-reads its conditions from time to time: the script asks each person to, at both ends.
