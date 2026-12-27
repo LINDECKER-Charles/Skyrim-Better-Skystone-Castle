@@ -1,5 +1,6 @@
 {
   "parts": [
     {"mesh": "weapons/akaviri/bladessword", "at": [0, 0, 0], "own": true}
-  ]
+  ],
+  "collision": [[-11, -21, -9, 13, 80, 9]]
 }
