@@ -236,6 +236,48 @@ public class BathTests
         AssertReported("would be dressed again in the water");
     }
 
+    [Fact]
+    public void A_second_bath_that_undresses_people_itself()
+    {
+        Bath.AddSecond(Castle.Builder);
+        Assert.Empty(themed.Problems());
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void Two_triggers_over_the_second_bath(bool castles)
+    {
+        Bath.AddSecond(Castle.Builder);
+        Bath.AddTriggerOverSecond(castles);
+        AssertReported("both undress people in");
+    }
+
+    [Fact]
+    public void A_second_bath_drained_under_its_box()
+    {
+        Bath.AddSecond(Castle.Builder);
+        Bath.SecondPool.EnableParent = PluginBuilder.Follow(Bath.Gone);
+        AssertReported("undresses people at");
+    }
+
+    [Fact]
+    public void A_second_bath_higher_than_its_mark()
+    {
+        Bath.AddSecond(Castle.Builder);
+        Bath.Surface.Placement.Position -= new Noggog.P3Float(0, 0, 20);
+        AssertReported("where BSC_Bather believes the water to be");
+    }
+
+    /// The bather would look for the player in the first bath only.
+    [Fact]
+    public void A_second_bath_without_its_mark()
+    {
+        Bath.AddSecond(Castle.Builder);
+        foreach (var cell in Castle.Main.EnumerateMajorRecords<Cell>()) cell.Persistent.RemoveAll(r => r.FormKey == Bath.Surface.FormKey);
+        AssertReported("but BSC_Bather looks for the player in");
+    }
+
     /// What BSC_BathPeople and BSC_Bather look up in Diziet's mod, which the castle does without everywhere else in these tests.
     [Fact]
     public void Records_of_the_other_mod_that_are_not_what_scripts_believe()
