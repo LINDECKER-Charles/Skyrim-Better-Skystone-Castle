@@ -56,7 +56,7 @@ Persistent:
   Base: 000807:BetterSkystoneCastle.esp
   Scale: 0.8
   LinkedReferences:
-  - Reference: 0009F7:BetterSkystoneCastle-WorldOfDucky.esp
+  - Reference: 000A90:BetterSkystoneCastle-WorldOfDucky.esp
   Placement:
     Position: 23012, 6476.2, 8192
 - MutagenObjectType: PlacedObject
@@ -83,7 +83,7 @@ Persistent:
     Position: 23012, 6476.2, 8192
     Rotation: 0, 0, 3.1415925
 - MutagenObjectType: PlacedObject
-  FormKey: 0009F7:BetterSkystoneCastle-WorldOfDucky.esp
+  FormKey: 000A90:BetterSkystoneCastle-WorldOfDucky.esp
   MajorRecordFlagsRaw: 1024
   EditorID: BSC_WOD_ChestSpot
   SkyrimMajorRecordFlags:
@@ -94,7 +94,6 @@ Persistent:
   - Reference: 00098A:BetterSkystoneCastle-WorldOfDucky.esp
   Placement:
     Position: 23012, 6476.2, 8192
-    Rotation: 0, 0, 3.1415925
 - MutagenObjectType: PlacedObject
   FormKey: 0009F8:BetterSkystoneCastle-WorldOfDucky.esp
   MajorRecordFlagsRaw: 536873984

@@ -8,7 +8,7 @@ namespace CastleWorks;
 /// <summary>Carries the collections into the gallery of the guests, in the text of the patches (<c>plugins/</c>): each stretch of plinths goes to its new wall
 /// as one rigid group, with its pedestals, pieces, casts, register and chest. How a piece was turned and set on its pedestal by hand does not change.</summary>
 /// <remarks>A save keeps a persistent reference where it first met it: what it knows gets a new number (<see cref="Records.New"/>), and the old one goes to
-/// <see cref="Retired"/>. A pedestal is read again from the plugin on each visit, and a chest walks to the marker it is linked to: both keep theirs. Run again,
+/// <see cref="Retired"/>, where a number given here may end in its turn. A pedestal is read again from the plugin on each visit, and a chest walks to the marker it is linked to: both keep theirs. Run again,
 /// it changes nothing.</remarks>
 static class Regroup
 {
@@ -64,7 +64,8 @@ static class Regroup
     /// <param name="files">Text of the patch by file name.</param>
     /// <param name="collection">End of its name.</param>
     /// <param name="origin">Of the gallery, in the cell.</param>
-    public static Result Move(Table table, IReadOnlyDictionary<string, string> files, string collection, P3Float origin)
+    /// <param name="spent">Numbers of the patch that a later version replaced again.</param>
+    public static Result Move(Table table, IReadOnlyDictionary<string, string> files, string collection, P3Float origin, IReadOnlySet<uint> spent = null)
     {
         var groups = table.Groups.Where(g => g.Records.ContainsKey(collection)).Select(g => (Group: g, New: Numbers(g.Records[collection].New), Kept: Numbers(g.Records[collection].Kept))).ToList();
         uint next = Convert.ToUInt32(table.First[collection], 16);
@@ -73,7 +74,7 @@ static class Regroup
         var records = Split(files[room].Replace("\r\n", "\n"));
         var byNumber = records.Select(r => (Number: NumberOf(r, plugin), Record: r)).Where(r => r.Number != null).ToDictionary(r => r.Number.Value, r => r.Record);
 
-        int left = numbers.Keys.Count(byNumber.ContainsKey), done = numbers.Values.Count(byNumber.ContainsKey);
+        int left = numbers.Keys.Count(byNumber.ContainsKey), done = numbers.Values.Count(n => byNumber.ContainsKey(n) || spent?.Contains(n) == true);
         if (left == 0 && done == numbers.Count) return new(new Dictionary<string, string>(), numbers, 0);
         if (left != numbers.Count || done > 0) throw new InvalidOperationException($"{plugin}: {left} of the {numbers.Count} references to renumber are there, and {done} of the new ones");
         if (next > 0x1000) throw new InvalidOperationException($"{plugin}: a light plugin ends at FFF, not at {next - 1:X}");
@@ -136,10 +137,10 @@ static class Regroup
         {
             string plugin = $"{Main}-{collection}";
             var files = Directory.GetFiles(Path.Combine(plugins, plugin), "*.yaml", SearchOption.AllDirectories).ToDictionary(f => f, File.ReadAllText);
-            var result = Move(table, files, collection, origin);
             var spent = retired.Single(r => r.Key.Name == plugin).Value;
+            var result = Move(table, files, collection, origin, spent);
             if (result.Numbers.Keys.Where(n => !spent.Contains(n)).ToList() is { Count: > 0 } missing) throw new InvalidOperationException($"{plugin}: layouts/retired.json has no {string.Join(", ", missing.Select(n => $"{n:X6}"))}");
-            if (result.Numbers.Values.Where(spent.Contains).ToList() is { Count: > 0 } used) throw new InvalidOperationException($"{plugin}: {used[0]:X6} served already");
+            if (result.Moved > 0 && result.Numbers.Values.Where(spent.Contains).ToList() is { Count: > 0 } used) throw new InvalidOperationException($"{plugin}: {used[0]:X6} served already");
             foreach (var (file, text) in result.Files) File.WriteAllText(file, text, new UTF8Encoding(false));
             Console.WriteLine($"  {plugin}: {result.Moved} references carried, {(result.Moved == 0 ? 0 : result.Numbers.Count)} of them under a new number{(result.Moved == 0 ? ", nothing to change" : "")}");
         }

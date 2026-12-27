@@ -490,7 +490,9 @@ sealed class MiniCastle
         Spot = Place(Patch, room, 0x00080B, "BSC_DUCK_SpotRef", cast.FormKey, false);
         Spot.MajorRecordFlagsRaw |= HeldInPlace;
         Spot.EnableParent = PluginBuilder.Follow(Piece.FormKey, opposite: true);
-        ChestMarker = Place(Patch, room, 0x00080C, "BSC_DUCK_ChestSpot", PluginBuilder.Marker, true);
+        ChestMarker = Place(Patch, room, 0x00080C, "BSC_DUCK_ChestSpot", PluginBuilder.Heading, true);
+        // Its lock to the south, where people come from.
+        vault.Placement.Rotation = ChestMarker.Placement.Rotation = new(0, 0, MathF.PI);
         Link(vault, ChestMarker);
         HiddenShapes = Place(Patch, room, 0x00080D, "BSC_DUCK_HiddenShapes", PluginBuilder.Marker, true);
         HiddenShapes.VirtualMachineAdapter = Scripts.Attach("BSC_HiddenShapes", Scripts.Of("Casts", new[] { cast.FormKey }), Scripts.Of("Shapes", new[] { "Glow:0" }));

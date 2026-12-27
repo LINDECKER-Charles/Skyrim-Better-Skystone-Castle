@@ -97,7 +97,7 @@ units off. `tools/audit/published/places` says where each published version had 
 
 - it is linked, without a keyword, to an `XMarkerHeading` at its new place, **that no published version had elsewhere**: a save keeps the marker too, so a second move needs a second marker;
 - the marker is turned as the reference is: a script that goes there takes its angle too, in every game;
-- and its script goes there: `BSC_Fixture` or `BSC_FixtureBody` on the reference, or `BSC_CollectionSpot`, `BSC_CollectionVault`, `BSC_LibraryChest` by themselves. The last two do not see a turn.
+- and its script goes there: `BSC_Fixture` or `BSC_FixtureBody` on the reference, or `BSC_CollectionSpot`, `BSC_CollectionVault`, `BSC_LibraryChest` by themselves. The last one does not see a turn.
 
 An `XMarker` is only on or off and may move. A movable static that Havok pushes is not seen: nothing in the plugin tells it from the others. `accepted.json` lists what harms nothing where it is, and why.
 

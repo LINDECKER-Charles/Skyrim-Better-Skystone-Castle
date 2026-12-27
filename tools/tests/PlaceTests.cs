@@ -126,14 +126,28 @@ public class PlaceTests
         castle.Builder.Fix(castle.Hall, box, "place:box:spot");
     }));
 
-    /// <summary>The chests only look at the distance.</summary>
+    /// <summary>The chests of the library only look at the distance.</summary>
     [Fact]
     public void A_turn_that_its_script_does_not_see() => Assert.Contains(Since(() =>
     {
         box.Placement.Rotation = Quarter;
         castle.Builder.Fix(castle.Hall, box, "place:box:spot");
-        box.VirtualMachineAdapter = Scripts.Attach("BSC_CollectionVault");
+        box.VirtualMachineAdapter = Scripts.Attach("BSC_LibraryChest");
     }), p => p.Contains("nothing brings the one of a save there"));
+
+    /// <summary>Six chests of the hall stood with their backs to the room: their markers kept a turn that the chests had lost, and the script goes by the marker.</summary>
+    [Theory, InlineData(true), InlineData(false)]
+    public void A_chest_of_a_collection_stands_as_its_marker(bool follows)
+    {
+        var problems = Since(() =>
+        {
+            if (follows) box.Placement.Rotation = Quarter;
+            castle.Builder.Fix(castle.Hall, box, "place:box:spot");
+            box.VirtualMachineAdapter = Scripts.Attach("BSC_CollectionVault");
+            if (!follows) castle.Main.EnumerateMajorRecords<PlacedObject>().Single(p => p.FormKey == box.LinkedReferences.Single().Reference.FormKey).Placement.Rotation = Quarter;
+        });
+        if (follows) Assert.Empty(problems); else Assert.Contains("which does not stand where it does", Assert.Single(problems));
+    }
 
     [Fact]
     public void A_box_laid_on_its_side() => Assert.Contains(Since(() =>

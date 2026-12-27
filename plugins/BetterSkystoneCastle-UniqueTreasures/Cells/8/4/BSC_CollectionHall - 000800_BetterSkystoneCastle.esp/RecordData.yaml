@@ -56,7 +56,7 @@ Persistent:
   Base: 000807:BetterSkystoneCastle.esp
   Scale: 0.8
   LinkedReferences:
-  - Reference: 000DFF:BetterSkystoneCastle-UniqueTreasures.esp
+  - Reference: 000FF8:BetterSkystoneCastle-UniqueTreasures.esp
   Placement:
     Position: 25118.875, 11097.674, 8288
     Rotation: 0, 0, 5.1050878
@@ -123,7 +123,7 @@ Persistent:
     Position: 25118.875, 11097.674, 8288
     Rotation: 0, 0, 1.9634957
 - MutagenObjectType: PlacedObject
-  FormKey: 000DFF:BetterSkystoneCastle-UniqueTreasures.esp
+  FormKey: 000FF8:BetterSkystoneCastle-UniqueTreasures.esp
   MajorRecordFlagsRaw: 1024
   EditorID: BSC_SUT_ChestSpot
   SkyrimMajorRecordFlags:
@@ -134,7 +134,7 @@ Persistent:
   - Reference: 000FF7:BetterSkystoneCastle-UniqueTreasures.esp
   Placement:
     Position: 25118.875, 11097.674, 8288
-    Rotation: 0, 0, 1.9634957
+    Rotation: 0, 0, 5.1050878
 - MutagenObjectType: PlacedObject
   FormKey: 000E00:BetterSkystoneCastle-UniqueTreasures.esp
   MajorRecordFlagsRaw: 536873984

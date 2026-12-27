@@ -56,11 +56,11 @@ Persistent:
   Base: 000807:BetterSkystoneCastle.esp
   Scale: 0.8
   LinkedReferences:
-  - Reference: 000A01:BetterSkystoneCastle-GoldenEggs.esp
+  - Reference: 000AB0:BetterSkystoneCastle-GoldenEggs.esp
   Placement:
     Position: 26056, 6476.2, 8192
 - MutagenObjectType: PlacedObject
-  FormKey: 000A01:BetterSkystoneCastle-GoldenEggs.esp
+  FormKey: 000AB0:BetterSkystoneCastle-GoldenEggs.esp
   MajorRecordFlagsRaw: 1024
   EditorID: BSC_EGG_ChestSpot
   SkyrimMajorRecordFlags:
@@ -69,7 +69,6 @@ Persistent:
   Scale: 0.8
   Placement:
     Position: 26056, 6476.2, 8192
-    Rotation: 0, 0, 3.1415925
 - MutagenObjectType: PlacedObject
   FormKey: 000A02:BetterSkystoneCastle-GoldenEggs.esp
   MajorRecordFlagsRaw: 536873984
