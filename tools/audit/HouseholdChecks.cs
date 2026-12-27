@@ -70,6 +70,9 @@ sealed class HouseholdChecks
         return actor;
     }
 
+    /// Units between a page and its contract, whose trigger stands in front of it.
+    const float PageReach = 32;
+
     /// The page and what is activated over it leave the boards together, with the marker that BSC_Person finds by its link.
     void CheckContract(FormKey key, IScriptEntryGetter person)
     {
@@ -88,6 +91,10 @@ sealed class HouseholdChecks
         var pieces = plugins.Followers[linked[0]].ToList();
         if (!PurchaseChecks.StartsDisabled(plugins, linked[0])) report.Problem($"{person.Title()} cannot be hired: the page is off the boards from the start");
         if (pieces.All(p => p.FormKey != contracts[0].FormKey) || pieces.Any(p => p.EnableParent.Flags.HasFlag(EnableParent.Flag.SetEnableStateToOppositeOfParent) != true)) report.Problem($"{person.Title()} still has a page on the boards once hired");
+        // The activator shows nothing: what is seen is another piece, right behind it.
+        var at = contracts[0].Placement.Position;
+        if (!pieces.Any(p => p.FormKey != contracts[0].FormKey && p.Placement != null && (p.Placement.Position - at).Magnitude < PageReach && plugins.Links.TryResolve<ISkyrimMajorRecordGetter>(p.Base.FormKey, out var sheet) && sheet is IModeledGetter { Model: not null } and not IActivatorGetter))
+            report.Problem($"{person.Title()} still has a page to see on the boards once hired: nothing there but the contract follows its marker");
     }
 
     /// The pages of the people hired are gone: the book is the only way to call them or to end their contract.
