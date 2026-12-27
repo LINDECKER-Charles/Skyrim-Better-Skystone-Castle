@@ -621,6 +621,50 @@ public class AuditTests
     }
 
     [Fact]
+    public void Someone_whose_page_nothing_takes_off_the_boards()
+    {
+        castle.Household.CookHired.LinkedReferences.Clear();
+        Finds("Cook has no marker that takes the page off the boards");
+    }
+
+    [Theory, InlineData(false), InlineData(true)]
+    public void A_page_that_stays_on_the_boards_once_they_are_hired(bool follows)
+    {
+        castle.Household.Contract.EnableParent = follows ? PluginBuilder.Follow(castle.Household.PageGone.FormKey) : null;
+        Finds("Cook still has a page on the boards once hired");
+    }
+
+    [Fact]
+    public void A_page_that_nobody_can_read()
+    {
+        castle.Household.PageGone.MajorRecordFlagsRaw &= ~0x800;
+        Finds("Cook cannot be hired: the page is off the boards from the start");
+    }
+
+    [Fact]
+    public void Accounts_that_call_people_nowhere()
+    {
+        castle.Household.Accounts.LinkedReferences.Clear();
+        Finds("has nowhere to call people to");
+    }
+
+    [Fact]
+    public void Someone_hired_whom_the_accounts_forget()
+    {
+        castle.Main.FormLists[castle.Household.Hired[0]].Items.Clear();
+        Finds("does not name everyone for hire once");
+    }
+
+    [Fact]
+    public void Someone_hired_whom_the_accounts_name_twice()
+    {
+        var items = castle.Main.FormLists[castle.Household.Hired[0]].Items;
+        castle.Main.FormLists[castle.Household.Hired[1]].Items.AddRange(items.ToList());
+        Finds("does not name everyone for hire once");
+        Finds("has 1 buttons, not 2");
+    }
+
+    [Fact]
     public void Someone_who_waits_for_quarters_without_a_word()
     {
         castle.Household.CookHired.VirtualMachineAdapter.Scripts.Single().Properties.RemoveAll(p => p.Name == "NoQuartersMessage");
@@ -911,6 +955,76 @@ public class AuditTests
     }
 
     // ---- VIP Quarters
+
+    [Fact]
+    public void A_hold_that_another_mod_outranks()
+    {
+        castle.Vips.Hold.Priority = 99;
+        Finds("the hold of the VIP Quarters has the priority 99");
+    }
+
+    [Fact]
+    public void A_hold_without_a_place_for_each_bed()
+    {
+        castle.Vips.Hold.Aliases.RemoveAt(1);
+        Finds("the hold of the VIP Quarters does not have one alias per bed");
+    }
+
+    [Fact]
+    public void A_hold_that_needs_someone_to_start()
+    {
+        castle.Vips.Hold.Aliases[0].Flags = QuestAlias.Flag.StoresText;
+        Finds("Held01 would keep the quest from starting");
+    }
+
+    [Fact]
+    public void A_hold_with_another_package_than_the_script_knows()
+    {
+        castle.Vips.Hold.Aliases[0].PackageData[0] = castle.Vips.Stay.ToLink<IPackageGetter>();
+        Finds("Held01 does not have the package that BSC_VipQuarters looks for");
+    }
+
+    [Theory, InlineData(0, "would keep someone who is on the road with the player"), InlineData(1, "would keep someone who was told to follow")]
+    public void A_hold_that_keeps_them_whatever_happens(int condition, string problem)
+    {
+        castle.Vips.Held.Conditions.RemoveAt(condition);
+        Finds("the hold of the VIP Quarters " + problem);
+    }
+
+    [Fact]
+    public void A_hold_that_leads_elsewhere()
+    {
+        castle.Vips.Lead(castle.Vips.Held, castle.Household.Table.FormKey);
+        Finds("the hold of the VIP Quarters sends them out of the room");
+    }
+
+    [Fact]
+    public void A_tome_that_can_be_taken()
+    {
+        castle.Vips.Book.Flags = 0;
+        Finds("the tome of the VIP Quarters can be taken");
+    }
+
+    [Fact]
+    public void A_tome_that_would_be_sold_or_sorted()
+    {
+        castle.Vips.Book.Keywords = [castle.Household.Cook.FormKey.ToLink<IKeywordGetter>()];
+        Finds("the tome of the VIP Quarters has keywords");
+    }
+
+    [Fact]
+    public void A_tome_of_another_spell()
+    {
+        ((BookSpell)castle.Vips.Book.Teaches).Spell.SetTo(castle.Vips.Power);
+        Finds("the tome of the VIP Quarters is no book of the aimed spell");
+    }
+
+    [Fact]
+    public void No_tome()
+    {
+        castle.Vips.Tome.VirtualMachineAdapter = null;
+        Finds("0 tomes in the VIP Quarters, not one");
+    }
 
     [Fact]
     public void Plates_that_do_not_line_up_with_the_beds()
