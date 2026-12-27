@@ -1,0 +1,13 @@
+{
+  "parts": [
+    {"mesh": "dlc01/soulcairn/sc_chest02", "at": [0, 0, 0], "scale": 0.54, "without": ["Glow"]},
+    {"mesh": "weapons/daedric/daedricgreatsword", "at": [-3, 32.5, 2], "turn": [90, 32, 0], "scale": 0.95},
+    {"mesh": "weapons/daedric/daedricbattleaxe", "at": [3, 27.5, 2], "turn": [90, -32, 0], "scale": 0.95},
+    {"mesh": "armor/daedric/daedrichelmetgo", "at": [0, -1]},
+    {"mesh": "clutter/quest/sigilstonestatic", "at": [-27, -1], "scale": 0.6},
+    {"mesh": "clutter/ingredients/daedraheart", "at": [24, -6], "turn": [0, 0, 30], "scale": 1.4},
+    {"mesh": "clutter/ingredients/daedraheart", "at": [31, 3], "turn": [0, 0, 200], "scale": 1.4}
+  ],
+  "collision": [[-43, -22, 0, 43, 24, 50], [-34, 24, 0, 34, 34, 90]],
+  "material": "Wood"
+}

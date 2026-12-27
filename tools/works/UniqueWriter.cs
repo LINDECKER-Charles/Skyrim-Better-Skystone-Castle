@@ -136,15 +136,17 @@ sealed class UniqueWriter
     /// Of the marker that takes them there.
     const int Retired = 2;
 
-    static readonly ObjectBounds CofferBounds = PluginBuilder.Bounds(-42, -18, 0, 42, 18, 78);
-    const string CofferModel = @"BSC\Containers\Spoils.nif";
+    static readonly ObjectBounds CofferBounds = PluginBuilder.Bounds(-44, -28, 0, 44, 36, 98);
+
+    /// <summary>Each people has its chest, under its arms and its helmets. Only the look comes from here: a save knows the chest and what it holds, not its model.</summary>
+    public static string CofferModel(string stratum) => $@"BSC\Containers\Coffer{char.ToUpperInvariant(stratum[0])}{stratum[1..]}.nif";
 
     /// <param name="former">Where its former register is put away.</param>
     FormKey Write(Uniques.Stratum stratum, DeepArmoryWriter.Coffer coffer, P3Float former, IReadOnlyList<UniquePacker.Placed> shown)
     {
         string name = $"BSC_Unique_{stratum.Key}";
         var goods = new GoodsFactory(plugin);
-        var chest = goods.Chest("Unique_" + stratum.Key + "_ChestBase", $"Collection Chest: {stratum.Title}", CofferModel, CofferBounds);
+        var chest = goods.Chest("Unique_" + stratum.Key + "_ChestBase", $"Collection Chest: {stratum.Title}", CofferModel(stratum.Key), CofferBounds);
         var vault = plugin.Place(cell, "unique", new Layout.Piece("chest:" + stratum.Key, null, coffer.At, coffer.Turn), origin, chest, persistent: true);
         vault.EditorID = name + "_Chest";
 

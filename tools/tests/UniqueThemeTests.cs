@@ -27,6 +27,14 @@ public class UniqueThemeTests
         Assert.True(item is not ("skeleton-key" or "chillrend" or "keening") || found.Why?.Length > 20, $"{item} could go elsewhere and nothing says why it does not");
     }
 
+    [Fact]
+    public void Each_people_has_a_chest_of_its_own_look()
+    {
+        var models = Delivered.Strata.Select(s => Path.GetFileNameWithoutExtension(UniqueWriter.CofferModel(s.Key).Replace('\\', '/'))).ToList();
+        Assert.Equal(6, models.Distinct().Count());
+        Assert.All(models, m => Assert.True(File.Exists(Path.Combine(Repository.Tools, "..", "assets", "containers", m + ".json")), m));
+    }
+
     /// <summary>The jars of the game hold an insect and a second skin of the glass, that bends the light: as glass, two skins on one place flicker.</summary>
     [Fact]
     public void The_cast_of_a_jar_is_the_jar_alone()
