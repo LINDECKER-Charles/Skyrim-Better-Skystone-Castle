@@ -23,6 +23,11 @@ GlobalVariable Function GetSwitch() Global
 	Return Game.GetFormFromFile(0x0F000A, BSC_Hall.PluginName()) as GlobalVariable
 EndFunction
 
+; BSC_PoolSurface, in the bath of the Company Hall, as high as the box of its water: a save made before it existed could not tell where it is.
+ObjectReference Function GetPool() Global
+	Return Game.GetFormFromFile(0x0F0440, BSC_Hall.PluginName()) as ObjectReference
+EndFunction
+
 ; A quest that starts with the game does not always start in a save made before it existed.
 BSC_Bather Function Wake() Global
 	BSC_Bather Bather = Get()
@@ -36,6 +41,14 @@ EndFunction
 Function Loaded()
 	If GetState() != ""
 		RegisterForSingleUpdate(1.0)
+	EndIf
+EndFunction
+
+; Asked by the boxes over the baths as the player comes into their room: someone may have walked there from a bath while nobody was in either to see them.
+Function Look() Global
+	BSC_Bather Bather = Wake()
+	If Bather
+		Bather.WatchPeople()
 	EndIf
 EndFunction
 
@@ -133,9 +146,15 @@ Bool Function IsAround()
 	Return IsUnder(Brim)
 EndFunction
 
+; In the cell of the second bath too, nothing else is as low.
 Bool Function IsUnder(Float afHeight)
 	Actor Player = Game.GetPlayer()
-	Return Player.GetParentCell() == BathCell && Player.GetPositionZ() < afHeight
+	Cell Here = Player.GetParentCell()
+	If Here == BathCell
+		Return Player.GetPositionZ() < afHeight
+	EndIf
+	ObjectReference Pool = GetPool()
+	Return Here && Pool && Here == Pool.GetParentCell() && Player.GetPositionZ() < Pool.GetPositionZ() + afHeight - Surface
 EndFunction
 
 Bool Function IsWanted()

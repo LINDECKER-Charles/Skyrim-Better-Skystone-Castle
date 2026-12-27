@@ -107,7 +107,7 @@ Event OnOptionHighlight(Int a_option)
 	If a_option == StatusOption
 		SetInfoText("Large changes start when the menu closes. Messages then say how far they are. Around you, in the castle, the screen may go dark for some seconds: the game goes on, stay where you are.")
 	ElseIf a_option == BathOption
-		SetInfoText("Ticked: you undress when you step into the bath of the Dining Hall, and dress again when you leave it. Clear it to keep your clothes on. The other people of the castle undress in its baths either way.")
+		SetInfoText("Ticked: you undress when you step into the bath of the Dining Hall or the Company Hall, and dress again when you leave it. Clear it to keep your clothes on. Other people undress either way.")
 	ElseIf a_option == LevelOption
 		SetInfoText(BSC_Detail.Describe(BSC_Detail.Level()))
 	ElseIf a_option == PriceOption
