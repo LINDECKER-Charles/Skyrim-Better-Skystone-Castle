@@ -90,7 +90,7 @@
   "meshes\\clutter\\statues\\statueofmeridia01.nif": { "mount": "Stands", "front": "-Y" },
   "meshes\\clutter\\dawnbreakerpedestal\\pedestalempty.nif": { "mount": "Stands", "front": "+Y" },
   "meshes\\clutter\\nightingale\\nightingaleblock01.nif": { "mount": "Stands", "front": "-Y" },
-  "meshes\\clutter\\skullpedestal\\skullpedestalempty.nif": { "mount": "Stands" },
+  "meshes\\clutter\\skullpedestal\\skullpedestalempty.nif": { "mount": "Stands", "front": "-Y" },
   "meshes\\clutter\\shrines\\shrinebase.nif": { "mount": "Stands" },
   "meshes\\clutter\\statues\\clavicusvileshrine01.nif": { "mount": "Stands", "front": "-Y" },
   "meshes\\clutter\\mehrunesdagonaltar\\mehrunesdagonaltar01.nif": { "mount": "Stands" },

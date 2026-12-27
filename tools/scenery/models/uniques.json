@@ -255,7 +255,7 @@
   "meshes\\weapons\\orcish\\orcishwarhammer.nif": { "mount": "Flat", "front": "+Z", "up": null },
   "meshes\\weapons\\ruefulaxe\\ruefulaxe.nif": { "mount": "Flat", "front": "+Z", "up": null },
   "meshes\\weapons\\sanguinerose\\sanguinerose.nif": { "mount": "Flat", "front": "+Z", "up": null },
-  "meshes\\weapons\\skullofcorruption\\skullofcorruption.nif": { "mount": "Flat", "front": "+Z", "up": null },
+  "meshes\\weapons\\skullofcorruption\\skullofcorruption.nif": { "mount": "Flat", "front": "+X", "up": "+Y" },
   "meshes\\weapons\\spikedshield\\spikedshield.nif": { "mount": "Flat", "front": "-Z", "up": null },
   "meshes\\weapons\\staff01\\staff01.nif": { "mount": "Flat", "front": "+Z", "up": null },
   "meshes\\weapons\\staff02\\staff02.nif": { "mount": "Flat", "front": "+Z", "up": null },

@@ -77,7 +77,8 @@
     "meshes\\dlc02\\armor\\acolytemasks\\acolytemask_gnd.nif": {"front": "+Z", "up": "-Y"},
     "meshes\\dlc02\\clutter\\dlc2leftclawamethyst.nif": {"front": "-Y", "up": "+Z"},
     "meshes\\dlc02\\clutter\\dlc2mapsolstheim01.nif": {"front": "+Z", "up": "+X", "scale": 0.6},
-    "meshes\\dlc02\\clutter\\dlc2rightclawamethyst.nif": {"front": "+Y", "up": "+Z"}
+    "meshes\\dlc02\\clutter\\dlc2rightclawamethyst.nif": {"front": "+Y", "up": "+Z"},
+    "meshes\\weapons\\skullofcorruption\\skullofcorruption.nif": {"front": "+X", "up": "+Y"}
   },
   "casts": {
     "meshes\\weapons\\draugr\\draugrmagicsword.nif": "meshes\\bsc\\uniques\\arms\\draugrsword.nif",
