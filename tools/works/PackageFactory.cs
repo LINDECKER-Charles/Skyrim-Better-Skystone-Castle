@@ -195,6 +195,17 @@ static class PackageCondition
         return Equal(data, 1);
     }
 
+    /// <summary>They were told to wait for the player: the mark that every follower system reads, and that none removes from someone else's follower.</summary>
+    public static Condition Waiting() => Equal(new GetActorValueConditionData { RunOnTypeIndex = -1, ActorValue = ActorValue.WaitingForPlayer }, 1);
+
+    /// <summary>One of them is enough.</summary>
+    public static Condition[] Any(IEnumerable<Condition> choices)
+    {
+        var all = choices.ToArray();
+        foreach (var one in all[..^1]) one.Flags |= Condition.Flag.OR;
+        return all;
+    }
+
     /// <summary>One of the two is enough.</summary>
     public static Condition[] Either(Condition one, Condition other)
     {

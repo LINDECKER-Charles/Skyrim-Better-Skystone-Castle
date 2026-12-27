@@ -106,7 +106,7 @@ public class PriceTests
         foreach (var purchase in OneOfEach(game))
         {
             Prepare(purchase);
-            if (purchase == game.Person(0)) purchase["Quarters"] = null;
+            if (purchase == game.Person(0)) (purchase["Quarters"], purchase["Who"]) = (null, new MenuGame.Follower("Someone"));
             int asked = At(level, (int)purchase["Price"]);
             Assert.Equal(asked, purchase.Call("GetPrice"));
             game.Gold = asked - 1;

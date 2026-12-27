@@ -7,7 +7,9 @@ Not tested in game yet.
 ## Hiring people
 
 In the **Company Hall**, one page per person hangs on the notice boards. Activate a page to read the job and the price, and
-to hire. **The price is paid once: nobody asks for wages.** Activate the page again to call the person to the hall or to end the contract. Hiring them again costs the full price.
+to hire. **The price is paid once: nobody asks for wages.** The page then leaves the boards: what hangs there is who can still be hired. The **castle accounts**, on the desk of the same hall,
+list the people hired, to call one of them to the hall or to end their contract. Whoever is dismissed, or dies, has their page on the boards again. Hiring them again costs the full price, and
+what was left on someone who died is put in the sideboard of gifts.
 
 | People | Price | What they do |
 |---|---|---|
@@ -103,26 +105,33 @@ There are four ways to send them there, once the section is built:
 - the **register** near the door of the room: it gives a bed to every follower who came along;
 - the **plate** over each bed, which bears the name of its owner: it sends for them, or ends their stay.
 
-The player has the spell and the power as long as the room is built. A save made before the spell existed learns it the next time it is loaded.
+The player has the spell and the power as long as the room is built. A save made before the spell existed learns it the next time it is loaded. Whoever lost one of them reads the
+**spell tome** on the desk near the door of the room: it gives both back, as often as needed, and stays there.
+
+**Whoever is sent leaves the service of the player and arrives at once.** To take them along again, ask them as usual.
 
 Whoever has a bed keeps it. They sleep there at night, live in the room by day, leave with the player when asked, and go back by themselves each time they part ways.
-The people of the castle cannot have one: they have a bed already.
+The people of the castle who follow the player are sent like anyone else; the others have a bed already.
 
 | Follower | What happens when they are sent |
 |---|---|
 | Follows the player, with the words of the game or with [Nether's Follower Framework](mods/nethers-follower-framework.md) | Is dismissed, then arrives at once |
-| Follows the player in a way of their own, like some followers with their own quest | Gets a bed, and goes there once the player has parted ways with them |
+| Is Serana, or Leo Belmont of [Dracula's Castle](mods/draculas-castle.md) | Leaves the quest that makes them follow, as when they are told farewell, then arrives at once |
+| Follows the player in a way of their own that this mod does not know | Arrives at once, and is held in the room: their own mod still believes that they wait for the player there |
 | Does not follow the player at the moment, but would | Arrives at once |
+| Is hired in the castle and does not follow the player | Goes back to their post at once |
 | Anyone else | Is refused |
 
+With no bed left, a message says so, and nobody leaves.
+
 The spell and the power take the same companions, the animals that travel with the player among them. They leave everyone else alone, and say why: the dead, what was summoned or
-raised, the people of the castle and its guests, strangers, and animals that do not follow the player. Whoever has a bed already, an animal too, is sent back to it.
+raised, the guests of the castle, strangers, and animals that do not follow the player. Whoever has a bed already, an animal too, is sent back to it.
 
 ## Accounts
 
 - Everything the guests pay comes into the **strongbox** of the Company Hall. It is there for the player to take.
 - The **castle accounts**, on the desk, show how many people are hired, how many guests stay, what came in since the last reading (rents, tips, food and drink) and
-  what the strongbox holds.
+  what the strongbox holds. The first button leads to the [people hired](#hiring-people).
 - Nothing runs in the background: the days gone by are settled at once when the player opens the strongbox or reads the accounts, and before anyone comes or goes.
   After a long absence, rents and sales are paid in full, gifts for seven days at most.
 
@@ -187,9 +196,9 @@ back at once.
 | [`BSC_Person`](../scripts/Source/BSC_Person.psc), [`BSC_Adventurer`](../scripts/Source/BSC_Adventurer.psc) | A [purchase](CASTLE-WORKS.md#how-it-works) that brings someone in |
 | [`BSC_GuestRoom`](../scripts/Source/BSC_GuestRoom.psc) | Who stays in a room. The choice is a global variable |
 | [`BSC_GuestRegister`](../scripts/Source/BSC_GuestRegister.psc) | Guest register: reads the rooms of the household, writes nothing. Its names, trades and gifts come from `layouts/guests.json` |
-| [`BSC_Contract`](../scripts/Source/BSC_Contract.psc), [`BSC_AccountBook`](../scripts/Source/BSC_AccountBook.psc), [`BSC_Coffer`](../scripts/Source/BSC_Coffer.psc) | Pages of the boards, accounts, strongbox and sideboard of gifts |
+| [`BSC_Contract`](../scripts/Source/BSC_Contract.psc), [`BSC_AccountBook`](../scripts/Source/BSC_AccountBook.psc), [`BSC_Coffer`](../scripts/Source/BSC_Coffer.psc) | Pages of the boards, accounts with the menus of the people hired, strongbox and sideboard of gifts |
 | [`BSC_Service`](../scripts/Source/BSC_Service.psc) | What the services share: who is needed, one use a day |
-| [`BSC_VipQuarters`](../scripts/Source/BSC_VipQuarters.psc), `BSC_VipGuest`, `BSC_VipPlaque`, `BSC_VipRegister`, `BSC_VipSending`, `BSC_VipAiming`, `BSC_VipSection` | The quest whose aliases are the beds of the VIP Quarters, their owners, the plates, the register, the power, the aimed spell and the section |
+| [`BSC_VipQuarters`](../scripts/Source/BSC_VipQuarters.psc), `BSC_VipGuest`, `BSC_VipPlaque`, `BSC_VipRegister`, `BSC_VipSending`, `BSC_VipAiming`, `BSC_VipTome`, `BSC_VipSection` | The quest whose aliases are the beds of the VIP Quarters, their owners, the plates, the register, the power, the aimed spell, its tome and the section |
 | `BSC_Kitchen`, `BSC_Plate`, `BSC_Refreshment`, `BSC_Study`, `BSC_WarTable`, `BSC_Harvest`, `BSC_Carriage`, `BSC_BountyBook` | One service each |
 | [`BSC_Council`](../scripts/Source/BSC_Council.psc) | The flag of the war council. A global calls the adventurers: a package of theirs, before all the others, waits for it |
 | [`BSC_TableService`](../scripts/Source/BSC_TableService.psc), [`BSC_Waitress`](../scripts/Source/BSC_Waitress.psc), [`BSC_Diner`](../scripts/Source/BSC_Diner.psc) | The quest of the service at the tables, whose aliases are the two waitresses and the player |
@@ -207,6 +216,12 @@ back at once.
 - The people for hire and the guests only live in the rooms of Skystone Castle. The VIP Quarters are the one room of this mod where people live.
 - **Followers of the player are not changed either.** An alias gives them a bed and two packages, on two conditions: the room is built, and they are not with the
   player. The alias is emptied when their stay ends or when they die, and nothing of it stays on them.
+- **The hold.** Someone who is still a teammate once every known way to dismiss them was tried is told to wait for the player (`WaitingForPlayer`, the mark of the base game), is no longer
+  a teammate, and enters the alias of their bed in `BSC_VipHoldQuest`, whose priority (100) comes before the one of every follower system that was read. Its only package, a life in the room, holds as long
+  as that mark is there. Told to follow again, or a teammate again within sight of the player, they leave the hold and are as their mod knew them. Every sending is looked at once more after five
+  seconds, and every hold at each load.
+- **The pages.** A marker per person, linked to their contract and on while they are hired, takes the page and its activator off the boards. The state is worked out from the
+  contract, at each load too: a save made before the marker finds its boards in order.
 - **The visits** are five packages per room, at the head of the day of its guests: three patrols of the base game of an hour each along the markers of a room of the gallery, linked in a ring, that wait
   for the global of that room; the patrol through what always shows, for the hours when they do not run; then a sandbox in the court. `GalleryVisits` makes them all from the places to stop of the layout. No alias is added, moved or renumbered, and no package that was there before changes: a save
   keeps who stands in an alias by its number, and what is new comes at the head of its packages, as for the war council ([decision 9](ARCHITECTURE.md)).
@@ -231,8 +246,10 @@ back at once.
 - A meal or an expedition whose hour was missed is caught up the next time its book is used.
 - Service at the tables: whether a seated player can talk to the waitress who comes over is not checked in game yet. On a save made before it, the waitress
   comes last on the page Household of the configuration menu, after the people the household already knew.
-- VIP Quarters: a follower whose own mod keeps them busy with a quest of a higher priority (above 55) follows that quest first, and may not come to the room.
-  Followers who come and go in a way of their own are never dismissed for the player.
+- VIP Quarters: someone who was dismissed in the way of their own system, and whom a quest of a higher priority (above 55) needs, follows that quest first. Someone who is held in the room does not:
+  a story that needs them waits until the player takes them along again, or ends their stay with the plate of their bed.
+- VIP Quarters: a follower held in the room still counts for their own mod, which may keep their place among its followers.
+- VIP Quarters: how long Nether's Follower Framework takes to let go of someone was not measured in game. The message comes before, and they leave right after.
 - VIP Quarters: a dog that was dismissed with the words of the game still counts as a follower for the game, and does not come by itself. The
   [Unofficial Patch](https://www.nexusmods.com/skyrimspecialedition/mods/266) fixes this bug (32499). Sent while it still travels with the player, with the spell, the power or the register, it comes
   either way.
