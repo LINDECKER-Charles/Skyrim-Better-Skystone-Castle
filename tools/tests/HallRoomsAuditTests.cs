@@ -149,12 +149,12 @@ public class HallRoomsAuditTests
     // ---- What the player fills
 
     /// The collection of the dolls, and what it places in the hall: a chest that shows what it holds, or a plain one.
-    IReadOnlyList<string> WithChest(string patch, P3Float at, string script = "BSC_CollectionVault")
+    IReadOnlyList<string> WithChest(string patch, P3Float at, string script = "BSC_CollectionVault", float turn = 90)
     {
         var plugin = PatchOf(patch);
         var box = new Container(new FormKey(plugin.ModKey, 0x801), SkyrimRelease.SkyrimSE) { EditorID = "BSC_TEST_ChestBase" };
         plugin.Containers.Add(box);
-        var chest = new PlacedObject(new FormKey(plugin.ModKey, 0x800), SkyrimRelease.SkyrimSE) { EditorID = "BSC_TEST_Chest", Placement = new Placement { Position = at }, VirtualMachineAdapter = script == null ? null : Scripts.Attach(script) };
+        var chest = new PlacedObject(new FormKey(plugin.ModKey, 0x800), SkyrimRelease.SkyrimSE) { EditorID = "BSC_TEST_Chest", Placement = new Placement { Position = at, Rotation = new(0, 0, turn * MathF.PI / 180) }, VirtualMachineAdapter = script == null ? null : Scripts.Attach(script) };
         chest.Base.SetTo(box);
         return With(plugin, chest);
     }
@@ -176,6 +176,10 @@ public class HallRoomsAuditTests
 
     [Fact]
     public void The_chest_of_a_collection_stands_in_its_own_room() => Assert.Empty(WithChest("HearthfireDolls", hall.MiddleOf("west")));
+
+    [Fact]
+    public void The_chest_of_a_collection_shows_its_lock_to_who_comes_in() =>
+        Assert.Contains("turns its back to whoever comes into the room west", Assert.Single(WithChest("HearthfireDolls", hall.MiddleOf("west"), turn: 270)));
 
     [Fact]
     public void Any_chest_may_stand_where_nothing_closes() => Assert.Empty(WithChest("HearthfireDolls", hall.MiddleOf("court"), null));

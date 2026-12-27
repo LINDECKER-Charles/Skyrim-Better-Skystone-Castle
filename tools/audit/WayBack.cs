@@ -13,7 +13,7 @@ static class WayBack
     static readonly string[] ComeBack = ["BSC_Fixture", "BSC_FixtureBody", "BSC_CollectionSpot", "BSC_LibraryChest", "BSC_CollectionVault", "MannequinActivatorSCRIPT"];
 
     /// <summary>Those that also see that it is turned another way, about the vertical. The others only look at the distance.</summary>
-    static readonly string[] SeeTurns = ["BSC_Fixture", "BSC_FixtureBody", "BSC_CollectionSpot"];
+    static readonly string[] SeeTurns = ["BSC_Fixture", "BSC_FixtureBody", "BSC_CollectionSpot", "BSC_CollectionVault"];
 
     /// <summary>The marker, null when there is none or when no script goes to it.</summary>
     /// <param name="turned">It is where it was, turned another way.</param>

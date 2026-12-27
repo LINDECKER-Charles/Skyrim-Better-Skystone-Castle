@@ -54,6 +54,7 @@ static class HallRoomsChecks
         CheckWalls(report, hall, plan, placed, reference.Placement.Position);
         CheckHolders(plugins, report, hall, plan, cell.FormKey, reference.Placement.Position);
         CheckLecterns(plugins, report, plan, cell.FormKey, reference.Placement.Position);
+        CheckChests(plugins, report, plan, cell.FormKey, reference.Placement.Position);
         report.Note($"{hall.Rooms.Count} rooms and {hall.Doorways.Count} doorways of the hall may close, {hall.Pairs.Count} pairs of a layer and a room");
     }
 
@@ -136,8 +137,7 @@ static class HallRoomsChecks
     static void CheckLecterns(PluginSet plugins, Report report, HallPlan plan, FormKey cell, P3Float origin)
     {
         foreach (var plugin in plugins.Ours)
-            foreach (var lectern in plugin.EnumerateMajorRecords<ICellGetter>().Where(c => c.FormKey == cell).SelectMany(c => c.Persistent.Concat(c.Temporary)).OfType<IPlacedObjectGetter>()
-                .Where(p => p.Placement != null && !p.IsDeleted && IsLectern(p)))
+            foreach (var lectern in Standing(plugin, cell).Where(IsLectern))
             {
                 var at = lectern.Placement.Position - origin;
                 if (plan.RoomAt(at.X, at.Y) is not { } room) continue;
@@ -153,6 +153,23 @@ static class HallRoomsChecks
                 }
             }
     }
+
+    /// <summary>Whoever comes into a room by its main way sees the lock of the chest of the collection, never its back.</summary>
+    static void CheckChests(PluginSet plugins, Report report, HallPlan plan, FormKey cell, P3Float origin)
+    {
+        foreach (var plugin in plugins.Ours)
+            foreach (var chest in Standing(plugin, cell).Where(p => p.VirtualMachineAdapter?.Scripts.Any(s => plugins.Sources.Extends(s.Name, Vault)) == true))
+            {
+                var at = chest.Placement.Position - origin;
+                if (plan.RoomAt(at.X, at.Y) is not { } room || WaysInto(plan, room).FirstOrDefault() is not { Key: { } key } way) continue;
+                // Its lock is at +Y of the model.
+                var (sin, cos) = MathF.SinCos(chest.Placement.Rotation.Z);
+                if ((way.At[0] - at.X) * sin + (way.At[1] - at.Y) * cos < 0) report.Problem($"{chest}, a chest of {plugin.ModKey}, turns its back to whoever comes into the room {room} by {key}");
+            }
+    }
+
+    static IEnumerable<IPlacedObjectGetter> Standing(ISkyrimModGetter plugin, FormKey cell) => plugin.EnumerateMajorRecords<ICellGetter>().Where(c => c.FormKey == cell)
+        .SelectMany(c => c.Persistent.Concat(c.Temporary)).OfType<IPlacedObjectGetter>().Where(p => p.Placement != null && !p.IsDeleted);
 
     /// The one of the whole hall is an activator that looks like the others: its script tells it.
     static bool IsLectern(IPlacedObjectGetter placed) => placed.Base.FormKey == Lectern.Model || placed.VirtualMachineAdapter?.Scripts.Any(s => s.Name == RegisterStand) == true;
