@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using Mutagen.Bethesda;
 using Mutagen.Bethesda.Archives;
 
@@ -10,6 +11,11 @@ sealed class GameFiles
     readonly Dictionary<string, IArchiveFile> archived = new(StringComparer.OrdinalIgnoreCase);
     readonly List<string> folders = new(), archives = new();
     readonly GameFiles fallback;
+    readonly ConcurrentDictionary<string, string> played = new(StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>Folders of the mods of a player, the one that wins first. Their loose models are read before everything but our own: a room as that player sees it,
+    /// and not as the game alone makes it. Empty most of the time.</summary>
+    public static IReadOnlyList<string> Played { get; set; } = [];
 
     /// <param name="plugins">Paths of the plugins. Their archives and loose files are the ones next to them.</param>
     /// <param name="ours">Folder of our own built files.</param>
@@ -29,12 +35,18 @@ sealed class GameFiles
     /// <returns>Null when no plugin has the file.</returns>
     public byte[] Read(string path)
     {
+        if (PlayedCopy(path) is { } copy) return File.ReadAllBytes(copy);
         if (archived.TryGetValue(path, out var file)) return file.GetBytes();
         var loose = folders.Select(f => Path.Combine(f, path)).FirstOrDefault(File.Exists);
         return loose != null ? File.ReadAllBytes(loose) : fallback?.Read(path);
     }
 
-    public bool Has(string path) => archived.ContainsKey(path) || folders.Any(f => File.Exists(Path.Combine(f, path))) || fallback?.Has(path) == true;
+    public bool Has(string path) => PlayedCopy(path) != null || archived.ContainsKey(path) || folders.Any(f => File.Exists(Path.Combine(f, path))) || fallback?.Has(path) == true;
+
+    /// <returns>Null when no mod of <see cref="Played"/> has the model.</returns>
+    string PlayedCopy(string path) =>
+        Played.Count == 0 || !path.StartsWith(@"meshes\", StringComparison.OrdinalIgnoreCase) || IsOurs(path.ToLowerInvariant()) ? null
+        : played.GetOrAdd(path, p => Played.Select(f => Path.Combine(f, p)).FirstOrDefault(File.Exists) ?? "") is { Length: > 0 } copy ? copy : null;
 
     /// <summary>True for a file of the archives: a loose one may be a texture mod of the player.</summary>
     public bool IsArchived(string path) => archived.ContainsKey(path);

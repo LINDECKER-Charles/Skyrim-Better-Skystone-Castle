@@ -135,7 +135,7 @@ sealed class CollisionReader
         {
             var origin = Point(block);
             block.BaseStream.Position += 4 + 4 + 2; // fourth coordinate, material, reference
-            var move = moves[block.ReadUInt16()];
+            var move = block.ReadUInt16() is var placed && placed < moves.Count ? moves[placed] : (At: Vector3.Zero, Turn: Quaternion.Identity); // 65535 stands for none, in models that others made
             var packed = Shorts(block);
             var points = Enumerable.Range(0, packed.Length / 3)
                 .Select(v => Vector3.Transform(origin + new Vector3(packed[3 * v], packed[3 * v + 1], packed[3 * v + 2]) / 1000, move.Turn) + move.At).ToArray();

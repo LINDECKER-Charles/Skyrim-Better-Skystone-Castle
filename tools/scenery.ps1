@@ -60,6 +60,10 @@
     Writes again tools/works/layouts/solids.json: how much room each piece of the theme files takes, from the collision of its model. The works
     lay a box of that size, which people walk around, under what stands on a floor of the castle. To run after a theme file changed.
 
+.PARAMETER Played
+    The modlist.txt of a Mod Organizer 2 profile: the models that its mods replace are read as this player has them. By default the rooms are judged with the
+    models of the game alone. A mod that replaces a model also replaces its collision and the names of its shapes.
+
 .PARAMETER Patches
     The collection patches that the player has, without BetterSkystoneCastle- (UniqueTreasures, HearthfireDolls...), or None: the others are left out, and the rooms of
     the Collection Hall that need them are closed. All of them by default, with every room open.
@@ -107,6 +111,7 @@ param(
     [Parameter(ParameterSetName = 'Defects', Mandatory)] [switch] $Defects,
     [Parameter(ParameterSetName = 'Defects')] [switch] $All,
     [Parameter(ParameterSetName = 'Solids', Mandatory)] [switch] $Solids,
+    [string] $Played,
     [string[]] $Patches,
     [switch] $NoBuild
 )
@@ -137,6 +142,14 @@ $ours = @($names | ForEach-Object { Join-Path $data ($_ + '.esp') })
 $mods = @(Get-ChildItem -LiteralPath $settings.mo2ModsPath -Directory)
 $versions = @($masters | ForEach-Object { $master = $_; $mods | ForEach-Object { Join-Path $_.FullName (Split-Path -Leaf $master) } |
             Where-Object { $_ -ne $master -and [IO.File]::Exists($_) } })
+if ($Played) {
+    # The first line of the list is the mod that wins. Ours is read from -DataPath.
+    $winners = @(Get-Content -LiteralPath (Resolve-UserPath $Played) -Encoding UTF8 | Where-Object { $_.StartsWith('+') } | ForEach-Object { Join-Path $settings.mo2ModsPath $_.Substring(1) } |
+                Where-Object { [IO.Directory]::Exists((Join-Path $_ 'meshes')) })
+    $list = Join-Path ([IO.Path]::GetTempPath()) "bsc-played-$PID.txt"
+    [IO.File]::WriteAllLines($list, [string[]]$winners)
+    $rooms += @('--played', $list)
+}
 if ($Textures) { & dotnet $program textures @masters @ours '--versions' @versions @rooms }
 elseif ($Levels) { & dotnet $program levels $data $Cell $Skip $(if ($State) { $State } else { '*' }) @masters @ours '--versions' @versions @rooms }
 elseif ($Defects) {
@@ -154,4 +167,6 @@ else {
     $options = @(if ($ThemesOnly) { '--themes-only' })
     & dotnet $program check $data $Cell $Skip @options @masters @ours '--versions' @versions @rooms
 }
-exit $LASTEXITCODE
+$code = $LASTEXITCODE
+if ($Played) { Remove-Item -LiteralPath $list }
+exit $code

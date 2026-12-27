@@ -386,7 +386,8 @@ the game places hundreds of them without a script, so they are taken to move the
 The same command reads the models of the pieces that a script turns to glass: the empty places of the collections (`BSC_CollectionSpot`), and the
 references with `BSC_GlassPiece`. The script cannot change a shape without vertex normals, nor one with an effect shader, nor particles; it hides those
 it is given by name, and a name reaches the first object that has it, in the order above. The names that hide a shape that could be glass are
-listed, without failing. The models of the two templates are read too, since every piece copies them. A missing model is skipped when a mod ships it, and is a
+listed, without failing. By default each model is the one of the game or of the mod that ships it. With `-Played <modlist.txt>`, the list of a Mod Organizer 2 profile, the models
+that the mods of that player replace are read instead, in this check as in all the others: a replaced model has other shapes, other names and another collision. The models of the two templates are read too, since every piece copies them. A missing model is skipped when a mod ships it, and is a
 problem when it is ours (`meshes\BSC\`): the build lacks it.
 
 | Problem | Meaning |

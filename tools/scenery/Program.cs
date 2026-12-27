@@ -18,6 +18,11 @@ static class SceneryProgram
             rooms = args[option + 1] == "none" ? "" : args[option + 1];
             args = [.. args[..option], .. args[(option + 2)..]];
         }
+        if (Array.IndexOf(args, "--played") is > 0 and var list)
+        {
+            GameFiles.Played = File.ReadAllLines(args[list + 1]).Where(l => l.Length > 0).ToList();
+            args = [.. args[..list], .. args[(list + 2)..]];
+        }
         try
         {
             return args[0] switch
