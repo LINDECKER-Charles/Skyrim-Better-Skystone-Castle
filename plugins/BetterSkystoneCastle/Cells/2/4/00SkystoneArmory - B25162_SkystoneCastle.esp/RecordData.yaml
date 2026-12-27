@@ -2916,12 +2916,12 @@ Temporary:
 - MutagenObjectType: PlacedObject
   FormKey: 0102C3:BetterSkystoneCastle.esp
   Base: 0D1846:Skyrim.esm
-  Scale: 0.6
+  Scale: 0.5
   EnableParent:
     Reference: 02142B:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
-    Position: 700, 1100, 0
+    Position: 642, 1163, 0
     Rotation: 0, 0, 3.1415927
 - MutagenObjectType: PlacedObject
   FormKey: 0204BC:BetterSkystoneCastle.esp
