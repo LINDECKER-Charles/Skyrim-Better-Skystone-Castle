@@ -133,6 +133,9 @@ the same room, always shown.
   the wrong one. Found in the files of these mods by a diagnosis on 2026-12-22 (?: not rechecked): Immersive Jewelry SSE (loose gems), TMD Jars of Skyrim (five jars of
   Skyrim's Unique Treasures), Legacy of the Dragonborn (gem meshes in its archive). With the extender only the cleared shapes are
   concerned; without it, the original textures of the replaced meshes show.
+- A name hides nothing in a replaced mesh that calls its shapes otherwise. The jars of TMD Jars of Skyrim have two skins of glass, dirt and, for two of them, a glow: all of it showed in the Deep Armory, seen in
+  game on 2026-12-27. The five jars with an insect have a cast of ours since, `BSC\Casts\Jar.nif`, that no other mod touches. `tools/scenery.ps1 -Textures -Played <modlist.txt>` reads the casts with the meshes
+  that a player really has.
 
 ### To check in game
 
