@@ -61,7 +61,7 @@ Persistent:
     Position: 25118.875, 11097.674, 8288
     Rotation: 0, 0, 5.1050878
 - MutagenObjectType: PlacedObject
-  FormKey: 000F53:BetterSkystoneCastle-UniqueTreasures.esp
+  FormKey: 000FF7:BetterSkystoneCastle-UniqueTreasures.esp
   MajorRecordFlagsRaw: 1024
   EditorID: BSC_SUT_HiddenShapes2
   SkyrimMajorRecordFlags:
@@ -131,7 +131,7 @@ Persistent:
   Base: 000034:Skyrim.esm
   Scale: 0.8
   LinkedReferences:
-  - Reference: 000F53:BetterSkystoneCastle-UniqueTreasures.esp
+  - Reference: 000FF7:BetterSkystoneCastle-UniqueTreasures.esp
   Placement:
     Position: 25118.875, 11097.674, 8288
     Rotation: 0, 0, 1.9634957
@@ -2101,12 +2101,12 @@ Persistent:
   Base: 000808:BetterSkystoneCastle.esp
   Scale: 0.95
   LinkedReferences:
-  - Reference: 000F52:BetterSkystoneCastle-UniqueTreasures.esp
+  - Reference: 000FF6:BetterSkystoneCastle-UniqueTreasures.esp
   Placement:
     Position: 25140.324, 11171.614, 8386.92
     Rotation: -0.20758297, 0.46169227, 1.1291416
 - MutagenObjectType: PlacedObject
-  FormKey: 000F52:BetterSkystoneCastle-UniqueTreasures.esp
+  FormKey: 000FF6:BetterSkystoneCastle-UniqueTreasures.esp
   MajorRecordFlagsRaw: 1024
   EditorID: BSC_SUT_RegisterSpot
   SkyrimMajorRecordFlags:
