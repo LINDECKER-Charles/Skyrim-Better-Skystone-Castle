@@ -711,12 +711,12 @@
     "book": {"key": "register:book", "at": [137.32, -1959.13, 98.92], "turn": [335.223, 15.225, 29.637], "scale": 0.95}
   },
   "coffers": [
-    {"stratum": "men", "at": [-440, -2262, 0], "turn": [0, 0, 180], "moved": 2},
-    {"stratum": "nord", "at": [-340, -2262, 0], "turn": [0, 0, 180], "moved": 2},
-    {"stratum": "elves", "at": [-240, -2262, 0], "turn": [0, 0, 180], "moved": 2},
-    {"stratum": "night", "at": [240, -2262, 0], "turn": [0, 0, 180], "moved": 2},
-    {"stratum": "dragon", "at": [340, -2262, 0], "turn": [0, 0, 180], "moved": 2},
-    {"stratum": "daedra", "at": [440, -2262, 0], "turn": [0, 0, 180], "moved": 2}
+    {"stratum": "men", "at": [-440, -2262, 0], "turn": [0, 0, 180], "moved": 3},
+    {"stratum": "nord", "at": [-340, -2262, 0], "turn": [0, 0, 180], "moved": 3},
+    {"stratum": "elves", "at": [-240, -2262, 0], "turn": [0, 0, 180], "moved": 3},
+    {"stratum": "night", "at": [240, -2262, 0], "turn": [0, 0, 180], "moved": 3},
+    {"stratum": "dragon", "at": [340, -2262, 0], "turn": [0, 0, 180], "moved": 3},
+    {"stratum": "daedra", "at": [440, -2262, 0], "turn": [0, 0, 180], "moved": 3}
   ],
   "laid": {"key": "laid", "base": "000034:Skyrim.esm", "at": [190, -1970, 0]}
 }
