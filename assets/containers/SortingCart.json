@@ -7,7 +7,7 @@
     {"mesh": "clutter\\containers\\miscsack02large", "at": [-16, 22, 40], "turn": [0, 0, -10], "scale": 1.05},
     {"mesh": "weapons\\steel\\steelsword", "at": [6.7, -22.5, 48], "turn": [90, 12, -120]},
     {"mesh": "weapons\\staff02\\staff02", "at": [27.6, -17.9, 48], "turn": [90, 14, -40], "scale": 0.8},
-    {"mesh": "armor\\steel\\shield", "at": [-13, -20, 82], "turn": [8, 0, 20], "scale": 0.95},
+    {"mesh": "armor\\steel\\shield", "at": [-13, -20, 82], "turn": [8, 0, 20], "scale": 0.95, "loose": true},
     {"mesh": "clutter\\potions\\potionhealthextreme", "at": [-20, -34, 81.5]},
     {"mesh": "clutter\\books\\book02lowpoly", "at": [-8, -34, 81.5], "turn": [0, 0, 20]}
   ],

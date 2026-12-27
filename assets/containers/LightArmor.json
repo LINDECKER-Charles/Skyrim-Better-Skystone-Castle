@@ -1,12 +1,12 @@
 {
   "parts": [
     {"mesh": "clutter\\common\\commonshelf04open", "at": [0, 0, 0], "scale": 0.95},
-    {"mesh": "armor\\elven\\m\\cuirassgnd", "at": [0, 0, 60.2], "turn": [0, 0, 90], "scale": 0.9},
-    {"mesh": "armor\\elven\\m\\helmetgnd", "at": [-47, -3, 60.1], "turn": [0, 0, 12], "scale": 1.2},
-    {"mesh": "armor\\hide\\m\\helmetheavygnd", "at": [46, -3, 60], "turn": [0, 0, -12], "scale": 1.3},
-    {"mesh": "armor\\elven\\m\\bootsgnd", "at": [-34, -3, 16.1], "turn": [0, 0, 6], "scale": 0.85},
+    {"mesh": "armor\\dragonscale\\dragonscalecuirassgo", "at": [0, 6, 60], "turn": [-84, 0, 180], "scale": 1.1},
+    {"mesh": "armor\\elven\\m\\helmetgnd", "at": [-47, -3, 60.1], "turn": [0, 0, 192], "scale": 1.2},
+    {"mesh": "armor\\hide\\m\\helmetheavygnd", "at": [46, -3, 60], "turn": [0, 0, 168], "scale": 1.3},
+    {"mesh": "armor\\elven\\m\\bootsgnd", "at": [-34, -3, 16.1], "turn": [0, 0, 186], "scale": 0.85},
     {"mesh": "armor\\hide\\m\\gauntletslightgnd", "at": [0, -3, 16.1], "scale": 1.4},
-    {"mesh": "armor\\hide\\m\\bootsheavygnd", "at": [34, -3, 16.1], "turn": [0, 0, -8]}
+    {"mesh": "armor\\hide\\m\\bootsheavygnd", "at": [34, -3, 16.1], "turn": [0, 0, 172]}
   ],
   "collision": [
     [-65, -26, 0, 65, 26, 60],
