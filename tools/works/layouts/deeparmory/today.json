@@ -166,7 +166,7 @@
     {"key": "war:officer", "kind": "stand", "section": "war", "at": [-966.0, -931.0, 16], "turn": [0, 0, 270], "size": [84, 56, 170], "holds": ["stormcloak-officer"], "moved": 2},
     {"key": "war:thalmor", "kind": "stand", "section": "war", "at": [-1152.0, -539.0, 16], "turn": [0, 0, 270], "size": [84, 56, 170], "holds": ["thalmor"], "moved": 2},
     {"key": "companions:wuuthrad", "kind": "niche", "section": "companions", "at": [-190.0, 196.5, 54], "size": [100, 30, 200], "holds": ["wuuthrad"], "moved": 2},
-    {"key": "companions:shield", "kind": "niche", "section": "companions", "at": [190.0, 196.5, 54], "size": [100, 30, 170], "holds": ["shield-of-ysgramor"], "moved": 3},
+    {"key": "companions:shield", "kind": "niche", "section": "companions", "at": [190.0, 197.1, 54], "size": [100, 30, 170], "holds": ["shield-of-ysgramor"], "moved": 3},
     {"key": "companions:wolf", "kind": "stand", "section": "companions", "at": [-768.0, 191.0, 16], "size": [84, 56, 170], "holds": ["companions"], "moved": 2},
     {"key": "companions:spoon", "kind": "case", "section": "companions", "at": [-976.0, -27.0, 48.5], "turn": [0, 0, 270], "size": [160, 32.9, 60], "holds": ["ysgramor-spoon"], "moved": 2},
     {"key": "companions:rings", "kind": "case", "section": "companions", "at": [768.0, 203.0, 52], "size": [210, 45, 60], "holds": ["ring"], "moved": 2},

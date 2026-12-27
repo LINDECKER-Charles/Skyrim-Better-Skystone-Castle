@@ -289,7 +289,15 @@ sealed class PlacementCheck
         var (low, high) = Solid.Bounds(piece.Body);
         var centre = (low + high) / 2;
         var (ahead, blocker) = Open(front);
-        return ahead < Clearance && !IsReader(pieces[blocker]) && Open(-front).Room > ahead ? pieces[blocker] : null;
+        return ahead < Clearance && !IsReader(pieces[blocker]) && !IsCarried(pieces[blocker]) && Open(-front).Room > ahead ? pieces[blocker] : null;
+
+        // What a pedestal holds stands in it, its middle over its foot, and hides nothing of it.
+        bool IsCarried(Piece relic)
+        {
+            var (from, to) = Solid.Bounds(relic.Body);
+            var middle = (from + to) / 2;
+            return !IsGround(relic) && middle.X > low.X && middle.X < high.X && middle.Y > low.Y && middle.Y < high.Y;
+        }
 
         // Whoever sits before a register or a plate looks at it, when the back of the seat is on its far side. A stool has no back, and tells nothing.
         bool IsReader(Piece seat)
@@ -310,7 +318,7 @@ sealed class PlacementCheck
     }
 
     /// <summary>Which pieces hang from what holds them, as the <see cref="Mount.Hung"/> mount asks: held by a piece of the same enable parent
-    /// that is either reviewed <see cref="Mount.Ceiling"/> or <see cref="Mount.Wall"/> and held by it, or a rod on its own feet (<see cref="Review.Bears"/>), or a <see cref="Mount.Ceiling"/> piece held by another such piece, or itself hung
+    /// that is either reviewed <see cref="Mount.Ceiling"/> or <see cref="Mount.Wall"/> and held by it, or a rod or a leg on its own feet (<see cref="Review.Bears"/>), or a <see cref="Mount.Ceiling"/> piece held by another such piece, or itself hung
     /// and held, or a <see cref="Mount.Span"/> that
     /// meets a wall. Two pieces hold each other when they
     /// touch: sample points of one, cast along the axes, meet the other within <see cref="Touch"/> units, or lie inside it no deeper than
@@ -332,7 +340,7 @@ sealed class PlacementCheck
                 var hung = family.Where(i => mounts[i] is Mount.Hung or Mount.Span).Concat(ceiling[false]).ToList();
                 if (hung.Count == 0) continue;
                 var spans = hung.Where(i => mounts[i] == Mount.Span && MeetsWall(i, IsWall)).ToList();
-                var holding = ceiling[true].Concat(family.Where(i => (mounts[i] == Mount.Wall || IsSpit(i)) && check.IsHeld(i))).Concat(spans).ToList();
+                var holding = ceiling[true].Concat(family.Where(i => (mounts[i] == Mount.Wall || IsSpit(i)) && check.IsHeld(i) || IsLeg(i) && check.Lies(i, pieces[i]))).Concat(spans).ToList();
                 held.UnionWith(spans);
                 hung.RemoveAll(spans.Contains);
                 for (bool grew = true; grew;)
@@ -346,6 +354,7 @@ sealed class PlacementCheck
             }
             return held;
 
+            bool IsLeg(int i) => mounts[i] == Mount.Hung && check.reviews[pieces[i].Model].Bears;
             bool IsSpit(int i) => mounts[i] == Mount.Stands && check.reviews[pieces[i].Model].Bears;
             bool IsWall(int i) => !check.hidden.Contains(i) && !pieces[i].IsBox && (mounts[i] == Mount.Room || (!pieces[i].IsOurs && mounts[i] != Mount.Free));
         }

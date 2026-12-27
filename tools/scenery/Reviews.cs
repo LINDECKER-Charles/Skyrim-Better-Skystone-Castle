@@ -36,7 +36,7 @@ enum Mount
 /// <param name="Hangs">A wall piece that may hang from the ceiling too: moss.</param>
 /// <param name="Stacks">Stands on another one of its model, in the same place and turned the same way: a plinth whose foot is wider than its rim.</param>
 /// <param name="Ends">Both of its ends must touch something, not only one: a chain, a rib.</param>
-/// <param name="Bears">A rod or a post that a cloth goes over: see <see cref="ClothCheck"/>. Standing on its own feet, it also holds what hangs from it: a pot on its spit.</param>
+/// <param name="Bears">A rod or a post that a cloth goes over: see <see cref="ClothCheck"/>. Standing on its own feet, it also holds what hangs from it: a pot on its spit. Of a hung one: a leg, that holds the rest of the skeleton when it lies on the ground.</param>
 /// <param name="Cloth">False for what sways and is no cloth: a mushroom, game on its hook. Any other model that sways is judged as one.</param>
 /// <param name="Skew">Degrees that the model is made askew, around its top: a shield drawn for an arm, whose back is not square to an axis. What has one lies flat on its wall.</param>
 sealed record Review(Mount Mount, string Front = null, string Up = "+Z", float Lean = 12, float Gap = Review.UsualGap, bool Ends = false, bool Hangs = false, bool Stacks = false, bool Bears = false, bool Cloth = true, float Skew = 0)
