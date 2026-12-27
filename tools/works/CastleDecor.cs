@@ -475,9 +475,10 @@ static class CastleDecor
         bool IsPot(IPlacedObjectGetter piece) => cache.TryResolve<IStaticGetter>(piece.Base.FormKey, out var still) && still.Model?.File.GivenPath is { } model
             && Pots.Any(part => model.Contains(part, StringComparison.OrdinalIgnoreCase));
 
-        /// A plant, harvested or not, or the soil of a tower floor.
+        /// A plant, harvested or not, or the soil of a tower floor. The cave worms of the Forgotten Vale are activators: they draw back when someone comes near.
         bool Grows(IPlacedObjectGetter piece) => IsFree(piece)
             && (cache.TryResolve<ITreeGetter>(piece.Base.FormKey, out _) || cache.TryResolve<IFloraGetter>(piece.Base.FormKey, out _)
+                || (cache.TryResolve<IActivatorGetter>(piece.Base.FormKey, out var worm) && worm.Model?.File.GivenPath is { } model && model.Contains(@"\plants\", StringComparison.OrdinalIgnoreCase))
                 || (piece.Base.FormKey == Soil && (piece.Scale ?? 1) <= LargestSoil));
 
         /// A free item that the player can take and that nothing displays: a gem, a soul gem, a potion, food, an ingredient. Weapons, armour and books

@@ -386,11 +386,6 @@
     "gone": ["8A601C:SkystoneCastle.esp"],
     "pieces": [
       {"key": "fountain:goddess", "base": "08F965:Skyrim.esm", "at": [-12110, -25934, -5172], "turn": [0, 0, 210]}
-    ],
-    "moved": [
-      {"key": "CavePlantLarge", "base": "896CD0:SkystoneCastle.esp", "at": [-13101, -26468, -4823]},
-      {"key": "CavePlantSmall", "base": "896CD1:SkystoneCastle.esp", "at": [-13111, -26462, -4824]},
-      {"key": "HillsideShrub", "base": "01A44C:Skyrim.esm", "at": [-11731.4, -24945.9, -5546.7], "turn": [-12.87, -3.85, 20.71]}
     ]
   },
   {
