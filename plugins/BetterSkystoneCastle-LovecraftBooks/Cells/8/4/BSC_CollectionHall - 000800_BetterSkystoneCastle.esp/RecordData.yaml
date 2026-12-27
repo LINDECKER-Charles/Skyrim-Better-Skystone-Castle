@@ -972,20 +972,20 @@ Persistent:
   Base: 000808:BetterSkystoneCastle.esp
   Scale: 0.95
   LinkedReferences:
-  - Reference: 000B2D:BetterSkystoneCastle-LovecraftBooks.esp
+  - Reference: 000B2E:BetterSkystoneCastle-LovecraftBooks.esp
   Placement:
-    Position: 23522.24, 9661.181, 8290.915
-    Rotation: 0.20758235, 0.46169117, 2.0124507
+    Position: 23389.683, 9903.375, 8290.92
+    Rotation: -0.47729474, -0.16566744, -0.30867475
 - MutagenObjectType: PlacedObject
-  FormKey: 000B2D:BetterSkystoneCastle-LovecraftBooks.esp
+  FormKey: 000B2E:BetterSkystoneCastle-LovecraftBooks.esp
   MajorRecordFlagsRaw: 1024
-  EditorID: BSC_HPL_RegisterSpot
+  EditorID: BSC_HPL_RegisterSpot2
   SkyrimMajorRecordFlags:
   - 0x400
   Base: 000034:Skyrim.esm
   Placement:
-    Position: 23522.24, 9661.181, 8290.915
-    Rotation: 0.20758235, 0.46169117, 2.0124507
+    Position: 23389.683, 9903.375, 8290.92
+    Rotation: -0.47729474, -0.16566744, -0.30867475
 Temporary:
 - MutagenObjectType: PlacedObject
   FormKey: 000981:BetterSkystoneCastle-LovecraftBooks.esp
@@ -1329,8 +1329,8 @@ Temporary:
   FormKey: 0009A5:BetterSkystoneCastle-LovecraftBooks.esp
   Base: 0F4B4B:Skyrim.esm
   Placement:
-    Position: 23526.787, 9659.297, 8192
-    Rotation: 0, 0, 1.9634957
+    Position: 23388, 9908, 8192
+    Rotation: 0, 0, -0.34906584
 - MutagenObjectType: PlacedObject
   FormKey: 000A9B:BetterSkystoneCastle-LovecraftBooks.esp
   MajorRecordFlagsRaw: 536870912

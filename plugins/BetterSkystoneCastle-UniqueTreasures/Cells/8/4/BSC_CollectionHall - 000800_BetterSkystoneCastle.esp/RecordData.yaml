@@ -2079,11 +2079,24 @@ Persistent:
       - MutagenObjectType: ScriptObjectProperty
         Name: Vault
         Object: 000800:BetterSkystoneCastle-UniqueTreasures.esp
+    - Name: BSC_Fixture
   Base: 000808:BetterSkystoneCastle.esp
   Scale: 0.95
+  LinkedReferences:
+  - Reference: 000F52:BetterSkystoneCastle-UniqueTreasures.esp
   Placement:
-    Position: 25140.324, 11175.381, 8386.915
-    Rotation: 0.20758235, 0.46169117, 2.0124507
+    Position: 25140.324, 11171.614, 8386.92
+    Rotation: -0.20758297, 0.46169227, 1.1291416
+- MutagenObjectType: PlacedObject
+  FormKey: 000F52:BetterSkystoneCastle-UniqueTreasures.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_SUT_RegisterSpot
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 25140.324, 11171.614, 8386.92
+    Rotation: -0.20758297, 0.46169227, 1.1291416
 - MutagenObjectType: PlacedObject
   FormKey: 000F45:BetterSkystoneCastle-UniqueTreasures.esp
   MajorRecordFlagsRaw: 1024
@@ -2550,7 +2563,7 @@ Temporary:
   Base: 0F4B4B:Skyrim.esm
   Placement:
     Position: 25144.871, 11173.498, 8288
-    Rotation: 0, 0, 1.9634957
+    Rotation: 0, 0, 1.1780972
 - MutagenObjectType: PlacedObject
   FormKey: 000B76:BetterSkystoneCastle-UniqueTreasures.esp
   Base: 0F0101:BetterSkystoneCastle.esp
