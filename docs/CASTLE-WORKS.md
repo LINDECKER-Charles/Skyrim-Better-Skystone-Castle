@@ -14,7 +14,7 @@ Not tested in game yet.
 
 | Section | Price | What it is for | Boards stand |
 |---|---|---|---|
-| Company Hall | 4,000 | Hire people, invite guests, keep the accounts | Middle door of the east wall of the throne room |
+| Company Hall | 4,000 | Hire people, invite guests, keep the accounts, take a bath | Middle door of the east wall of the throne room |
 | Dining Hall | 15,000 | Order meals, take a bath, study in the library, [fill its shelves](BOOKS.md#the-shelves-beside-the-dining-hall) with spare books | South door of the throne room |
 | West Guest Rooms, East Guest Rooms | 4,000 each | Five guests each, who pay rent, eat, drink and leave gifts | Both sides of the baths of the Dining Hall |
 | Private Chambers | 12,000 | Beds and storage for the player and the children | North-east and south-east doors of the throne room, garden door on the garden side |
@@ -199,7 +199,7 @@ nothing back.
 | **Collections** | [Unique items](UNIQUE-ITEMS.md) by part of the Deep Armory, [books](BOOKS.md) by section of the library, its papers, one line per [collection](mods/collections.md) of another mod, [Skyshards](mods/skyshards.md) by hold |
 | **Gardens** | The beds planted in each part of the [Terraced Gardens](TERRACED-GARDENS.md), and the gardener |
 | **Hall of the Dragon Hunters**, **Imperial Court**, **Dwemer Arcanum** | One page per theme: followed or not, elements owned, then each element, *Yours* or its price |
-| **Settings** | *Level of detail*: each click goes to the next of the [four levels](#levels-of-detail), and the castle follows once the menu closes. *Price level*: each click goes to the next of the [four levels](#levels-of-prices); the prices follow at once, and nothing already bought changes. *Undress in the baths*: on by default; cleared, the player keeps their clothes in the bath of the Dining Hall, and the other people do not depend on it. *Refresh the decorations*: a repair, sets every piece of the themes back to what is owned and followed, once the menu closes |
+| **Settings** | *Level of detail*: each click goes to the next of the [four levels](#levels-of-detail), and the castle follows once the menu closes. *Price level*: each click goes to the next of the [four levels](#levels-of-prices); the prices follow at once, and nothing already bought changes. *Undress in the baths*: on by default; cleared, the player keeps their clothes in the baths of the Dining Hall and of the Company Hall, and the other people do not depend on it. *Refresh the decorations*: a repair, sets every piece of the themes back to what is owned and followed, once the menu closes |
 
 What is not built is greyed out. *Patch not installed*: point at the line to read which patch, and that it needs its mod. *Counting...* shows for some seconds after a game is
 loaded, while the chests are read, and after a cabinet of papers was opened. The game stands still behind the menu: close it for a few seconds.

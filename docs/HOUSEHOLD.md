@@ -44,7 +44,7 @@ player still sits there, she comes back to bring the plate. The waitress sleeps 
 
 Ten rooms of the Dining Hall have one bed each. The board of keys of the Company Hall has a plaque per room: choose who stays
 there among three people, or nobody. A guest sleeps in the bed of the room, comes to eat when a meal is served, and spends the rest of
-the day walking around: hall of the baths, library, dining table, throne room, Company Hall, and the garden once it can be reached.
+the day walking around: hall of the baths, library, dining table, throne room, Company Hall and [its bath](#the-bath-of-the-company-hall), and the garden once it can be reached.
 
 ### Visits to the gallery
 
@@ -131,7 +131,7 @@ raised, the people of the castle and its guests, strangers, and animals that do 
 | Room | Service | Who | Price and limits |
 |---|---|---|---|
 | Kitchen and Dining Hall | Order one of eight dishes. It is on the table at once, for three hours. Eating at the plate of the player gives a bonus for eight hours of the game. The guests pay for theirs | Chef, server | 40 to 150 gold, one order every eight hours |
-| Baths of the Dining Hall | Health, magicka and stamina come back faster, diseases are cured. Use the towel, or just walk into the water ([`BSC_BathWater`](../scripts/Source/BSC_BathWater.psc), a trigger over the pool): the same bath, in silence when it is not ready. [The player undresses in the water](#undressing-in-the-bath) | | Free, once a day |
+| Bath of the Dining Hall, bath of the Company Hall | Health, magicka and stamina come back faster, diseases are cured. Use the towel of the Dining Hall, or just walk into the water of either ([`BSC_BathWater`](../scripts/Source/BSC_BathWater.psc), a trigger over the pool): the same bath, in silence when it is not ready. [The player undresses in the water](#undressing-in-the-bath) | | Free, once a day |
 | Library | One point in any skill, up to level 60 | Librarian | 8 gold per level, once a day |
 | Training yard of the Guard House | One point in a weapon skill, Block, Light Armor or Heavy Armor, up to level 90 | Captain | 12 gold per level, once a day |
 | War room of the Underkeep | Send all the adventurers of the castle on one of five expeditions, for one to three days. The spoils wait in the open crate of the room | Adventurers | Free |
@@ -159,7 +159,7 @@ many went, and a failure brings back half as much. Everyone always comes home. W
 
 ### Undressing in the bath
 
-Stepping into the bath of the Dining Hall takes the clothes of the player off, and leaving it puts the same ones back on. *Undress in the baths*, on the page Settings of the configuration menu, turns it off (`BSC_BathUndress`).
+Stepping into the bath of the Dining Hall or into the one of the Company Hall takes the clothes of the player off, and leaving it puts the same ones back on. *Undress in the baths*, on the page Settings of the configuration menu, turns it off (`BSC_BathUndress`).
 
 - Off: head, hair, body, hands, forearms, feet, calves, shield, cloak, backpack. Rings, amulets, circlets, weapons, spells and quivers stay on. Nothing leaves the inventory.
 - Every way out counts: the steps, a door, the map, a spell. [`BSC_Bather`](../scripts/Source/BSC_Bather.psc) does not wait for the water to see the
@@ -170,6 +170,17 @@ Stepping into the bath of the Dining Hall takes the clothes of the player off, a
 - The other baths of the castle (garden, blood bath, outside) undress people, as Lazz made them, not the player.
 
 People undress in the real baths only. Those who leave one by a door without their clothes are looked for and dressed again, in the castle and on its grounds, see [the page of Diziet's mod](mods/diziet-bath-undressing.md#notes).
+Not tested in game.
+
+### The bath of the Company Hall
+
+The bath that Lazz made there holds water again: for the guests, and for whoever lives or waits in the castle. Each kind of guest has two hours for it: 11 to 13, 17 to 19, or 20 to 22.
+
+- Whoever steps in is undressed, and dressed again as they step out, or when they leave by a door.
+- The player bathes there as in the Dining Hall. The two baths count as one: once a day.
+- Until version 1.0.0 it was dry, with training dummies in it. The five weapon racks that stood there are now by the wall, on the left of the stairs that go up to the long table. In a save where they are
+  still in the bath, [`BSC_PoolRacks`](../scripts/Source/BSC_PoolRacks.psc) brings them there on the next visit, each with the weapon that hangs on it.
+
 Not tested in game.
 
 ### War council
