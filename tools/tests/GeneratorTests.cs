@@ -486,6 +486,20 @@ public class DeepArmoryLayoutTests
         Assert.Empty(given.Except(written));
     }
 
+    /// <summary>Two pedestals of the game are made for one relic, that they hold: beside it, or over it, both look like the relic twice.</summary>
+    /// <param name="off">From the pedestal to the middle of the back of the place, low, in the axes of the visitor: read on the model of the game that has the relic in it.</param>
+    [Theory]
+    [InlineData("axis:dawnbreaker", "axis:hands", 2.5f, 30.77f)]
+    [InlineData("vaermina:skull", "vaermina:claw", 6.82f, 5.32f)]
+    public void A_relic_stands_in_the_pedestal_that_holds_it(string place, string pedestal, float back, float off)
+    {
+        var bay = shaft.Bays.Single(b => b.Key == place);
+        var holder = shaft.Pieces.Single(p => p.Key == pedestal);
+        var turn = CastleScenery.Piece.Rotation(0, 0, (bay.Turn?[2] ?? 0) * MathF.PI / 180);
+        var seat = new System.Numerics.Vector3(holder.At[0], holder.At[1], holder.At[2]) + System.Numerics.Vector3.Transform(new(0, back, off), turn);
+        Assert.True((seat - new System.Numerics.Vector3(bay.At[0], bay.At[1], bay.At[2])).Length() < .1f, $"{seat}");
+    }
+
     [Fact]
     public void The_displays_are_no_more_than_the_game_bears()
     {

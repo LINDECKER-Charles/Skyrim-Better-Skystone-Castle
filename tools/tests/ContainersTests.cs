@@ -304,6 +304,30 @@ public sealed class ContainersTests : IDisposable
         Recipe.Load(file);
     }
 
+    /// <summary>The player climbed the shaft in jerks: the flight stopped him at each step, and nothing told the game that it is a stair.</summary>
+    [Fact]
+    public void The_flights_of_the_deep_armory_climb_as_a_slope()
+    {
+        var recipe = Recipe.Load(Path.Combine(Assets, "meshes", "BSC", "Deep", "Flight.json"));
+        Assert.Equal(Material.StoneStairs, recipe.Material);
+        const float Floor = 0, Head = 375, Rise = 360;
+        // The floor at its foot, and the slab at its head.
+        var around = new[] { Solid.Box(new(-400, -400, -20), new(400, 0, Floor)), Solid.Box(new(-400, Head, Rise - 80), new(400, Head + 400, Rise)) }.SelectMany(b => b);
+        var steps = recipe.Collision.SelectMany(b => Solid.Box(new(b[0], b[1], b[2]), new(b[3], b[4], b[5])));
+        var space = new Space([(0, recipe.Ramps.SelectMany(r => r.Body).Concat(steps).Concat(around).ToList())]);
+        foreach (float x in new[] { -100f, 0f, 100f })
+        {
+            float before = Floor;
+            for (float y = -40.3f; y < Head + 20; y++)
+            {
+                float height = 500 - space.Cast(new(x, y, 500), -Vector3.UnitZ, 1000).Distance;
+                Assert.InRange(height - before, -.1f, 1);
+                before = height;
+            }
+            Assert.Equal(Rise, before, 1f);
+        }
+    }
+
     /// <summary>A quarter turn in six solids: no foot meets anything from one to the next, and nothing is turned by its node.</summary>
     [Fact]
     public void A_flight_climbs_a_curve_without_a_lip()

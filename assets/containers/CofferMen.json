@@ -1,0 +1,12 @@
+{
+  "parts": [
+    {"mesh": "clutter/upperclass/upperchest01", "at": [0, 0, 0], "scale": 0.88},
+    {"mesh": "weapons/steel/steelgreatsword", "at": [-3, 32.5, 2], "turn": [90, 32, 0], "scale": 0.82},
+    {"mesh": "weapons/imperial/imperialsword", "at": [3, 27.5, 2], "turn": [90, -32, 0], "scale": 1.05},
+    {"mesh": "loadscreenart/loadscreenwhiterunshield", "at": [0, 13], "turn": [76, 0, 180], "scale": 0.92},
+    {"mesh": "armor/imperial/helmetfullfacegnd", "at": [-29, -1], "turn": [0, 0, 12], "scale": 0.9},
+    {"mesh": "armor/stormcloaks/helmetgo", "at": [29, -1], "turn": [0, 0, -12], "scale": 0.9}
+  ],
+  "collision": [[-43, -22, 0, 43, 24, 42], [-34, 24, 0, 34, 34, 90]],
+  "material": "Wood"
+}

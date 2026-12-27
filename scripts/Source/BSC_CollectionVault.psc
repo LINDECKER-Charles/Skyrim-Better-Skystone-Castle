@@ -68,12 +68,9 @@ Function Prepare()
 	RefreshFor(None)
 EndFunction
 
-; A save keeps the chest where it first met it. The linked marker is where the installed version of the hall wants it.
+; A save keeps the chest where it first met it, turned as it was. The linked marker is where the installed version of the room wants it.
 Function ReturnToSpot()
-	ObjectReference Spot = GetLinkedRef()
-	If Spot && GetDistance(Spot) > 1.0
-		MoveTo(Spot)
-	EndIf
+	BSC_Fixture.GoBack(Self)
 EndFunction
 
 Int Function GetCollectionSize()

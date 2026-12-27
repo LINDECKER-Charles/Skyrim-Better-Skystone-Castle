@@ -136,15 +136,17 @@ sealed class UniqueWriter
     /// Of the marker that takes them there.
     const int Retired = 2;
 
-    static readonly ObjectBounds CofferBounds = PluginBuilder.Bounds(-42, -18, 0, 42, 18, 78);
-    const string CofferModel = @"BSC\Containers\Spoils.nif";
+    static readonly ObjectBounds CofferBounds = PluginBuilder.Bounds(-44, -28, 0, 44, 36, 98);
+
+    /// <summary>Each people has its chest, under its arms and its helmets. Only the look comes from here: a save knows the chest and what it holds, not its model.</summary>
+    public static string CofferModel(string stratum) => $@"BSC\Containers\Coffer{char.ToUpperInvariant(stratum[0])}{stratum[1..]}.nif";
 
     /// <param name="former">Where its former register is put away.</param>
     FormKey Write(Uniques.Stratum stratum, DeepArmoryWriter.Coffer coffer, P3Float former, IReadOnlyList<UniquePacker.Placed> shown)
     {
         string name = $"BSC_Unique_{stratum.Key}";
         var goods = new GoodsFactory(plugin);
-        var chest = goods.Chest("Unique_" + stratum.Key + "_ChestBase", $"Collection Chest: {stratum.Title}", CofferModel, CofferBounds);
+        var chest = goods.Chest("Unique_" + stratum.Key + "_ChestBase", $"Collection Chest: {stratum.Title}", CofferModel(stratum.Key), CofferBounds);
         var vault = plugin.Place(cell, "unique", new Layout.Piece("chest:" + stratum.Key, null, coffer.At, coffer.Turn), origin, chest, persistent: true);
         vault.EditorID = name + "_Chest";
 
@@ -281,7 +283,9 @@ sealed class UniqueWriter
         var shapes = models.Shapes(path);
         var nodes = models.Nodes(path) ?? throw new InvalidOperationException($"{item.Key}: {path} is missing");
         hidden = GlassShapes.After(nodes, []).Opaque.Select(s => s.Name).Where(n => n.Length > 0).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+        hidden = hidden.Union(item.Drops ?? [], StringComparer.OrdinalIgnoreCase).ToList();
         var left = GlassShapes.After(nodes, hidden);
+        if (left.Unknown.Count > 0) throw new InvalidOperationException($"{item.Key}: {path} has nothing named {string.Join(", ", left.Unknown)}");
         if (left.Opaque.Count > 0) throw new InvalidOperationException($"{item.Key}: {path} cannot be glass, {string.Join(", ", left.Opaque.Select(s => $"'{s.Name}' ({s.Opaque})"))} would show");
         if (item.Unseen?.Except(shapes, StringComparer.OrdinalIgnoreCase).FirstOrDefault() is { } unknown) throw new InvalidOperationException($"{item.Key}: {path} has no shape {unknown}");
         // What only wears the clear texture stays unseen through the glazing: BSC_Glass keeps it.

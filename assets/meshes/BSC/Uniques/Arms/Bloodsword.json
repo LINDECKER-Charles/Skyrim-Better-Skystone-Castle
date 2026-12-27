@@ -1,5 +1,6 @@
 {
   "parts": [
     {"mesh": "dlc02/weapons/bloodsword/bloodsword", "at": [0, 0, 0], "own": true}
-  ]
+  ],
+  "collision": [[-12, -23, -9, 12, 97, 9]]
 }

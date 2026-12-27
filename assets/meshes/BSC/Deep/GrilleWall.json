@@ -1,0 +1,7 @@
+{
+  "parts": [
+    {"mesh": "dlc01/dungeons/castle/platforms/casplatfree02", "at": [0, 0, 0], "turn": [90, 0, 0], "stretch": [0.66, 0.74, 0.113]}
+  ],
+  "collision": [[-84.4, -4.2, 0, 84.4, 4.2, 189.4]],
+  "material": "Stone"
+}
