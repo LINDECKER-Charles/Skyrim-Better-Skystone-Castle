@@ -289,7 +289,15 @@ sealed class PlacementCheck
         var (low, high) = Solid.Bounds(piece.Body);
         var centre = (low + high) / 2;
         var (ahead, blocker) = Open(front);
-        return ahead < Clearance && !IsReader(pieces[blocker]) && Open(-front).Room > ahead ? pieces[blocker] : null;
+        return ahead < Clearance && !IsReader(pieces[blocker]) && !IsCarried(pieces[blocker]) && Open(-front).Room > ahead ? pieces[blocker] : null;
+
+        // What a pedestal holds stands in it, its middle over its foot, and hides nothing of it.
+        bool IsCarried(Piece relic)
+        {
+            var (from, to) = Solid.Bounds(relic.Body);
+            var middle = (from + to) / 2;
+            return !IsGround(relic) && middle.X > low.X && middle.X < high.X && middle.Y > low.Y && middle.Y < high.Y;
+        }
 
         // Whoever sits before a register or a plate looks at it, when the back of the seat is on its far side. A stool has no back, and tells nothing.
         bool IsReader(Piece seat)

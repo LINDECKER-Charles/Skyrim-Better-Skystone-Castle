@@ -37,7 +37,7 @@ public partial class SceneryTests
     }
 
     const string Shelf = @"meshes\shelf.nif", Painting = @"meshes\painting.nif", Sword = @"meshes\sword.nif", Chandelier = @"meshes\chandelier.nif", Flame = @"meshes\flame.nif", Banner = @"meshes\banner.nif", Coat = @"meshes\coat.nif", Moss = @"meshes\moss.nif", Plinth = @"meshes\plinth.nif", Shield = @"meshes\shield.nif", Spit = @"meshes\spit.nif",
-        Leg = @"meshes\leg.nif";
+        Leg = @"meshes\leg.nif", Pedestal = @"meshes\pedestal.nif", Staff = @"meshes\staff.nif";
     /// Inner size of the room, and distance from its middle to its walls.
     const float Half = 400, Ceiling = 300;
     static readonly Vector3 Door = new(0, 0, 0);
@@ -58,6 +58,8 @@ public partial class SceneryTests
         [Shield] = new(Mount.Wall, "-Y", Skew: 10),
         [Spit] = new(Mount.Stands, Bears: true),
         [Leg] = new(Mount.Hung, Up: null, Bears: true),
+        [Pedestal] = new(Mount.Stands, "-Y"),
+        [Staff] = new(Mount.Free),
     });
 
     static readonly Dictionary<string, Mesh> Models = new()
@@ -77,11 +79,18 @@ public partial class SceneryTests
         [Shield] = MiniModels.MeshOf(Solid.Box(new(-30, -2, -20), new(30, 2, 20)).Select(p => Vector3.Transform(p, Matrix4x4.CreateRotationZ(10 * MathF.PI / 180))).ToArray()),
         [Spit] = Blocks((new(-100, -5, 0), new(-90, 5, 200)), (new(90, -5, 0), new(100, 5, 200)), (new(-100, -1, 200), new(100, 1, 202))),
         [Leg] = Block(new(-10, -10, -40), new(10, 10, 0)),
+        [Pedestal] = Blocks((new(-20, -15, 0), new(20, 15, 5)), (new(-20, 5, 0), new(20, 15, 100))),
+        [Staff] = Block(new(-3, -3, 0), new(3, 3, 140)),
         [@"meshes\new.nif"] = Block(new(-5, -5, 0), new(5, 5, 10)),
     };
 
     [Fact]
     public void A_shelf_with_its_back_to_the_wall_is_fine() => Assert.Null(Placement(Shelf, new(0, Half - 15, 0)));
+
+    /// <summary>The staff of a pedestal made for it stands before its back plate: nothing hides the pedestal. The same staff on the floor in front does.</summary>
+    [Theory, InlineData(0, true), InlineData(-20, false)]
+    public void What_a_pedestal_holds_does_not_hide_it(float forward, bool isFine) => Assert.Equal(isFine, new PlacementCheck([.. Room(), Piece(Pedestal, new(0, 0, 0)),
+        Piece(Staff, new(0, forward, 5)) with { Id = "000002" }], Seen).Problems().All(p => !p.Contains("shows its back")));
 
     /// <summary>A skeleton stands on its legs: what touches them is held. Any other bone on the floor holds nothing.</summary>
     [Theory, InlineData(Leg, true), InlineData(Bone, false)]
