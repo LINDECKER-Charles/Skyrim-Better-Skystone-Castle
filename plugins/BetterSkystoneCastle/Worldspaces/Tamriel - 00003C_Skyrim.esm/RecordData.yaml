@@ -1153,6 +1153,15 @@ TopCell:
     Placement:
       Position: -10321, -24248, -4520
   - MutagenObjectType: PlacedObject
+    FormKey: 025854:BetterSkystoneCastle.esp
+    MajorRecordFlagsRaw: 1024
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 08F965:Skyrim.esm
+    Placement:
+      Position: -12110, -25934, -5172
+      Rotation: 0, 0, 3.6651914
+  - MutagenObjectType: PlacedObject
     FormKey: 030F56:BetterSkystoneCastle.esp
     MajorRecordFlagsRaw: 66560
     SkyrimMajorRecordFlags:

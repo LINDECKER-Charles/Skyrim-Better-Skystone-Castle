@@ -2130,7 +2130,7 @@ Temporary:
   FormKey: 8A601C:SkystoneCastle.esp
   Base: 08F965:Skyrim.esm
   EnableParent:
-    Reference: 021409:BetterSkystoneCastle.esp
+    Reference: 020C32:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: -12110, -25934, -5172

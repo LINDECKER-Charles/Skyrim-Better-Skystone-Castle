@@ -3293,6 +3293,13 @@ Temporary:
     Position: -912, 556, 456
     Rotation: 0, 0, 1.7802358
 - MutagenObjectType: PlacedObject
+  FormKey: 02584D:BetterSkystoneCastle.esp
+  Base: AE8495:SkystoneCastle.esp
+  Scale: 1.2
+  Placement:
+    Position: -1266, -482, 530
+    Rotation: 3.1415927, 1.5707964, 3.1415927
+- MutagenObjectType: PlacedObject
   FormKey: 0300CA:BetterSkystoneCastle.esp
   Base: 059A93:Skyrim.esm
   Radius: -242
@@ -7575,7 +7582,7 @@ Temporary:
   Base: AE8495:SkystoneCastle.esp
   Scale: 1.2
   EnableParent:
-    Reference: 021295:BetterSkystoneCastle.esp
+    Reference: 020C32:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: -1266, -482, 530
