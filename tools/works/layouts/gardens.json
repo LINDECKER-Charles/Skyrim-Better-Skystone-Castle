@@ -70,7 +70,7 @@
     {"key": "soffit:w:7:a", "base": "0056EB:Dawnguard.esm", "at": [-880.16667, 2560, 298], "turn": [180, 0, 0], "scale": 0.66667},
     {"key": "soffit:w:7:b", "base": "0056EB:Dawnguard.esm", "at": [-1221.5, 2560, 298], "turn": [180, 0, 0], "scale": 0.66667},
     {"key": "soffit:w:8:a", "base": "0056EB:Dawnguard.esm", "at": [-880.16667, 2901.33333, 298], "turn": [180, 0, 0], "scale": 0.66667},
-    {"key": "soffit:w:8:b", "base": "0056EB:Dawnguard.esm", "at": [-1221.5, 2901.33333, 298], "turn": [180, 0, 0], "scale": 0.66667},
+    {"key": "soffit:w:8:b", "base": "0056EB:Dawnguard.esm", "at": [-1222.33333, 2902.16667, 298], "turn": [180, 0, 0], "scale": 0.66992},
     {"key": "rail:w:0", "base": "060322:Skyrim.esm", "at": [-846.8, 255.6, 43.2], "turn": [0, 0, 270], "scale": 1.2},
     {"key": "rail:w:1", "base": "060322:Skyrim.esm", "at": [-846.8, 562.8, 43.2], "turn": [0, 0, 270], "scale": 1.2},
     {"key": "rail:w:2", "base": "060322:Skyrim.esm", "at": [-846.8, 870.0, 43.2], "turn": [0, 0, 270], "scale": 1.2},
