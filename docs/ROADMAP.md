@@ -81,7 +81,7 @@ Every room has [a use](HOUSEHOLD.md). Covers items 11 (followers), 13 (garden) a
 - [x] VIP Quarters: twenty free beds for the followers of any mod, sent there from anywhere
 - [x] [Deep Armory](DEEP-ARMORY.md): four storeys around a shaft under the armory, and the nave of the Daedric Princes, built from pieces of the game and of Skystone Castle, with a place for every unique item of the game
 - [x] [Unique items](UNIQUE-ITEMS.md): a place in the Deep Armory for each of the 335 of the base game and its three expansions; *Fill the Deep Armory* previews them all
-- [x] [Replicas](REPLICAS.md): a workbench in the Deep Armory copies the 13 unique items that a quest takes back, once it has taken them
+- [x] [Replicas](REPLICAS.md): a workbench in the Deep Armory copies the 13 unique items that a quest takes back, once it has taken them, and the 57 that are wanted elsewhere too, as soon as the player has them
 - [x] [Terraced Gardens](TERRACED-GARDENS.md): two floors and a grotto behind the garden, bought in five parts, 52 bare beds where the player plants any of 40 crops from the inventory
 - [x] Navigation meshes of the six rooms of this mod, linked to the castle on both sides of their doors
 - [ ] Test in game: followers and merchants on these meshes
