@@ -27,6 +27,15 @@ public class UniqueThemeTests
         Assert.True(item is not ("skeleton-key" or "chillrend" or "keening") || found.Why?.Length > 20, $"{item} could go elsewhere and nothing says why it does not");
     }
 
+    /// <summary>The jars of the game hold an insect and a second skin of the glass, that bends the light: as glass, two skins on one place flicker.</summary>
+    [Fact]
+    public void The_cast_of_a_jar_is_the_jar_alone()
+    {
+        var jars = Delivered.Items.Where(i => i.Key.StartsWith("jar-")).ToList();
+        Assert.Equal(5, jars.Count);
+        Assert.All(jars, j => Assert.Contains(j.Drops ?? [], d => d.StartsWith("Warp")));
+    }
+
     /// <summary>The page that people read says the same as the file: docs/ARMORY-SECTIONS.md.</summary>
     [Fact]
     public void The_page_of_the_sections_is_up_to_date()

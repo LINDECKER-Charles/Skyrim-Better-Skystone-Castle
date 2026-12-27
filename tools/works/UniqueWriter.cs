@@ -281,7 +281,9 @@ sealed class UniqueWriter
         var shapes = models.Shapes(path);
         var nodes = models.Nodes(path) ?? throw new InvalidOperationException($"{item.Key}: {path} is missing");
         hidden = GlassShapes.After(nodes, []).Opaque.Select(s => s.Name).Where(n => n.Length > 0).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+        hidden = hidden.Union(item.Drops ?? [], StringComparer.OrdinalIgnoreCase).ToList();
         var left = GlassShapes.After(nodes, hidden);
+        if (left.Unknown.Count > 0) throw new InvalidOperationException($"{item.Key}: {path} has nothing named {string.Join(", ", left.Unknown)}");
         if (left.Opaque.Count > 0) throw new InvalidOperationException($"{item.Key}: {path} cannot be glass, {string.Join(", ", left.Opaque.Select(s => $"'{s.Name}' ({s.Opaque})"))} would show");
         if (item.Unseen?.Except(shapes, StringComparer.OrdinalIgnoreCase).FirstOrDefault() is { } unknown) throw new InvalidOperationException($"{item.Key}: {path} has no shape {unknown}");
         // What only wears the clear texture stays unseen through the glazing: BSC_Glass keeps it.

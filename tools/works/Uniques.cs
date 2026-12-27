@@ -96,10 +96,11 @@ static class Uniques
     /// <param name="Theme">Section of the room where a visitor looks for it. What could go in two goes where the quest that gives it belongs.</param>
     /// <param name="Why">Why that section, when another one was possible. For who reads the file.</param>
     /// <param name="Unseen">Shapes of its model that its cast does without: an emblem drawn on a plate would be a plate of glass.</param>
+    /// <param name="Drops">Shapes and nodes of its model that its cast hides by name: what stands inside a glass, or a second skin of it, would be glass in glass.</param>
     /// <param name="Replica">Never in the file: the copy that the player can make once a quest took the item, the last of its records (<see cref="Replicas.Add"/>).</param>
     public sealed record Item(string Key, string Name, string[] Records, string Shows, string Family, string Origin, string Stratum, int Tier, string Set = null, string Mesh = null,
         string Pair = null, string Side = null, bool Optional = false, bool QuestItem = false, string Warning = null, string Replica = null, string ReplicaName = null,
-        string Theme = null, string Why = null, string[] Unseen = null)
+        string Theme = null, string Why = null, string[] Unseen = null, string[] Drops = null)
     {
         /// <summary>What must be there together for a choice to be made: the suit, or the item alone.</summary>
         public string SideOf => Side ?? Set ?? Key;
