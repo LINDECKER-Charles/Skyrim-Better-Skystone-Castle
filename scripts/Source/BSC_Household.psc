@@ -130,6 +130,48 @@ Int Function Tips(Int aiDays)
 	Return Total
 EndFunction
 
+; None for a guest, or for anyone else.
+BSC_Person Function FindPerson(Actor akWho)
+	BSC_Person Found = FindIn(Staff, akWho)
+	BSC_TableService Service = BSC_TableService.Get()
+	If !Found && Service
+		Found = FindIn(Service.Staff, akWho)
+	EndIf
+	Return Found
+EndFunction
+
+BSC_Person Function FindIn(BSC_Purchase[] akStaff, Actor akWho)
+	Int Index = akStaff.Length
+	While Index > 0
+		Index -= 1
+		BSC_Person Member = akStaff[Index] as BSC_Person
+		If Member && Member.Who == akWho
+			Return Member
+		EndIf
+	EndWhile
+	Return None
+EndFunction
+
+; The contracts of the dead end, and their pages come back on the boards.
+Function StrikeTheDead()
+	StrikeFrom(Staff)
+	BSC_TableService Service = BSC_TableService.Get()
+	If Service
+		StrikeFrom(Service.Staff)
+	EndIf
+EndFunction
+
+Function StrikeFrom(BSC_Purchase[] akStaff)
+	Int Index = akStaff.Length
+	While Index > 0
+		Index -= 1
+		BSC_Person Member = akStaff[Index] as BSC_Person
+		If Member && Member.IsHired() && Member.Who.IsDead()
+			Member.EndByDeath()
+		EndIf
+	EndWhile
+EndFunction
+
 Int Function CountStaff()
 	Int Total = 0
 	Int Index = Staff.Length

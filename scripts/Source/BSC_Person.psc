@@ -1,5 +1,5 @@
 ScriptName BSC_Person Extends BSC_Purchase
-{Someone who can be hired, for good: the price is paid once. Shown is the person.}
+{Someone who can be hired, for good: the price is paid once. Shown is the person. The linked marker, on while they are hired, takes their page off the notice boards.}
 
 Actor Property Who Auto
 BSC_Purchase Property Quarters Auto
@@ -21,6 +21,11 @@ Bool Function IsOwned()
 	Return Parent.IsOwned() && (!Quarters || Quarters.IsOwned())
 EndFunction
 
+; Paid for, even while their section is taken back: nobody offers them for hire again.
+Bool Function IsHired()
+	Return Parent.IsOwned()
+EndFunction
+
 Bool Function Propose()
 	If !IsOwned() && Quarters && !Quarters.IsOwned()
 		NoQuartersMessage.Show()
@@ -31,7 +36,18 @@ EndFunction
 
 Bool Function Buy()
 	BSC_Works.Get().Household.Settle()
+	If Who.IsDead() && Game.GetPlayer().GetItemCount(BSC_Purse.Gold()) >= GetPrice()
+		Replace()
+	EndIf
 	Return Parent.Buy()
+EndFunction
+
+; Hired again after their death. What was left on them goes to the sideboard of gifts first: coming back may empty their bag.
+Function Replace()
+	Who.RemoveAllItems(BSC_Works.Get().Household.GiftChest, True, True)
+	Who.Resurrect()
+	Who.Disable()
+	Who.MoveToMyEditorLocation()
 EndFunction
 
 ; The game would keep the player from ever taking someone else along.
@@ -45,6 +61,7 @@ Function Dismiss()
 	EndIf
 	BSC_Works.Get().Household.Settle()
 	SetOwned(False)
+	BSC_Works.Get().Vips.Forget(Who)
 	Apply()
 	CountLater()
 EndFunction
@@ -54,12 +71,48 @@ Function Summon(ObjectReference akPlace)
 	Who.MoveTo(akPlace)
 EndFunction
 
+Function GoToPost()
+	If Post
+		Who.MoveTo(Post)
+	Else
+		Who.MoveToMyEditorLocation()
+	EndIf
+	Who.EvaluatePackage()
+EndFunction
+
 Bool Function IsAround()
 	Return IsOwned()
 EndFunction
 
+; The page on the boards, and what is activated over it, follow the marker the other way round.
+Function ShowPage()
+	ObjectReference Hired = GetLinkedRef()
+	If !Hired
+		Return
+	ElseIf IsHired()
+		Hired.EnableNoWait()
+	Else
+		Hired.DisableNoWait()
+	EndIf
+EndFunction
+
+; Death ends the contract: their page comes back on the boards. The body stays where it is, with what it carries.
+Function EndByDeath()
+	If IsHired()
+		BSC_Works.Get().Household.Settle()
+		SetOwned(False)
+		CountLater()
+	EndIf
+	ShowPage()
+EndFunction
+
 ; Whoever follows the player stays as they are until they part ways.
 Function Apply()
+	If Who.IsDead()
+		EndByDeath()
+		Return
+	EndIf
+	ShowPage()
 	AcceptToFollow(IsCompanion && IsOwned())
 	If Who.IsPlayerTeammate()
 		Return
@@ -77,6 +130,12 @@ EndFunction
 
 ; Being there and being hired are two things: an adventurer waits in the hall without a contract. Whoever follows the player stays as they are.
 Bool Function IsUpToDate()
+	ObjectReference Hired = GetLinkedRef()
+	If Hired && Hired.IsDisabled() == IsHired()
+		Return False
+	ElseIf Who.IsDead()
+		Return !IsHired()
+	EndIf
 	If IsCompanion && Who.IsInFaction(Followers) != IsOwned()
 		Return False
 	EndIf
