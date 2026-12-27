@@ -5,7 +5,7 @@
 | Author | ayrasci - thedarkone1047 (as the page names them, read through the Nexus search on 2026-12-27) |
 | Nexus | SSE 53976 - https://www.nexusmods.com/skyrimspecialedition/mods/53976 |
 | Version | v2b |
-| Permissions | ? Not verified, the page was not read; [ledger](../nexus/permissions.md) |
+| Permissions | ? Not verified, the permissions table was not read; [ledger](../nexus/permissions.md) |
 | Role | Optional runtime dependency: nothing changes for a player who does not have it |
 | What we use | Its quest `118555`, whose first alias makes Leo Belmont follow, and its global `122853`, that says whether he is recruited. Nothing of its files is shipped |
 | Patch strategy | None: no patch plugin. `BSC_VipQuarters` looks both up by FormID when the plugin is installed, and does nothing unless Leo is the one in the alias |
