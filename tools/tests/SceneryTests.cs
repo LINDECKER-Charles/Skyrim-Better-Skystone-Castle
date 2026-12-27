@@ -36,7 +36,8 @@ public partial class SceneryTests
         Assert.Equal([-128, -52, 0, 129, 52, 200], SolidFile.FeetOf(corners));
     }
 
-    const string Shelf = @"meshes\shelf.nif", Painting = @"meshes\painting.nif", Sword = @"meshes\sword.nif", Chandelier = @"meshes\chandelier.nif", Flame = @"meshes\flame.nif", Banner = @"meshes\banner.nif", Coat = @"meshes\coat.nif", Moss = @"meshes\moss.nif", Plinth = @"meshes\plinth.nif", Shield = @"meshes\shield.nif", Spit = @"meshes\spit.nif";
+    const string Shelf = @"meshes\shelf.nif", Painting = @"meshes\painting.nif", Sword = @"meshes\sword.nif", Chandelier = @"meshes\chandelier.nif", Flame = @"meshes\flame.nif", Banner = @"meshes\banner.nif", Coat = @"meshes\coat.nif", Moss = @"meshes\moss.nif", Plinth = @"meshes\plinth.nif", Shield = @"meshes\shield.nif", Spit = @"meshes\spit.nif",
+        Leg = @"meshes\leg.nif";
     /// Inner size of the room, and distance from its middle to its walls.
     const float Half = 400, Ceiling = 300;
     static readonly Vector3 Door = new(0, 0, 0);
@@ -56,6 +57,7 @@ public partial class SceneryTests
         [Coat] = new(Mount.Worn, "-Y"),
         [Shield] = new(Mount.Wall, "-Y", Skew: 10),
         [Spit] = new(Mount.Stands, Bears: true),
+        [Leg] = new(Mount.Hung, Up: null, Bears: true),
     });
 
     static readonly Dictionary<string, Mesh> Models = new()
@@ -74,11 +76,17 @@ public partial class SceneryTests
         // Its back runs ten degrees askew, as on the shield of Ysgramor.
         [Shield] = MiniModels.MeshOf(Solid.Box(new(-30, -2, -20), new(30, 2, 20)).Select(p => Vector3.Transform(p, Matrix4x4.CreateRotationZ(10 * MathF.PI / 180))).ToArray()),
         [Spit] = Blocks((new(-100, -5, 0), new(-90, 5, 200)), (new(90, -5, 0), new(100, 5, 200)), (new(-100, -1, 200), new(100, 1, 202))),
+        [Leg] = Block(new(-10, -10, -40), new(10, 10, 0)),
         [@"meshes\new.nif"] = Block(new(-5, -5, 0), new(5, 5, 10)),
     };
 
     [Fact]
     public void A_shelf_with_its_back_to_the_wall_is_fine() => Assert.Null(Placement(Shelf, new(0, Half - 15, 0)));
+
+    /// <summary>A skeleton stands on its legs: what touches them is held. Any other bone on the floor holds nothing.</summary>
+    [Theory, InlineData(Leg, true), InlineData(Bone, false)]
+    public void A_leg_on_the_ground_holds_the_skeleton(string under, bool isHeld) => Assert.Equal(isHeld, new PlacementCheck([.. Room(), Piece(under, new(0, 0, 40)),
+        Piece(Bone, new(22, 0, 60)) with { Id = "000002" }], Seen).Problems().All(p => !p.Contains("hangs in the air")));
 
     [Fact]
     public void A_shelf_that_faces_the_wall_shows_its_back() => Assert.Contains("shows its back", Placement(Shelf, new(0, Half - 15, 0), z: 180));

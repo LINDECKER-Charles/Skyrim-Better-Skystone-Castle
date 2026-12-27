@@ -310,7 +310,7 @@ sealed class PlacementCheck
     }
 
     /// <summary>Which pieces hang from what holds them, as the <see cref="Mount.Hung"/> mount asks: held by a piece of the same enable parent
-    /// that is either reviewed <see cref="Mount.Ceiling"/> or <see cref="Mount.Wall"/> and held by it, or a rod on its own feet (<see cref="Review.Bears"/>), or a <see cref="Mount.Ceiling"/> piece held by another such piece, or itself hung
+    /// that is either reviewed <see cref="Mount.Ceiling"/> or <see cref="Mount.Wall"/> and held by it, or a rod or a leg on its own feet (<see cref="Review.Bears"/>), or a <see cref="Mount.Ceiling"/> piece held by another such piece, or itself hung
     /// and held, or a <see cref="Mount.Span"/> that
     /// meets a wall. Two pieces hold each other when they
     /// touch: sample points of one, cast along the axes, meet the other within <see cref="Touch"/> units, or lie inside it no deeper than
@@ -332,7 +332,7 @@ sealed class PlacementCheck
                 var hung = family.Where(i => mounts[i] is Mount.Hung or Mount.Span).Concat(ceiling[false]).ToList();
                 if (hung.Count == 0) continue;
                 var spans = hung.Where(i => mounts[i] == Mount.Span && MeetsWall(i, IsWall)).ToList();
-                var holding = ceiling[true].Concat(family.Where(i => (mounts[i] == Mount.Wall || IsSpit(i)) && check.IsHeld(i))).Concat(spans).ToList();
+                var holding = ceiling[true].Concat(family.Where(i => (mounts[i] == Mount.Wall || IsSpit(i)) && check.IsHeld(i) || IsLeg(i) && check.Lies(i, pieces[i]))).Concat(spans).ToList();
                 held.UnionWith(spans);
                 hung.RemoveAll(spans.Contains);
                 for (bool grew = true; grew;)
@@ -346,6 +346,7 @@ sealed class PlacementCheck
             }
             return held;
 
+            bool IsLeg(int i) => mounts[i] == Mount.Hung && check.reviews[pieces[i].Model].Bears;
             bool IsSpit(int i) => mounts[i] == Mount.Stands && check.reviews[pieces[i].Model].Bears;
             bool IsWall(int i) => !check.hidden.Contains(i) && !pieces[i].IsBox && (mounts[i] == Mount.Room || (!pieces[i].IsOurs && mounts[i] != Mount.Free));
         }
