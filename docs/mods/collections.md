@@ -20,7 +20,7 @@ register and a chest: **a player who has the mod enables the patch, and that par
 ## In game
 
 - **Every collectible has its own spot**, marked by a glass cast of the piece itself. Activate it while carrying the piece:
-  *Place Bee Snowglobe*. The cast gives way to the real thing. The glass is see-through with
+  *Place Bee Snowglobe*. Without the piece, a box says [where to look for it](../HINTS.md). The cast gives way to the real thing. The glass is see-through with
   [powerofthree's Papyrus Extender](papyrus-extender.md), opaque without it.
 - **Register of the Whole Hall**, on the lectern in sight of both doors: *Place everything I carry* puts one of each piece on display, whatever its collection, then says how many went where
   and what stayed. It also tells how far each collection is, and shows or hides every missing piece at once. Without any patch it names the mods that this hall is for.
