@@ -54,6 +54,7 @@
   },
   "models": {
     "meshes\\armor\\amuletsandrings\\talismanoftreachery\\talismanoftreacherygo.nif": {"front": "-Y", "up": "+Z"},
+    "meshes\\armor\\shieldofysgramor\\shieldofysgramor.nif": {"skew": -10},
     "meshes\\bsc\\uniques\\arms\\diningsetbasicfork01.nif": {"front": "+X", "up": "+Z"},
     "meshes\\clutter\\common\\flute01.nif": {"front": "+X", "up": "+Z"},
     "meshes\\clutter\\daedric\\azurastar.nif": {"front": "+X", "up": "+Z"},
