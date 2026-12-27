@@ -31,9 +31,6 @@ static class GlassCheck
         ["BSC_MCC_RLGGiantJarQ01Spot"] = ("deathbell|bug", 5, "glows of the fireflies; 'bug' would reach the fifth, but take its firefly along"),
         ["BSC_BGC_1aBGfairyLantern02Spot"] = ("Jar04", 1, "a small light that shares its name with the wall of the jar"),
         ["BSC_BGC_1aBGfairyLantern06Spot"] = ("Jar04", 1, "a small light that shares its name with the wall of the jar"),
-        ["BSC_ISG_ISG_GemboxLargeSpot"] = ("end|Open|start", 11, "gems of the large box: they share three names, and only the first of each is found"),
-        ["BSC_MCC_RLGAmethystGlobeSpot"] = ("AmethystTop:0|AmethystBottom01", 18, "the amethysts of the globe share two names, and are all that it holds"),
-        ["BSC_MCC_RLGGemstoneGlobeSpot"] = ("AmethystTop:0|AmethystBottom01|EmeraldTop:0|EmeraldBottom01|SapphireTop|SapphireBottom:1|GarnetTop:0|GarnetBottom01|RubyTop", 15, "the gems of the globe share their names, and are all that it holds"),
         ["BSC_SUT_aaahookapipeSpot"] = ("GlazedJugSmall01:5", 1, "embers in the bowl, of the name of the pipe itself"),
     };
 

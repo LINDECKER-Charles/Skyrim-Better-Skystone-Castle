@@ -12,16 +12,19 @@ static class CollectionChecks
     const int HeldInPlace = 0x20000000;
 
     /// Casts with the mesh of a sibling, in the same jar, globe or stand: the figure of their own piece has no vertex normals or an effect shader,
-    /// and would stay opaque, or be missing once hidden. Ours, of <c>assets/meshes/BSC/Casts</c>, stand for gems, a skull and a crate of poisons whose points are painted. The ghostly arms of the draugr are an effect from end to end: the plain ones stand for them.
+    /// and would stay opaque, or be missing once hidden. Ours, of <c>assets/meshes/BSC/Casts</c>, stand for gems, alone, in a box or in a globe, a skull and a crate of poisons whose points are painted. The ghostly arms of the draugr are an effect from end to end: the plain ones stand for them.
     static readonly IReadOnlyDictionary<string, string> Siblings = new Dictionary<string, string>
     {
+        ["BSC_ISG_ISG_GemboxLargeSpot"] = @"BSC\Casts\GemBox.nif",
         ["BSC_ISG_ISG_RarePoisonCollectionSpot"] = @"BSC\Casts\Poisons.nif",
         ["BSC_ISG_ISG_RedDiamondSpot"] = @"BSC\Casts\Diamond.nif",
+        ["BSC_MCC_RLGAmethystGlobeSpot"] = @"BSC\Casts\AmethystGlobe.nif",
         ["BSC_MCC_RLGArgJarQ01Spot"] = @"RLG\DraugrinJarClutter.nif",
         ["BSC_MCC_RLGCarouselClownSpot"] = @"RLG\CarossellClown02.nif",
         ["BSC_MCC_RLGCarouselFish01Spot"] = @"RLG\Carossellfish02.nif",
         ["BSC_MCC_RLGCarouselTangSpot"] = @"RLG\Carossellfish08.nif",
         ["BSC_MCC_RLGdragonflySnowGlobeSpot"] = @"RLG\globes\BeeSnowGlobeClutter.nif",
+        ["BSC_MCC_RLGGemstoneGlobeSpot"] = @"BSC\Casts\GemstoneGlobe.nif",
         ["BSC_MCC_RLGTorchSnowGlobeSpot"] = @"RLG\globes\BeeSnowGlobeClutter.nif",
         ["BSC_SUT_aaaGemEmeraldFlawlessSpot"] = @"BSC\Casts\Emerald.nif",
         ["BSC_SUT_aaaGemGarnetFlawlessSpot"] = @"BSC\Casts\Garnet.nif",
