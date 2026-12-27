@@ -331,7 +331,7 @@
     {"key": "store:lamp:e", "base": "01F249:Skyrim.esm", "at": [930.0, -1891.5, -360]},
     {"key": "door:banner:w", "base": "0C5699:Skyrim.esm", "at": [-340, -2305, 190], "turn": [0, 0, 180], "scale": 0.9},
     {"key": "door:banner:e", "base": "0C5699:Skyrim.esm", "at": [340, -2305, 190], "turn": [0, 0, 180], "scale": 0.9},
-    {"key": "armourer:keys:back", "base": "BSC\\Deep\\KeyBack.nif", "at": [700.0, -1886.0, -290.4]},
+    {"key": "armourer:keys:back", "base": "BSC\\Deep\\KeyBack.nif", "at": [700.0, -1886.0, -360]},
     {"key": "door:lamp:w", "base": "01F249:Skyrim.esm", "at": [-175, -2270, 0]},
     {"key": "door:lamp:e", "base": "01F249:Skyrim.esm", "at": [175, -2270, 0]},
     {"key": "light:door", "base": "088238:Skyrim.esm", "at": [0, -2187, 230], "radius": 264},
