@@ -170,6 +170,7 @@ night or glow, and trees as the game's models have them.
 | its end towards *side* touches nothing | A chain or a rib, whose line has `"ends": true`, held by the other end alone. A rib that stands on its foot may rise free; a chain may not |
 | shows its back | Its front is against something while its back faces the room. A seat whose back is on the far side is no such thing: someone sits there to read the piece |
 | as it sways, goes through | A cloth that its own animation moves meets something other than its rod, at any moment. See [Cloths](#cloths) |
+| hangs before, and hides | A cloth, or any other piece of a wall, covers more than a tenth of a suit, a weapon or its cast, for someone who stands before it |
 | cut | Seen from the middle of a piece of a suit, more than a fifth of it is behind a wall, a rib or a stand |
 | sunk, covers | More than a fifth of it is inside another piece, or of a piece of the castle inside it |
 | out of reach | The player, walking from the doors of the room, never gets the piece under the crosshair. A room without a door passes only when nothing in it is to be used |
@@ -227,6 +228,10 @@ The check refuses a cloth of ours that a face cuts or hides from the front at an
 corner in its wall. It may go through the rod or the post it hangs from, a model whose line has `"bears": true`, when that stands within 12 units of its origin. Held by its
 wall, that rod holds the cloth too: a vault or a round pillar may draw away from it further down. The check is asked in
 every theme, with `-ThemesOnly` too, and the line of the cell says how many cloths it looked at. An animated cloth that cannot be read stops the check.
+
+A cloth may also hang before a suit without touching it: 200 points of each unique item are looked at from 60 units before it, through the cloth at six moments of its sway.
+A banner that nothing moves, and any other piece that hangs on a wall, is asked the same. What draws a banner from the points of its file, and not from its bones, shows it before a
+suit that it hangs behind in the game.
 
 In the rooms of the game, the origin of a banner is some 13 to 17 units before the wall behind it. Look for the moulding that crosses a wall, which comes out by 27 units.
 

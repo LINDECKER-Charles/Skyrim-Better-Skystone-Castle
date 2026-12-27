@@ -96,7 +96,7 @@ sealed class PlacementCheck
     }
 
     /// <summary>What the cloths of our plugins go through as they sway.</summary>
-    public ClothCheck Cloth => new(pieces, reviews, overlaps, hidden);
+    public ClothCheck Cloth => new(pieces, reviews, overlaps, space, hidden);
 
     /// <summary>How much higher or lower a piece may be than the one whose place it takes: the rugs of the themes lie a little above Lazz's.</summary>
     const float SamePlace = .5f;
