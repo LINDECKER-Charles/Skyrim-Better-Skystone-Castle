@@ -98,6 +98,21 @@ public partial class SceneryTests
     [Fact]
     public void A_shelf_above_the_floor_floats() => Assert.Contains("floats", Placement(Shelf, new(0, Half - 15, 20)));
 
+    /// The author of a bottled ship forgot three sails 20 units under the bottle.
+    [Theory, InlineData(20, "floats: 20 units under it"), InlineData(0, null)]
+    public void A_ship_does_not_stand_on_the_sails_left_under_its_bottle(float height, string problem)
+    {
+        MeshPart Part(Vector3 low, Vector3 high) => Block(low, high).Parts[0];
+        var ship = new Mesh([Part(new(-12, -12, 0), new(12, 12, 30)), Part(new(-8, -8, 4), new(8, 8, 26)), Part(new(-3, -3, -20), new(3, 3, -10))], []);
+        var said = new PlacementCheck([.. Room(), Piece(Shelf, new(0, 0, height)) with { Mesh = ship }], Seen).Problems().SingleOrDefault();
+        if (problem == null) Assert.Null(said); else Assert.Contains(problem, said);
+    }
+
+    /// The bottled fishes stand on their jar, not on the cork that floats above it.
+    [Theory, InlineData(-20, -10, 0f), InlineData(-40, -5, null)]
+    public void The_foot_is_that_of_the_bigger_part(float low, float high, float? foot) =>
+        Assert.Equal(foot, new Mesh([Block(new(-12, -12, 0), new(12, 12, 30)).Parts[0], Block(new(-3, -3, low), new(3, 3, high)).Parts[0]], []).Foot);
+
     [Fact]
     public void A_painting_on_the_wall_is_fine() => Assert.Null(Placement(Painting, new(0, Half - 2, 150)));
 

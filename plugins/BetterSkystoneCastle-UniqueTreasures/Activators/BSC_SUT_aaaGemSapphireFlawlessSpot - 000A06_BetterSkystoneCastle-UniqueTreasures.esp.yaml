@@ -20,9 +20,11 @@ Name:
   TargetLanguage: English
   Value: Leviathan Sapphire
 Model:
-  File: Clutter\Gemstones\Sapphire.nif
+  File: BSC\Casts\Sapphire.nif
   AlternateTextures:
-  - Name: SapphireBottom:1
+  - Name: SapphireTop 0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: SapphireBottom:1 1
     NewTexture: 000897:BetterSkystoneCastle.esp
     Index: 1
 ActivateTextOverride:

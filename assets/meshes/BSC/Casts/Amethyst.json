@@ -1,0 +1,4 @@
+{
+  "parts": [{"mesh": "clutter/gemstones/amethyst", "at": [0, 0, 0], "own": true, "colours": false}],
+  "material": "Stone"
+}

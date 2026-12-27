@@ -197,8 +197,8 @@ public class HallRoomsAuditTests
 
     [Theory]
     [InlineData(270)]
-    [InlineData(200)]
-    [InlineData(340)]
+    [InlineData(230)]
+    [InlineData(310)]
     public void A_lectern_that_shows_its_book_to_who_comes_in(float turn) => Assert.Empty(WithLectern(turn));
 
     [Theory]
@@ -207,7 +207,40 @@ public class HallRoomsAuditTests
     [InlineData(179)]
     [InlineData(359)]
     [InlineData(185)]
+    [InlineData(200)] // seen, but from the side
+    [InlineData(340)]
     public void A_lectern_that_hides_its_book_from_who_comes_in(float turn) => Assert.Contains(WithLectern(turn), p => p.Contains("does not show its book to whoever comes into the room west"));
+
+    /// The one of the whole hall is an activator. At its place, seen from the stairs of the castle, the main way in, then from the door of the armory.
+    IReadOnlyList<string> WithMaster(float turn)
+    {
+        var plugin = PatchOf("HearthfireDolls");
+        var lectern = new PlacedObject(new FormKey(plugin.ModKey, 0x800), SkyrimRelease.SkyrimSE)
+        {
+            Placement = new Placement { Position = hall.Reference.Placement.Position + new P3Float(112, -2357, 0), Rotation = new(0, 0, turn * MathF.PI / 180) }, VirtualMachineAdapter = Scripts.Attach("BSC_RegisterStand"),
+        };
+        return With(plugin, lectern);
+    }
+
+    [Fact]
+    public void The_lectern_of_the_hall_that_shows_its_book_from_the_stairs() => Assert.Empty(WithMaster(345));
+
+    [Theory]
+    [InlineData(315, "does not show its book to whoever comes into the room exhibition by stairs")] // that of 0.4.2
+    [InlineData(20, "turns its back to whoever comes into the room exhibition by armory")]
+    public void The_lectern_of_the_hall_that_is_turned_away(float turn, string problem) => Assert.Contains(problem, Assert.Single(WithMaster(turn)));
+
+    [Fact]
+    public void A_lectern_with_its_back_to_a_doorway_that_leads_round()
+    {
+        var plugin = PatchOf("LovecraftBooks");
+        var lectern = new PlacedObject(new FormKey(plugin.ModKey, 0x800), SkyrimRelease.SkyrimSE)
+        {
+            Placement = new Placement { Position = hall.Reference.Placement.Position + new P3Float(-1049, 1467, 0), Rotation = new(0, 0, 43 * MathF.PI / 180) },
+        };
+        lectern.Base.SetTo(Lectern.Model);
+        Assert.Contains("turns its back to whoever comes into the room northwest by banquetWest", Assert.Single(With(plugin, lectern)));
+    }
 
     [Fact]
     public void A_chest_in_a_doorway_that_closes() => Assert.Contains(WithChest("HearthfireDolls", DeepPassage), p => p.Contains("stands in the doorway westNorth"));

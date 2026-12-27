@@ -195,8 +195,9 @@ sealed class PlacementCheck
             Mount.Ceiling => (new[] { Vector3.UnitZ }, RestingGap, 0),
             _ => (new[] { -Vector3.UnitZ }, RestingGap, FootHeld),
         };
-        float gap = sides.Min(side => Gap(index, piece, side, share, review.Mount == Mount.Ceiling ? float.PositiveInfinity : Sunk));
-        return gap <= allowed || (review.Stacks && IsStacked(index, piece)) || (review.Hangs && Gap(index, piece, Vector3.UnitZ, 0, float.PositiveInfinity) <= RestingGap) ? null : gap;
+        var body = review is { Mount: Mount.Stands, Up: "+Z" } && IsSmall(piece) ? piece.Standing : piece.Body;
+        float gap = sides.Min(side => Gap(index, body, side, share, review.Mount == Mount.Ceiling ? float.PositiveInfinity : Sunk));
+        return gap <= allowed || (review.Stacks && IsStacked(index, piece)) || (review.Hangs && Gap(index, piece.Body, Vector3.UnitZ, 0, float.PositiveInfinity) <= RestingGap) ? null : gap;
     }
 
     /// <summary>What this room holds and the same one with less in it no longer does, whoever placed it: a level of detail took the table from under the bowl. A copy is
@@ -226,7 +227,7 @@ sealed class PlacementCheck
     /// <summary>How close a piece that goes was to the ones it may have held.</summary>
     const float Beside = 6;
 
-    bool Rests(int index) => Gap(index, pieces[index], -Vector3.UnitZ, FootHeld, Sunk) <= RestingGap || Lies(index, pieces[index]);
+    bool Rests(int index) => Gap(index, pieces[index].Body, -Vector3.UnitZ, FootHeld, Sunk) <= RestingGap || Lies(index, pieces[index]);
 
     bool Touches(int index)
     {
@@ -248,15 +249,16 @@ sealed class PlacementCheck
             && foot - Solid.Bounds(pieces[i].Body).High.Z is <= RestingGap and >= -Sunk);
     }
 
+    /// <param name="body">Of the piece, or the part of it that is to be held.</param>
     /// <param name="share">Part of that side that must have something behind it.</param>
     /// <param name="sunk">How deep the piece may be inside what holds it: a chain goes a long way into a vault.</param>
-    float Gap(int index, Piece piece, Vector3 side, float share, float sunk)
+    float Gap(int index, IReadOnlyList<Vector3> body, Vector3 side, float share, float sunk)
     {
-        if (piece.Body.Count == 0) return 0; // A trigger shows nothing: nothing can be missing behind it.
-        float edge = piece.Body.Max(p => Vector3.Dot(p, side));
-        float depth = edge - piece.Body.Min(p => Vector3.Dot(p, side));
+        if (body.Count == 0) return 0; // A trigger shows nothing: nothing can be missing behind it.
+        float edge = body.Max(p => Vector3.Dot(p, side));
+        float depth = edge - body.Min(p => Vector3.Dot(p, side));
         float inside = float.IsInfinity(sunk) ? depth : Math.Clamp(depth / 2, 1, sunk);
-        var outer = Spread(Solid.Points(piece.Body).Where(p => Vector3.Dot(p, side) > edge - MathF.Max(1.5f, depth * 0.1f)).ToList());
+        var outer = Spread(Solid.Points(body).Where(p => Vector3.Dot(p, side) > edge - MathF.Max(1.5f, depth * 0.1f)).ToList());
         if (float.IsInfinity(sunk)) outer.AddRange(outer.SelectMany(p => new[] { p + new Vector3(Joint, Joint, 0), p - new Vector3(Joint, Joint, 0) }).ToList());
         var distances = outer.Select(p => space.Cast(p - side * inside, side, float.PositiveInfinity, index).Distance - inside - (edge - Vector3.Dot(p, side))).OrderBy(d => d).ToList();
         return distances[(int)(share * (distances.Count - 1))];

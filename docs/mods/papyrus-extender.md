@@ -110,6 +110,10 @@ carousel fish, the body of the Argonian).
 - **Left as they are**, 8 small lights: two glows of Bonsai 1, five fireflies of the Giant jar, the embers of the hookah. Each shares its name with a shape
   before it. The name `bug` does reach the fifth firefly of the Giant jar, but would hide the insect with its light: kept on purpose.
 
+**Two kinds of shapes do turn to glass and look odd in it.** A picture on a flat pane, that only its texture cuts out: the glass has its own texture, and the whole pane shows. A shape painted by the points of its model: the game multiplies any texture by them, that of the glass too, and
+nothing in the extender takes them away. That is the likely cause of the coloured phials that the player saw, from what the models have different; not proven in game. Both are hidden by name when they are a detail. When they are the piece itself, a recipe of `assets/meshes/BSC/Casts` with
+[`"colours": false`](../../tools/containers/README.md#recipe) gives a copy without colours, from the models of the game alone.
+
 `tools/scenery.ps1 -Textures` reads the meshes and refuses a cast with a visible shape that cannot turn to glass, a name that the mesh does not
 have, and another number of lights than the accepted one ([scenery](../../tools/scenery/README.md#glass)).
 

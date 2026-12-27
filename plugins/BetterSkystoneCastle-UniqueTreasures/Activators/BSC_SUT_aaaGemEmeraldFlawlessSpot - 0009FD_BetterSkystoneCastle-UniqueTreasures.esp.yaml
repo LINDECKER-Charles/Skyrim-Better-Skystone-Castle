@@ -20,9 +20,11 @@ Name:
   TargetLanguage: English
   Value: Leviathan Emerald
 Model:
-  File: Clutter\Gemstones\Emerald.nif
+  File: BSC\Casts\Emerald.nif
   AlternateTextures:
-  - Name: EmeraldBottom01
+  - Name: EmeraldTop:0 0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+  - Name: EmeraldBottom01 1
     NewTexture: 000897:BetterSkystoneCastle.esp
     Index: 1
 ActivateTextOverride:

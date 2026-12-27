@@ -30,7 +30,12 @@ sealed record CollectionLayout(string Patch, string Tag, string Title, Collectio
     /// <param name="Turn">In degrees, clockwise.</param>
     /// <param name="Hangs">Its top hangs from there instead.</param>
     /// <param name="Moved">An earlier version had it elsewhere: a save keeps it there without this.</param>
-    public sealed record Stand(string Item, float[] At, float Turn = 0, float Scale = 1, bool Hangs = false, bool Moved = false);
+    /// <param name="Cast">Stands for the item while it is not there, for one whose own model would not make a good glass.</param>
+    public sealed record Stand(string Item, float[] At, float Turn = 0, float Scale = 1, bool Hangs = false, bool Moved = false, Plain Cast = null);
+
+    /// <param name="Mesh">A model of ours, under meshes\, of the size of the item.</param>
+    /// <param name="Shapes">The names of its shapes, in their order.</param>
+    public sealed record Plain(string Mesh, string[] Shapes);
 
     public string Plugin => $"BetterSkystoneCastle-{Patch}.esp";
 

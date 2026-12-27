@@ -188,7 +188,7 @@ collision. `DIntRCenter01` of the base game is such a block.
 
 ### Over the edge
 
-"Floats" lets a piece stand as soon as a fifth of its foot rests on something: feet are hollow and floors are rough. A register that hangs a fifth of
+"Floats" lets a piece stand as soon as a fifth of its foot rests on something: feet are hollow and floors are rough. Shapes that a level cut of 3 units parts from a bigger rest above them are not its foot: a bottled ship stood on three sails lost under its bottle. A register that hangs a fifth of
 its width over its desk passes there. `EdgeCheck.cs` looks at the underside from below, on a grid of 24 points along the longest side:
 
 - the foot is the part of the underside that is at most 3 units, or 6 % of the height, above the lowest point. The arms of a candlestick, the belly of a pot, the back of a
@@ -389,5 +389,6 @@ problem when it is ours (`meshes\BSC\`): the build lacks it.
 | *model* is not built | One of ours is missing: run `tools/build.ps1`, without `-WithoutContainers` |
 | *template*: *model* is missing, has no lit shape of type *n*, or has an opacity of 1 | Nothing would turn to glass, or the glass would not be see-through |
 | *shape* of *model* cannot turn to glass | It would show opaque: hide it by name, or take another model |
+| *shape* of *model* looks odd in glass | It is a flat pane that only its texture cuts out, and would show whole; or its points are painted, more than 0.45 away from grey, and the glass would keep the colour. Hide it by name, or take a copy without colours. For a unique item or a piece of the showroom, a note: a claw is its gem |
 | hides *name*, which *model* does not have | The name is wrong, or the mod changed its model |
 | *n* shapes named *shape* stay opaque, *m* were accepted | The list `Accepted` of `GlassCheck.cs` no longer describes the cast |

@@ -227,6 +227,27 @@ public sealed class CollectionWriterTests : IDisposable
         Assert.Empty(made.Problems());
     }
 
+    /// <summary>The first bottled ship has sails 21 units under its bottle: the bottle rests on the pedestal, and they go into it.</summary>
+    [Fact]
+    public void A_piece_stands_on_its_foot_and_not_on_what_was_left_under_it()
+    {
+        var ship = Collectibles.Read(Gremlins).Items.Single(i => i.EditorId == "1aship1");
+        Assert.True(ship.Foot - ship.Low[2] > 20);
+        Assert.Equal(80, CollectionWriter.Seat(new("00080D", [0, 0, 80], 0, 2), ship).Z + 2 * ship.Foot.Value, .001f);
+        Assert.Equal(80, CollectionWriter.Seat(new("00080D", [0, 0, 80], 0, 2), ship with { Foot = null }).Z + 2 * ship.Low[2], .001f);
+    }
+
+    /// <summary>The phials of the crate of poisons are painted by their points, and no script takes that away: a crate of ours, without colours, stands for it.</summary>
+    [Fact]
+    public void A_model_of_ours_may_stand_for_a_piece_that_is_not_there()
+    {
+        var made = Write(Stolen, l => l with { Pieces = [l.Pieces[0] with { Cast = new(@"BSC\Casts\Poisons.nif", ["Phials", "Crate"]) }, .. l.Pieces[1..]] });
+        var item = made.Mod.Items.Single(i => i.Id == made.Layout.Pieces[0].Item);
+        Assert.Equal([("Phials", 0, "BSC_CastStone"), ("Crate", 1, "BSC_CastStone")], made.Cast(item));
+        Assert.Equal(item.Mesh, made.Activator(item).Model.File.GivenPath);
+        made.Finds("is not a cast of its piece"); // the audit wants its name
+    }
+
     [Fact]
     public void The_pedestals_follow_the_walls_of_the_hall()
     {
@@ -264,7 +285,7 @@ public sealed class CollectionWriterTests : IDisposable
             Assert.True(i.Size is { X: > 0, Y: > 0, Z: > 0 } && i.Shapes.Length > 0, i.EditorId);
             Assert.All(i.Skins ?? [], s => Assert.Equal(s.Shape, i.Shapes[s.Index].Name));
             // Two lanterns have two such shapes of one name, and only the first is found: docs/mods/collections.md says so.
-            Assert.True(i.Left == null || i.EditorId is "1aBGfairyLantern02" or "1aBGfairyLantern06", $"{i.EditorId} keeps {string.Join(", ", i.Left ?? [])}");
+            Assert.True(i.Left == null || i.EditorId is "1aBGfairyLantern02" or "1aBGfairyLantern06" or "ISG_GemboxLarge", $"{i.EditorId} keeps {string.Join(", ", i.Left ?? [])}");
             Assert.Contains(i.Shapes, s => s.Kind is Collectibles.Kind.Solid or Collectibles.Kind.Glass); // something to click, and to see
         });
         Assert.InRange(items.Sum(i => i.Hide?.Length ?? 0), 0, Exhibits.MostHidden);

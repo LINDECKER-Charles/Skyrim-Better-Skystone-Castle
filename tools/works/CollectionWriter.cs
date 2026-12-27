@@ -55,7 +55,7 @@ static class CollectionWriter
     public static P3Float Seat(CollectionLayout.Stand piece, Collectibles.Item item)
     {
         var middle = (item.Bottom + item.Top) / 2 * piece.Scale;
-        var held = new P3Float(middle.X, middle.Y, (piece.Hangs ? item.Top.Z : item.Bottom.Z) * piece.Scale);
+        var held = new P3Float(middle.X, middle.Y, (piece.Hangs ? item.Top.Z : item.Foot ?? item.Bottom.Z) * piece.Scale);
         return new P3Float(piece.At[0], piece.At[1], piece.At[2]) - Geometry.Rotated(held, new(0, 0, piece.Turn * Geometry.Degree));
     }
 
@@ -109,9 +109,9 @@ static class CollectionWriter
             var piece = Record($"piece:{id}", name + item.EditorId, item, "Take", Dressed(item));
             piece.VirtualMachineAdapter = Scripts.Attach("BSC_CollectionPiece", Scripts.Of("Item", entry), Scripts.Of("Vault", vault), Scripts.Of("NotOwnedMessage", Say("NotOwned")));
             var cast = Record($"cast:{id}", name + item.EditorId + "Spot", item, "Place",
-                Exhibits.Cast(item.Mesh, item.Shapes.Select(s => (s.Name, s.Kind == Collectibles.Kind.Wall ? (FormKey?)null : Named<ITextureSetGetter>(s.Goes ? Exhibits.Clear : Exhibits.Stone))).ToList()));
+                place.Cast is { } plain ? Exhibits.Cast(plain.Mesh, plain.Shapes.Select(s => (s, (FormKey?)Named<ITextureSetGetter>(Exhibits.Stone))).ToList()) : Exhibits.Cast(item.Mesh, item.Shapes.Select(s => (s.Name, s.Kind == Collectibles.Kind.Wall ? (FormKey?)null : Named<ITextureSetGetter>(s.Goes ? Exhibits.Clear : Exhibits.Stone))).ToList()));
             cast.VirtualMachineAdapter = Scripts.Attach("BSC_CollectionSpot", Scripts.Of("Item", entry), Scripts.Of("Vault", vault), Scripts.Of("NotCarriedMessage", Say("NotCarried")));
-            hidden.AddRange((item.Hide ?? []).Select(shape => (cast.FormKey, shape)));
+            if (place.Cast == null) hidden.AddRange((item.Hide ?? []).Select(shape => (cast.FormKey, shape)));
 
             var real = Exhibits.ShowPiece(plugin, cell, $"ref:{id}", piece.FormKey, layout.From + Seat(place, item), new(0, 0, place.Turn * Geometry.Degree), place.Scale);
             if (place.Moved) plugin.Fix(cell, real, $"fixture:{id}");
