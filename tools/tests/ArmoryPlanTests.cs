@@ -11,6 +11,17 @@ public class ArmoryPlanTests
     static readonly Uniques.Catalogue Catalogue = Uniques.Read();
     static readonly ArmoryPlan.Room Plan = ArmoryPlan.Read();
 
+    /// <summary>The great dragon at the bottom is walked around: its wings alone are 500 wide, and none of it lies before the last stair.</summary>
+    [Fact]
+    public void The_dragon_leaves_the_foot_of_the_last_stair_free()
+    {
+        var stair = Plan.Flights.Single(f => f.Key == "third");
+        var foot = new System.Numerics.Vector2(stair.At[0], stair.At[1] - stair.Run);
+        var bones = DeepArmoryWriter.Read().Pieces.Where(p => p.Key.StartsWith("dragons:bones:")).ToList();
+        Assert.Equal(8, bones.Count);
+        Assert.All(bones, b => Assert.True(System.Numerics.Vector2.Distance(foot, new(b.At[0], b.At[1])) > 400, b.Key));
+    }
+
     [Fact]
     public void The_room_keeps_to_its_plan() => Assert.Empty(ArmoryPlan.Problems(Plan, DeepArmoryWriter.Read(), Catalogue));
 
