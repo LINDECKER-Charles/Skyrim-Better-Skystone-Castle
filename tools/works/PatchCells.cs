@@ -42,8 +42,9 @@ static class PatchCells
             bool furnished = ShardMapWriter.Furnish(patch, main);
             var changed = Follow(patch, castle, main);
             int led = Exhibits.LeadAll(patch);
+            bool hinted = Hints.Write(patch, main.ModKey);
             string output = Path.Combine(folder, Path.GetFileName(file));
-            if (!furnished && changed.Count == 0 && led == 0)
+            if (!furnished && changed.Count == 0 && led == 0 && !hinted)
             {
                 File.Copy(file, output, true);
                 continue;
@@ -65,7 +66,9 @@ static class PatchCells
         foreach (var (layout, mod) in collections)
         {
             var own = FormKeyStore.OfPatch(Path.Combine(keys, layout.Patch + ".json"), ModKey.FromFileName(layout.Plugin));
+            Hints.Reserve(own, layout.Patch);
             var patch = CollectionWriter.Write(layout, mod, before, own);
+            Hints.Write(patch, before[^1].ModKey);
             Save(patch, before.Select(m => m.ModKey).Append(ModKey.FromFileName(mod.Plugin)), Path.Combine(folder, layout.Plugin));
             own.Save();
             Console.WriteLine($"{layout.Plugin}: {layout.Pieces.Length} pieces of {mod.Plugin}, {own.Unused.Count} FormIDs no longer used, next {own.NextFormID:X6}");

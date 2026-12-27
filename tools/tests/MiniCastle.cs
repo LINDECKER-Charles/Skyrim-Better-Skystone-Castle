@@ -178,6 +178,7 @@ sealed class MiniCastle
         AddGlass();
         AddArcanaeum();
         AddShards();
+        AddHints();
         AddPage();
         AddVendor();
         Progress = ProgressWriter.Write(Main, keys);
@@ -595,6 +596,16 @@ sealed class MiniCastle
         shown = Place(Patch, ShardRoom, id + 0x10, name + "Light", piece.FormKey, false);
         shown.EnableParent = PluginBuilder.Follow(marker.FormKey);
         return marker;
+    }
+
+    /// <summary>Where the duck and the shards are, by the real writer.</summary>
+    public static readonly Hints.Book DuckHints = new("Ducks", new() { ["000805"] = new("On the pond.", "the pond", 0) }, "C00"),
+        YardHints = new("Skyshards", new() { ["Yard01"] = new("Behind the barn.", "the barn", 0), ["Yard02"] = new("On the roof.", "the roof", 1) }, "900");
+
+    void AddHints()
+    {
+        Hints.WriteCollection(Patch, DuckHints, Hints.WriteLink(Builder));
+        Hints.WriteShards(Patch, YardHints);
     }
 
     void AddPage()

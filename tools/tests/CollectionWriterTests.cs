@@ -120,7 +120,7 @@ public sealed class CollectionWriterTests : IDisposable
         Assert.Contains(made.Mod.Items.SelectMany(i => i.Shapes), s => s.Kind == Collectibles.Kind.Wall);
         var hidden = made.Placed("HiddenShapes");
         Assert.Equal(made.Mod.Items.SelectMany(i => i.Hide ?? []), MiniCastle.Property<ScriptStringListProperty>(hidden, "Shapes").Data);
-        Assert.Equal(hidden.FormKey, made.Placed("ChestSpot").LinkedReferences.Single().Reference.FormKey);
+        Assert.Equal(hidden.FormKey, made.Placed("ChestSpot").LinkedReferences.Single(l => l.KeywordOrReference.IsNull).Reference.FormKey);
         Assert.Equal(made.Placed("ChestSpot").FormKey, made.Placed("Chest").LinkedReferences.Single().Reference.FormKey);
     }
 
@@ -295,6 +295,8 @@ sealed class MiniCollection
         AddToMain();
         Keys = FormKeyStore.OfPatch(keyFile, ModKey.FromFileName(Layout.Plugin));
         Patch = CollectionWriter.Write(Layout, Mod, Before, Keys);
+        var hints = Layout.Pieces.Select(p => Layout.Item(p, Mod.Plugin).IDString()).Order().Select((id, i) => (Id: id, Hint: new Hints.Hint("Behind the barn.", "the barn", i)));
+        Hints.WriteCollection(Patch, new(patch, hints.ToDictionary(h => h.Id, h => h.Hint), "E00"), new(castle.Main.ModKey, Hints.LinkId));
     }
 
     public Collectibles Mod { get; }

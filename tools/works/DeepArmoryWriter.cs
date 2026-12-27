@@ -134,7 +134,7 @@ sealed class DeepArmoryWriter
         // A replica belongs to no quest, whatever its original does.
         var known = catalogue.Items.SelectMany(i => i.Forms.Select(f => (Form: f, Marked: i.QuestItem && f != i.Copy))).ToDictionary(f => f.Form, f => f.Marked);
         var marks = new QuestMarks(masters, known.Keys.ToHashSet());
-        var chests = new UniqueWriter(plugin, cell, Origin, catalogue, models, form => marks.Of(form, known[form])).Write(shaft);
+        var chests = new UniqueWriter(plugin, cell, Origin, catalogue, models, form => marks.Of(form, known[form]), Hints.Read(Hints.Uniques)).Write(shaft);
         if (catalogue.Enabled) new ReplicaWriter(plugin, cell, Origin, replicas, catalogue).Write(chests);
     }
 

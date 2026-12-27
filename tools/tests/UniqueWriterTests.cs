@@ -298,6 +298,8 @@ static class MiniUniques
         var room = new DeepArmoryWriter.Shaft(null, [], [], [], [], [], [], [], [], Glass: [0, 0, -300],
             Bays: [.. Enumerable.Range(0, walls).Select(i => new DeepArmoryWriter.Bay($"w{i}", "wall", "war", [300 * i, 500, 0], [200, 24, 200])), new("t", "case", "war", [0, 900, 80], [100, 40, 40], Moved: 2)],
             Desks: [new("war", [400, 400, 0])], Coffers: [new("men", [500, 400, 0], Moved: 2)], Register: Register);
-        new UniqueWriter(castle.Builder, castle.Hall, MiniCastle.Here, catalogue, Models, item => item == Rock ? [MiniCastle.RockQuest] : null).Write(room);
+        new UniqueWriter(castle.Builder, castle.Hall, MiniCastle.Here, catalogue, Models, item => item == Rock ? [MiniCastle.RockQuest] : null, HintsOf(catalogue)).Write(room);
     }
+
+    public static Hints.Book HintsOf(Uniques.Catalogue catalogue) => new(Hints.Uniques, catalogue.Items.ToDictionary(i => i.Key, i => new Hints.Hint($"{i.Name}: under the bridge.", "the bridge")));
 }
