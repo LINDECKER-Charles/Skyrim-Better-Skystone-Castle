@@ -9,12 +9,13 @@ namespace CastleTests;
 /// <summary>A hung cloth goes through nothing at any moment of its animation, and hangs where its bones carry it.</summary>
 public class ClothTests
 {
-    const string Banner = "banner", Rod = "rod";
+    const string Banner = "banner", Rod = "rod", Suit = "suit";
 
     static readonly Reviews Seen = new(new Dictionary<string, Review>
     {
         [ThemedRoom.Path("shell")] = new(Mount.Room),
         [ThemedRoom.Path("table")] = new(Mount.Stands),
+        [ThemedRoom.Path(Suit)] = new(Mount.Worn, "-Y"),
         [ThemedRoom.Path("flame")] = new(Mount.Free),
         [ThemedRoom.Path(Banner)] = new(Mount.Wall, "-Y", Gap: 24),
         [ThemedRoom.Path(Rod)] = new(Mount.Wall, "-Y", Bears: true),
@@ -66,6 +67,27 @@ public class ClothTests
         Hang(12);
         room.Place(room.Block("table", new(-20, -10, 0), new(20, 10, 130)), new(0, ThemedRoom.Half - 24, 0));
         Assert.Contains("goes through table", Assert.Single(Judge().Cut));
+    }
+
+    /// Between the wall and a banner drawn 45 units from it, then before the banner, then behind a board that already hides it.
+    [Theory]
+    [InlineData(20, false, true)]
+    [InlineData(80, false, false)]
+    [InlineData(20, true, false)]
+    public void A_cloth_hides_nothing_on_show(float fromWall, bool hasBoard, bool isHidden)
+    {
+        Hang(45);
+        room.Place(room.Block(Suit, new(-15, -5, 0), new(15, 5, 120)), new(0, ThemedRoom.Half - fromWall, 20));
+        if (hasBoard) room.Place(room.Block("table", new(-20, -1, 0), new(20, 1, 130)), new(0, ThemedRoom.Half - 29, 15));
+        Assert.Equal(isHidden, Problems().Any(p => p.Contains("hangs before suit")));
+    }
+
+    [Fact]
+    public void A_banner_that_nothing_moves_hides_nothing_on_show_either()
+    {
+        room.Place(room.Block(Banner, new(-30, -2, -100), new(30, 2, 0)), new(0, ThemedRoom.Half - 45, 200));
+        room.Place(room.Block(Suit, new(-15, -5, 0), new(15, 5, 120)), new(0, ThemedRoom.Half - 20, 20));
+        Assert.Contains(Problems(), p => p.Contains("hangs before suit"));
     }
 
     [Fact]
