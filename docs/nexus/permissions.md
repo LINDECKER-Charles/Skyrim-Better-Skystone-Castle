@@ -92,7 +92,7 @@ name the game's own model (`dlc02\dungeons\dwemer\clutter\dweplatformgear01.nif`
 
 ## Copies of game geometry
 
-Some recipes of [`assets/`](../../assets) name a `mesh` of the base game or its expansions: the containers, the unique items, the shelves of the
+Some recipes of [`assets/`](../../assets) name a `mesh` of the base game or its expansions: the containers, the unique items, the shelves, stairs, rails and weapon boards of the
 Deep Armory, the rack of the showroom, the models of the Great Library and the goods that rise while the castle sorts
 ([`assets/meshes/BSC/Show`](../../assets/meshes/BSC/Show)). The shapes are read from the game when the models are built and are not
 in this repository; the built models carry a copy of them.
