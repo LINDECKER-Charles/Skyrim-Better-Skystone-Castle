@@ -23,7 +23,10 @@ sealed class MiniHousehold
     public PlacedObject CookHired { get; }
     public PlacedObject Contract { get; }
 
-    /// <summary>On while the cook is hired: takes the contract off the boards.</summary>
+    /// <summary>What the player sees on the board, behind the contract.</summary>
+    public PlacedObject Page { get; }
+
+    /// <summary>On while the cook is hired: takes the contract and the page off the boards.</summary>
     public PlacedObject PageGone { get; }
 
     /// <summary>The castle accounts, that call the people hired and end their contracts.</summary>
@@ -66,6 +69,9 @@ sealed class MiniHousehold
         PageGone = plugin.PlaceHidden(hall, here, "marker:hired:Cook", "BSC_HiredCook", disabled: true);
         Lead(CookHired, PageGone);
         Contract.EnableParent = PluginBuilder.Follow(PageGone.FormKey, opposite: true);
+        var sheet = plugin.Add(new Static(plugin.Key("stat:Page"), Release) { EditorID = "BSC_PageOfTheCook", Model = new Model { File = "thing.nif" }, ObjectBounds = PluginBuilder.Bounds(-1, -1, -1, 1, 1, 1) });
+        Page = plugin.Place(hall, "page:Cook", sheet.FormKey, here, default);
+        Page.EnableParent = PluginBuilder.Follow(PageGone.FormKey, opposite: true);
 
         Guest = plugin.PlacePerson(hall, "guest:Bed", "BSC_GuestBed", npc, here, 0);
         GuestRoom = Place("room", "BSC_GuestRoom", Scripts.Of("Quarters", section), Scripts.Of("NoQuartersMessage", wait), Scripts.Of("Guests", new[] { Guest.FormKey }), Scripts.Of("Rents", new[] { 10 }), Scripts.Of("Spendings", new[] { 5 }), Scripts.Of("Tips", new[] { 0 }),

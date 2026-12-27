@@ -33,6 +33,9 @@ sealed class MiniVips
     public Quest Hold { get; }
     public Package Held { get; }
 
+    /// <summary>The plate of the first bed.</summary>
+    public PlacedObject Plaque { get; private set; }
+
     /// <summary>The spell in a book.</summary>
     public PlacedObject Tome { get; }
     public Book Book { get; }
@@ -128,6 +131,8 @@ sealed class MiniVips
         var placed = plugin.Place(hall, "ref:vip:plaque" + bed, activator, here, default, persistent: true);
         placed.VirtualMachineAdapter = Scripts.Attach("BSC_VipPlaque", Scripts.Of("House", Quest.FormKey), Scripts.Of("Bed", bed),
             Scripts.Of("Menu", plugin.MessageAbout(Quest.FormKey, $"Vip0{bed + 1}", "BSC_MenuVip" + (bed + 1), $"The bed of <Alias=Vip0{bed + 1}>.", "Bed", "Send for them", "End their stay", "Leave")));
+        plugin.Fix(hall, placed, "vip:spot:plaque" + bed);
+        Plaque ??= placed;
         return placed.FormKey;
     }
 

@@ -634,6 +634,15 @@ public class AuditTests
         Finds("Cook still has a page on the boards once hired");
     }
 
+    /// <summary>The contract goes, and the sheet of paper stays on the board: it follows nothing, or stands elsewhere.</summary>
+    [Theory, InlineData(false), InlineData(true)]
+    public void A_page_that_is_still_seen_once_they_are_hired(bool elsewhere)
+    {
+        if (elsewhere) castle.Household.Page.Placement.Position += new P3Float(200, 0, 0);
+        else castle.Household.Page.EnableParent = null;
+        Finds("Cook still has a page to see on the boards once hired");
+    }
+
     [Fact]
     public void A_page_that_nobody_can_read()
     {
@@ -955,6 +964,15 @@ public class AuditTests
     }
 
     // ---- VIP Quarters
+
+    /// <summary>A save of the first builds keeps the plates turned towards the wall.</summary>
+    [Fact]
+    public void A_plate_that_nothing_turns_back()
+    {
+        castle.Vips.Plaque.LinkedReferences.Clear();
+        castle.Vips.Plaque.VirtualMachineAdapter.Scripts.RemoveAll(s => s.Name == "BSC_Fixture");
+        Finds("the plate of bed 1 stays where a save has it");
+    }
 
     [Fact]
     public void A_hold_that_another_mod_outranks()

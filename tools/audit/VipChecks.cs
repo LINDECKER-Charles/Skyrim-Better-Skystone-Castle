@@ -33,6 +33,9 @@ sealed class VipChecks
         var nights = checks.house.Many("Nights");
         if (plaques.Count != spots.Count || nights.Count != spots.Count) report.Problem("the plates or the nights of the VIP Quarters do not line up with the beds");
         else for (int bed = 0; bed < spots.Count; bed++) checks.CheckBed(bed, spots[bed], plaques[bed], nights[bed]);
+        // The saves of the first builds have them all turned towards the wall.
+        foreach (var (plaque, bed) in plaques.Select((p, bed) => (p, bed + 1)))
+            if (plugins.Links.TryResolve<IPlacedObjectGetter>(plaque, out var plate) && WayBack.Of(plugins, plate, turned: true) == null) report.Problem($"the plate of bed {bed} stays where a save has it");
 
         // The configuration menu takes the owners by their rank among the aliases, all at once.
         if (!checks.quest.Aliases.Take(spots.Count).Select(a => (int)a.ID).SequenceEqual(Enumerable.Range(0, spots.Count)))
