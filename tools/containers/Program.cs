@@ -24,6 +24,7 @@ static class ContainersProgram
         var store = new SkinStore(Path.Combine(sources, "..", "materials"));
         var library = new Library(assets, data, Sources.Load(assets, sources), files, store);
         var (meshes, writer) = (new MeshReader(files), new MeshWriter(files));
+        var fronts = Fronts.Load(assets);
         var progress = new Progress(assets, data, library.Fallbacks);
         foreach (var recipe in Outputs.Materials(assets))
             progress.Try(recipe, () =>
@@ -41,7 +42,7 @@ static class ContainersProgram
                 if (Outputs.IsTexture(built)) TextureRecipe.Load(recipe).Write(file);
                 else
                 {
-                    var made = library.Settled(Recipe.Load(recipe), built, meshes);
+                    var made = library.Settled(fronts.Check(Recipe.Load(recipe)), built, meshes);
                     writer.Write(Path.GetFileNameWithoutExtension(built), Assembly.Build(made, meshes), file, new(made.Imports, made.Turned, made.Hangings, made.Domes, made.Hulls, library, Outputs.TexturesOf(built)));
                 }
                 Console.WriteLine($"built {built}");

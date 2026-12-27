@@ -178,8 +178,9 @@ sealed record Flight(float[][] Edges, float Depth)
 /// <param name="Within">Box of the model to keep, in its own coordinates: x, y, z of two opposite corners. All of it when left out.</param>
 /// <param name="Stretch">Times it is longer along each of its own axes, before it is turned: a bay of railing as long as the way it closes.</param>
 /// <param name="Slope">How much it rises for each unit along x, and along y, once turned: a railing that follows a stair. What stood upright still does.</param>
+/// <param name="Loose">Lies as it fell, or turns in the air: any of its sides may show (<see cref="Fronts"/>).</param>
 sealed record Part(string Mesh, float[] At, float[] Turn = null, float Scale = 1, string[] Without = null, Dictionary<string, string> Skins = null, bool Own = false, float Detail = 1, bool Mannequin = false, float[] Within = null, GlassLook Glass = null,
-    float[] Stretch = null, float[] Slope = null)
+    float[] Stretch = null, float[] Slope = null, bool Loose = false)
 {
     public string File => GameFiles.ModelPath(Mesh + ".nif");
 
