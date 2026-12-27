@@ -110,6 +110,7 @@ Copy-Item local.settings.example.json local.settings.json   # fill in your paths
 - **100 Demon Skulls** ([Nexus 159426](https://www.nexusmods.com/skyrimspecialedition/mods/159426)): dwelker91.
 - **Skyshards** ([Nexus 60748](https://www.nexusmods.com/skyrimspecialedition/mods/60748)): Deadmano; ESL version ([Nexus 115820](https://www.nexusmods.com/skyrimspecialedition/mods/115820)): WhereDeadAngelsLie.
 - **Diziet's Player Home Bath Undressing for SkyrimSE** ([Nexus 30265](https://www.nexusmods.com/skyrimspecialedition/mods/30265)): diziet, after the scripts of psychoslaphead.
+- **Nether's Follower Framework** ([Nexus 55653](https://www.nexusmods.com/skyrimspecialedition/mods/55653)): netherworks. **Dracula's Castle** ([Nexus 53976](https://www.nexusmods.com/skyrimspecialedition/mods/53976)): ayrasci - thedarkone1047. Optional: their followers can be sent to the VIP Quarters.
 - Works in the public domain, under CC0 or CC BY 4.0, that some of our models and textures come from: [credits](docs/CREDITS.md).
 - Every mod integrated later is credited here and in [`docs/mods/`](docs/mods/README.md).
 

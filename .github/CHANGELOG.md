@@ -25,7 +25,8 @@ that visit.
 
 - **Once someone is hired, their page leaves the notice boards**, in existing saves too. It comes back if they are dismissed or die. Someone who died can be hired again: what they carried waits in the sideboard
   of gifts.
-- **Followers sent to the VIP Quarters leave your service and arrive at once**, whichever mod they come from. People of the castle who follow you can be sent there too; the others go back to their post.
+- **Followers sent to the VIP Quarters leave your service and arrive at once**, whichever mod they come from: Nether's Follower Framework and Leo Belmont of
+  [Dracula's Castle](../docs/mods/draculas-castle.md), by ayrasci - thedarkone1047, have their own way out. People of the castle who follow you can be sent there too; the others go back to their post.
 - **Deep Armory: each of the six collection chests is a real chest** with its own decoration, from Imperial helmets to Daedric arms. What you stored is untouched.
 - **Every bookcase of the Crafting Wing library opens the same Books and Notes storage.** What you stored is untouched.
 - **The bath of the Company Hall is filled again.** Guests bathe there, and clothes come off by themselves, with or without the undressing mods. Its weapon racks stand by the wall, with the weapons that hung on
@@ -39,14 +40,15 @@ that visit.
   holds real books, the keys hang on a backed board, the portcullises stand against a wall, and Talos stands on the floor between the two suits of armor.
 - **Pieces turned the wrong way face you:** the armor, helmets, boots and weapon plaque on the storage furniture of the Crafting Wing, the shields and helmets on the shelves of the Deep Armory, the Stone of
   Barenziah, the amethyst claws, the registers of the Collection Hall, of the Lovecraft library and of the treasury.
-- **Glass casts:** no flat pane at the back of the fish bowls, the bug jars and the Falmer Eye, and no more colors on the crate of poisons, the red diamond, several gems and a skull before you find them.
+- **Glass casts:** no flat pane at the back of the fish bowls, the bug jars and the Falmer Eye, and no more colors on the crate of poisons, the red diamond, two gem globes, the Large Box of Gems,
+  other gems and a skull before you find them.
 - **The chests of seven collections turned their back to the room**: they face it now, in existing saves too. What is in them does not move.
 - Ship 1 no longer floats above its pedestal, and the Shield of Ysgramor lies flat against its wall.
 - The Bloodskal Blade and four other thin blades are easier to target.
 - In games begun with an early version, the name plates over the beds of the VIP Quarters face the room again.
 - The game no longer moves you when you walk into the Collection Hall. An early version needed it; nothing does any more.
-- **The room of the three doors:** no more flicker where the walls meet the doors, the three daggers lie as a fan, and the statue of Talos no longer blocks the stairs. Several walls of the decoration themes no
-  longer flicker either.
+- **The room of the three doors:** no more flicker where the walls meet the doors, the three daggers lie as a fan, and the statue of Talos no longer blocks the stairs. Several walls of the decoration themes, the
+  tower of the demon skulls and a ceiling of the Terraced Gardens no longer flicker either.
 - **Fountains:** no lamp, beam or shield of the decoration hangs on a spout any more.
 - The pink cave plants by the castle entrance no longer float: they come with their planter.
 
