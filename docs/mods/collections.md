@@ -200,8 +200,7 @@ no longer line up.
   torchbug, the love bug) borrow the mesh of another piece: see [Papyrus Extender](papyrus-extender.md#what-cannot-turn-to-glass). Eight small lights in three casts stay: Bonsai 1, the Giant jar, the hookah. So does one in two lanterns of BadGremlins, *Fairy 02* and *Fairy 06*: it shares its name with another shape, and only the first of a name is found.
 - How see-through a cast looks depends on each shape of the collectible's mesh: the extender copies the material and the shader flags of
   the glass, never the blending of a shape. Every shape becomes one-sided. Not seen in game yet.
-- The glass keeps the colours painted on the points of a shape: the phials of the crate of poisons were red and green. Eight casts are colourless copies of ours, and eight lose the painted detail. Three keep coloured gems, all that they hold or under one name:
-  the Large Box of Gems, the amethyst globe and the gemstone globe.
+- The glass keeps the colours painted on the points of a shape: the phials of the crate of poisons were red and green. Eleven casts are colourless copies of ours, and eight lose the painted detail.
 - The textures of a cast are numbered for the mesh of the collection mod. A mesh replacer in the load order (gems, jars) changes the
   shapes: with Papyrus Extender every shape still turns to glass, but a leaf that should vanish may stay or another shape vanish; without
   it, the original textures of the replaced mesh show.

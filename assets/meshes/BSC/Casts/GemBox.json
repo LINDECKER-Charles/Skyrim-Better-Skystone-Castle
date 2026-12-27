@@ -1,0 +1,28 @@
+{
+  "parts": [
+    {"mesh": "clutter/gemstones/emerald", "at": [3.0, -4.0, 9.23], "turn": [7.73, 2.06, 14.86], "own": true, "colours": false},
+    {"mesh": "clutter/gemstones/ruby", "at": [3.0, 2.0, 9.4], "turn": [0.0, 0.0, -21.0], "own": true, "colours": false},
+    {"mesh": "clutter/gemstones/falmereyegemstone01", "at": [-3.0, 1.0, 10.0], "turn": [0.0, 0.0, -32.0], "scale": 0.2, "own": true, "colours": false},
+    {"mesh": "clutter/gemstones/rubyflawed", "at": [4.0, 3.0, 11.25], "turn": [0.0, -21.0, 0.0], "own": true, "colours": false},
+    {"mesh": "clutter/gemstones/sapphireflawed", "at": [-3.0, -4.0, 10.23], "turn": [0.0, 0.0, -11.0], "own": true, "colours": false},
+    {"mesh": "clutter/gemstones/garnet", "at": [-8.8, -3.0, 9.5], "turn": [0.0, 0.0, -40.0], "own": true, "colours": false},
+    {"mesh": "clutter/gemstones/sapphire", "at": [8.0, 3.0, 10.3], "turn": [0.0, 0.0, -27.0], "own": true, "colours": false},
+    {"mesh": "clutter/gemstones/amethyst", "at": [8.0, -2.0, 10.0], "own": true, "colours": false},
+    {"mesh": "clutter/gemstones/diamond", "at": [-9.0, 4.2, 10.5], "turn": [30.15, 36.9, -24.81], "own": true, "colours": false},
+    {"mesh": "clutter/common/strongbox01", "at": [-0.0, -0.0, 0.0], "without": ["Top:0"], "own": true, "colours": false},
+    {"mesh": "clutter/common/strongbox01", "at": [0.02, 5.36, 9.79], "turn": [49.0, 0.0, 0.0], "without": ["Bottom:0"], "own": true, "colours": false},
+    {"mesh": "clutter/ingredients/clam/pearlsmall", "at": [0.1, -1.2, 9.0], "own": true, "colours": false},
+    {"mesh": "clutter/coin01", "at": [-1.0, -1.0, 8.0], "own": true, "colours": false},
+    {"mesh": "clutter/coin01", "at": [2.0, 4.0, 8.0], "turn": [0.0, 0.0, -60.0], "own": true, "colours": false},
+    {"mesh": "clutter/coin01", "at": [-2.5, 4.0, 8.5], "turn": [0.0, 0.0, -90.0], "own": true, "colours": false},
+    {"mesh": "clutter/coin01", "at": [-7.0, 2.0, 8.0], "turn": [0.0, 0.0, -10.0], "own": true, "colours": false},
+    {"mesh": "clutter/coin01", "at": [8.5, 4.5, 8.0], "turn": [0.0, 0.0, -40.0], "own": true, "colours": false},
+    {"mesh": "clutter/coin01", "at": [7.5, -0.5, 8.0], "turn": [0.0, 0.0, -20.0], "own": true, "colours": false},
+    {"mesh": "clutter/coin01", "at": [-9.0, -4.0, 8.0], "turn": [0.0, 0.0, -40.0], "own": true, "colours": false},
+    {"mesh": "clutter/coin01", "at": [-8.0, 4.6, 8.5], "turn": [0.0, 0.0, -90.0], "own": true, "colours": false},
+    {"mesh": "clutter/coin01", "at": [9.0, -4.8, 8.0], "turn": [0.0, 0.0, -100.0], "own": true, "colours": false},
+    {"mesh": "clutter/coin01", "at": [9.0, -0.0, 8.5], "turn": [0.0, 0.0, -90.0], "own": true, "colours": false},
+    {"mesh": "clutter/coin01", "at": [-0.0, -5.0, 8.5], "own": true, "colours": false}
+  ],
+  "material": "Stone"
+}
