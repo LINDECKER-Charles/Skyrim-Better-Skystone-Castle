@@ -24,15 +24,28 @@
 .PARAMETER WithoutGame
     Only the checks that need neither Skyrim nor the mods: check-repo and the tests of the tools, as in CI.
 
+.PARAMETER Changed
+    Only what the files changed since -Since can reach (tools/lib/Scope.ps1): the scenery and the levels of detail of the cells that changed and of
+    the cells their load doors lead to, the xEdit check of the plugins that changed, the stand-ins when a recipe changed, the replay of the works
+    when a plugin or the works changed. Always: the builds, check-repo, the tests of the tools, the audit, the textures and navmesh. A path that
+    no rule knows brings the whole run back. For a fix on the way; the whole run stays the one for a merge or a release.
+
+.PARAMETER Since
+    With -Changed: the revision to compare with, through its merge base with HEAD. main by default: everything the branch changed, committed or not.
+
 .EXAMPLE
     .\tools\test.ps1
+
+.EXAMPLE
+    .\tools\test.ps1 -Changed
 #>
 [CmdletBinding()]
-param([switch] $WithoutGame)
+param([switch] $WithoutGame, [switch] $Changed, [string] $Since = 'main')
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'lib\Common.ps1')
+. (Join-Path $PSScriptRoot 'lib\Scope.ps1')
 
 $layout = Get-RepoLayout
 $testDir = Join-Path $layout.Root 'work\test'
@@ -41,6 +54,20 @@ $data = Join-Path $testDir 'Data'
 $checkDir = Join-Path $testDir 'check'
 $clock = [Diagnostics.Stopwatch]::StartNew()
 $skipped = @()
+$scope = $null
+if ($Changed -and -not $WithoutGame) {
+    $scope = Get-TestScope -Changes @(Get-ChangedPaths -Root $layout.Root -Since $Since)
+    if ($scope.Full) {
+        Write-Host "test -Changed: the whole run, because of $($scope.Reasons.Count) path(s):"
+        $scope.Reasons | Select-Object -First 10 | ForEach-Object { Write-Host "  $_" }
+        $scope = $null
+    }
+    else {
+        $cellsSaid = if ($scope.AllCells) { 'all' } elseif ($scope.Cells.Count) { $scope.Cells -join ', ' } else { 'none' }
+        $pluginsSaid = if ($scope.Plugins.Count) { $scope.Plugins -join ', ' } else { 'none' }
+        Write-Host "test -Changed since $Since`: cells $cellsSaid; plugins $pluginsSaid; stand-ins $($scope.Assets); works $($scope.Works)"
+    }
+}
 
 # xEdit always returns 0: its log tells whether it went to the end, and what it found in our plugins.
 function Get-XEditExitCode {
@@ -93,26 +120,45 @@ $steps = @(
     New-ScriptStep 'check-repo tests' (Join-Path $PSScriptRoot 'tests\check-repo.tests.ps1')
     New-ScriptStep 'assets tests' (Join-Path $PSScriptRoot 'tests\assets.tests.ps1')
     New-ScriptStep 'release tests' (Join-Path $PSScriptRoot 'tests\release.tests.ps1')
+    New-ScriptStep 'scope tests' (Join-Path $PSScriptRoot 'tests\scope.tests.ps1')
     @{ Name = 'tools tests'; File = 'dotnet'; Arguments = @('test', (Join-Path $PSScriptRoot 'tests'), '-c', 'Release', '--no-build', '--nologo') }
 )
 if (-not $WithoutGame) {
     $plugins = @(Get-ChildItem -LiteralPath $layout.PluginsDir -Directory | ForEach-Object { Join-Path $data ($_.Name + '.esp') })
     Update-CheckFolder -Path $checkDir -Plugins $plugins -Settings $settings
     $steps += @{ Name = 'audit'; File = 'dotnet'; Arguments = @((Join-Path $PSScriptRoot 'audit\bin\Release\net9.0\audit.dll'), $checkDir, $layout.PapyrusSource, (Join-Path $PSScriptRoot 'works\formkeys.json')) }
-    $steps += New-ScriptStep 'works' (Join-Path $PSScriptRoot 'works.ps1') @('-Replace', '-Check', '-NoBuild', '-DataPath', $data)
+    $hall = 'BSC_CollectionHall'
+    $rooms = @(if ($scope -and -not $scope.AllCells) { $scope.Cells })
+    $roomsArguments = @(if ($rooms.Count) { '-Cell', ($rooms -join ','), '-Neighbours' })
+    $unchanged = "unchanged since $Since (-Changed)"
+    if (-not $scope -or $scope.Works) { $steps += New-ScriptStep 'works' (Join-Path $PSScriptRoot 'works.ps1') @('-Replace', '-Check', '-NoBuild', '-DataPath', $data) }
+    else { $skipped += "works: neither the plugins nor the works $unchanged" }
 
-    $steps += New-ScriptStep 'scenery' (Join-Path $PSScriptRoot 'scenery.ps1') @('-Skip', 'BSC_CollectionHall', '-NoBuild', '-DataPath', $data)
-    $steps += New-ScriptStep 'scenery of the themes in BSC_CollectionHall' (Join-Path $PSScriptRoot 'scenery.ps1') @('-Cell', 'BSC_CollectionHall', '-ThemesOnly', '-NoBuild', '-DataPath', $data)
-    $steps += New-ScriptStep 'levels of detail' (Join-Path $PSScriptRoot 'scenery.ps1') @('-Levels', '-NoBuild', '-DataPath', $data)
+    if (-not $scope -or $scope.AllCells -or @($rooms | Where-Object { $_ -ne $hall }).Count) {
+        $steps += New-ScriptStep 'scenery' (Join-Path $PSScriptRoot 'scenery.ps1') (@('-Skip', $hall, '-NoBuild', '-DataPath', $data) + $roomsArguments)
+    }
+    else { $skipped += "scenery: no cell $unchanged" }
+    if (-not $scope -or $scope.AllCells -or $rooms -contains $hall) {
+        $steps += New-ScriptStep "scenery of the themes in $hall" (Join-Path $PSScriptRoot 'scenery.ps1') @('-Cell', $hall, '-ThemesOnly', '-NoBuild', '-DataPath', $data)
+    }
+    else { $skipped += "scenery of the themes in ${hall}: $unchanged" }
+    if (-not $scope -or $scope.AllCells -or $rooms.Count) {
+        $steps += New-ScriptStep 'levels of detail' (Join-Path $PSScriptRoot 'scenery.ps1') (@('-Levels', '-NoBuild', '-DataPath', $data) + $roomsArguments)
+    }
+    else { $skipped += "levels of detail: no cell $unchanged" }
+    if ($rooms.Count) { $skipped += "scenery and levels of detail of the cells that no load door joins to $($rooms -join ', '): $unchanged" }
     $steps += New-ScriptStep 'textures' (Join-Path $PSScriptRoot 'scenery.ps1') @('-Textures', '-NoBuild', '-DataPath', $data)
-    $steps += New-ScriptStep 'stand-ins' (Join-Path $PSScriptRoot 'containers.ps1') @('-WithoutSources', '-NoBuild')
+    if (-not $scope -or $scope.Assets) { $steps += New-ScriptStep 'stand-ins' (Join-Path $PSScriptRoot 'containers.ps1') @('-WithoutSources', '-NoBuild') }
+    else { $skipped += "stand-ins: no recipe $unchanged" }
     $steps += New-ScriptStep 'navmesh' (Join-Path $PSScriptRoot 'navmesh.ps1') @('-Check', '-NoBuild', '-DataPath', $data)
     $skipped += 'scenery of the own pieces of BSC_CollectionHall (most of its models have no line in tools/scenery/models.json yet; the pieces of the themes are judged)'
 
     $xDump = Get-OptionalSetting $settings 'xDumpPath' ''
     if ($xDump) {
         Assert-File $xDump 'xDump (xDumpPath)'
-        $steps += @($plugins | ForEach-Object { Split-Path -Leaf $_ } | ForEach-Object {
+        $checked = @($plugins | ForEach-Object { Split-Path -Leaf $_ } | Where-Object { -not $scope -or $scope.Plugins -contains [IO.Path]::GetFileNameWithoutExtension($_) })
+        if ($scope -and $checked.Count -lt $plugins.Count) { $skipped += "xEdit of $($plugins.Count - $checked.Count) plugin(s): $unchanged" }
+        $steps += @($checked | ForEach-Object {
                 @{ Name = "xEdit $_"; File = $xDump; Arguments = @('-SSE', '-check', "-d:$checkDir\", (Join-Path $checkDir $_)) }
             })
     }
