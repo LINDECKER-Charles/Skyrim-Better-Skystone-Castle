@@ -48,11 +48,13 @@ sealed class SceneReader
 {
     const int StartsDisabled = 0x800, IsMarker = 0x800000;
     public const string MainName = "BetterSkystoneCastle";
+    /// The fence of the crafting wing: his property <c>Hold</c> names his chest.
+    public const string FenceScript = "BSC_Fence";
     readonly IReadOnlyList<ISkyrimModGetter> mods;
     readonly ILinkCache links;
     readonly MeshReader meshes;
     readonly IReadOnlyList<ITeleportDestinationGetter> teleports;
-    /// Chests that hold the goods of a merchant, the books of the library or what goes into a garden bed: out of sight on purpose.
+    /// Chests that hold the goods of a merchant, the books of the library, what goes into a garden bed or what the fence cleans: out of sight on purpose.
     readonly IReadOnlySet<FormKey> stocks;
     /// Markers that a purchase shows.
     readonly IReadOnlySet<FormKey> bought;
@@ -82,7 +84,10 @@ sealed class SceneReader
         styles = scripts.OfType<IScriptObjectListPropertyGetter>().Where(p => p.Name == "Styles").Select(p => (IReadOnlyList<FormKey>)p.Objects.Select(o => o.Object.FormKey).ToList()).ToList();
         stocks = mods.SelectMany(m => m.Factions).Select(f => f.MerchantContainer.FormKey)
             .Concat(main.SelectMany(m => m.FormLists).Where(l => l.EditorID == "BSC_LibraryVaults").SelectMany(l => l.Items).Select(i => i.FormKey))
-            .Concat(main.SelectMany(m => m.EnumerateMajorRecords<IPlacedObjectGetter>()).Where(r => r.VirtualMachineAdapter?.Scripts.Any(s => s.Name == "BSC_GardenBag") == true).Select(r => r.FormKey)).ToHashSet();
+            .Concat(main.SelectMany(m => m.EnumerateMajorRecords<IPlacedObjectGetter>()).Where(r => r.VirtualMachineAdapter?.Scripts.Any(s => s.Name == "BSC_GardenBag") == true).Select(r => r.FormKey))
+            // Where the fence of the crafting wing keeps the stolen pieces while he works.
+            .Concat(main.SelectMany(m => m.EnumerateMajorRecords<IPlacedNpcGetter>()).SelectMany(r => r.VirtualMachineAdapter?.Scripts ?? []).Where(s => s.Name == FenceScript)
+                .SelectMany(s => s.Properties).OfType<IScriptObjectPropertyGetter>().Where(p => p.Name == "Hold").Select(p => p.Object.FormKey)).ToHashSet();
         Themes = main.Count == 1 ? ThemeStates.Read(main[0]) : ThemeStates.Read(new SkyrimMod(ModKey.FromFileName(MainName + ".esp"), SkyrimRelease.SkyrimSE));
         var elements = Themes.Themes.SelectMany(t => t.Elements).ToList();
         ElementMarkers = elements.ToDictionary(e => e.Marker, e => e);
@@ -190,7 +195,7 @@ sealed class SceneReader
     /// <summary>Most styles that something can be bought in, the one it was built with included. 1 in a plugin with themes.</summary>
     int Styles => styles.Max(s => (int?)s.Count) ?? 1;
 
-    /// <summary>The references that the state shows in the cell, its markers and lights included, the hidden stocks of the merchants, of the library and of the gardens left out.</summary>
+    /// <summary>The references that the state shows in the cell, its markers and lights included, the hidden stocks of the merchants, of the library, of the gardens and of the fence left out.</summary>
     /// <param name="state">A new game when left out.</param>
     public IReadOnlyList<IPlacedObjectGetter> Shown(string cell, ThemeState state = null)
     {
