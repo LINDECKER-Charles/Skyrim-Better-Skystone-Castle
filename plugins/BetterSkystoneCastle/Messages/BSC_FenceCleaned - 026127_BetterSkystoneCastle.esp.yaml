@@ -2,6 +2,6 @@ FormKey: 026127:BetterSkystoneCastle.esp
 EditorID: BSC_FenceCleaned
 Description:
   TargetLanguage: English
-  Value: '%.0f stolen pieces are clean now, for %.0f gold.'
+  Value: 'Clean now: %.0f stolen pieces from your packs and the %.0f kinds of goods in the bins, for %.0f gold.'
 INAM: 0x00000000
 DisplayTime: 2
