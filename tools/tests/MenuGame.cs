@@ -93,6 +93,7 @@ sealed class MenuGame : Papyrus.IHost
         Record(0x0F00A0, Dev);
         Record(0x0F00B0, Detail);
         Record(0x0F0360, Prices);
+        Record(0x0F0203, ReplicaCost);
         foreach (int level in new[] { 1, 2, 3 }) Record(0x0F0360 + level, new Text($"Question {level}"));
         Record(0x00000F, gold, "Skyrim.esm");
         Record(0x000862, preview);
@@ -130,6 +131,7 @@ sealed class MenuGame : Papyrus.IHost
     public Setting Bath { get; } = new(1);
     public Setting Detail { get; } = new(0);
     public Setting Prices { get; } = new(0);
+    public Setting ReplicaCost { get; } = new(0);
 
     /// <summary>What the player has in gold, the messages that were shown with the numbers they received, and the sign that sells the castle.</summary>
     public int Gold { get; set; } = 1;
@@ -153,6 +155,9 @@ sealed class MenuGame : Papyrus.IHost
     }
 
     public void LeaveTheGate() => records[("SkystoneCastle.esp", 0x7992C1)] = null;
+
+    /// <summary>A plugin made before the setting of the replicas.</summary>
+    public void ForgetReplicaCost() => Record<object>(0x0F0203, null);
 
     /// <summary>The records that this version brings for the prices are not there.</summary>
     public void ForgetPrices()
