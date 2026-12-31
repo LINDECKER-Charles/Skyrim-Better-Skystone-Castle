@@ -3,8 +3,8 @@ using Noggog;
 
 namespace CastleWorks;
 
-/// <summary>The fence of the sorting hall (<c>BSC_Fence</c>): for a fixed price, every stolen piece in the bins of the sorting cart and on the player goes back to
-/// nobody. He keeps to the clerk's table of the hall; the pieces wait in a chest under the floor while he works.</summary>
+/// <summary>The fence of the sorting hall (<c>BSC_Fence</c>): for a fixed price, everything in the bins of the sorting cart and every stolen piece on the player
+/// goes back to nobody. He keeps to the clerk's table of the hall; the pieces wait in a chest under the floor while he works.</summary>
 sealed class FenceWriter(PluginBuilder plugin, Cell cell)
 {
     public const string Script = "BSC_Fence", Cart = "BSC_SortChestRef", PersonId = "BSC_FenceRef", HoldId = "BSC_FenceHoldRef";
@@ -33,13 +33,13 @@ sealed class FenceWriter(PluginBuilder plugin, Cell cell)
         person.VirtualMachineAdapter = Scripts.Attach(Script,
             Scripts.Of("SortChest", cart.FormKey), Scripts.Of("Hold", hold.FormKey), Scripts.Of("Fee", post.Fee),
             Scripts.Of("Menu", plugin.Message("BSC_MenuFence",
-                $"{post.Name} buys nothing and sells nothing. For a fixed price, every stolen piece in the bins of the sorting cart and in your packs comes back clean, "
-                + "as if it had been paid for. What you wear is taken off. What he will not touch, a quest item, stays as it is.\n\nPrice: %.0f gold.",
+                $"{post.Name} buys nothing and sells nothing. For a fixed price, everything in the bins of the sorting cart and every stolen piece in your packs comes back clean, "
+                + "as if it had been paid for. What he will not touch, a quest item, stays as it is.\n\nPrice: %.0f gold.",
                 post.Name, "Clean the stolen goods", "Leave")),
             Scripts.Of("WorkingMessage", plugin.Message("BSC_FenceWorking", $"{post.Name} goes through the bins and your packs.")),
-            Scripts.Of("NothingStolenMessage", plugin.Message("BSC_FenceNothingStolen", $"Nothing here is stolen. {post.Name} takes nothing.")),
+            Scripts.Of("NothingStolenMessage", plugin.Message("BSC_FenceNothingStolen", $"The bins are empty and nothing in your packs is stolen. {post.Name} takes nothing.")),
             Scripts.Of("TooPoorMessage", plugin.Message("BSC_FenceTooPoor", "That will be %.0f gold. Nothing was moved.")),
-            Scripts.Of("CleanedMessage", plugin.Message("BSC_FenceCleaned", "%.0f stolen pieces are clean now, for %.0f gold.")),
+            Scripts.Of("CleanedMessage", plugin.Message("BSC_FenceCleaned", "Clean now: %.0f stolen pieces from your packs and the %.0f kinds of goods in the bins, for %.0f gold.")),
             Scripts.Of("KeptMessage", plugin.Message("BSC_FenceKept", $"{post.Name} would not touch %.0f pieces: they went back stolen.")),
             Scripts.Of("CartBusyMessage", plugin.Message("BSC_FenceCartBusy", "The cart is sorting. Come back when it is done.")));
         return person;
