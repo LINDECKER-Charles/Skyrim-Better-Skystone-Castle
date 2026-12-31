@@ -73,12 +73,6 @@ EndFunction
 
 ; ---- The sums
 
-Int[] Function Of(BSC_CollectionVault akVault) Global
-	Int[] Sum = new Int[2]
-	Join(Sum, akVault.KnownHeld(), akVault.KnownTotal())
-	Return Sum
-EndFunction
-
 ; False for a sum that is not counted yet, whichever way it says so.
 Bool Function IsKnown(Int[] aiSum) Global
 	Return aiSum && aiSum[0] >= 0
@@ -206,15 +200,20 @@ Int Function MapRank() Global
 	Return 6
 EndFunction
 
+; The cheeses of Additional Cheese: in the crafting wing, not in the hall.
+Int Function CheeseRank() Global
+	Return 10
+EndFunction
+
 ; How many there are, the map included: the length of every list by rank.
 Int Function Ranks() Global
-	Return 10
+	Return 11
 EndFunction
 
 ; Asking the game for a record of a plugin that is not there would write to its log.
 Bool[] Function FindInstalled() Global
 	String[] Names = PatchNames()
-	Bool[] Installed = new Bool[10]
+	Bool[] Installed = new Bool[11]
 	Int Index = Installed.Length
 	While Index > 0
 		Index -= 1
@@ -225,7 +224,7 @@ EndFunction
 
 ; None for a patch that is not installed, or whose chest has no script yet.
 Form[] Function FindPatches(Bool[] abInstalled) Global
-	Form[] Found = new Form[10]
+	Form[] Found = new Form[11]
 	If abInstalled[0]
 		Found[0] = Game.GetFormFromFile(0x000800, ColorfulPatch()) as BSC_CollectionVault
 	EndIf
@@ -256,6 +255,9 @@ Form[] Function FindPatches(Bool[] abInstalled) Global
 	If abInstalled[9]
 		Found[9] = Game.GetFormFromFile(0x000800, SkullsPatch()) as BSC_CollectionVault
 	EndIf
+	If abInstalled[CheeseRank()]
+		Found[CheeseRank()] = Game.GetFormFromFile(0x000800, CheesePatch()) as BSC_CollectionVault
+	EndIf
 	Return Found
 EndFunction
 
@@ -273,7 +275,7 @@ EndFunction
 
 ; By rank, as CollectionTitles.
 String[] Function PatchNames() Global
-	String[] Names = new String[10]
+	String[] Names = new String[11]
 	Names[0] = ColorfulPatch()
 	Names[1] = BooksPatch()
 	Names[2] = DuckyPatch()
@@ -284,12 +286,13 @@ String[] Function PatchNames() Global
 	Names[7] = GremlinsPatch()
 	Names[8] = StolenPatch()
 	Names[9] = SkullsPatch()
+	Names[10] = CheesePatch() ; CheeseRank
 	Return Names
 EndFunction
 
 ; A list of the collections leaves MapRank out: the map is no chest of the hall.
 String[] Function CollectionTitles() Global
-	String[] Titles = new String[10]
+	String[] Titles = new String[11]
 	Titles[0] = "More Colorful Collectibles"
 	Titles[1] = "HP Lovecraft Books"
 	Titles[2] = "World of Ducky"
@@ -300,6 +303,7 @@ String[] Function CollectionTitles() Global
 	Titles[7] = "BadGremlins Collection"
 	Titles[8] = "Immersive Stolen Goods"
 	Titles[9] = "100 Demon Skulls"
+	Titles[10] = "Additional Cheese"
 	Return Titles
 EndFunction
 
@@ -337,4 +341,9 @@ EndFunction
 
 String Function SkullsPatch() Global
 	Return "BetterSkystoneCastle-DemonSkulls.esp"
+EndFunction
+
+; In the cheese cellar of the crafting wing, not in the hall.
+String Function CheesePatch() Global
+	Return "BetterSkystoneCastle-AdditionalCheese.esp"
 EndFunction

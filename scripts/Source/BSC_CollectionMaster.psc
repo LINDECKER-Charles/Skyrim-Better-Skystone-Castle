@@ -204,12 +204,16 @@ String Function HowFar(Form[] akChests)
 	While Index < akChests.Length
 		BSC_CollectionVault Vault = akChests[Index] as BSC_CollectionVault
 		If Vault
-			If Vault.KnownHeld() < 0
+			; Each count asked once: the register answers within a third of a second with every collection.
+			Int Shown = Vault.KnownHeld()
+			If Shown < 0
 				Vault.ReadChest() ; the first seconds after a load
+				Shown = Vault.KnownHeld()
 			EndIf
-			Lines += "\n" + Names[Index] + ": " + Vault.KnownHeld() + " of " + Vault.KnownTotal()
-			Held += Vault.KnownHeld()
-			Total += Vault.KnownTotal()
+			Int Pieces = Vault.KnownTotal()
+			Lines += "\n" + Names[Index] + ": " + Shown + " of " + Pieces
+			Held += Shown
+			Total += Pieces
 		EndIf
 		Index += 1
 	EndWhile

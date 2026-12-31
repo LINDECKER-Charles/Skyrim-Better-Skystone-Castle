@@ -1,11 +1,11 @@
 namespace CastleTests;
 
-/// <summary>A bag full of stacks is emptied into the nine chests of the hall by the real scripts: every single thing is counted before and after, whatever stops the work or comes in the middle.</summary>
+/// <summary>A bag full of stacks is emptied into the ten chests of the collections, the nine of the hall and the cheese cellar, by the real scripts: every single thing is counted before and after, whatever stops the work or comes in the middle.</summary>
 public class BagTests
 {
     sealed class Cut : Exception;
 
-    const int Chests = 9;
+    const int Chests = 10;
 
     /// <summary>For each chest: a stack of three, a single piece, one that a quest needs, a favorite, a piece that is worn, and one whose place is taken. Then what has no place here.</summary>
     static Room Packed()

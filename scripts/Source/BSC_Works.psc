@@ -45,7 +45,7 @@ Form[] Function KnownPatches()
 	If KnowsPatches()
 		Return Patches
 	EndIf
-	Return new Form[10]
+	Return new Form[11]
 EndFunction
 
 Function KeepPatches(Form[] akPatches)
