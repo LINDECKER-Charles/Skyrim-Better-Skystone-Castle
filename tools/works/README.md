@@ -36,7 +36,8 @@ them FormIDs from `048000` up, which `-Replace` takes out with the works (see be
 | `PROBLEM ...` | Comparison: something other than the works changed. Audit (`tools/audit`): a link, a script property, a door, a menu or a list is wrong | Nothing was written. Fix the cause, run again |
 | `the themes are refused: ...` | A theme file does not fit the castle: every refusal is listed, with its theme and element | Fix the theme file, never the rule |
 
-After a change of place, look at the result too: `.\tools\scenery.ps1 -Cell <cell>` must find 0 problem.
+After a change of place, look at the result too: `.\tools\scenery.ps1 -Cell <cell>` must find 0 problem. `.\tools\replay.ps1 -Cell <cell>` does it all: the build,
+the replay, the judgment of the room, then the sync.
 
 ## Files
 
