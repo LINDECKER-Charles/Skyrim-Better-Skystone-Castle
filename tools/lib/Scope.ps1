@@ -37,18 +37,23 @@ $script:ScopeRules = @(
 function Get-ChangedPaths {
     param([Parameter(Mandatory)] [string] $Root, [string] $Since = 'main')
 
-    # Windows PowerShell turns what a program writes on stderr into an error that stops the script.
+    # Windows PowerShell turns what a program writes on stderr (a warning about line endings) into an error that stops the script.
     $stop = $ErrorActionPreference
     $ErrorActionPreference = 'Continue'
-    try { $base = & git -C $Root merge-base $Since HEAD 2>$null }
+    try {
+        $base = & git -C $Root merge-base $Since HEAD 2>$null
+        if ($LASTEXITCODE -ne 0 -or -not $base) { throw "No common ancestor of '$Since' and HEAD: name another revision with -Since." }
+        $lines = @(& git -C $Root -c core.quotepath=off diff --name-status --no-renames $base.Trim() -- 2>$null)
+        if ($LASTEXITCODE -ne 0) { throw "git diff failed against $Since." }
+        $untracked = @(& git -C $Root -c core.quotepath=off ls-files --others --exclude-standard 2>$null)
+        if ($LASTEXITCODE -ne 0) { throw 'git ls-files failed.' }
+    }
     finally { $ErrorActionPreference = $stop }
-    if ($LASTEXITCODE -ne 0 -or -not $base) { throw "No common ancestor of '$Since' and HEAD: name another revision with -Since." }
-    $changes = @(& git -C $Root -c core.quotepath=off diff --name-status --no-renames $base.Trim() -- | ForEach-Object {
+    $changes = @($lines | ForEach-Object {
             $status, $path = $_ -split "`t", 2
             [pscustomobject]@{ Status = $status.Substring(0, 1); Path = $path }
         })
-    if ($LASTEXITCODE -ne 0) { throw "git diff failed against $Since." }
-    $untracked = @(& git -C $Root -c core.quotepath=off ls-files --others --exclude-standard | ForEach-Object { [pscustomobject]@{ Status = 'A'; Path = $_ } })
+    $untracked = @($untracked | ForEach-Object { [pscustomobject]@{ Status = 'A'; Path = $_ } })
     @($changes) + @($untracked)
 }
 

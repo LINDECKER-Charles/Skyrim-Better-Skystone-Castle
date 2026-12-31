@@ -93,7 +93,7 @@ try {
         $scope = Get-TestScope -Changes @()
         Assert-Equal 'False False 0 0' "$($scope.Full) $($scope.AllCells) $($scope.Cells.Count) $($scope.Plugins.Count)"
     }
-    Test-That 'changed paths count commits since the base, the working tree and untracked files' {
+    Test-That 'changed paths count commits since the base, the working tree and untracked files, whatever git warns about' {
         $repo = Join-Path $sandbox 'repo'
         New-Item -ItemType Directory -Force -Path (Join-Path $repo 'docs'), (Join-Path $repo 'tools') | Out-Null
         Set-Content -LiteralPath (Join-Path $repo 'docs/a.md') -Value 'a'
@@ -105,7 +105,10 @@ try {
         Set-Content -LiteralPath (Join-Path $repo 'docs/b.md') -Value 'b'
         & git -C $repo add .
         & git -C $repo -c user.name=t -c user.email=t@t commit --quiet -m next
-        Set-Content -LiteralPath (Join-Path $repo 'docs/a.md') -Value 'changed'
+        # A file with other line endings than git keeps makes it warn on stderr, which Windows PowerShell would turn into an error.
+        & git -C $repo config core.autocrlf true
+        & git -C $repo config core.safecrlf warn
+        [IO.File]::WriteAllText((Join-Path $repo 'docs/a.md'), "changed`n")
         Remove-Item -LiteralPath (Join-Path $repo 'tools/gone.ps1')
         Set-Content -LiteralPath (Join-Path $repo 'new.txt') -Value 'n'
         $changes = @(Get-ChangedPaths -Root $repo -Since main | Sort-Object Path | ForEach-Object { "$($_.Status) $($_.Path)" })
