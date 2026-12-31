@@ -3,6 +3,7 @@ ScriptName BSC_Works Extends Quest
 
 BSC_Purchase[] Property Sections Auto
 BSC_Purchase[] Property Merchants Auto
+{As a save holds it: those hired since are in BSC_Additions.LaterMerchants.}
 BSC_Household Property Household Auto
 {Everyone who can be hired or invited.}
 BSC_VipQuarters Property Vips Auto
@@ -64,6 +65,7 @@ Int[] Function CountPurchases()
 	BSC_Tally.JoinOwned(Sums, 0, Sections)
 	BSC_Tally.JoinListed(Sums, 0, BSC_Additions.LaterPurchases())
 	BSC_Tally.JoinOwned(Sums, 2, Merchants)
+	BSC_Tally.JoinListed(Sums, 2, BSC_Additions.LaterMerchants())
 	BSC_Tally.JoinOwned(Sums, 4, Household.Staff)
 	BSC_TableService Service = BSC_TableService.Get()
 	If Service
@@ -113,20 +115,24 @@ EndEvent
 ; What a new version adds may get its script a moment after the load. A purchase without one is left out of the pass, and its door would stay open until the
 ; next.
 Function AwaitAdditions()
-	FormList Later = BSC_Additions.LaterPurchases()
-	If !Later
-		Return
+	AwaitList(BSC_Additions.LaterMerchants(), AwaitList(BSC_Additions.LaterPurchases(), 50))
+EndFunction
+
+; Returns the tries left to the next list.
+Int Function AwaitList(FormList akLater, Int aiTries)
+	If !akLater
+		Return aiTries
 	EndIf
-	Int Tries = 50
 	Int Index = 0
-	While Index < Later.GetSize() && Tries > 0
-		If Later.GetAt(Index) as BSC_Purchase
+	While Index < akLater.GetSize() && aiTries > 0
+		If akLater.GetAt(Index) as BSC_Purchase
 			Index += 1
 		Else
-			Tries -= 1
+			aiTries -= 1
 			Utility.Wait(0.1)
 		EndIf
 	EndWhile
+	Return aiTries
 EndFunction
 
 ; For what the player asked. Updates only run once the game is unpaused, so a menu never waits for the whole castle.
@@ -225,15 +231,9 @@ EndFunction
 ; Every purchase but the elements of the themes. Returns how many there are to apply.
 Int Function CollectAll(BSC_Purchase[] akWaiting, Bool abFull)
 	Int Count = Collect(Sections, akWaiting, 0, abFull)
-	FormList Later = BSC_Additions.LaterPurchases()
-	If Later
-		Int Index = 0
-		While Index < Later.GetSize()
-			Count = Add(Later.GetAt(Index) as BSC_Purchase, akWaiting, Count, abFull)
-			Index += 1
-		EndWhile
-	EndIf
+	Count = CollectListed(BSC_Additions.LaterPurchases(), akWaiting, Count, abFull)
 	Count = Collect(Merchants, akWaiting, Count, abFull)
+	Count = CollectListed(BSC_Additions.LaterMerchants(), akWaiting, Count, abFull)
 	Count = Collect(Household.Staff, akWaiting, Count, abFull)
 	; The household of a save made before the table service does not list its new waitress.
 	BSC_TableService Service = BSC_TableService.Get()
@@ -249,6 +249,18 @@ Int Function Collect(BSC_Purchase[] akPurchases, BSC_Purchase[] akWaiting, Int a
 		aiCount = Add(akPurchases[Index], akWaiting, aiCount, abFull)
 		Index += 1
 	EndWhile
+	Return aiCount
+EndFunction
+
+; A FormList of a later version, None in a plugin that does not have it.
+Int Function CollectListed(FormList akPurchases, BSC_Purchase[] akWaiting, Int aiCount, Bool abFull)
+	If akPurchases
+		Int Index = 0
+		While Index < akPurchases.GetSize()
+			aiCount = Add(akPurchases.GetAt(Index) as BSC_Purchase, akWaiting, aiCount, abFull)
+			Index += 1
+		EndWhile
+	EndIf
 	Return aiCount
 EndFunction
 
@@ -301,7 +313,7 @@ EndFunction
 
 Function SetAllOwned(Bool abOwned)
 	SetSectionsOwned(abOwned)
-	SetOwned(Merchants, abOwned)
+	SetMerchantsOwned(abOwned)
 	BSC_DecorThemes Themes = BSC_DecorThemes.Get()
 	If Themes
 		Themes.SetAllOwned(abOwned)
@@ -315,14 +327,22 @@ EndFunction
 
 Function SetSectionsOwned(Bool abOwned)
 	SetOwned(Sections, abOwned)
-	FormList Later = BSC_Additions.LaterPurchases()
+	SetListedOwned(BSC_Additions.LaterPurchases(), abOwned)
+EndFunction
+
+Function SetMerchantsOwned(Bool abOwned)
+	SetOwned(Merchants, abOwned)
+	SetListedOwned(BSC_Additions.LaterMerchants(), abOwned)
+EndFunction
+
+Function SetListedOwned(FormList akPurchases, Bool abOwned)
 	Int Index = 0
-	If Later
-		Index = Later.GetSize()
+	If akPurchases
+		Index = akPurchases.GetSize()
 	EndIf
 	While Index > 0
 		Index -= 1
-		SetOneOwned(Later.GetAt(Index) as BSC_Purchase, abOwned)
+		SetOneOwned(akPurchases.GetAt(Index) as BSC_Purchase, abOwned)
 	EndWhile
 EndFunction
 

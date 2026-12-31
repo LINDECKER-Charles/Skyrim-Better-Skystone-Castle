@@ -394,7 +394,7 @@ sealed partial class MiniDetail : Papyrus.IHost
             case (Papyrus.Library { Name: "BSC_ThemeShells" }, "Get"): return "the walls";
             case ("the walls", "Stand"): return null;
             case (Papyrus.Library { Name: "BSC_Atmosphere" or "BSC_TableService" }, "Get"): return null;
-            case (Papyrus.Library { Name: "BSC_Additions" }, "LaterPurchases"): return null;
+            case (Papyrus.Library { Name: "BSC_Additions" }, "LaterPurchases" or "LaterMerchants"): return null;
             case (Papyrus.Library { Name: "BSC_Bather" }, "Wake"): return null;
             case (Papyrus.Library { Name: "BSC_Showroom" }, "Changed"): return null;
             // What the menu tells: MenuPageTests and ProgressTests look at it.

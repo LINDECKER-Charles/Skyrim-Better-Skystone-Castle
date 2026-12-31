@@ -57,8 +57,11 @@ static class Catalog
     // ---- Merchants
 
     /// <param name="Keeper">Placed merchant of the Crafting Wing.</param>
-    /// <param name="Register">Placed register of their counter: the contract lies next to it.</param>
-    public record Merchant(string Key, string Name, string Title, int Price, string Keeper, string Register, string Text);
+    /// <param name="Register">Placed register of their counter: the contract lies next to it. Its EditorID, or <c>room:piece</c> for a register that
+    /// dresses a room of the wing (<see cref="WingWriter"/>), which has none.</param>
+    /// <param name="Later">Hired since after the first saves: the quest that a save holds keeps the list of merchants it had, so <c>BSC_LaterMerchants</c>
+    /// holds this one, as <c>BSC_LaterPurchases</c> does the later sections.</param>
+    public record Merchant(string Key, string Name, string Title, int Price, string Keeper, string Register, string Text, bool Later = false);
 
     public static readonly Merchant[] Merchants =
     {
@@ -74,5 +77,9 @@ static class Catalog
             "Old Hrodvar offers to keep the kitchen, and to trade in food and drink."),
         new("Treasurer", "Mirabeth the Treasurer", "Treasurer (Mirabeth)", 2500, "BSC_TreasurerRef", "BSC_RegisterTreasuryRef",
             "Mirabeth offers to keep the treasury, and to trade in jewels."),
+        // Last, as BSC_WingMove looks the keepers up. His name is the one of layouts/wing/fence.json.
+        new("Fence", "Zhan'dari the Fence", "Fence (Zhan'dari)", 2000, FenceWriter.PersonId, FenceWriter.Register,
+            "Zhan'dari offers to keep the clerk's table of the sorting rotunda, and to clean the stolen goods of the sorting bins and of your packs, for a fee each time.",
+            Later: true),
     };
 }

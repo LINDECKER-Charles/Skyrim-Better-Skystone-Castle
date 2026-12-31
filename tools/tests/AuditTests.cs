@@ -1442,9 +1442,24 @@ public class AuditTests
         Finds("does not lie wholly on a counter");
     }
 
+    /// <summary>The fence's ledger is no register of the works, and an inkwell lies beside it: the contract keeps clear of whatever lies on its counter.</summary>
+    [Fact]
+    public void A_contract_on_an_inkwell_of_its_counter()
+    {
+        SetCounter(register: new(-30, 0, 63), contract: new(20, 0, 60), inkwell: new(25, 5, 60));
+        Finds("on the same counter");
+    }
+
+    [Fact]
+    public void A_contract_beside_an_inkwell_of_its_counter()
+    {
+        SetCounter(register: new(-30, 0, 63), contract: new(20, 0, 60), inkwell: new(45, 5, 60));
+        Assert.DoesNotContain(themed.Problems(), p => p.Contains("counter") || p.Contains("lies on the register"));
+    }
+
     /// A counter 160 long, 60 deep and 60 high, in the hall, turned clockwise by <paramref name="turn"/> with what lies on it: the places are
     /// given in its own frame.
-    void SetCounter(P3Float register, P3Float contract, float turn = 0)
+    void SetCounter(P3Float register, P3Float contract, float turn = 0, P3Float? inkwell = null)
     {
         var plugin = castle.Builder;
         var here = new P3Float(5000, 5000, 0);
@@ -1457,6 +1472,7 @@ public class AuditTests
         plugin.Place(castle.Hall, "counter:register", Thing("Register", PluginBuilder.Bounds(-31, -20, -3, 31, 20, 3)), On(register), turning).VirtualMachineAdapter = Scripts.Attach("BSC_StewardRegister");
         plugin.Place(castle.Hall, "counter:contract", Thing("Contract", PluginBuilder.Bounds(-9, -14, 0, 9, 14, 4)), On(contract), turning).VirtualMachineAdapter =
             Scripts.Attach("BSC_WorksOffer", Scripts.Of("Purchase", merchant.FormKey));
+        if (inkwell is { } ink) plugin.Place(castle.Hall, "counter:inkwell", Thing("Inkwell", PluginBuilder.Bounds(-3, -3, 0, 3, 3, 8)), On(ink), turning);
     }
 
     // ---- Vendors

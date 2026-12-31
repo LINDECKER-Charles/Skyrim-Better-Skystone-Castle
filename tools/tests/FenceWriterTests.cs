@@ -58,14 +58,26 @@ public class FenceWriterTests
         Assert.Contains(npc.Factions, f => f.Faction.FormKey == RoomWriter.Residents);
     }
 
+    /// <summary>Hired as the merchants are: absent until the contract on his table is signed (<c>BSC_Merchant</c>).</summary>
     [Fact]
-    public void He_is_there_from_the_start_where_the_layout_puts_him()
+    public void He_waits_to_be_hired_where_the_layout_puts_him()
     {
         var person = Write();
         Assert.Same(person, Ref<PlacedNpc>(FenceWriter.PersonId));
-        Assert.Equal(Persistent, person.MajorRecordFlagsRaw & (Persistent | Disabled));
+        Assert.Equal(Persistent | Disabled, person.MajorRecordFlagsRaw & (Persistent | Disabled));
         Assert.Equal(new P3Float(Post.Stand[0], Post.Stand[1], Post.Stand[2]), person.Placement.Position);
         Assert.Equal(Post.Turn * Geometry.Degree, person.Placement.Rotation.Z, 4);
+    }
+
+    /// <summary>The catalog hires him under the name that his layout gives him, the last of the merchants, as BSC_WingMove looks the keepers up.</summary>
+    [Fact]
+    public void The_catalog_hires_him_under_his_name()
+    {
+        var hire = Catalog.Merchants[^1];
+        Assert.Equal((FenceWriter.PersonId, FenceWriter.Register, true), (hire.Keeper, hire.Register, hire.Later));
+        Assert.Equal(($"{Post.Name} the Fence", $"Fence ({Post.Name})"), (hire.Name, hire.Title));
+        Assert.StartsWith(Post.Name + " offers", hire.Text);
+        Assert.Single(Catalog.Merchants, m => m.Later);
     }
 
     [Fact]
@@ -141,7 +153,9 @@ public class FenceWriterTests
         var near = 0;
         foreach (var piece in WingWriter.ReadRooms().Single(r => r.Key == "sorting").Pieces.Where(p => p.At[2] < 100))
         {
-            if (!models.TryGetValue(Solids.PathOf(piece.Base), out var corners) || corners == null) continue;
+            // The clerk's table is a record of the game, for its bounds: the contract that hires him lies on it (CounterChecks).
+            string model = piece.Base == "070BBC:Skyrim.esm" ? @"meshes\clutter\civilwar\civilwartable01.nif" : piece.Base;
+            if (!models.TryGetValue(Solids.PathOf(model), out var corners) || corners == null) continue;
             float turn = (piece.Turn?[2] ?? 0) * Geometry.Degree;
             var (dx, dy) = (Post.Stand[0] - piece.At[0], Post.Stand[1] - piece.At[1]);
             var (x, y) = ((dx * MathF.Cos(turn) - dy * MathF.Sin(turn)) / piece.Scale, (dx * MathF.Sin(turn) + dy * MathF.Cos(turn)) / piece.Scale);

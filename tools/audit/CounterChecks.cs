@@ -6,7 +6,7 @@ using Mutagen.Bethesda.Skyrim;
 
 namespace CastleAudit;
 
-/// <summary>The counters of the merchants: their register and the contract that hires them lie wholly on the counter, and not on each other. Works on the bounds of the
+/// <summary>The counters of the merchants: their register and the contract that hires them lie wholly on the counter, and not on each other; nor does the contract lie on anything else on that counter. Works on the bounds of the
 /// records, turned with their references: what else lies there, in models whose bounds are wrong, is seen on a picture.</summary>
 static class CounterChecks
 {
@@ -82,11 +82,22 @@ static class CounterChecks
                 if (!boxes.TryGetValue(book.FormKey, out var box)) report.Problem($"{book} has no bounds: nothing tells whether it lies on its counter");
                 else if (!boxes.Values.Any(b => b.Piece != book && b.Holds(box))) report.Problem($"{book} does not lie wholly on a counter");
             foreach (var offer in offers)
+            {
+                if (!boxes.TryGetValue(offer.FormKey, out var one)) continue;
                 foreach (var register in books)
-                    if (boxes.TryGetValue(offer.FormKey, out var one) && boxes.TryGetValue(register.FormKey, out var other) && one.Meets(other)) report.Problem($"{offer}, the contract of a merchant, lies on the register {register}");
+                    if (boxes.TryGetValue(register.FormKey, out var other) && one.Meets(other)) report.Problem($"{offer}, the contract of a merchant, lies on the register {register}");
+                // A register that is mere scenery, the fence's ledger, and the inkwell or candles beside it, are as much in the way.
+                var counters = boxes.Values.Where(b => b.Piece != offer && b.Holds(one)).ToList();
+                foreach (var other in boxes.Values.Where(b => b.Piece != offer && !books.Contains(b.Piece) && !counters.Contains(b) && !ShownWith(offer, b.Piece) && counters.Any(c => c.Holds(b))))
+                    if (one.Meets(other)) report.Problem($"{offer}, the contract of a merchant, lies on {other.Piece}, on the same counter");
+            }
         }
         report.Note($"{contracts} contracts and {registers} registers on the counters of the merchants");
     }
+
+    /// The written page on the contract goes with it.
+    static bool ShownWith(IPlacedObjectGetter offer, IPlacedObjectGetter piece) =>
+        offer.EnableParent is { } parent && piece.EnableParent is { } other && parent.Reference.FormKey == other.Reference.FormKey;
 
     static bool Hires(PluginSet plugins, IPlacedObjectGetter placed) =>
         placed.Script(Offer) is { } offer && plugins.Records.TryGetValue(offer.One("Purchase"), out var sold) && sold is IPlacedObjectGetter purchase && purchase.Script(Merchant) != null;

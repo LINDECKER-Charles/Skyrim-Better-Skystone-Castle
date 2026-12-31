@@ -82,7 +82,10 @@ sealed class MenuGame : Papyrus.IHost
         // What it does to the rooms is not played here: OnUpdate goes on after it.
         Works = Record(0x02033E, New("BSC_Works", "Function Apply()\nEverything = False\nEndFunction"));
         Works["Sections"] = this.sections.Where(s => !later.Contains(s.Key)).Select(s => s.Value).ToArray<object>();
-        Works["Merchants"] = Catalog.Merchants.Select(m => Purchase("BSC_Merchant", m.Title, m.Price, owned)).ToArray<object>();
+        // As a save of 1.0.1 holds them: the merchants hired since are only in their list.
+        var merchants = Catalog.Merchants.ToDictionary(m => m, m => Purchase("BSC_Merchant", m.Title, m.Price, owned));
+        Works["Merchants"] = merchants.Where(m => !m.Key.Later).Select(m => m.Value).ToArray<object>();
+        LaterMerchants = Record((int)MerchantWriter.LaterId, new List(merchants.Where(m => m.Key.Later).Select(m => m.Value)));
         (Works["Household"], Works["Vips"], Works["AllFree"], Works["Session"]) = (household, vips, free, 1);
 
         Record(0x0F000B, new List(later.Select(k => this.sections[k])));
@@ -126,6 +129,9 @@ sealed class MenuGame : Papyrus.IHost
 
     public Papyrus.Instance Menu { get; }
     public Papyrus.Instance Works { get; }
+
+    /// <summary>BSC_LaterMerchants: the fence.</summary>
+    public List LaterMerchants { get; }
     public object[] Themes { get; private set; }
     public Setting Dev { get; } = new(0);
     public Setting Bath { get; } = new(1);

@@ -7,6 +7,11 @@ FormList Function LaterPurchases() Global
 	Return Game.GetFormFromFile(0x0F000B, BSC_Hall.PluginName()) as FormList
 EndFunction
 
+; BSC_LaterMerchants: merchants for hire that are not in BSC_Works.Merchants. The fence came with 1.1.0.
+FormList Function LaterMerchants() Global
+	Return Game.GetFormFromFile(0x0F000C, BSC_Hall.PluginName()) as FormList
+EndFunction
+
 ; BSC_BathUndress: 1 when the player wants to undress in the baths of the Dining Hall and of the Company Hall. The other people do not depend on it.
 GlobalVariable Function BathUndress() Global
 	Return Game.GetFormFromFile(0x0F000A, BSC_Hall.PluginName()) as GlobalVariable

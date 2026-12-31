@@ -37,14 +37,15 @@ Quarters stands where the way to the pool was, and the door of the jail is a pla
 
 ## Merchants of the crafting wing
 
-The six merchants of the crafting wing do not come with it. A **contract** lies on each empty counter: activate it to hire.
+The seven merchants of the crafting wing do not come with it. A **contract** lies on each empty counter, and on the fence's table in the sorting
+rotunda: activate it to hire.
 The stations, the sorting chest and the registers work without a merchant.
 
 | Merchant | Price |
 |---|---|
 | Enchanter (Ilmarwen) | 3,000 |
 | Treasurer (Mirabeth) | 2,500 |
-| Smith (Gorzhak), Armorer (Cassida) | 2,000 each |
+| Smith (Gorzhak), Armorer (Cassida), Fence (Zhan'dari) | 2,000 each |
 | Apothecary (Thalorin) | 1,500 |
 | Cook (Hrodvar) | 1,000 |
 
@@ -93,12 +94,12 @@ A new game and an older save start on *High*, the prices as made.
 |---|---|---|---|---|
 | The castle itself | 15,000 | 30,000 | 60,000 | 120,000 |
 | The 18 sections | 38,175 | 76,250 | 152,500 | 305,000 |
-| The 6 merchants | 3,000 | 6,000 | 12,000 | 24,000 |
+| The 7 merchants | 3,500 | 7,000 | 14,000 | 28,000 |
 | The 31 people for hire | 6,800 | 13,575 | 27,150 | 54,300 |
 | Hall of the Dragon Hunters | 30,900 | 61,750 | 123,500 | 247,000 |
 | Imperial Court | 30,525 | 61,000 | 122,000 | 244,000 |
 | Dwemer Arcanum | 30,900 | 61,750 | 123,500 | 247,000 |
-| **Everything** | 155,300 | 310,325 | 620,650 | 1,241,300 |
+| **Everything** | 155,800 | 311,325 | 622,650 | 1,245,300 |
 
 One theme is enough to dress the castle: with the castle itself, a whole one costs about 94,000 gold at the lowest level, and 375,000 as made.
 
@@ -292,6 +293,7 @@ plugin whose rooms have changed.
 | `BSC_WorksQuest` | Lists of the sections and merchants. `BSC_Works` looks it up by FormID: never renumber it |
 | `BSC_ProgressQuest` (`0F0002`) | The loading sign, looked up by FormID: never renumber it |
 | `BSC_BathUndress` (`0F000A`), `BSC_LaterPurchases` (`0F000B`) | The switch of the baths, and the sections that came after the first saves, such as the Deep Armory (`0F0005`), the Great Library (`0F0063`) and the five parts of the Terraced Gardens: a save keeps the list of `BSC_WorksQuest` as it was. Looked up by FormID: never renumber them |
+| `BSC_LaterMerchants` (`0F000C`) | The merchants hired since the first saves, the fence: a save keeps the merchants of `BSC_WorksQuest` as they were. Looked up by FormID: never renumber it |
 | `BSC_DevMenu` (`0F00A0`) | 1 while the configuration menu shows the [pages of the developer](#for-the-developer), 0 in the plugin. Looked up by FormID: never renumber it |
 | `BSC_PriceLevel` (`0F0360`), `BSC_CastlePrice1` to `BSC_CastlePrice3` (`0F0361` to `0F0363`) | The [level of prices](#levels-of-prices): 0 as made, 1 very high, 2 low, 3 medium. The question of the sign at the levels 1 to 3, with its price in its text. Looked up by FormID: never renumber them |
 | `BSC_ReplicaCost` (`0F0203`) | [What a replica costs](REPLICAS.md#what-a-replica-costs): 0 its materials, 1 nothing, 2 their worth in gold. The recipes read it. Looked up by FormID: never renumber it |

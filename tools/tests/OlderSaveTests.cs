@@ -222,6 +222,7 @@ public class OlderSaveTests
         public object Call(object target, string function, object[] arguments) => (target, function) switch
         {
             (Papyrus.Library { Name: "BSC_Additions" }, "LaterPurchases") => "later",
+            (Papyrus.Library { Name: "BSC_Additions" }, "LaterMerchants") => null,
             ("later", "GetSize") => 2,
             ("later", "GetAt") => $"purchase {arguments[0]}",
             (Papyrus.Library { Name: "Utility" }, "Wait") => ++Waited,

@@ -863,7 +863,7 @@
   },
   {
    "key": "seTable",
-   "base": "meshes\\clutter\\civilwar\\civilwartable01.nif",
+   "base": "070BBC:Skyrim.esm",
    "at": [
     8639.2,
     8256.8,
@@ -893,8 +893,8 @@
    "key": "seInk",
    "base": "meshes\\clutter\\common\\inkwell01.nif",
    "at": [
-    8600.4,
-    8253.2,
+    8577.7,
+    8230.6,
     63.0
    ],
    "turn": [

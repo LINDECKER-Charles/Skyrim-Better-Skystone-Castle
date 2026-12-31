@@ -44,7 +44,7 @@ static class WorksWriter
         var sectionWriter = new SectionWriter(plugin, masterCache, castle, hall, Rooms.Collections.OriginIn(hall));
         var sections = Catalog.Sections.Where(s => s.Gates.Length > 0).ToDictionary(s => s.Key, s => sectionWriter.Write(s));
         var merchantWriter = new MerchantWriter(plugin, wing, Rooms.Crafting.OriginIn(wing));
-        var merchants = Catalog.Merchants.Select(merchantWriter.Write).ToList();
+        var merchants = Catalog.Merchants.Where(m => !m.Later).Select(merchantWriter.Write).ToList();
         var rooms = new RoomWriter(plugin, castle);
         rooms.Write(plugin.PlaceHidden(hall, Rooms.Collections.OriginIn(hall), "marker:Gone", "BSC_GoneMarker", true).FormKey);
         // First, for the guests, who only go to the rooms that show.
@@ -63,6 +63,8 @@ static class WorksWriter
         gallery.Write(rooms);
         new HallWingWriter(plugin, hall, GalleryWriter.Room.Read().OriginInCell).Write(HallWingWriter.Plan.Read());
         new WingWriter(plugin, wing).Write(WingWriter.Shell.Read(), WingWriter.ReadRooms());
+        // After the wing, whose rooms hold their counters. Not in the quest: a save keeps the merchants it was made with.
+        plugin.FormList(keys.Fixed("flst:LaterMerchants", MerchantWriter.LaterId), MerchantWriter.LaterName, Catalog.Merchants.Where(m => m.Later).Select(merchantWriter.Write).ToList());
         var vips = new VipWriter(plugin, wing);
         sections.Add(Catalog.VipQuarters, vips.Write(rooms, sectionWriter));
         // Not one of the sections of the quest: BSC_LaterPurchases holds it.
@@ -98,7 +100,7 @@ static class WorksWriter
         PriceWriter.Write(plugin, plugin.CellOf(Exterior.CastleCells[Exterior.GridOf(sign)]), sign);
         CheckWorlds(mod);
 
-        Console.WriteLine($"{sections.Count + 2 + gardens.Count} sections, {merchants.Count} merchants, {themes.Count} themes of {inputs.Elements} elements, {ways.Inside} ways cut inside, {ways.Outside} outside");
+        Console.WriteLine($"{sections.Count + 2 + gardens.Count} sections, {Catalog.Merchants.Length} merchants, {themes.Count} themes of {inputs.Elements} elements, {ways.Inside} ways cut inside, {ways.Outside} outside");
         foreach (string model in plugin.Unmeasured.Order(StringComparer.Ordinal))
             Console.WriteLine($"NOTE {model} has no size: people walk through it. Run tools/scenery.ps1 -Solids, then the works again");
     }

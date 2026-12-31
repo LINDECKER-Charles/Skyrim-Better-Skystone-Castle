@@ -268,7 +268,7 @@ public class MenuPageTests
         game.Open("Overview");
         Assert.All(game.Lines.Where(l => l.Kind == "text"), l => Assert.False(l.Grey, l.Text));
         Assert.Equal(
-            ["Skystone Castle: Yours", "Sections built: 18 of 18", "Merchants hired: 6 of 6", $"People hired: {People.All.Count()} of {People.All.Count()}", "Guests staying: 10 of 10", "Followers housed: 20 of 20",
+            ["Skystone Castle: Yours", "Sections built: 18 of 18", $"Merchants hired: {Catalog.Merchants.Length} of {Catalog.Merchants.Length}", $"People hired: {People.All.Count()} of {People.All.Count()}", "Guests staying: 10 of 10", "Followers housed: 20 of 20",
                 "Expedition: None under way", $"Theme: {Themes[0]}", "Elements owned: 30 of 30", "Unique items: 323 of 323", "Replicas: 6 of 6", "Books: 605 of 605", "Papers: 346 of 346", "Collections of other mods: 780 of 780", "Skyshards: 108 of 108", "Beds planted: 52 of 52"],
             game.Lines.Where(l => l.Kind == "text").Select(l => $"{l.Text}: {l.Value}"));
     }
@@ -289,6 +289,34 @@ public class MenuPageTests
         game.Open("Household");
         Assert.Contains(game.Lines, l => l.Value == "Needs Company Hall");
         Assert.Equal(2, game.Lines.Count(l => l.Text == "Rooms" && l.Value == "Not built yet"));
+    }
+
+    /// <summary>The quest of a save of 1.0.1 lists the six merchants it was made with, whatever the plugin says now: the fence, hired since, is offered, counted,
+    /// applied, given and taken back all the same.</summary>
+    [Fact]
+    public void A_save_made_before_the_fence_offers_him_with_the_merchants()
+    {
+        var game = Counted(full: false);
+        var fence = Catalog.Merchants.Single(m => m.Later);
+        var hired = (Papyrus.Instance)Assert.Single(game.LaterMerchants.Items);
+        Assert.Equal(6, ((object[])game.Works["Merchants"]).Length);
+        Assert.DoesNotContain(hired, (object[])game.Works["Merchants"]);
+        game.Open("Castle");
+        Assert.Equal($"{fence.Price} gold", game.ValueOf(fence.Title));
+        game.Open("Overview");
+        Assert.Equal($"0 of {Catalog.Merchants.Length}", game.ValueOf("Merchants hired"));
+
+        var waiting = new object[128];
+        game.Works.Call("CollectAll", waiting, true);
+        Assert.Contains(hired, waiting);
+        game.Works.Call("SetAllOwned", true);
+        Assert.Equal(1, ((MenuGame.Setting)hired["Owned"]).Value);
+        game.Dev.Value = 1;
+        game.OpenMenu();
+        game.Open("Castle Progress");
+        Assert.Contains(game.Lines, l => l.Text == fence.Title && l.Kind == "toggle");
+        game.Select("Take all merchants back");
+        Assert.Equal(0, ((MenuGame.Setting)hired["Owned"]).Value);
     }
 
     [Fact]
@@ -636,7 +664,7 @@ public class MenuPageTests
         Assert.Equal(1, game.Awaited);
         game.Works.Call("OnUpdateGameTime");
         game.Open("Overview");
-        Assert.Equal("1 of 6", game.ValueOf("Merchants hired"));
+        Assert.Equal($"1 of {Catalog.Merchants.Length}", game.ValueOf("Merchants hired"));
     }
 
     [Fact]
