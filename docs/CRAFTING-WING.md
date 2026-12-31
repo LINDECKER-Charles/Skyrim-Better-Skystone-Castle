@@ -49,6 +49,10 @@ and merchants that keep their FormIDs): see [`tools/works`](../tools/works/READM
 - **Register** on each counter: *Hand me the materials* gives everything the room's crafts need, *Put the materials back* sends
   what is left to its containers. The stations themselves only see what the player carries.
   Every piece of those kinds that the player carries goes back, not only what was lent. Gold is never taken.
+- **Fence**: Zhan'dari keeps to the clerk's table of the sorting rotunda, south-east. For 1,000 gold, every stolen piece in the bins of the
+  sorting cart and in the player's packs comes back clean, with its enchantment, temper and count. Worn pieces are taken off. When nothing is
+  stolen he says so and takes nothing; a player who cannot pay keeps everything as it was. He refuses while the cart sorts. A piece the game
+  will not let go of, such as a quest item, goes back stolen, and he says how many. See [How the fence works](#how-the-fence-works).
 - **Books**: the register of the [Great Library](BOOKS.md) takes the papers and books of *Books and Notes* and of the recipes, with the copies in excess for its spare books. From the bookcases of spell tomes it only takes one of each title that it misses.
 - **Merchants** are [hired](CASTLE-WORKS.md#merchants-of-the-crafting-wing) with the contract on their counter. They trade at any hour. Their stock uses the vanilla merchant lists, chosen for the room: ingots, ores and leather at the
   smithy; weapons, armor and arrows at the armory; tomes, scrolls, soul gems, robes and staves at the enchanter; raw and cooked food at the
@@ -109,6 +113,20 @@ and a rule, not a script change.
 **Gear enchanted by the player** shares its base item with plain gear. The script takes out each plain piece to look for an
 enchantment, which is slower. The property `InspectGear` turns this off.
 
+## How the fence works
+
+[`BSC_Fence`](../scripts/Source/BSC_Fence.psc) is on the placed NPC; talking to him opens a menu, as with the waitresses. It reads the bins
+from the cart's `RuleBins` and `OtherBin` at each visit, so a bin added later is cleaned too, and each bin once. For each source in turn,
+the bins and then the player, `RemoveAllStolenItems` moves the stolen pieces into `BSC_FenceHoldRef`, a chest under the floor. Each piece is
+then let go of on its own, loses its owner, person or faction, and goes back to its source as a reference, so that what it carries stays with it.
+A piece the game does not let go of goes back as it was. The price is taken at the end, and only if a piece came out clean.
+
+- **The gold is checked first**: nothing moves for a player who cannot pay.
+- **A visit cut short** by a loaded game leaves pieces in the hold: the next visit gives them back, stolen, to where they came from.
+- **Fee**: the property `Fee` of `BSC_FenceRef`, written from `tools/works/layouts/wing/fence.json`. It does not follow the
+  [price level](CASTLE-WORKS.md), as other repeated services.
+- **He stays at his post** (`DefaultStayAtEditorLocation`): out of the paths and out of the squares where `BSC_WingMove` lays things.
+
 ## What shows while it sorts
 
 A sack, a sword, an ingot, a potion, a pelt and a shield rise from the cart one after another, turn around it in a gleam of golden sparks and fade, each with the noise it makes when it is picked up. When the
@@ -143,6 +161,9 @@ away from the sorting chest of the old hub. Two of them remain, in the library a
 ## Limits
 
 - The show of the sorting was never seen in game: its script was only simulated, and its goods drawn.
+- The fence was only simulated (`tools/tests/FenceScriptTests.cs`). To check in game: that `RemoveAllStolenItems` takes the stolen pieces
+  out of a container as it does out of the player; what happens to a stolen quest item; that worn pieces come off and their favorites are
+  lost; that a stack comes back whole; that a faction owner goes as well as a person.
 - Not tested in game: the look was only checked in renders and by [`tools/scenery`](../tools/scenery/README.md), which finds the pieces that float, show their back or cannot be reached, and the rules were only simulated over the 9,197 items (378 keys included) of the game and Skystone Castle. [`tools/test.ps1`](WORKFLOW.md#tests) replays them and checks where 32 known items land.
 - The navigation mesh is written by [`tools/navmesh`](../tools/navmesh/README.md): followers can come in, and a merchant who was moved walks back to their counter. Not seen in game yet.
 - The sorting cart is separate from [General Stores](mods/general-stores.md), whose home patch may add a chest to the armory. Neither feeds
@@ -177,5 +198,8 @@ A container stands on an `XMarkerHeading` it is linked to. A save keeps a contai
 | `BSC_Sort<Kind>` | Form lists used as filters |
 | `BSC_Register<Room>Ref`, `BSC_Lent<Room>` | Register, and the list of what it lent (empty in the plugin, filled during play) |
 | `BSC_Vendor<Room>`, `BSC_Stock<Room>Ref` | Vendor faction, and its stock chest under the floor |
+| `BSC_NpcFence`, `BSC_FenceRef` | The fence and where he stands, by the clerk's table of the sorting rotunda |
+| `BSC_FenceHold`, `BSC_FenceHoldRef` | The chest under the floor where the stolen pieces wait while he works |
+| `BSC_MenuFence`, `BSC_Fence<Message>` | His menu and what he says |
 
 **Never delete a container or the sorting cart in the Creation Kit**: the rules point to them. Move them instead.
