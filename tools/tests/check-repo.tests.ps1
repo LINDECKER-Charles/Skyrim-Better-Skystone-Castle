@@ -157,6 +157,30 @@ try {
         Assert-Match 'said 3' (Get-Content -LiteralPath $results[0].Log -Raw)
     }
 
+    # Steps that write when they start and stop: gives the names of those that ran beside each one.
+    function Get-Beside([hashtable[]] $Steps, [int] $Throttle) {
+        $folder = New-File "parallel/$([guid]::NewGuid().ToString('N'))/turn.ps1" 'param([string] $Out, [int] $Milliseconds)', '$from = [DateTime]::UtcNow.Ticks', 'Start-Sleep -Milliseconds $Milliseconds', '[IO.File]::WriteAllText($Out, "$from $([DateTime]::UtcNow.Ticks)")'
+        $runs = @($Steps | ForEach-Object { $run = New-ScriptStep $_.Name (Join-Path $folder 'turn.ps1') @((Join-Path $folder $_.Name), "$($_.Time)"); foreach ($key in 'Light', 'NotBeside') { if ($_[$key]) { $run[$key] = $_[$key] } }; $run })
+        Invoke-Parallel -Steps $runs -LogDir (Join-Path $folder 'logs') -Throttle $Throttle | Out-Null
+        $times = @{}
+        foreach ($step in $Steps) { $times[$step.Name] = @([IO.File]::ReadAllText((Join-Path $folder $step.Name)) -split ' ' | ForEach-Object { [long]$_ }) }
+        $beside = @{}
+        foreach ($one in $times.Keys) { $beside[$one] = @($times.Keys | Where-Object { $_ -ne $one -and $times[$_][0] -lt $times[$one][1] -and $times[$one][0] -lt $times[$_][1] } | Sort-Object) -join ' ' }
+        $beside
+    }
+    Test-That 'a light step takes no place' {
+        $beside = Get-Beside -Throttle 1 @{ Name = 'light'; Time = 4000; Light = $true }, @{ Name = 'one'; Time = 300 }, @{ Name = 'two'; Time = 300 }
+        Assert-Equal 'one two|light|light' "$($beside.light)|$($beside.one)|$($beside.two)"
+    }
+    Test-That 'a step waits for those it must not run beside, and a later one takes its place' {
+        $beside = Get-Beside -Throttle 2 @{ Name = 'scenery'; Time = 3000 }, @{ Name = 'works'; Time = 300; NotBeside = '^scenery' }, @{ Name = 'small'; Time = 300 }
+        Assert-Equal 'small||scenery' "$($beside.scenery)|$($beside.works)|$($beside.small)"
+    }
+    Test-That 'the memory of a program counts that of the programs it started' {
+        $processes = @(@(1, 0, 1), @(2, 1, 2), @(3, 2, 4), @(4, 9, 8) | ForEach-Object { [pscustomobject]@{ ProcessId = $_[0]; ParentProcessId = $_[1]; WorkingSetSize = $_[2] * 1GB } })
+        Assert-Equal '7' (Get-TreeMemory -Id 1 -Processes $processes)
+    }
+
     # ---- check-repo as a whole
     Test-That 'a sound repository passes' {
         $result = Invoke-CheckRepo 'sound'
