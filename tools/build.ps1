@@ -5,7 +5,7 @@
 .DESCRIPTION
     1. For each plugins/<Name>/ folder: Spriggit deserialize -> work/Data/<Name>.esp.
     2. Compiles scripts/Source/*.psc with the Creation Kit PapyrusCompiler into work/Data/Scripts. Skipped when neither the sources, the stubs
-       nor the compiler changed since the last compilation into that folder, and each script still has its .pex (Scripts\.sources.sha256).
+       nor the compiler changed since the last compilation into that folder, and each script still has its .pex (work/stamps).
     3. Builds the models and textures of assets/ (tools/containers.ps1): the containers into work/Data/meshes/BSC/Containers, the others
        under work/Data/meshes and work/Data/textures. What they take from other authors is gathered by tools/assets.ps1.
     Each step is skipped cleanly when its sources do not exist yet. Writes only under work/.
@@ -89,13 +89,14 @@ function Get-SkseSources {
     $sourceDir
 }
 
-# One line per file that the compilation reads from the repository, and the compiler: what makes the .pex of a folder current.
+# What makes the .pex of a folder current: the hash of each of our sources and stubs; the size and date of each source of the game and of SKSE,
+# and of the compiler.
 function Get-ScriptsFingerprint {
-    param([Parameter(Mandatory)] [string[]] $Folders)
-    $files = @($Folders | Where-Object { Test-Path -LiteralPath $_ } | ForEach-Object { Get-ChildItem -LiteralPath $_ -Filter '*.psc' -File } | Sort-Object FullName)
-    $compiler = Get-Item -LiteralPath $settings.papyrusCompilerPath
-    $lines = @($files | ForEach-Object { "$((Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash) $($_.Directory.Name)/$($_.Name)" })
-    ($lines + "$($compiler.FullName) $($compiler.Length) $($compiler.LastWriteTimeUtc.Ticks)") -join "`n"
+    param([Parameter(Mandatory)] [string[]] $Ours, [Parameter(Mandatory)] [string[]] $Theirs)
+    $read = { param($folders) @($folders | Where-Object { Test-Path -LiteralPath $_ } | ForEach-Object { Get-ChildItem -LiteralPath $_ -Filter '*.psc' -File } | Sort-Object FullName) }
+    $lines = @(& $read $Ours | ForEach-Object { "$((Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash) $($_.Directory.Name)/$($_.Name)" })
+    $lines += @(@(& $read $Theirs) + @(Get-Item -LiteralPath $settings.papyrusCompilerPath) | ForEach-Object { "$($_.FullName) $($_.Length) $($_.LastWriteTimeUtc.Ticks)" })
+    $lines -join "`n"
 }
 
 function Build-Scripts {
@@ -111,8 +112,12 @@ function Build-Scripts {
     if (-not (Test-Path -LiteralPath $scripts)) { New-Item -ItemType Directory -Path $scripts | Out-Null }
 
     # Compiling the 125 scripts takes most of a build: a replay or a test that changed no script does without it.
-    $stamp = Join-Path $scripts '.sources.sha256'
-    $fingerprint = Get-ScriptsFingerprint @($layout.PapyrusSource, $layout.PapyrusStubs)
+    # Beside the build, never in it: a folder of the build can become a mod.
+    $stamps = Join-Path $layout.Root 'work\stamps'
+    New-Item -ItemType Directory -Force -Path $stamps | Out-Null
+    $name = if ($scripts.StartsWith($layout.Root, [StringComparison]::OrdinalIgnoreCase)) { $scripts.Substring($layout.Root.Length) } else { $scripts }
+    $stamp = Join-Path $stamps (($name.Trim('\') -replace '[\\/:]', '_') + '.sha256')
+    $fingerprint = Get-ScriptsFingerprint -Ours $layout.PapyrusSource, $layout.PapyrusStubs -Theirs (Get-SkseSources), $vanilla
     $missing = @($sources | Where-Object { -not (Test-Path -LiteralPath (Join-Path $scripts ($_.BaseName + '.pex'))) })
     if ($missing.Count -eq 0 -and (Test-Path -LiteralPath $stamp) -and [IO.File]::ReadAllText($stamp) -ceq $fingerprint) {
         Write-Host "scripts/Source: unchanged since the last compilation into $scripts, not compiled again."
