@@ -11,6 +11,9 @@ static class SceneryProgram
     /// <summary>The rooms of the Collection Hall that show, from the option <c>--rooms</c> of any command: <c>none</c>, or their keys by commas. All of them without it.</summary>
     static string rooms;
 
+    /// <summary>From the option <c>--neighbours</c>: the cells given to <c>check</c> and <c>levels</c> bring the cells that a load door joins them to.</summary>
+    static bool neighbours;
+
     static int Main(string[] args)
     {
         if (Array.IndexOf(args, "--rooms") is > 0 and var option)
@@ -22,6 +25,11 @@ static class SceneryProgram
         {
             GameFiles.Played = File.ReadAllLines(args[list + 1]).Where(l => l.Length > 0).ToList();
             args = [.. args[..list], .. args[(list + 2)..]];
+        }
+        if (Array.IndexOf(args, "--neighbours") is > 0 and var near)
+        {
+            neighbours = true;
+            args = [.. args[..near], .. args[(near + 1)..]];
         }
         try
         {
@@ -60,7 +68,8 @@ static class SceneryProgram
         var found = ThemeCoverage.Problems(reader, mods.Single(m => m.ModKey.Name == SceneReader.MainName)).ToList();
         foreach (var problem in found) Console.WriteLine($"PROBLEM themes: {problem}");
         int problems = found.Count;
-        foreach (var cell in reader.Cells.Where(c => c != skipped && (only == "*" || c == only)))
+        var wanted = Wanted(reader, only);
+        foreach (var cell in reader.Cells.Where(c => c != skipped && (wanted == null || wanted.Contains(c))))
         {
             var judge = new CellJudge(reader, cell, reviews, layers, themesOnly ? reader.IsThemePiece : null, accepted);
             var cellProblems = judge.Problems().ToList();
@@ -100,7 +109,8 @@ static class SceneryProgram
         if (states.Count == 0) throw new InvalidOperationException("the plugin has no level of detail");
         var budget = new LevelBudget();
         int problems = 0;
-        foreach (string cell in reader.Cells.Where(c => c != skipped && (only == "*" || c == only)))
+        var wanted = Wanted(reader, only);
+        foreach (string cell in reader.Cells.Where(c => c != skipped && (wanted == null || wanted.Contains(c))))
         {
             var found = new LevelJudge(reader, cell, reviews, layers).Problems(states, budget);
             foreach (string problem in found) Console.WriteLine($"PROBLEM {cell}: {problem}");
@@ -279,6 +289,21 @@ static class SceneryProgram
         : Solid.Bounds(mesh.Sway.SelectMany(m => m)) is var (low, high) ? $", sways in x {low.X:0.#}..{high.X:0.#} y {low.Y:0.#}..{high.Y:0.#} z {low.Z:0.#}..{high.Z:0.#}" : "";
 
     /// The plugins, then the other copies of the masters after --versions, whose files are read last.
+    /// <returns>The cells to judge, from <c>*</c> (all of them: <see langword="null"/>) or names by commas; with <c>--neighbours</c>, the cells that a load
+    /// door joins to one of them too, since where people arrive in a cell is read from the doors of the other one. Says which of them the main
+    /// plugin does not have: those are never judged, with or without a scope.</returns>
+    static HashSet<string> Wanted(SceneReader reader, string only)
+    {
+        if (only == "*") return null;
+        var known = reader.Cells.ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var wanted = only.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var unknown = wanted.Where(c => !known.Contains(c)).ToList();
+        if (unknown.Count > 0 && wanted.Count > 1) Console.WriteLine($"not a cell of the main plugin, not judged: {string.Join(", ", unknown)}");
+        if (neighbours) wanted.UnionWith(wanted.SelectMany(reader.Neighbours).ToList());
+        if (wanted.Count > 1) Console.WriteLine($"cells judged: {string.Join(", ", reader.Cells.Where(wanted.Contains))}");
+        return wanted;
+    }
+
     static (string[] Plugins, string[] Versions) SplitVersions(string[] args)
     {
         int split = Array.IndexOf(args, "--versions");

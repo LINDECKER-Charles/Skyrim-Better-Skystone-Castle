@@ -129,6 +129,35 @@ public partial class SceneryTests
         }
     }
 
+    /// A scope of cells brings the cells that a load door joins to them, either way: where people arrive in a room is read from the door of the other one.
+    [Fact]
+    public void The_neighbours_of_a_cell_are_the_cells_its_load_doors_join_it_to()
+    {
+        var mod = new SkyrimMod(ModKey.FromFileName("BetterSkystoneCastle.esp"), SkyrimRelease.SkyrimSE);
+        var door = mod.Doors.AddNew("BSC_Door");
+        Cell Room(string name) => new(mod.GetNextFormKey(), SkyrimRelease.SkyrimSE) { EditorID = name, Flags = Mutagen.Bethesda.Skyrim.Cell.Flag.IsInteriorCell };
+        PlacedObject Door(Cell room)
+        {
+            var placed = new PlacedObject(mod.GetNextFormKey(), SkyrimRelease.SkyrimSE) { Base = door.ToNullableLink<IPlaceableObjectGetter>(), Placement = new(), TeleportDestination = new TeleportDestination() };
+            room.Temporary.Add(placed);
+            return placed;
+        }
+        var (hall, wing, cellar, attic) = (Room("Hall"), Room("Wing"), Room("Cellar"), Room("Attic"));
+        var (toWing, toHall) = (Door(hall), Door(wing));
+        toWing.TeleportDestination.Door.SetTo(toHall);
+        toHall.TeleportDestination.Door.SetTo(toWing);
+        Door(cellar).TeleportDestination.Door.SetTo(Door(hall)); // A door of the hall that leads nowhere: only the cellar's side knows it.
+        attic.Temporary.Add(new PlacedObject(mod.GetNextFormKey(), SkyrimRelease.SkyrimSE) { Base = door.ToNullableLink<IPlaceableObjectGetter>(), Placement = new() });
+        mod.Cells.Records.Add(new CellBlock { SubBlocks = { new CellSubBlock { Cells = { hall, wing, cellar, attic } } } });
+        var reader = new SceneReader([mod], new MeshReader(new GameFiles([])));
+
+        Assert.Equal(new[] { "Wing", "Cellar" }, reader.Neighbours("Hall"));
+        Assert.Equal(new[] { "Hall" }, reader.Neighbours("Wing"));
+        Assert.Equal(new[] { "Hall" }, reader.Neighbours("Cellar"));
+        Assert.Empty(reader.Neighbours("Attic"));
+        Assert.Empty(reader.Neighbours("Elsewhere"));
+    }
+
     [Fact]
     public void An_activator_without_a_model_is_read_as_a_box_only_when_asked()
     {

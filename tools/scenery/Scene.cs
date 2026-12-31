@@ -182,6 +182,18 @@ sealed class SceneReader
         return teleports.Where(t => doors.Contains(t.Door.FormKey)).Select(t => new Vector3(t.Position.X, t.Position.Y, t.Position.Z)).ToList();
     }
 
+    /// <summary>The other cells of <see cref="Cells"/> that a load door joins to this one, either way.</summary>
+    public IEnumerable<string> Neighbours(string cell)
+    {
+        var doors = Cells.Distinct().ToDictionary(c => c, c => References(c).Select(r => r.FormKey).ToHashSet());
+        if (!doors.TryGetValue(cell, out var own)) return [];
+        var leadsTo = Destinations(cell).ToHashSet();
+        return doors.Keys.Where(other => other != cell && (doors[other].Overlaps(leadsTo) || Destinations(other).Any(own.Contains))).ToList();
+    }
+
+    IEnumerable<FormKey> Destinations(string cell) => References(cell).OfType<IPlacedObjectGetter>().Where(r => r.TeleportDestination != null)
+        .Select(r => r.TeleportDestination.Door.FormKey);
+
     /// <summary>Where each door that leads to the cell drops people, for any cell: read from the other side of its own doors.</summary>
     public IReadOnlyList<Vector3> ArrivalsByDoors(string cell) => References(cell).OfType<IPlacedObjectGetter>().Select(r => r.TeleportDestination).Where(t => t != null)
         .Select(t => links.TryResolve<IPlacedObjectGetter>(t.Door.FormKey, out var door) ? door.TeleportDestination : null).Where(t => t != null)
