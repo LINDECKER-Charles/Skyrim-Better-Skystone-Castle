@@ -51,6 +51,7 @@ sealed class PluginBuilder
     readonly Dictionary<FormKey, int> hidden;
     readonly Dictionary<string, FormKey> owned;
     readonly Dictionary<string, FormKey> statics;
+    readonly Dictionary<string, string> named;
     readonly HashSet<FormKey> taken;
     readonly Lazy<Exterior> outside;
     readonly Ways ways;
@@ -75,6 +76,7 @@ sealed class PluginBuilder
         hidden = new();
         owned = new();
         statics = new(StringComparer.OrdinalIgnoreCase);
+        named = new(StringComparer.OrdinalIgnoreCase);
         this.sizes = new(() => sizes ?? Sizes.Read());
         outside = new(() => new Exterior(zones ?? Layout.Zones(), RecordOf));
         ways = new(masters, RecordOf, solids == null ? null : () => solids);
@@ -89,8 +91,8 @@ sealed class PluginBuilder
     /// Same plugin, same cells and same purchases: only the FormIDs come from another scope.
     PluginBuilder(PluginBuilder main, FormKeyStore scope)
     {
-        (mod, masters, cells, taken, hidden, owned, statics, outside, ways, sizes, allFree, tooPoor) =
-            (main.mod, main.masters, main.cells, main.taken, main.hidden, main.owned, main.statics, main.outside, main.ways, main.sizes, main.allFree, main.tooPoor);
+        (mod, masters, cells, taken, hidden, owned, statics, named, outside, ways, sizes, allFree, tooPoor) =
+            (main.mod, main.masters, main.cells, main.taken, main.hidden, main.owned, main.statics, main.named, main.outside, main.ways, main.sizes, main.allFree, main.tooPoor);
         keys = scope;
     }
 
@@ -345,13 +347,27 @@ sealed class PluginBuilder
         if (!IsMesh(piece.Base)) return piece.Object;
         string scoped = $"{keys.Prefix}{(piece.Moves ? "mstt" : "stat")}:{piece.Base}";
         if (statics.TryGetValue(scoped, out var known)) return known;
-        string name = Path.GetFileNameWithoutExtension(piece.Base);
+        string kind = piece.Moves ? "mstt:" : "stat:";
+        string name = keys.Spelling(kind + NameOf(piece.Base, scoped[..^piece.Base.Length]))[kind.Length..];
         string owner = keys.Theme is { } theme ? theme + "_" : "";
         var model = new Model { File = piece.Base };
         var bounds = sizes.Value.Of(piece.Base) ?? new();
         return statics[scoped] = piece.Moves
-            ? Add(new MoveableStatic(Key("mstt:" + name), SkyrimRelease.SkyrimSE) { EditorID = $"BSC_Moving_{owner}{name}", Model = model, ObjectBounds = bounds, Flags = MoveableStatic.Flag.OnLocalMap }).FormKey
-            : Add(new Static(Key("stat:" + name), SkyrimRelease.SkyrimSE) { EditorID = $"BSC_Static_{owner}{name}", Model = model, ObjectBounds = bounds }).FormKey;
+            ? Add(new MoveableStatic(Key(kind + name), SkyrimRelease.SkyrimSE) { EditorID = $"BSC_Moving_{owner}{name}", Model = model, ObjectBounds = bounds, Flags = MoveableStatic.Flag.OnLocalMap }).FormKey
+            : Add(new Static(Key(kind + name), SkyrimRelease.SkyrimSE) { EditorID = $"BSC_Static_{owner}{name}", Model = model, ObjectBounds = bounds }).FormKey;
+    }
+
+    /// <summary>The file name of the model, or, when another model of the scope already bears it, that name behind as many of its folders
+    /// as it takes to be alone: <c>armor\ebony\m\helmetgnd.nif</c> becomes <c>m_helmetgnd</c> once <c>armor\iron\male\helmetgnd.nif</c> has the plain name.</summary>
+    string NameOf(string model, string scope)
+    {
+        string[] parts = Path.ChangeExtension(model, null).Split('\\', '/');
+        for (int length = 1; length <= parts.Length; length++)
+        {
+            string name = string.Join("_", parts[^length..]);
+            if (named.TryAdd(scope + name, model) || string.Equals(named[scope + name], model, StringComparison.OrdinalIgnoreCase)) return name;
+        }
+        throw new InvalidOperationException($"no name is left for the static of {model}");
     }
 
     /// <summary>True for the path of a model rather than a FormKey.</summary>

@@ -326,11 +326,51 @@ public class AuditTests
     [Fact]
     public void A_template_in_another_room_than_the_spots()
     {
-        var elsewhere = new Cell(FormKey.Factory("000830:BetterSkystoneCastle-Ducks.esp"), SkyrimRelease.SkyrimSE) { EditorID = "Attic", Flags = Cell.Flag.IsInteriorCell };
-        castle.Patch.Cells.Records[0].SubBlocks[0].Cells.Add(elsewhere);
-        elsewhere.Temporary.Add(castle.Spot.Duplicate(FormKey.Factory("000831:BetterSkystoneCastle-Ducks.esp")));
+        Attic().Temporary.Add(castle.Spot.Duplicate(Ducks(0x831)));
         Finds("BSC_GlassTemplateRef is not in the room of every empty place");
     }
+
+    /// <summary>The cheese cellar of the crafting wing: its casts are given the templates of the wing, since those of the hall are not loaded there.</summary>
+    [Fact]
+    public void Spots_of_another_room_given_its_templates()
+    {
+        var attic = Attic();
+        var cast = castle.Base("BSC_DUCK_Spot").Duplicate(Ducks(0x832));
+        cast.EditorID = "BSC_DUCK_AtticSpot";
+        castle.Patch.Activators.Add(cast);
+        var spot = castle.Spot.Duplicate(Ducks(0x831));
+        spot.Base.SetTo(cast.FormKey);
+        spot.EditorID = "BSC_DUCK_AtticSpotRef";
+        attic.Temporary.Add(spot);
+        PlacedObject Template(PlacedObject of, uint id)
+        {
+            var copy = of.Duplicate(Ducks(id));
+            copy.EditorID = of.EditorID.Replace("BSC_", "BSC_Attic");
+            attic.Persistent.Add(copy);
+            return copy;
+        }
+        var (plain, glass) = (Template(castle.PlainTemplate, 0x833), Template(castle.GlassTemplate, 0x834));
+        void Given(FormKey given, FormKey other) => cast.VirtualMachineAdapter = Scripts.Attach("BSC_CollectionSpot",
+            [.. castle.Base("BSC_DUCK_Spot").VirtualMachineAdapter.Scripts.Single().Properties.Select(p => p.DeepCopy()), Scripts.Of("PlainTemplate", given), Scripts.Of("GlassTemplate", other)]);
+
+        Given(plain.FormKey, glass.FormKey);
+        Assert.DoesNotContain(themed.Problems(), p => p.Contains("room of") || p.Contains("template") || p.Contains("copies"));
+        Given(castle.PlainTemplate.FormKey, glass.FormKey);
+        Finds("is not in the room of Skyrim.PlacedObject BSC_DUCK_AtticSpotRef");
+        Given(glass.FormKey, glass.FormKey);
+        Finds("which is not one of BSC_PlainTemplate");
+        cast.VirtualMachineAdapter = Scripts.Attach("BSC_CollectionSpot", Scripts.Of("GlassTemplate", glass.FormKey));
+        Finds("is given no template as Plain");
+    }
+
+    Cell Attic()
+    {
+        var attic = new Cell(Ducks(0x830), SkyrimRelease.SkyrimSE) { EditorID = "Attic", Flags = Cell.Flag.IsInteriorCell };
+        castle.Patch.Cells.Records[0].SubBlocks[0].Cells.Add(attic);
+        return attic;
+    }
+
+    static FormKey Ducks(uint id) => new(ModKey.FromFileName("BetterSkystoneCastle-Ducks.esp"), id);
 
     [Theory]
     [InlineData("BSC_MCC_RLGCarouselClownSpot", @"RLG\CarossellClown02.nif", @"RLG\CarossellClown03.nif")]
@@ -1386,17 +1426,36 @@ public class AuditTests
         Finds("the contract of a merchant, lies on the register");
     }
 
-    /// A counter 160 long, 60 deep and 60 high, in the hall.
-    void SetCounter(P3Float register, P3Float contract)
+    /// <summary>The counter of the enchanter stands on a slant in its round tower: boxes square to the world around the register and the contract met
+    /// there, though both lie apart along the counter.</summary>
+    [Fact]
+    public void A_contract_beside_the_register_on_a_counter_on_a_slant()
+    {
+        SetCounter(register: new(-30, 0, 63), contract: new(20, 0, 60), turn: MathF.PI / 4);
+        Assert.DoesNotContain(themed.Problems(), p => p.Contains("counter") || p.Contains("lies on the register"));
+    }
+
+    [Fact]
+    public void A_register_over_the_edge_of_a_counter_on_a_slant()
+    {
+        SetCounter(register: new(-30, -20, 63), contract: new(20, 0, 60), turn: MathF.PI / 4);
+        Finds("does not lie wholly on a counter");
+    }
+
+    /// A counter 160 long, 60 deep and 60 high, in the hall, turned clockwise by <paramref name="turn"/> with what lies on it: the places are
+    /// given in its own frame.
+    void SetCounter(P3Float register, P3Float contract, float turn = 0)
     {
         var plugin = castle.Builder;
         var here = new P3Float(5000, 5000, 0);
+        var turning = new P3Float(0, 0, turn);
+        P3Float On(P3Float at) => here + new P3Float(at.X * MathF.Cos(turn) + at.Y * MathF.Sin(turn), -at.X * MathF.Sin(turn) + at.Y * MathF.Cos(turn), at.Z);
         FormKey Thing(string name, ObjectBounds bounds) => plugin.Activator("counter:" + name, "BSC_Test" + name, name, "Use", @"Clutter\Books\Book01.nif", bounds);
         var merchant = plugin.PlaceHidden(castle.Hall, here, "ref:MerchantTest", "BSC_MerchantTestRef");
         merchant.VirtualMachineAdapter = Scripts.Attach("BSC_Merchant");
-        plugin.Place(castle.Hall, "counter", Thing("Counter", PluginBuilder.Bounds(-80, -30, 0, 80, 30, 60)), here, default);
-        plugin.Place(castle.Hall, "counter:register", Thing("Register", PluginBuilder.Bounds(-31, -20, -3, 31, 20, 3)), here + register, default).VirtualMachineAdapter = Scripts.Attach("BSC_StewardRegister");
-        plugin.Place(castle.Hall, "counter:contract", Thing("Contract", PluginBuilder.Bounds(-9, -14, 0, 9, 14, 4)), here + contract, default).VirtualMachineAdapter =
+        plugin.Place(castle.Hall, "counter", Thing("Counter", PluginBuilder.Bounds(-80, -30, 0, 80, 30, 60)), here, turning);
+        plugin.Place(castle.Hall, "counter:register", Thing("Register", PluginBuilder.Bounds(-31, -20, -3, 31, 20, 3)), On(register), turning).VirtualMachineAdapter = Scripts.Attach("BSC_StewardRegister");
+        plugin.Place(castle.Hall, "counter:contract", Thing("Contract", PluginBuilder.Bounds(-9, -14, 0, 9, 14, 4)), On(contract), turning).VirtualMachineAdapter =
             Scripts.Attach("BSC_WorksOffer", Scripts.Of("Purchase", merchant.FormKey));
     }
 

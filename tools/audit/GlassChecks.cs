@@ -13,6 +13,7 @@ static class GlassChecks
     /// Each script of an empty place copies the two references of its own room.
     static readonly IReadOnlyList<(string Spot, string[] Templates)> Kinds = [("BSC_CollectionSpot", [Plain, Glass]), ("BSC_UniqueSpot", ["BSC_UniquePlainRef", "BSC_UniqueGlassRef"])];
     const int Disabled = 0x800;
+    static readonly string[] Templates = ["Plain", "Glass"];
     const int MostEntries = 128;
 
     public static void Run(PluginSet plugins, Report report)
@@ -40,7 +41,10 @@ static class GlassChecks
             }
         }
         CheckHiddenShapes(plugins, report);
-        CheckPieces(plugins, report);
+        var cells = plugins.Ours.SelectMany(m => m.EnumerateMajorRecords<ICellGetter>())
+            .SelectMany(c => c.Persistent.Concat(c.Temporary).Select(r => (r.FormKey, Cell: c.FormKey))).DistinctBy(e => e.FormKey).ToDictionary(e => e.FormKey, e => e.Cell);
+        CheckPieces(plugins, report, cells);
+        CheckGivenSpots(plugins, report, cells);
     }
 
     /// An empty place finds its list through its chest: the marker of the chest is linked to it.
@@ -64,17 +68,34 @@ static class GlassChecks
     }
 
     /// Pieces of other rooms, which are given their templates.
-    static void CheckPieces(PluginSet plugins, Report report)
+    static void CheckPieces(PluginSet plugins, Report report, IReadOnlyDictionary<FormKey, FormKey> cells)
     {
         foreach (var (piece, cell) in Placed(plugins, "BSC_GlassPiece"))
-            foreach (string property in new[] { "Plain", "Glass" })
-            {
-                var template = piece.Script("BSC_GlassPiece").One(property);
-                if (template.IsNull || !plugins.Links.TryResolve<IPlacedObjectGetter>(template, out var placed)) report.Problem($"{piece} is given no template as {property}");
-                else if (placed.Base.FormKey != Find(plugins, property == "Plain" ? Plain : Glass).Template.Base.FormKey) report.Problem($"{piece} copies {placed} as {property}, which is not one of BSC_{property}Template");
-                else if (IsHideable(placed)) report.Problem($"{placed} can be hidden: {piece} could copy nothing from it");
-                else if (!cell.Persistent.Concat(cell.Temporary).Any(r => r.FormKey == template)) report.Problem($"{placed} is not in the room of {piece}");
-            }
+            foreach (string kind in Templates)
+                CheckGiven(plugins, report, cells, piece, cell.FormKey, piece.Script("BSC_GlassPiece").One(kind), kind);
+    }
+
+    /// Empty places of a collection shown outside the Collection Hall: their cast is given the templates of their room, which a patch may only
+    /// find in the main plugin.
+    static void CheckGivenSpots(PluginSet plugins, Report report, IReadOnlyDictionary<FormKey, FormKey> cells)
+    {
+        foreach (var cell in plugins.Ours.SelectMany(m => m.EnumerateMajorRecords<ICellGetter>()))
+            foreach (var spot in cell.Persistent.Concat(cell.Temporary).OfType<IPlacedObjectGetter>())
+                if (GivenTemplates(plugins, spot) is { } script)
+                    foreach (string kind in Templates)
+                        CheckGiven(plugins, report, cells, spot, cell.FormKey, script.One(kind + "Template"), kind);
+    }
+
+    /// The script of the cast of a spot given templates of its own.
+    static IScriptEntryGetter GivenTemplates(PluginSet plugins, IPlacedObjectGetter spot) =>
+        plugins.Links.TryResolve<IActivatorGetter>(spot.Base.FormKey, out var shown) && shown.SpotScript() is { } script && Templates.Any(t => !script.One(t + "Template").IsNull) ? script : null;
+
+    static void CheckGiven(PluginSet plugins, Report report, IReadOnlyDictionary<FormKey, FormKey> cells, IPlacedObjectGetter holder, FormKey cell, FormKey template, string kind)
+    {
+        if (template.IsNull || !plugins.Links.TryResolve<IPlacedObjectGetter>(template, out var placed)) report.Problem($"{holder} is given no template as {kind}");
+        else if (placed.Base.FormKey != Find(plugins, kind == "Plain" ? Plain : Glass).Template.Base.FormKey) report.Problem($"{holder} copies {placed} as {kind}, which is not one of BSC_{kind}Template");
+        else if (IsHideable(placed)) report.Problem($"{placed} can be hidden: {holder} could copy nothing from it");
+        else if (cells.GetValueOrDefault(template) != cell) report.Problem($"{placed} is not in the room of {holder}");
     }
 
     static bool IsHideable(IPlacedObjectGetter template) => (template.MajorRecordFlagsRaw & Disabled) != 0 || template.EnableParent != null;
@@ -96,7 +117,8 @@ static class GlassChecks
         plugins.Links.Resolve<IStaticGetter>(template.Base.FormKey).Model?.AlternateTextures is [var only]
             && plugins.Links.TryResolve<ITextureSetGetter>(only.NewTexture.FormKey, out var skin) ? skin : null;
 
+    /// Places that copy the templates of their kind, being given none of their own.
     static bool HasSpots(PluginSet plugins, ICellGetter cell, string script) =>
         cell.Persistent.Concat(cell.Temporary).OfType<IPlacedObjectGetter>()
-            .Any(r => plugins.Links.TryResolve<IActivatorGetter>(r.Base.FormKey, out var shown) && shown.Script(script) != null);
+            .Any(r => plugins.Links.TryResolve<IActivatorGetter>(r.Base.FormKey, out var shown) && shown.Script(script) != null && GivenTemplates(plugins, r) == null);
 }

@@ -1,0 +1,1726 @@
+{
+ "key": "sorting",
+ "pieces": [
+  {
+   "key": "arch0aBanner",
+   "base": "0D2035:Skyrim.esm",
+   "at": [
+    8872.3,
+    8456.4,
+    320
+   ],
+   "turn": [
+    0,
+    0,
+    20
+   ],
+   "scale": 0.7
+  },
+  {
+   "key": "arch0aBannerRod",
+   "base": "01ED86:Skyrim.esm",
+   "at": [
+    8872.3,
+    8456.4,
+    320
+   ],
+   "turn": [
+    0,
+    0,
+    20
+   ],
+   "scale": 0.651
+  },
+  {
+   "key": "arch0bBanner",
+   "base": "0D2035:Skyrim.esm",
+   "at": [
+    8872.3,
+    8951.6,
+    320
+   ],
+   "turn": [
+    0,
+    0,
+    340
+   ],
+   "scale": 0.7
+  },
+  {
+   "key": "arch0bBannerRod",
+   "base": "01ED86:Skyrim.esm",
+   "at": [
+    8872.3,
+    8951.6,
+    320
+   ],
+   "turn": [
+    0,
+    0,
+    340
+   ],
+   "scale": 0.651
+  },
+  {
+   "key": "arch90aBanner",
+   "base": "0D202D:Skyrim.esm",
+   "at": [
+    8439.6,
+    9384.3,
+    320
+   ],
+   "turn": [
+    0,
+    0,
+    290
+   ],
+   "scale": 0.7
+  },
+  {
+   "key": "arch90aBannerRod",
+   "base": "01ED86:Skyrim.esm",
+   "at": [
+    8439.6,
+    9384.3,
+    320
+   ],
+   "turn": [
+    0,
+    0,
+    290
+   ],
+   "scale": 0.651
+  },
+  {
+   "key": "arch90bBanner",
+   "base": "0D2021:Skyrim.esm",
+   "at": [
+    7944.4,
+    9384.3,
+    320
+   ],
+   "turn": [
+    0,
+    0,
+    250
+   ],
+   "scale": 0.7
+  },
+  {
+   "key": "arch90bBannerRod",
+   "base": "01ED86:Skyrim.esm",
+   "at": [
+    7944.4,
+    9384.3,
+    320
+   ],
+   "turn": [
+    0,
+    0,
+    250
+   ],
+   "scale": 0.651
+  },
+  {
+   "key": "arch180aBanner",
+   "base": "109676:Skyrim.esm",
+   "at": [
+    7511.7,
+    8951.6,
+    320
+   ],
+   "turn": [
+    0,
+    0,
+    200
+   ],
+   "scale": 0.7
+  },
+  {
+   "key": "arch180aBannerRod",
+   "base": "01ED86:Skyrim.esm",
+   "at": [
+    7511.7,
+    8951.6,
+    320
+   ],
+   "turn": [
+    0,
+    0,
+    200
+   ],
+   "scale": 0.651
+  },
+  {
+   "key": "arch180bBanner",
+   "base": "109676:Skyrim.esm",
+   "at": [
+    7511.7,
+    8456.4,
+    320
+   ],
+   "turn": [
+    0,
+    0,
+    160
+   ],
+   "scale": 0.7
+  },
+  {
+   "key": "arch180bBannerRod",
+   "base": "01ED86:Skyrim.esm",
+   "at": [
+    7511.7,
+    8456.4,
+    320
+   ],
+   "turn": [
+    0,
+    0,
+    160
+   ],
+   "scale": 0.651
+  },
+  {
+   "key": "arch270aBanner",
+   "base": "0043E1:Dawnguard.esm",
+   "at": [
+    7944.4,
+    8023.7,
+    320
+   ],
+   "turn": [
+    0,
+    0,
+    110
+   ],
+   "scale": 0.7
+  },
+  {
+   "key": "arch270aBannerRod",
+   "base": "01ED86:Skyrim.esm",
+   "at": [
+    7944.4,
+    8023.7,
+    320
+   ],
+   "turn": [
+    0,
+    0,
+    110
+   ],
+   "scale": 0.651
+  },
+  {
+   "key": "arch270bBanner",
+   "base": "0043E1:Dawnguard.esm",
+   "at": [
+    8439.6,
+    8023.7,
+    320
+   ],
+   "turn": [
+    0,
+    0,
+    70
+   ],
+   "scale": 0.7
+  },
+  {
+   "key": "arch270bBannerRod",
+   "base": "01ED86:Skyrim.esm",
+   "at": [
+    8439.6,
+    8023.7,
+    320
+   ],
+   "turn": [
+    0,
+    0,
+    70
+   ],
+   "scale": 0.651
+  },
+  {
+   "key": "arch0aSconce",
+   "base": "meshes\\clutter\\imperial\\impwallsconcecandle01.nif",
+   "at": [
+    8895.5,
+    8541.6,
+    230
+   ],
+   "turn": [
+    0,
+    0,
+    13
+   ]
+  },
+  {
+   "key": "arch0aLight",
+   "base": "03611F:Skyrim.esm",
+   "at": [
+    8864.3,
+    8548.8,
+    240
+   ],
+   "radius": 0
+  },
+  {
+   "key": "arch0bSconce",
+   "base": "meshes\\clutter\\imperial\\impwallsconcecandle01.nif",
+   "at": [
+    8895.5,
+    8866.4,
+    230
+   ],
+   "turn": [
+    0,
+    0,
+    347
+   ]
+  },
+  {
+   "key": "arch0bLight",
+   "base": "03611F:Skyrim.esm",
+   "at": [
+    8864.3,
+    8859.2,
+    240
+   ],
+   "radius": 0
+  },
+  {
+   "key": "arch90aCandles",
+   "base": "meshes\\clutter\\imperial\\impcandelabracandle01.nif",
+   "at": [
+    8372.5,
+    9333.6,
+    0.0
+   ]
+  },
+  {
+   "key": "arch90aLight",
+   "base": "03611F:Skyrim.esm",
+   "at": [
+    8372.5,
+    9333.6,
+    125
+   ],
+   "radius": 0
+  },
+  {
+   "key": "arch90bCandles",
+   "base": "meshes\\clutter\\imperial\\impcandelabracandle01.nif",
+   "at": [
+    8011.5,
+    9333.6,
+    0.0
+   ]
+  },
+  {
+   "key": "arch90bLight",
+   "base": "03611F:Skyrim.esm",
+   "at": [
+    8011.5,
+    9333.6,
+    125
+   ],
+   "radius": 0
+  },
+  {
+   "key": "arch180aSconce",
+   "base": "meshes\\clutter\\imperial\\impwallsconcecandle01.nif",
+   "at": [
+    7488.5,
+    8866.4,
+    230
+   ],
+   "turn": [
+    0,
+    0,
+    193
+   ]
+  },
+  {
+   "key": "arch180aLight",
+   "base": "03611F:Skyrim.esm",
+   "at": [
+    7519.7,
+    8859.2,
+    240
+   ],
+   "radius": 0
+  },
+  {
+   "key": "arch180bSconce",
+   "base": "meshes\\clutter\\imperial\\impwallsconcecandle01.nif",
+   "at": [
+    7488.5,
+    8541.6,
+    230
+   ],
+   "turn": [
+    0,
+    0,
+    167
+   ]
+  },
+  {
+   "key": "arch180bLight",
+   "base": "03611F:Skyrim.esm",
+   "at": [
+    7519.7,
+    8548.8,
+    240
+   ],
+   "radius": 0
+  },
+  {
+   "key": "arch270aCandles",
+   "base": "meshes\\clutter\\imperial\\impcandelabracandle01.nif",
+   "at": [
+    8011.5,
+    8074.4,
+    0.0
+   ]
+  },
+  {
+   "key": "arch270aLight",
+   "base": "03611F:Skyrim.esm",
+   "at": [
+    8011.5,
+    8074.4,
+    125
+   ],
+   "radius": 0
+  },
+  {
+   "key": "arch270bCandles",
+   "base": "meshes\\clutter\\imperial\\impcandelabracandle01.nif",
+   "at": [
+    8372.5,
+    8074.4,
+    0.0
+   ]
+  },
+  {
+   "key": "arch270bLight",
+   "base": "03611F:Skyrim.esm",
+   "at": [
+    8372.5,
+    8074.4,
+    125
+   ],
+   "radius": 0
+  },
+  {
+   "key": "mural45",
+   "base": "meshes\\dungeons\\nordic\\clutter\\norhosmuralbear01.nif",
+   "at": [
+    8705.4,
+    9217.4,
+    178
+   ],
+   "turn": [
+    0,
+    0,
+    135
+   ]
+  },
+  {
+   "key": "mural135",
+   "base": "meshes\\dungeons\\nordic\\clutter\\norhosmuralhawk01.nif",
+   "at": [
+    7678.6,
+    9217.4,
+    178
+   ],
+   "turn": [
+    0,
+    0,
+    45
+   ]
+  },
+  {
+   "key": "mural225",
+   "base": "meshes\\dungeons\\nordic\\clutter\\norhosmuraldragon01.nif",
+   "at": [
+    7678.6,
+    8190.6,
+    178
+   ],
+   "turn": [
+    0,
+    0,
+    315
+   ]
+  },
+  {
+   "key": "mural315",
+   "base": "meshes\\dungeons\\nordic\\clutter\\norhosmuralwolf01.nif",
+   "at": [
+    8705.4,
+    8190.6,
+    178
+   ],
+   "turn": [
+    0,
+    0,
+    225
+   ]
+  },
+  {
+   "key": "neStatue",
+   "base": "meshes\\clutter\\statues\\statueysgramor.nif",
+   "at": [
+    8649.1,
+    9161.1,
+    0.0
+   ],
+   "turn": [
+    0,
+    0,
+    45
+   ]
+  },
+  {
+   "key": "neWardrobe0",
+   "base": "meshes\\furniture\\noble\\noblewardrobe01.nif",
+   "at": [
+    8762.3,
+    9074.4,
+    0.0
+   ],
+   "turn": [
+    0,
+    0,
+    57
+   ]
+  },
+  {
+   "key": "neWardrobe1",
+   "base": "meshes\\furniture\\noble\\noblewardrobe01.nif",
+   "at": [
+    8562.4,
+    9274.3,
+    0.0
+   ],
+   "turn": [
+    0,
+    0,
+    33
+   ]
+  },
+  {
+   "key": "neCratesC1",
+   "base": "meshes\\clutter\\common\\commoncrate01.nif",
+   "at": [
+    8810.6,
+    8966.6,
+    0.0
+   ],
+   "turn": [
+    0,
+    0,
+    67
+   ]
+  },
+  {
+   "key": "neIngot0",
+   "base": "meshes\\dungeons\\mines\\ore\\ingotsteel.nif",
+   "at": [
+    8796.5,
+    8999.7,
+    15.1
+   ],
+   "turn": [
+    0,
+    0,
+    67
+   ]
+  },
+  {
+   "key": "neIngot1",
+   "base": "meshes\\dungeons\\mines\\ore\\ingotsteel.nif",
+   "at": [
+    8805.9,
+    8977.6,
+    15.1
+   ],
+   "turn": [
+    0,
+    0,
+    67
+   ]
+  },
+  {
+   "key": "neIngot2",
+   "base": "meshes\\dungeons\\mines\\ore\\ingotsteel.nif",
+   "at": [
+    8815.3,
+    8955.5,
+    15.1
+   ],
+   "turn": [
+    0,
+    0,
+    67
+   ]
+  },
+  {
+   "key": "neIngot3",
+   "base": "meshes\\dungeons\\mines\\ore\\ingotsteel.nif",
+   "at": [
+    8824.6,
+    8933.4,
+    15.1
+   ],
+   "turn": [
+    0,
+    0,
+    67
+   ]
+  },
+  {
+   "key": "neCase",
+   "base": "meshes\\clutter\\displaycases\\displaycaselgangled01.nif",
+   "at": [
+    8471.8,
+    9304.0,
+    0.0
+   ],
+   "turn": [
+    0,
+    0,
+    25
+   ]
+  },
+  {
+   "key": "neCaseSword",
+   "base": "meshes\\weapons\\steel\\steelsword.nif",
+   "at": [
+    8439.5,
+    9305.8,
+    60.0
+   ],
+   "turn": [
+    0,
+    0,
+    115
+   ]
+  },
+  {
+   "key": "neCaseAxe",
+   "base": "meshes\\weapons\\steel\\steelwaraxe.nif",
+   "at": [
+    8463.3,
+    9321.2,
+    60.0
+   ],
+   "turn": [
+    0,
+    0,
+    115
+   ]
+  },
+  {
+   "key": "nwBarrel1",
+   "base": "meshes\\clutter\\barrel01.nif",
+   "at": [
+    7955.5,
+    9320.2,
+    0.0
+   ],
+   "turn": [
+    0,
+    0,
+    10
+   ]
+  },
+  {
+   "key": "nwBarrel2",
+   "base": "meshes\\clutter\\barrel01.nif",
+   "at": [
+    7955.5,
+    9320.2,
+    80.0
+   ],
+   "turn": [
+    0,
+    0,
+    95
+   ]
+  },
+  {
+   "key": "nwCheeseBox",
+   "base": "meshes\\clutter\\common\\cratesmall03.nif",
+   "at": [
+    7907.0,
+    9301.5,
+    25
+   ],
+   "turn": [
+    0,
+    0,
+    334.5
+   ]
+  },
+  {
+   "key": "nwCheese0",
+   "base": "meshes\\clutter\\food\\cheesewheel01a.nif",
+   "at": [
+    7898.7,
+    9286.5,
+    50
+   ]
+  },
+  {
+   "key": "nwCheese1",
+   "base": "meshes\\clutter\\food\\cheesewheel01a.nif",
+   "at": [
+    7923.1,
+    9300.3,
+    50
+   ]
+  },
+  {
+   "key": "nwCheese2",
+   "base": "meshes\\clutter\\food\\cheesewheel01a.nif",
+   "at": [
+    7901.8,
+    9312.3,
+    50
+   ]
+  },
+  {
+   "key": "nwBooks0",
+   "base": "meshes\\architecture\\winterhold\\winterholdbookcase01.nif",
+   "at": [
+    7822.5,
+    9273.0,
+    0.0
+   ],
+   "turn": [
+    0,
+    0,
+    327
+   ]
+  },
+  {
+   "key": "nwBooks1",
+   "base": "meshes\\architecture\\winterhold\\winterholdbookcase01.nif",
+   "at": [
+    7623.0,
+    9073.5,
+    0.0
+   ],
+   "turn": [
+    0,
+    0,
+    303
+   ]
+  },
+  {
+   "key": "nwBoard0",
+   "base": "meshes\\furniture\\noble\\noblesideboard01.nif",
+   "at": [
+    7748.5,
+    9214.2,
+    0.0
+   ],
+   "turn": [
+    0,
+    0,
+    319
+   ]
+  },
+  {
+   "key": "nwBoardCandle0",
+   "base": "meshes\\clutter\\silver\\silvercandlestick03.nif",
+   "at": [
+    7725.9,
+    9194.5,
+    63.3
+   ],
+   "turn": [
+    0,
+    0,
+    319
+   ]
+  },
+  {
+   "key": "nwBoard1",
+   "base": "meshes\\furniture\\noble\\noblesideboard01.nif",
+   "at": [
+    7681.8,
+    9147.5,
+    0.0
+   ],
+   "turn": [
+    0,
+    0,
+    311
+   ]
+  },
+  {
+   "key": "nwBoardCandle1",
+   "base": "meshes\\clutter\\silver\\silvercandlestick03.nif",
+   "at": [
+    7701.5,
+    9170.1,
+    63.3
+   ],
+   "turn": [
+    0,
+    0,
+    311
+   ]
+  },
+  {
+   "key": "nwBoardCheese0",
+   "base": "meshes\\clutter\\food\\cheesewheel01a.nif",
+   "at": [
+    7755.3,
+    9209.5,
+    63.3
+   ],
+   "turn": [
+    0,
+    0,
+    319
+   ]
+  },
+  {
+   "key": "nwBoardCheese1",
+   "base": "meshes\\clutter\\food\\cheesewheel01a.nif",
+   "at": [
+    7770.6,
+    9225.4,
+    63.3
+   ],
+   "turn": [
+    0,
+    0,
+    319
+   ]
+  },
+  {
+   "key": "nwSideboard",
+   "base": "meshes\\furniture\\noble\\noblesideboard01.nif",
+   "at": [
+    7574.4,
+    8979.0,
+    0.0
+   ],
+   "turn": [
+    0,
+    0,
+    294
+   ]
+  },
+  {
+   "key": "nwGemStand",
+   "base": "meshes\\clutter\\soulgem\\soulgemholderstand01.nif",
+   "at": [
+    7579.9,
+    8976.5,
+    63.3
+   ],
+   "turn": [
+    0,
+    0,
+    294
+   ]
+  },
+  {
+   "key": "nwGem",
+   "base": "meshes\\clutter\\soulgem\\soulgemgrand01.nif",
+   "at": [
+    7579.9,
+    8976.5,
+    127.3
+   ],
+   "turn": [
+    0,
+    0,
+    294
+   ]
+  },
+  {
+   "key": "swLectern",
+   "base": "meshes\\furniture\\noble\\noblelectern01.nif",
+   "at": [
+    7553.8,
+    8484.2,
+    0.0
+   ],
+   "turn": [
+    0,
+    0,
+    251
+   ]
+  },
+  {
+   "key": "swBench1",
+   "base": "meshes\\furniture\\noble\\noblebench02.nif",
+   "at": [
+    7628.8,
+    8365.6,
+    0.0
+   ],
+   "turn": [
+    0,
+    0,
+    59
+   ]
+  },
+  {
+   "key": "swBench2",
+   "base": "meshes\\furniture\\noble\\noblebench02.nif",
+   "at": [
+    7945.9,
+    8094.8,
+    0.0
+   ],
+   "turn": [
+    0,
+    0,
+    22
+   ]
+  },
+  {
+   "key": "swRug",
+   "base": "0B958E:Skyrim.esm",
+   "at": [
+    7814.4,
+    8237.7,
+    0.3
+   ],
+   "turn": [
+    0,
+    0,
+    309
+   ]
+  },
+  {
+   "key": "seDrawers",
+   "base": "meshes\\furniture\\noble\\noblechestdrawers01.nif",
+   "at": [
+    8560.2,
+    8137.1,
+    0.0
+   ],
+   "turn": [
+    0,
+    0,
+    147
+   ]
+  },
+  {
+   "key": "seTable",
+   "base": "meshes\\clutter\\civilwar\\civilwartable01.nif",
+   "at": [
+    8639.2,
+    8256.8,
+    0.0
+   ],
+   "turn": [
+    0,
+    0,
+    135
+   ]
+  },
+  {
+   "key": "seLedger",
+   "base": "meshes\\clutter\\quest\\tgrbusinessledger.nif",
+   "at": [
+    8632.2,
+    8278.0,
+    65.8
+   ],
+   "turn": [
+    0,
+    0,
+    135
+   ]
+  },
+  {
+   "key": "seInk",
+   "base": "meshes\\clutter\\common\\inkwell01.nif",
+   "at": [
+    8600.4,
+    8253.2,
+    63.0
+   ],
+   "turn": [
+    0,
+    0,
+    135
+   ]
+  },
+  {
+   "key": "seCandle1",
+   "base": "meshes\\clutter\\silver\\silvercandlestick03.nif",
+   "at": [
+    8695.8,
+    8285.0,
+    63.0
+   ],
+   "turn": [
+    0,
+    0,
+    135
+   ]
+  },
+  {
+   "key": "seCandle2",
+   "base": "meshes\\clutter\\silver\\silvercandlestick03.nif",
+   "at": [
+    8611.0,
+    8200.2,
+    63.0
+   ],
+   "turn": [
+    0,
+    0,
+    135
+   ]
+  },
+  {
+   "key": "seStrongbox",
+   "base": "meshes\\clutter\\common\\strongbox01.nif",
+   "at": [
+    8625.1,
+    8207.3,
+    63.0
+   ],
+   "turn": [
+    0,
+    0,
+    143
+   ]
+  },
+  {
+   "key": "seCratesC1",
+   "base": "meshes\\clutter\\common\\commoncrate01.nif",
+   "at": [
+    8755.6,
+    8338.0,
+    0.0
+   ],
+   "turn": [
+    0,
+    0,
+    123
+   ]
+  },
+  {
+   "key": "seIngot0",
+   "base": "meshes\\dungeons\\mines\\ore\\ingotsteel.nif",
+   "at": [
+    8775.2,
+    8368.2,
+    15.1
+   ],
+   "turn": [
+    0,
+    0,
+    123
+   ]
+  },
+  {
+   "key": "seIngot1",
+   "base": "meshes\\dungeons\\mines\\ore\\ingotsteel.nif",
+   "at": [
+    8762.1,
+    8348.1,
+    15.1
+   ],
+   "turn": [
+    0,
+    0,
+    123
+   ]
+  },
+  {
+   "key": "seIngot2",
+   "base": "meshes\\dungeons\\mines\\ore\\ingotsteel.nif",
+   "at": [
+    8749.1,
+    8327.9,
+    15.1
+   ],
+   "turn": [
+    0,
+    0,
+    123
+   ]
+  },
+  {
+   "key": "seIngot3",
+   "base": "meshes\\dungeons\\mines\\ore\\ingotsteel.nif",
+   "at": [
+    8736.0,
+    8307.8,
+    15.1
+   ],
+   "turn": [
+    0,
+    0,
+    123
+   ]
+  },
+  {
+   "key": "seAnvil",
+   "base": "meshes\\furniture\\clutter\\blacksmithanvil.nif",
+   "at": [
+    8743.7,
+    8481.1,
+    0.0
+   ],
+   "turn": [
+    0,
+    0,
+    113
+   ]
+  },
+  {
+   "key": "chandelier45",
+   "base": "05F21D:Skyrim.esm",
+   "at": [
+    8616.3,
+    9128.3,
+    299
+   ],
+   "turn": [
+    0,
+    0,
+    45
+   ]
+  },
+  {
+   "key": "chandelier45Light",
+   "base": "03611F:Skyrim.esm",
+   "at": [
+    8616.3,
+    9128.3,
+    330
+   ],
+   "radius": 150
+  },
+  {
+   "key": "chandelier135",
+   "base": "05F21D:Skyrim.esm",
+   "at": [
+    7767.7,
+    9128.3,
+    299
+   ],
+   "turn": [
+    0,
+    0,
+    135
+   ]
+  },
+  {
+   "key": "chandelier135Light",
+   "base": "03611F:Skyrim.esm",
+   "at": [
+    7767.7,
+    9128.3,
+    330
+   ],
+   "radius": 150
+  },
+  {
+   "key": "chandelier225",
+   "base": "05F21D:Skyrim.esm",
+   "at": [
+    7767.7,
+    8279.7,
+    299
+   ],
+   "turn": [
+    0,
+    0,
+    225
+   ]
+  },
+  {
+   "key": "chandelier225Light",
+   "base": "03611F:Skyrim.esm",
+   "at": [
+    7767.7,
+    8279.7,
+    330
+   ],
+   "radius": 150
+  },
+  {
+   "key": "chandelier315",
+   "base": "05F21D:Skyrim.esm",
+   "at": [
+    8616.3,
+    8279.7,
+    299
+   ],
+   "turn": [
+    0,
+    0,
+    315
+   ]
+  },
+  {
+   "key": "chandelier315Light",
+   "base": "03611F:Skyrim.esm",
+   "at": [
+    8616.3,
+    8279.7,
+    330
+   ],
+   "radius": 150
+  },
+  {
+   "key": "balcony45Candles",
+   "base": "meshes\\clutter\\imperial\\impcandelabracandle01.nif",
+   "at": [
+    8679.9,
+    9191.9,
+    640
+   ]
+  },
+  {
+   "key": "balcony45Light",
+   "base": "03611F:Skyrim.esm",
+   "at": [
+    8679.9,
+    9191.9,
+    800
+   ],
+   "radius": 300
+  },
+  {
+   "key": "balcony45Barrel2",
+   "base": "meshes\\clutter\\barrel02.nif",
+   "at": [
+    8431.4,
+    9361.8,
+    640
+   ],
+   "turn": [
+    0,
+    0,
+    70
+   ]
+  },
+  {
+   "key": "balcony45Barrel2b",
+   "base": "meshes\\clutter\\barrel02.nif",
+   "at": [
+    8431.4,
+    9361.8,
+    720
+   ],
+   "turn": [
+    0,
+    0,
+    110
+   ]
+  },
+  {
+   "key": "balcony135Candles",
+   "base": "meshes\\clutter\\imperial\\impcandelabracandle01.nif",
+   "at": [
+    7704.1,
+    9191.9,
+    640
+   ]
+  },
+  {
+   "key": "balcony135Light",
+   "base": "03611F:Skyrim.esm",
+   "at": [
+    7704.1,
+    9191.9,
+    800
+   ],
+   "radius": 300
+  },
+  {
+   "key": "balcony135Barrel2",
+   "base": "meshes\\clutter\\barrel02.nif",
+   "at": [
+    7534.2,
+    8943.4,
+    640
+   ],
+   "turn": [
+    0,
+    0,
+    160
+   ]
+  },
+  {
+   "key": "balcony135Barrel2b",
+   "base": "meshes\\clutter\\barrel02.nif",
+   "at": [
+    7534.2,
+    8943.4,
+    720
+   ],
+   "turn": [
+    0,
+    0,
+    200
+   ]
+  },
+  {
+   "key": "balcony225Candles",
+   "base": "meshes\\clutter\\imperial\\impcandelabracandle01.nif",
+   "at": [
+    7704.1,
+    8216.1,
+    640
+   ]
+  },
+  {
+   "key": "balcony225Light",
+   "base": "03611F:Skyrim.esm",
+   "at": [
+    7704.1,
+    8216.1,
+    800
+   ],
+   "radius": 300
+  },
+  {
+   "key": "balcony225Barrel2",
+   "base": "meshes\\clutter\\barrel02.nif",
+   "at": [
+    7952.6,
+    8046.2,
+    640
+   ],
+   "turn": [
+    0,
+    0,
+    250
+   ]
+  },
+  {
+   "key": "balcony225Barrel2b",
+   "base": "meshes\\clutter\\barrel02.nif",
+   "at": [
+    7952.6,
+    8046.2,
+    720
+   ],
+   "turn": [
+    0,
+    0,
+    290
+   ]
+  },
+  {
+   "key": "balcony315Candles",
+   "base": "meshes\\clutter\\imperial\\impcandelabracandle01.nif",
+   "at": [
+    8679.9,
+    8216.1,
+    640
+   ]
+  },
+  {
+   "key": "balcony315Light",
+   "base": "03611F:Skyrim.esm",
+   "at": [
+    8679.9,
+    8216.1,
+    800
+   ],
+   "radius": 300
+  },
+  {
+   "key": "balcony315Barrel2",
+   "base": "meshes\\clutter\\barrel02.nif",
+   "at": [
+    8849.8,
+    8464.6,
+    640
+   ],
+   "turn": [
+    0,
+    0,
+    340
+   ]
+  },
+  {
+   "key": "balcony315Barrel2b",
+   "base": "meshes\\clutter\\barrel02.nif",
+   "at": [
+    8849.8,
+    8464.6,
+    720
+   ],
+   "turn": [
+    0,
+    0,
+    20
+   ]
+  },
+  {
+   "key": "oculusDome0",
+   "base": "06CE42:Skyrim.esm",
+   "at": [
+    8192.0,
+    8704.0,
+    2276
+   ]
+  },
+  {
+   "key": "oculusDome90",
+   "base": "06CE42:Skyrim.esm",
+   "at": [
+    8192.0,
+    8704.0,
+    2276
+   ],
+   "turn": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "key": "oculusDome180",
+   "base": "06CE42:Skyrim.esm",
+   "at": [
+    8192.0,
+    8704.0,
+    2276
+   ],
+   "turn": [
+    0,
+    0,
+    180
+   ]
+  },
+  {
+   "key": "oculusDome270",
+   "base": "06CE42:Skyrim.esm",
+   "at": [
+    8192.0,
+    8704.0,
+    2276
+   ],
+   "turn": [
+    0,
+    0,
+    270
+   ]
+  },
+  {
+   "key": "oculusLight",
+   "base": "0F4851:Skyrim.esm",
+   "at": [
+    8192.0,
+    8704.0,
+    1750
+   ],
+   "radius": 700
+  },
+  {
+   "key": "wLinkBanner90",
+   "base": "109676:Skyrim.esm",
+   "at": [
+    7168.0,
+    8916.0,
+    300
+   ],
+   "turn": [
+    0,
+    0,
+    270
+   ],
+   "scale": 0.7
+  },
+  {
+   "key": "wLinkBanner90Rod",
+   "base": "01ED86:Skyrim.esm",
+   "at": [
+    7168.0,
+    8916.0,
+    300
+   ],
+   "turn": [
+    0,
+    0,
+    270
+   ],
+   "scale": 0.651
+  },
+  {
+   "key": "wLinkSconce90",
+   "base": "meshes\\clutter\\imperial\\impwallsconcecandle01.nif",
+   "at": [
+    6998.0,
+    8914.0,
+    250
+   ],
+   "turn": [
+    0,
+    0,
+    270
+   ]
+  },
+  {
+   "key": "wLinkBanner270",
+   "base": "109676:Skyrim.esm",
+   "at": [
+    7168.0,
+    8492.0,
+    300
+   ],
+   "turn": [
+    0,
+    0,
+    90
+   ],
+   "scale": 0.7
+  },
+  {
+   "key": "wLinkBanner270Rod",
+   "base": "01ED86:Skyrim.esm",
+   "at": [
+    7168.0,
+    8492.0,
+    300
+   ],
+   "turn": [
+    0,
+    0,
+    90
+   ],
+   "scale": 0.651
+  },
+  {
+   "key": "wLinkLight",
+   "base": "03611F:Skyrim.esm",
+   "at": [
+    7168,
+    8704,
+    300
+   ],
+   "radius": 100
+  },
+  {
+   "key": "wLinkRug",
+   "base": "0E3ED0:Skyrim.esm",
+   "at": [
+    7168,
+    8704,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "key": "eLinkBanner90",
+   "base": "0D202D:Skyrim.esm",
+   "at": [
+    8704.0,
+    9940.0,
+    300
+   ],
+   "turn": [
+    0,
+    0,
+    270
+   ],
+   "scale": 0.7
+  },
+  {
+   "key": "eLinkBanner90Rod",
+   "base": "01ED86:Skyrim.esm",
+   "at": [
+    8704.0,
+    9940.0,
+    300
+   ],
+   "turn": [
+    0,
+    0,
+    270
+   ],
+   "scale": 0.651
+  },
+  {
+   "key": "eLinkSconce90",
+   "base": "meshes\\clutter\\imperial\\impwallsconcecandle01.nif",
+   "at": [
+    8534.0,
+    9938.0,
+    250
+   ],
+   "turn": [
+    0,
+    0,
+    270
+   ]
+  },
+  {
+   "key": "eLinkBanner270",
+   "base": "0D202D:Skyrim.esm",
+   "at": [
+    8704.0,
+    9516.0,
+    300
+   ],
+   "turn": [
+    0,
+    0,
+    90
+   ],
+   "scale": 0.7
+  },
+  {
+   "key": "eLinkBanner270Rod",
+   "base": "01ED86:Skyrim.esm",
+   "at": [
+    8704.0,
+    9516.0,
+    300
+   ],
+   "turn": [
+    0,
+    0,
+    90
+   ],
+   "scale": 0.651
+  },
+  {
+   "key": "eLinkLight",
+   "base": "03611F:Skyrim.esm",
+   "at": [
+    8704,
+    9728,
+    300
+   ],
+   "radius": 100
+  },
+  {
+   "key": "eLinkRug",
+   "base": "0DEE0F:Skyrim.esm",
+   "at": [
+    8704,
+    9728,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "key": "nLinkBanner0",
+   "base": "0D2031:Skyrim.esm",
+   "at": [
+    8404.0,
+    10240.0,
+    300
+   ],
+   "scale": 0.7
+  },
+  {
+   "key": "nLinkBanner0Rod",
+   "base": "01ED86:Skyrim.esm",
+   "at": [
+    8404.0,
+    10240.0,
+    300
+   ],
+   "scale": 0.651
+  },
+  {
+   "key": "nLinkSconce0",
+   "base": "meshes\\clutter\\imperial\\impwallsconcecandle01.nif",
+   "at": [
+    8402.0,
+    10070.0,
+    250
+   ]
+  },
+  {
+   "key": "nLinkBanner180",
+   "base": "0D2031:Skyrim.esm",
+   "at": [
+    7980.0,
+    10240.0,
+    300
+   ],
+   "turn": [
+    0,
+    0,
+    180
+   ],
+   "scale": 0.7
+  },
+  {
+   "key": "nLinkBanner180Rod",
+   "base": "01ED86:Skyrim.esm",
+   "at": [
+    7980.0,
+    10240.0,
+    300
+   ],
+   "turn": [
+    0,
+    0,
+    180
+   ],
+   "scale": 0.651
+  },
+  {
+   "key": "nLinkLight",
+   "base": "03611F:Skyrim.esm",
+   "at": [
+    8192,
+    10240,
+    300
+   ],
+   "radius": 100
+  },
+  {
+   "key": "nLinkRug",
+   "base": "0DEE11:Skyrim.esm",
+   "at": [
+    8192,
+    10240,
+    0
+   ]
+  },
+  {
+   "key": "crossChandelier",
+   "base": "024F20:Skyrim.esm",
+   "at": [
+    8192,
+    9728,
+    388
+   ]
+  },
+  {
+   "key": "crossLight",
+   "base": "03611F:Skyrim.esm",
+   "at": [
+    8192,
+    9728,
+    400
+   ],
+   "radius": 150
+  }
+ ]
+}

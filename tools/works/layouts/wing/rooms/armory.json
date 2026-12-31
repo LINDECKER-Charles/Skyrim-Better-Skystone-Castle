@@ -1,0 +1,2111 @@
+{
+ "key": "armory",
+ "pieces": [
+  {
+   "key": "counter0",
+   "base": "028B10:Skyrim.esm",
+   "at": [
+    9125,
+    10300,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    270
+   ]
+  },
+  {
+   "key": "counter1",
+   "base": "028B10:Skyrim.esm",
+   "at": [
+    9189,
+    10300,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    270
+   ]
+  },
+  {
+   "key": "counter2",
+   "base": "028B10:Skyrim.esm",
+   "at": [
+    9253,
+    10300,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    270
+   ]
+  },
+  {
+   "key": "counterEndW",
+   "base": "028B0F:Skyrim.esm",
+   "at": [
+    9125,
+    10300,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    270
+   ]
+  },
+  {
+   "key": "counterEndE",
+   "base": "028B0E:Skyrim.esm",
+   "at": [
+    9253,
+    10300,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    270
+   ]
+  },
+  {
+   "key": "inkwell",
+   "base": "meshes\\clutter\\common\\inkwell01.nif",
+   "at": [
+    9218,
+    10308,
+    78
+   ],
+   "turn": [
+    0,
+    0,
+    20
+   ]
+  },
+  {
+   "key": "quill",
+   "base": "meshes\\clutter\\common\\quill01.nif",
+   "at": [
+    9226,
+    10306,
+    79
+   ],
+   "turn": [
+    0,
+    0,
+    300
+   ]
+  },
+  {
+   "key": "counterCandle",
+   "base": "01F24A:Skyrim.esm",
+   "at": [
+    9262,
+    10312,
+    78
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "counterCandleL",
+   "base": "0B9BE7:Skyrim.esm",
+   "at": [
+    9262,
+    10312,
+    104
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "coaN18L",
+   "base": "meshes\\clutter\\weaponrack\\wrplaqueleft01.nif",
+   "at": [
+    9189,
+    10463,
+    255
+   ],
+   "turn": [
+    0,
+    0,
+    180.0
+   ]
+  },
+  {
+   "key": "coaN18R",
+   "base": "meshes\\clutter\\weaponrack\\wrplaqueright01.nif",
+   "at": [
+    9189,
+    10463,
+    255
+   ],
+   "turn": [
+    0,
+    0,
+    180.0
+   ]
+  },
+  {
+   "key": "coaN18S1",
+   "base": "meshes\\weapons\\iron\\longsword.nif",
+   "at": [
+    9155,
+    10458,
+    225
+   ],
+   "turn": [
+    270.0,
+    0.0,
+    45.0
+   ]
+  },
+  {
+   "key": "coaN18S2",
+   "base": "meshes\\weapons\\iron\\longsword.nif",
+   "at": [
+    9223,
+    10457,
+    225
+   ],
+   "turn": [
+    270.0,
+    0.0,
+    315.0
+   ]
+  },
+  {
+   "key": "coaN18Shield",
+   "base": "meshes\\weapons\\ebony\\ebonyshield.nif",
+   "at": [
+    9189,
+    10455,
+    259
+   ],
+   "turn": [
+    90.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "key": "shelfW",
+   "base": "0C4BE5:Skyrim.esm",
+   "at": [
+    9078,
+    10464,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ]
+  },
+  {
+   "key": "shelfE",
+   "base": "0C4BE5:Skyrim.esm",
+   "at": [
+    9300,
+    10464,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ]
+  },
+  {
+   "key": "helm1",
+   "base": "meshes\\armor\\steel\\helmetlightgo.nif",
+   "at": [
+    9058,
+    10444,
+    131
+   ],
+   "turn": [
+    0,
+    0,
+    190.0
+   ]
+  },
+  {
+   "key": "helm2",
+   "base": "meshes\\armor\\nordplate\\helmet_go.nif",
+   "at": [
+    9100,
+    10444,
+    131
+   ],
+   "turn": [
+    0,
+    0,
+    172.0
+   ]
+  },
+  {
+   "key": "helm3",
+   "base": "meshes\\armor\\ebony\\m\\helmetgnd.nif",
+   "at": [
+    9282,
+    10444,
+    131
+   ],
+   "turn": [
+    0,
+    0,
+    186.0
+   ]
+  },
+  {
+   "key": "helm4",
+   "base": "meshes\\armor\\steel\\helmetlightgo.nif",
+   "at": [
+    9322,
+    10444,
+    131
+   ],
+   "turn": [
+    0,
+    0,
+    168.0
+   ]
+  },
+  {
+   "key": "lightN18",
+   "base": "05D6E4:Skyrim.esm",
+   "at": [
+    9189,
+    10462,
+    365
+   ],
+   "turn": [
+    0,
+    0,
+    270.0
+   ]
+  },
+  {
+   "key": "lightN18L",
+   "base": "0B9BE7:Skyrim.esm",
+   "at": [
+    9189,
+    10446,
+    377
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "radius": 280
+  },
+  {
+   "key": "rackN19aCap0",
+   "base": "08E5FE:Skyrim.esm",
+   "at": [
+    9568,
+    10464,
+    30
+   ],
+   "turn": [
+    0,
+    0,
+    180.0
+   ]
+  },
+  {
+   "key": "rackN19aCap1",
+   "base": "08E5FE:Skyrim.esm",
+   "at": [
+    9664,
+    10464,
+    30
+   ],
+   "turn": [
+    0,
+    0,
+    180.0
+   ]
+  },
+  {
+   "key": "rackN19a0",
+   "base": "meshes\\clutter\\weaponrack\\wrsingle01.nif",
+   "at": [
+    9584,
+    10464,
+    30
+   ],
+   "turn": [
+    0,
+    0,
+    180.0
+   ]
+  },
+  {
+   "key": "rackN19aW0",
+   "base": "meshes\\weapons\\steel\\steelsword.nif",
+   "at": [
+    9584,
+    10459,
+    142
+   ],
+   "turn": [
+    270.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "key": "rackN19a1",
+   "base": "meshes\\clutter\\weaponrack\\wrsingle01.nif",
+   "at": [
+    9616,
+    10464,
+    30
+   ],
+   "turn": [
+    0,
+    0,
+    180.0
+   ]
+  },
+  {
+   "key": "rackN19aW1",
+   "base": "meshes\\weapons\\ebony\\ebonysword.nif",
+   "at": [
+    9616,
+    10459,
+    142
+   ],
+   "turn": [
+    270.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "key": "rackN19a2",
+   "base": "meshes\\clutter\\weaponrack\\wrsingle01.nif",
+   "at": [
+    9648,
+    10464,
+    30
+   ],
+   "turn": [
+    0,
+    0,
+    180.0
+   ]
+  },
+  {
+   "key": "rackN19aW2",
+   "base": "meshes\\weapons\\steel\\steelwaraxe.nif",
+   "at": [
+    9648,
+    10459,
+    142
+   ],
+   "turn": [
+    270.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "key": "rackN19bCap0",
+   "base": "08E5FE:Skyrim.esm",
+   "at": [
+    9808,
+    10464,
+    30
+   ],
+   "turn": [
+    0,
+    0,
+    180.0
+   ]
+  },
+  {
+   "key": "rackN19bCap1",
+   "base": "08E5FE:Skyrim.esm",
+   "at": [
+    9904,
+    10464,
+    30
+   ],
+   "turn": [
+    0,
+    0,
+    180.0
+   ]
+  },
+  {
+   "key": "rackN19b0",
+   "base": "meshes\\clutter\\weaponrack\\wrsingle01.nif",
+   "at": [
+    9824,
+    10464,
+    30
+   ],
+   "turn": [
+    0,
+    0,
+    180.0
+   ]
+  },
+  {
+   "key": "rackN19bW0",
+   "base": "meshes\\weapons\\steel\\steelmace.nif",
+   "at": [
+    9824,
+    10459,
+    142
+   ],
+   "turn": [
+    270.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "key": "rackN19b1",
+   "base": "meshes\\clutter\\weaponrack\\wrsingle01.nif",
+   "at": [
+    9856,
+    10464,
+    30
+   ],
+   "turn": [
+    0,
+    0,
+    180.0
+   ]
+  },
+  {
+   "key": "rackN19bW1",
+   "base": "meshes\\weapons\\iron\\longsword.nif",
+   "at": [
+    9856,
+    10459,
+    142
+   ],
+   "turn": [
+    270.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "key": "rackN19b2",
+   "base": "meshes\\clutter\\weaponrack\\wrsingle01.nif",
+   "at": [
+    9888,
+    10464,
+    30
+   ],
+   "turn": [
+    0,
+    0,
+    180.0
+   ]
+  },
+  {
+   "key": "rackN19bW2",
+   "base": "meshes\\weapons\\ebony\\ebonywaraxe.nif",
+   "at": [
+    9888,
+    10459,
+    142
+   ],
+   "turn": [
+    270.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "key": "coaN19L",
+   "base": "meshes\\clutter\\weaponrack\\wrplaqueleft01.nif",
+   "at": [
+    9736,
+    10463,
+    250
+   ],
+   "turn": [
+    0,
+    0,
+    180.0
+   ]
+  },
+  {
+   "key": "coaN19R",
+   "base": "meshes\\clutter\\weaponrack\\wrplaqueright01.nif",
+   "at": [
+    9736,
+    10463,
+    250
+   ],
+   "turn": [
+    0,
+    0,
+    180.0
+   ]
+  },
+  {
+   "key": "coaN19S1",
+   "base": "meshes\\weapons\\ebony\\ebonysword.nif",
+   "at": [
+    9702,
+    10458,
+    220
+   ],
+   "turn": [
+    270.0,
+    0.0,
+    45.0
+   ]
+  },
+  {
+   "key": "coaN19S2",
+   "base": "meshes\\weapons\\ebony\\ebonysword.nif",
+   "at": [
+    9770,
+    10457,
+    220
+   ],
+   "turn": [
+    270.0,
+    0.0,
+    315.0
+   ]
+  },
+  {
+   "key": "n19plL",
+   "base": "meshes\\clutter\\weaponrack\\wrplaque01.nif",
+   "at": [
+    9611,
+    10464,
+    250
+   ],
+   "turn": [
+    0,
+    0,
+    180.0
+   ],
+   "scale": 0.86
+  },
+  {
+   "key": "n19plLW",
+   "base": "meshes\\weapons\\steel\\steelsword.nif",
+   "at": [
+    9581,
+    10461,
+    251
+   ],
+   "turn": [
+    270.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "key": "n19plR",
+   "base": "meshes\\clutter\\weaponrack\\wrplaque01.nif",
+   "at": [
+    9861,
+    10464,
+    250
+   ],
+   "turn": [
+    0,
+    0,
+    180.0
+   ],
+   "scale": 0.86
+  },
+  {
+   "key": "n19plRW",
+   "base": "meshes\\weapons\\ebony\\ebonysword.nif",
+   "at": [
+    9831,
+    10461,
+    251
+   ],
+   "turn": [
+    270.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "key": "lightN19",
+   "base": "05D6E4:Skyrim.esm",
+   "at": [
+    9736,
+    10462,
+    362
+   ],
+   "turn": [
+    0,
+    0,
+    270.0
+   ]
+  },
+  {
+   "key": "lightN19L",
+   "base": "0B9BE7:Skyrim.esm",
+   "at": [
+    9736,
+    10446,
+    374
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "radius": 280
+  },
+  {
+   "key": "n20Cuirass",
+   "base": "meshes\\armor\\ebony\\m\\cuirassgnd.nif",
+   "at": [
+    10248,
+    10462,
+    175
+   ],
+   "turn": [
+    270.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "key": "n20Shelf",
+   "base": "0C4BE5:Skyrim.esm",
+   "at": [
+    10248,
+    10464,
+    109
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ]
+  },
+  {
+   "key": "n20Helmet",
+   "base": "meshes\\armor\\ebony\\m\\helmetgnd.nif",
+   "at": [
+    10248,
+    10446,
+    240
+   ],
+   "turn": [
+    0,
+    0,
+    180.0
+   ]
+  },
+  {
+   "key": "n20shL",
+   "base": "meshes\\armor\\steel\\shield.nif",
+   "at": [
+    10123,
+    10461,
+    250
+   ],
+   "turn": [
+    90.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "key": "n20shR",
+   "base": "meshes\\armor\\iron\\shieldheavy.nif",
+   "at": [
+    10373,
+    10461,
+    250
+   ],
+   "turn": [
+    90.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "key": "lightN20",
+   "base": "05D6E4:Skyrim.esm",
+   "at": [
+    10248,
+    10462,
+    368
+   ],
+   "turn": [
+    0,
+    0,
+    270.0
+   ]
+  },
+  {
+   "key": "lightN20L",
+   "base": "0B9BE7:Skyrim.esm",
+   "at": [
+    10248,
+    10446,
+    380
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "radius": 280
+  },
+  {
+   "key": "rackN21aCap0",
+   "base": "08E5FE:Skyrim.esm",
+   "at": [
+    10584,
+    10464,
+    30
+   ],
+   "turn": [
+    0,
+    0,
+    180.0
+   ]
+  },
+  {
+   "key": "rackN21aCap1",
+   "base": "08E5FE:Skyrim.esm",
+   "at": [
+    10680,
+    10464,
+    30
+   ],
+   "turn": [
+    0,
+    0,
+    180.0
+   ]
+  },
+  {
+   "key": "rackN21a0",
+   "base": "meshes\\clutter\\weaponrack\\wrsingle01.nif",
+   "at": [
+    10600,
+    10464,
+    30
+   ],
+   "turn": [
+    0,
+    0,
+    180.0
+   ]
+  },
+  {
+   "key": "rackN21aW0",
+   "base": "meshes\\weapons\\steel\\steelgreatsword.nif",
+   "at": [
+    10600,
+    10459,
+    142
+   ],
+   "turn": [
+    270.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "key": "rackN21a1",
+   "base": "meshes\\clutter\\weaponrack\\wrsingle01.nif",
+   "at": [
+    10632,
+    10464,
+    30
+   ],
+   "turn": [
+    0,
+    0,
+    180.0
+   ]
+  },
+  {
+   "key": "rackN21aW1",
+   "base": "meshes\\weapons\\ebony\\ebonybattleaxe.nif",
+   "at": [
+    10632,
+    10459,
+    142
+   ],
+   "turn": [
+    270.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "key": "rackN21a2",
+   "base": "meshes\\clutter\\weaponrack\\wrsingle01.nif",
+   "at": [
+    10664,
+    10464,
+    30
+   ],
+   "turn": [
+    0,
+    0,
+    180.0
+   ]
+  },
+  {
+   "key": "rackN21aW2",
+   "base": "meshes\\weapons\\steel\\steelwarhammer.nif",
+   "at": [
+    10664,
+    10459,
+    142
+   ],
+   "turn": [
+    270.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "key": "rackN21bCap0",
+   "base": "08E5FE:Skyrim.esm",
+   "at": [
+    10824,
+    10464,
+    30
+   ],
+   "turn": [
+    0,
+    0,
+    180.0
+   ]
+  },
+  {
+   "key": "rackN21bCap1",
+   "base": "08E5FE:Skyrim.esm",
+   "at": [
+    10920,
+    10464,
+    30
+   ],
+   "turn": [
+    0,
+    0,
+    180.0
+   ]
+  },
+  {
+   "key": "rackN21b0",
+   "base": "meshes\\clutter\\weaponrack\\wrsingle01.nif",
+   "at": [
+    10840,
+    10464,
+    30
+   ],
+   "turn": [
+    0,
+    0,
+    180.0
+   ]
+  },
+  {
+   "key": "rackN21bW0",
+   "base": "meshes\\weapons\\ebony\\ebonygreatsword.nif",
+   "at": [
+    10840,
+    10459,
+    142
+   ],
+   "turn": [
+    270.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "key": "rackN21b1",
+   "base": "meshes\\clutter\\weaponrack\\wrsingle01.nif",
+   "at": [
+    10872,
+    10464,
+    30
+   ],
+   "turn": [
+    0,
+    0,
+    180.0
+   ]
+  },
+  {
+   "key": "rackN21bW1",
+   "base": "meshes\\weapons\\steel\\steelbattleaxe.nif",
+   "at": [
+    10872,
+    10459,
+    142
+   ],
+   "turn": [
+    270.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "key": "rackN21b2",
+   "base": "meshes\\clutter\\weaponrack\\wrsingle01.nif",
+   "at": [
+    10904,
+    10464,
+    30
+   ],
+   "turn": [
+    0,
+    0,
+    180.0
+   ]
+  },
+  {
+   "key": "rackN21bW2",
+   "base": "meshes\\weapons\\ebony\\ebonywarhammer.nif",
+   "at": [
+    10904,
+    10459,
+    142
+   ],
+   "turn": [
+    270.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "key": "n21x1",
+   "base": "meshes\\weapons\\steel\\steelgreatsword.nif",
+   "at": [
+    10726,
+    10460,
+    205
+   ],
+   "turn": [
+    270.0,
+    0.0,
+    30.0
+   ]
+  },
+  {
+   "key": "n21x2",
+   "base": "meshes\\weapons\\ebony\\ebonygreatsword.nif",
+   "at": [
+    10778,
+    10458,
+    205
+   ],
+   "turn": [
+    270.0,
+    0.0,
+    330.0
+   ]
+  },
+  {
+   "key": "n21plL",
+   "base": "meshes\\clutter\\weaponrack\\wrplaque01.nif",
+   "at": [
+    10627,
+    10464,
+    265
+   ],
+   "turn": [
+    0,
+    0,
+    180.0
+   ],
+   "scale": 0.86
+  },
+  {
+   "key": "n21plLW",
+   "base": "meshes\\weapons\\steel\\steelbattleaxe.nif",
+   "at": [
+    10627,
+    10461,
+    266
+   ],
+   "turn": [
+    270.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "key": "n21plR",
+   "base": "meshes\\clutter\\weaponrack\\wrplaque01.nif",
+   "at": [
+    10877,
+    10464,
+    265
+   ],
+   "turn": [
+    0,
+    0,
+    180.0
+   ],
+   "scale": 0.86
+  },
+  {
+   "key": "n21plRW",
+   "base": "meshes\\weapons\\ebony\\ebonywarhammer.nif",
+   "at": [
+    10877,
+    10461,
+    266
+   ],
+   "turn": [
+    270.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "key": "lightN21",
+   "base": "05D6E4:Skyrim.esm",
+   "at": [
+    10752,
+    10462,
+    362
+   ],
+   "turn": [
+    0,
+    0,
+    270.0
+   ]
+  },
+  {
+   "key": "lightN21L",
+   "base": "0B9BE7:Skyrim.esm",
+   "at": [
+    10752,
+    10446,
+    374
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "radius": 280
+  },
+  {
+   "key": "benchS18",
+   "base": "0C2A02:Skyrim.esm",
+   "at": [
+    9215,
+    9555,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ]
+  },
+  {
+   "key": "s18Cuirass",
+   "base": "meshes\\armor\\ebony\\m\\cuirassgnd.nif",
+   "at": [
+    9215,
+    9506,
+    175
+   ],
+   "turn": [
+    90.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "key": "s18Shelf",
+   "base": "0C4BE5:Skyrim.esm",
+   "at": [
+    9215,
+    9504,
+    109
+   ],
+   "turn": [
+    0,
+    0,
+    180.0
+   ]
+  },
+  {
+   "key": "s18Helmet",
+   "base": "meshes\\armor\\ebony\\m\\helmetgnd.nif",
+   "at": [
+    9215,
+    9522,
+    240
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ]
+  },
+  {
+   "key": "s18shL",
+   "base": "meshes\\armor\\steel\\shield.nif",
+   "at": [
+    9090,
+    9507,
+    250
+   ],
+   "turn": [
+    270.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "key": "s18shR",
+   "base": "meshes\\armor\\imperial\\imperialshield.nif",
+   "at": [
+    9340,
+    9507,
+    250
+   ],
+   "turn": [
+    270.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "key": "lightS18",
+   "base": "05D6E4:Skyrim.esm",
+   "at": [
+    9215,
+    9506,
+    368
+   ],
+   "turn": [
+    0,
+    0,
+    90.0
+   ]
+  },
+  {
+   "key": "lightS18L",
+   "base": "0B9BE7:Skyrim.esm",
+   "at": [
+    9215,
+    9522,
+    380
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "radius": 280
+  },
+  {
+   "key": "candelaW",
+   "base": "05F222:Skyrim.esm",
+   "at": [
+    9561,
+    9569,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "candelaWL",
+   "base": "03611F:Skyrim.esm",
+   "at": [
+    9561,
+    9575,
+    125
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "radius": 200
+  },
+  {
+   "key": "candelaE",
+   "base": "05F222:Skyrim.esm",
+   "at": [
+    9897,
+    9569,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "candelaEL",
+   "base": "03611F:Skyrim.esm",
+   "at": [
+    9897,
+    9575,
+    125
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "radius": 200
+  },
+  {
+   "key": "s20bow0",
+   "base": "meshes\\weapons\\iron\\ironbow.nif",
+   "at": [
+    10123,
+    9508,
+    270
+   ],
+   "turn": [
+    90.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "key": "s20bow1",
+   "base": "meshes\\weapons\\orcish\\orcishbow.nif",
+   "at": [
+    10248,
+    9508,
+    270
+   ],
+   "turn": [
+    90.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "key": "s20bow2",
+   "base": "meshes\\weapons\\iron\\ironbow.nif",
+   "at": [
+    10373,
+    9508,
+    270
+   ],
+   "turn": [
+    90.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "key": "lightS20",
+   "base": "05D6E4:Skyrim.esm",
+   "at": [
+    10248,
+    9506,
+    362
+   ],
+   "turn": [
+    0,
+    0,
+    90.0
+   ]
+  },
+  {
+   "key": "lightS20L",
+   "base": "0B9BE7:Skyrim.esm",
+   "at": [
+    10248,
+    9522,
+    374
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "radius": 280
+  },
+  {
+   "key": "coaS21L",
+   "base": "meshes\\clutter\\weaponrack\\wrplaqueleft01.nif",
+   "at": [
+    10752,
+    9505,
+    262
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ]
+  },
+  {
+   "key": "coaS21R",
+   "base": "meshes\\clutter\\weaponrack\\wrplaqueright01.nif",
+   "at": [
+    10752,
+    9505,
+    262
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ]
+  },
+  {
+   "key": "coaS21S1",
+   "base": "meshes\\weapons\\ebony\\ebonysword.nif",
+   "at": [
+    10718,
+    9510,
+    232
+   ],
+   "turn": [
+    90.0,
+    0.0,
+    225.0
+   ]
+  },
+  {
+   "key": "coaS21S2",
+   "base": "meshes\\weapons\\ebony\\ebonysword.nif",
+   "at": [
+    10786,
+    9511,
+    232
+   ],
+   "turn": [
+    90.0,
+    0.0,
+    135.0
+   ]
+  },
+  {
+   "key": "coaS21Shield",
+   "base": "meshes\\weapons\\ebony\\ebonyshield.nif",
+   "at": [
+    10752,
+    9513,
+    266
+   ],
+   "turn": [
+    270.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "key": "s21sh1",
+   "base": "meshes\\armor\\steel\\shield.nif",
+   "at": [
+    10627,
+    9507,
+    250
+   ],
+   "turn": [
+    270.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "key": "s21sh2",
+   "base": "meshes\\armor\\iron\\shieldheavy.nif",
+   "at": [
+    10877,
+    9507,
+    250
+   ],
+   "turn": [
+    270.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "key": "lightS21",
+   "base": "05D6E4:Skyrim.esm",
+   "at": [
+    10752,
+    9506,
+    362
+   ],
+   "turn": [
+    0,
+    0,
+    90.0
+   ]
+  },
+  {
+   "key": "lightS21L",
+   "base": "0B9BE7:Skyrim.esm",
+   "at": [
+    10752,
+    9522,
+    374
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "radius": 280
+  },
+  {
+   "key": "bannerE",
+   "base": "0C5698:Skyrim.esm",
+   "at": [
+    10913,
+    9984,
+    287
+   ],
+   "turn": [
+    0,
+    0,
+    90.0
+   ]
+  },
+  {
+   "key": "candelaES",
+   "base": "05F222:Skyrim.esm",
+   "at": [
+    10906,
+    9872,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "candelaESL",
+   "base": "03611F:Skyrim.esm",
+   "at": [
+    10900,
+    9872,
+    125
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "radius": 220
+  },
+  {
+   "key": "candelaEN",
+   "base": "05F222:Skyrim.esm",
+   "at": [
+    10906,
+    10096,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "candelaENL",
+   "base": "03611F:Skyrim.esm",
+   "at": [
+    10900,
+    10096,
+    125
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "radius": 220
+  },
+  {
+   "key": "workShelf",
+   "base": "0C4BE3:Skyrim.esm",
+   "at": [
+    10976,
+    10228,
+    100
+   ],
+   "turn": [
+    0,
+    0,
+    90.0
+   ]
+  },
+  {
+   "key": "workHelm0",
+   "base": "meshes\\armor\\steel\\helmetsteelgo.nif",
+   "at": [
+    10958,
+    10170,
+    232
+   ],
+   "turn": [
+    0,
+    0,
+    278.0
+   ]
+  },
+  {
+   "key": "workHelm1",
+   "base": "meshes\\armor\\ebony\\m\\helmetgnd.nif",
+   "at": [
+    10958,
+    10228,
+    232
+   ],
+   "turn": [
+    0,
+    0,
+    270.0
+   ]
+  },
+  {
+   "key": "workHelm2",
+   "base": "meshes\\armor\\nordplate\\helmet_go.nif",
+   "at": [
+    10958,
+    10286,
+    232
+   ],
+   "turn": [
+    0,
+    0,
+    260.0
+   ]
+  },
+  {
+   "key": "eNCuirass",
+   "base": "meshes\\armor\\steel\\cuirasssteelgo.nif",
+   "at": [
+    10974,
+    10228,
+    315
+   ],
+   "turn": [
+    90.0,
+    90.0,
+    0.0
+   ]
+  },
+  {
+   "key": "eNshL",
+   "base": "meshes\\armor\\steel\\shield.nif",
+   "at": [
+    10973,
+    10103,
+    275
+   ],
+   "turn": [
+    270.0,
+    270.0,
+    0.0
+   ]
+  },
+  {
+   "key": "eNshR",
+   "base": "meshes\\armor\\iron\\shieldheavy.nif",
+   "at": [
+    10973,
+    10353,
+    275
+   ],
+   "turn": [
+    270.0,
+    270.0,
+    0.0
+   ]
+  },
+  {
+   "key": "coaEL",
+   "base": "meshes\\clutter\\weaponrack\\wrplaqueleft01.nif",
+   "at": [
+    10975,
+    9748,
+    270
+   ],
+   "turn": [
+    0,
+    0,
+    270.0
+   ]
+  },
+  {
+   "key": "coaER",
+   "base": "meshes\\clutter\\weaponrack\\wrplaqueright01.nif",
+   "at": [
+    10975,
+    9748,
+    270
+   ],
+   "turn": [
+    0,
+    0,
+    270.0
+   ]
+  },
+  {
+   "key": "coaES1",
+   "base": "meshes\\weapons\\iron\\longsword.nif",
+   "at": [
+    10970,
+    9714,
+    240
+   ],
+   "turn": [
+    225.0,
+    90.0,
+    0.0
+   ]
+  },
+  {
+   "key": "coaES2",
+   "base": "meshes\\weapons\\iron\\longsword.nif",
+   "at": [
+    10969,
+    9782,
+    240
+   ],
+   "turn": [
+    315.0,
+    90.0,
+    0.0
+   ]
+  },
+  {
+   "key": "coaEShield",
+   "base": "meshes\\armor\\steel\\shield.nif",
+   "at": [
+    10967,
+    9748,
+    274
+   ],
+   "turn": [
+    270.0,
+    270.0,
+    0.0
+   ]
+  },
+  {
+   "key": "ePlL",
+   "base": "meshes\\clutter\\weaponrack\\wrplaque01.nif",
+   "at": [
+    10976,
+    9623,
+    262
+   ],
+   "turn": [
+    0,
+    0,
+    270.0
+   ],
+   "scale": 0.86
+  },
+  {
+   "key": "ePlLW",
+   "base": "meshes\\weapons\\steel\\steelwaraxe.nif",
+   "at": [
+    10973,
+    9609,
+    263
+   ],
+   "turn": [
+    180.0,
+    90.0,
+    0.0
+   ]
+  },
+  {
+   "key": "ePlR",
+   "base": "meshes\\clutter\\weaponrack\\wrplaque01.nif",
+   "at": [
+    10976,
+    9873,
+    262
+   ],
+   "turn": [
+    0,
+    0,
+    270.0
+   ],
+   "scale": 0.86
+  },
+  {
+   "key": "ePlRW",
+   "base": "meshes\\weapons\\ebony\\ebonywaraxe.nif",
+   "at": [
+    10973,
+    9859,
+    263
+   ],
+   "turn": [
+    180.0,
+    90.0,
+    0.0
+   ]
+  },
+  {
+   "key": "barrelSE",
+   "base": "meshes\\clutter\\barrel02.nif",
+   "at": [
+    10905,
+    9592,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    35
+   ]
+  },
+  {
+   "key": "barrelNE",
+   "base": "meshes\\clutter\\barrel01.nif",
+   "at": [
+    10905,
+    10345,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    200
+   ]
+  },
+  {
+   "key": "bannerW",
+   "base": "0C5698:Skyrim.esm",
+   "at": [
+    9055,
+    9984,
+    287
+   ],
+   "turn": [
+    0,
+    0,
+    270.0
+   ]
+  },
+  {
+   "key": "candelaWest",
+   "base": "05F222:Skyrim.esm",
+   "at": [
+    9126,
+    9984,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "candelaWestL",
+   "base": "03611F:Skyrim.esm",
+   "at": [
+    9132,
+    9984,
+    125
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "radius": 240
+  },
+  {
+   "key": "rackWCap0",
+   "base": "08E5FE:Skyrim.esm",
+   "at": [
+    8992,
+    10110,
+    30
+   ],
+   "turn": [
+    0,
+    0,
+    90.0
+   ]
+  },
+  {
+   "key": "rackWCap1",
+   "base": "08E5FE:Skyrim.esm",
+   "at": [
+    8992,
+    10206,
+    30
+   ],
+   "turn": [
+    0,
+    0,
+    90.0
+   ]
+  },
+  {
+   "key": "rackW0",
+   "base": "meshes\\clutter\\weaponrack\\wrsingle01.nif",
+   "at": [
+    8992,
+    10126,
+    30
+   ],
+   "turn": [
+    0,
+    0,
+    90.0
+   ]
+  },
+  {
+   "key": "rackWW0",
+   "base": "meshes\\weapons\\steel\\steelgreatsword.nif",
+   "at": [
+    8997,
+    10126,
+    142
+   ],
+   "turn": [
+    90.0,
+    270.0,
+    0.0
+   ]
+  },
+  {
+   "key": "rackW1",
+   "base": "meshes\\clutter\\weaponrack\\wrsingle01.nif",
+   "at": [
+    8992,
+    10158,
+    30
+   ],
+   "turn": [
+    0,
+    0,
+    90.0
+   ]
+  },
+  {
+   "key": "rackWW1",
+   "base": "meshes\\weapons\\iron\\longsword.nif",
+   "at": [
+    8997,
+    10158,
+    142
+   ],
+   "turn": [
+    90.0,
+    270.0,
+    0.0
+   ]
+  },
+  {
+   "key": "rackW2",
+   "base": "meshes\\clutter\\weaponrack\\wrsingle01.nif",
+   "at": [
+    8992,
+    10190,
+    30
+   ],
+   "turn": [
+    0,
+    0,
+    90.0
+   ]
+  },
+  {
+   "key": "rackWW2",
+   "base": "meshes\\weapons\\steel\\steelbattleaxe.nif",
+   "at": [
+    8997,
+    10190,
+    142
+   ],
+   "turn": [
+    90.0,
+    270.0,
+    0.0
+   ]
+  },
+  {
+   "key": "bannerN9472",
+   "base": "0C5698:Skyrim.esm",
+   "at": [
+    9472,
+    10401,
+    287
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ]
+  },
+  {
+   "key": "bannerN9984",
+   "base": "0C5698:Skyrim.esm",
+   "at": [
+    9984,
+    10401,
+    287
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ]
+  },
+  {
+   "key": "bannerN10496",
+   "base": "0C5698:Skyrim.esm",
+   "at": [
+    10496,
+    10401,
+    287
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ]
+  },
+  {
+   "key": "bannerS9472",
+   "base": "0C5698:Skyrim.esm",
+   "at": [
+    9472,
+    9567,
+    287
+   ],
+   "turn": [
+    0,
+    0,
+    180.0
+   ]
+  },
+  {
+   "key": "bannerS9984",
+   "base": "0C5698:Skyrim.esm",
+   "at": [
+    9984,
+    9567,
+    287
+   ],
+   "turn": [
+    0,
+    0,
+    180.0
+   ]
+  },
+  {
+   "key": "bannerS10496",
+   "base": "0C5698:Skyrim.esm",
+   "at": [
+    10496,
+    9567,
+    287
+   ],
+   "turn": [
+    0,
+    0,
+    180.0
+   ]
+  },
+  {
+   "key": "chandW",
+   "base": "05F21D:Skyrim.esm",
+   "at": [
+    9728,
+    9984,
+    327
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "chandWL",
+   "base": "03611F:Skyrim.esm",
+   "at": [
+    9728,
+    9984,
+    300
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "radius": 360
+  },
+  {
+   "key": "chandE",
+   "base": "05F21D:Skyrim.esm",
+   "at": [
+    10240,
+    9984,
+    327
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "chandEL",
+   "base": "03611F:Skyrim.esm",
+   "at": [
+    10240,
+    9984,
+    300
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "radius": 360
+  }
+ ]
+}
