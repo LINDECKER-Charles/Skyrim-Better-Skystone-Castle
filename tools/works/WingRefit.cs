@@ -60,7 +60,7 @@ static class WingRefit
         {
             var record = (IsNumber(place.Ref) ? records.SingleOrDefault(r => OwnNumber(r) == Convert.ToUInt32(place.Ref, 16)) : records.SingleOrDefault(r => r.Contains($"  EditorID: {place.Ref}")))
                 ?? throw new InvalidOperationException($"{place.Ref} is not in {Cell}");
-            // Someone who walks is where his day takes him: a merchant needs no marker.
+            // Someone who walks is where his day takes him: the works give each merchant his post (PostWriter).
             bool walks = record[0] == "- MutagenObjectType: PlacedNpc", persistent = record.Any(l => l.Trim() == "- 0x400");
             if (walks && place.Marker != null) throw new InvalidOperationException($"{place.Ref} walks: it has no marker");
             if (persistent && !walks && place.Marker == null) throw new InvalidOperationException($"{place.Ref} is persistent: a save keeps it in place, it needs a new marker");

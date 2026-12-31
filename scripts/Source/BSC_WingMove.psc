@@ -2,10 +2,10 @@ ScriptName BSC_WingMove Extends BSC_LastVisit
 {Moves the player into the crafting wing that was rebuilt with new walls. What he puts his things in is where it was, or follows its marker: this only carries what lies
 about, under a wall of today or over the void, to one place by the entrance of the sorting hall. It works once, the first time that the wing is there with this version. Whatever
 stops it, each thing is where it was or by the entrance, and the next visit goes on. Chest is a mere marker: nothing goes into anything. It stands where whoever comes in arrives.
-The merchants of the wing and the fence go back to their stalls instead, once more in a save where an earlier build of this move sent them to the entrance.}
+The merchants of the wing and the fence stand at their posts instead: a save has them where their stalls used to be.}
 
-Bool Property Seated Auto Hidden
-{The keepers stood at their stalls once the move was done. False in a save made before.}
+Bool Property Posted Auto Hidden
+{The keepers were sent to their posts. False in a save made before.}
 
 ; None of these relies on an initial value.
 Float PlaceX
@@ -23,12 +23,12 @@ Function Loaded()
 		Game.GetPlayer().MoveTo(Self)
 		RegisterForSingleUpdate(1.0)
 	EndIf
-	Seat()
+	Post()
 EndFunction
 
 Function Begin()
+	Post()
 	Parent.Begin()
-	Seat()
 EndFunction
 
 ; Looked up by number, not given as a property: a save that already holds this script keeps the properties it had.
@@ -44,20 +44,35 @@ ObjectReference[] Function Keepers()
 	Return Found
 EndFunction
 
-; Once in each game, after the move: an earlier build of it sent them to the entrance with everyone else. Whoever is not loaded goes all the same.
-Function Seat()
-	If !Done || Seated
+; A marker at the stall of each, in the same order. Not the place where the plugin puts him: a save knows the one where it first met him, and walked him back there.
+ObjectReference[] Function Posts()
+	ObjectReference[] Found = new ObjectReference[7]
+	Found[0] = Game.GetFormFromFile(0x0F03C1, BSC_Hall.PluginName()) as ObjectReference
+	Found[1] = Game.GetFormFromFile(0x0F03C2, BSC_Hall.PluginName()) as ObjectReference
+	Found[2] = Game.GetFormFromFile(0x0F03C3, BSC_Hall.PluginName()) as ObjectReference
+	Found[3] = Game.GetFormFromFile(0x0F03C4, BSC_Hall.PluginName()) as ObjectReference
+	Found[4] = Game.GetFormFromFile(0x0F03C5, BSC_Hall.PluginName()) as ObjectReference
+	Found[5] = Game.GetFormFromFile(0x0F03C6, BSC_Hall.PluginName()) as ObjectReference
+	Found[6] = Game.GetFormFromFile(0x0F03C7, BSC_Hall.PluginName()) as ObjectReference
+	Return Found
+EndFunction
+
+; Once in each game, before anything else: their packages keep them there afterwards. Whoever is not loaded, or not hired yet, goes all the same.
+Function Post()
+	If Posted
 		Return
 	EndIf
 	ObjectReference[] Found = Keepers()
+	ObjectReference[] Places = Posts()
 	Int Index = Found.Length
 	While Index > 0
 		Index -= 1
-		If Found[Index]
-			Found[Index].MoveToMyEditorLocation()
+		If Found[Index] && Places[Index]
+			Found[Index].MoveTo(Places[Index])
+			(Found[Index] as Actor).EvaluatePackage()
 		EndIf
 	EndWhile
-	Seated = True
+	Posted = True
 EndFunction
 
 Function Carry(Cell akRoom, Int aiVisit)
@@ -67,27 +82,27 @@ Function Carry(Cell akRoom, Int aiVisit)
 	Parent.Carry(akRoom, aiVisit)
 EndFunction
 
-; What was laid down here already stays.
+; What was laid down here already stays. What has no shape in the room is not lying there, or not yet: it stays too, and the next visit looks again.
 Bool Function IsInside(ObjectReference akPiece)
+	If !akPiece.Is3DLoaded()
+		Unsure += 1
+		Return False
+	EndIf
 	Float East = akPiece.GetPositionX() - PlaceX
 	Float North = akPiece.GetPositionY() - PlaceY
 	Float Up = akPiece.GetPositionZ() - PlaceZ
 	Return East < 0.0 || East > 300.0 || North < 0.0 || North > 300.0 || Up < -50.0 || Up > 400.0
 EndFunction
 
-; To the entrance of the wing, but the keepers: each to his stall.
+; To the entrance of the wing, but the keepers: each is at his post.
 Function SendPeople(Cell akRoom, Int aiVisit)
 	ObjectReference[] Found = Keepers()
 	Int Index = akRoom.GetNumRefs(43)
 	While Index > 0 && Continues(aiVisit)
 		Index -= 1
 		ObjectReference Who = akRoom.GetNthRef(Index, 43)
-		If Who && Who != Game.GetPlayer() && !(Who as MannequinActivatorSCRIPT)
-			If Found.Find(Who) >= 0
-				Who.MoveToMyEditorLocation()
-			Else
-				Who.MoveTo(Self)
-			EndIf
+		If Who && Who != Game.GetPlayer() && !(Who as MannequinActivatorSCRIPT) && Found.Find(Who) < 0
+			Who.MoveTo(Self)
 		EndIf
 	EndWhile
 EndFunction

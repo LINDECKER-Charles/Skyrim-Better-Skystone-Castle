@@ -11,6 +11,7 @@ static class PackageFactory
     public static readonly FormKey SandboxTemplate = FormKey.Factory("01C254:Skyrim.esm");
     public static readonly FormKey SleepTemplate = FormKey.Factory("019717:Skyrim.esm");
     public static readonly FormKey PatrolTemplate = FormKey.Factory("017723:Skyrim.esm");
+    public static readonly FormKey TravelTemplate = FormKey.Factory("016FAA:Skyrim.esm");
 
     /// Greets, chats and reacts to the world. Raw value of the vanilla packages, one of its bits has no name in Mutagen.
     const Package.InterruptFlag Sociable = (Package.InterruptFlag)0xFEFF;
@@ -87,6 +88,15 @@ static class PackageFactory
             [8] = Is(false), // static pathing
         });
     }
+
+    /// <summary>Goes to a place and stands there, turned as its marker is: what the game calls to stay put.</summary>
+    public static Package Stay(FormKey key, string editorId, LocationTargetRadius place, Schedule schedule = null, params Condition[] conditions) =>
+        Create(key, editorId, TravelTemplate, 3, 0x05, schedule, conditions, new()
+        {
+            [0] = At(place),
+            [2] = Is(false), // ride a horse
+            [4] = Is(false), // preferred path only
+        });
 
     /// <param name="version">Version of the inputs of the template.</param>
     /// <param name="marker">Byte that closes the inputs, as in the vanilla packages of the template.</param>

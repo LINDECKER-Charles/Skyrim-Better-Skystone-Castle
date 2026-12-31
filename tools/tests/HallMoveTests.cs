@@ -797,6 +797,7 @@ public partial class HallMoveTests
                 case (Thing, "GetNumItems"): return thing.Items.Count;
                 case (Thing, "GetFormID"): return thing.Id;
                 case (Thing, "IsDisabled"): return !thing.On;
+                case (Thing, "IsDeleted"): return false;
                 case (Thing, "Enable" or "Disable" or "DisableNoWait"): thing.On = function == "Enable"; return null;
                 case (Thing, "GetLevel"): return Level;
                 case (Thing, "SetMotionType"): return null;

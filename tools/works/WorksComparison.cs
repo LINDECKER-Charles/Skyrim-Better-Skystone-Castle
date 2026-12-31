@@ -65,6 +65,7 @@ sealed class WorksComparison
             else if (old is not ICellGetter && Text(old) != Text(now))
             {
                 if (old is IPlacedGetter was && now is IPlacedGetter { EnableParent: not null } placed && SameButParent(was, placed)) following++;
+                else if (old is INpcGetter idle && now is INpcGetter busy && SameButPost(idle, busy)) Console.WriteLine($"  {busy.EditorID} keeps to a post of the works");
                 else Problem($"changed {old}: {Difference(Text(old).Split('\n'), Text(now).Split('\n'))}");
             }
         }
@@ -112,6 +113,19 @@ sealed class WorksComparison
         (T)(origins.GetValueOrDefault(record.FormKey) ?? throw new InvalidOperationException($"{record} is in none of the masters"));
 
     /// Furniture of the plugin that follows a marker of the works, and is otherwise as it was.
+    /// Someone of ours may only be given what to do by the works (<see cref="PostWriter"/>).
+    bool SameButPost(INpcGetter one, INpcGetter other)
+    {
+        return other.Packages.Count > 0 && other.Packages.All(p => WorksRemover.IsWork(p.FormKey, after.ModKey)) && Bare(one) == Bare(other);
+
+        static string Bare(INpcGetter full)
+        {
+            var bare = full.DeepCopy();
+            bare.Packages.Clear();
+            return Text(bare);
+        }
+    }
+
     static bool SameButParent(IPlacedGetter one, IPlacedGetter other) => Text(CastleReferences.WithoutChanges(one, one)) == Text(CastleReferences.WithoutChanges(other, one));
 
     /// A cell of another plugin is only there to receive references: apart from them, it must be the one of its master.

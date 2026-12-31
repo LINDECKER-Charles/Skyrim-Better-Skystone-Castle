@@ -243,6 +243,7 @@ public partial class HallRoomsSweepTests
                 case (Chest, "GetNumItems"): return 0;
                 case (Thing thing, "GetFormID"): return thing.Id;
                 case (Thing thing, "IsDisabled"): return thing.Gone;
+                case (Thing, "IsDeleted"): return false;
                 case (Thing thing, "Disable" or "Enable"): thing.Gone = function[0] == 'D'; return null;
                 case (Thing, "SetMotionType"): return null;
                 case (Thing thing, "GetPositionX"): return thing.At.X + 1000;

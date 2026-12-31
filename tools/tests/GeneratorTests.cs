@@ -288,6 +288,43 @@ public class WorksComparisonTests
     [Fact]
     public void Furniture_may_follow_a_marker() => Assert.Empty(Compare(_ => castle.SortChest.EnableParent = PluginBuilder.Follow(castle.SectionMarker.FormKey)));
 
+    /// <summary>A merchant of this plugin, whom the works keep at a post.</summary>
+    Npc Merchant()
+    {
+        var npc = new Npc(new FormKey(castle.Main.ModKey, 0x0101C1), SkyrimRelease.SkyrimSE) { EditorID = "BSC_Enchanter", Name = "Ilmarwen" };
+        npc.Packages.Add(FormKey.Factory("025BFC:Skyrim.esm").ToLink<IPackageGetter>());
+        castle.Main.Npcs.Add(npc);
+        return npc;
+    }
+
+    Package Stay() => castle.Builder.Add(PackageFactory.Stay(castle.Builder.Key("pack:Stay"), "BSC_PackStay", PackageArea.Near(castle.SectionMarker.FormKey, 0)));
+
+    [Fact]
+    public void Someone_of_ours_may_be_given_a_post()
+    {
+        var (npc, stay) = (Merchant(), Stay());
+        Assert.Empty(Compare(_ => castle.Builder.Occupy(npc.FormKey, stay)));
+    }
+
+    /// <summary>The works are written again on a plugin where he has his post already, and that post is one of the works taken out.</summary>
+    [Fact]
+    public void Someone_of_ours_keeps_his_post_when_the_works_are_written_again()
+    {
+        var (npc, stay) = (Merchant(), Stay());
+        castle.Builder.Occupy(npc.FormKey, stay);
+        Assert.Empty(Compare(_ => { }));
+        Assert.Empty(Compare(_ => castle.Builder.Occupy(npc.FormKey, stay)));
+        Assert.Contains(Compare(_ => npc.Packages.Add(FormKey.Factory("025BFC:Skyrim.esm").ToLink<IPackageGetter>())), p => p.StartsWith("changed"));
+    }
+
+    [Fact]
+    public void Someone_of_ours_who_changed_with_his_post_is_reported()
+    {
+        var (npc, stay) = (Merchant(), Stay());
+        Assert.Contains(Compare(_ => { castle.Builder.Occupy(npc.FormKey, stay); npc.Name = "Ilmarwen the Late"; }), p => p.StartsWith("changed"));
+        Assert.Contains(Compare(_ => npc.Packages.Clear()), p => p.StartsWith("changed"));
+    }
+
     [Fact]
     public void A_record_that_changed_is_reported() => Assert.Contains(Compare(_ => castle.SortChest.Placement.Position = default), p => p.StartsWith("changed"));
 

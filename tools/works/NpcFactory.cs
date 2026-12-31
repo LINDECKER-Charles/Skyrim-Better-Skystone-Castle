@@ -11,9 +11,6 @@ sealed class NpcFactory
     /// Stays around the place where the plugin puts them, when nothing else sends them somewhere.
     static readonly FormKey StayAround = FormKey.Factory("01B217:Skyrim.esm");
 
-    /// Stands where the plugin puts them, as the merchants of the crafting wing do.
-    static readonly FormKey StayAtPost = FormKey.Factory("025BFC:Skyrim.esm");
-
     /// Rank -1: ready to follow the player, as the followers of the game are.
     static readonly FormKey CurrentFollowers = FormKey.Factory("05C84E:Skyrim.esm");
 
@@ -31,13 +28,12 @@ sealed class NpcFactory
     public Npc Household(People.Newcomer newcomer, string name) =>
         Create(newcomer.Key, name, Vanilla(newcomer.Face), Vanilla(newcomer.Outfit), plugin.Find<INpcGetter>(Servant));
 
-    /// <summary>Someone of the household who keeps to a desk: they never leave the place where the plugin puts them, out of the way of who walks by.</summary>
+    /// <summary>Someone of the household who keeps to a desk. They do nothing until <see cref="PostWriter"/> gives them a post.</summary>
     /// <param name="face">An NPC of the masters whose face, voice and race they borrow.</param>
     public Npc Clerk(string key, string name, FormKey face, FormKey outfit)
     {
         var npc = Create(key, name, face, outfit, plugin.Find<INpcGetter>(Servant));
         npc.Packages.Clear();
-        npc.Packages.Add(StayAtPost.ToLink<IPackageGetter>());
         return npc;
     }
 

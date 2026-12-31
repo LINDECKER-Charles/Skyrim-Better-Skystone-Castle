@@ -12,7 +12,7 @@ Bool Property Left Auto Hidden
 Int Property Laid Auto Hidden
 {How many things lie by the chest.}
 Int Property Unsure Auto Hidden
-{Stands that did not say whether they hold something.}
+{Stands that did not say whether they hold something, and pieces that the game had not drawn: the visit is to be made again.}
 
 Float Property FirstRow = 110.0 AutoReadOnly
 {From the chest to the nearest thing laid by it.}
@@ -199,8 +199,9 @@ Function Lay(ObjectReference akPiece)
 	Laid += 1
 EndFunction
 
+; A piece that a script let go of and put into a chest leaves its reference in the room, deleted: nobody sees it, and moving it would pull the piece out of the chest again.
 Bool Function IsLeftBehind(ObjectReference akPiece)
-	Return akPiece && WasBrought(akPiece) && !akPiece.IsDisabled() && IsInside(akPiece)
+	Return akPiece && WasBrought(akPiece) && !akPiece.IsDeleted() && !akPiece.IsDisabled() && IsInside(akPiece)
 EndFunction
 
 ; False for the scenery: placed by the castle or by this mod. The first two digits of a number say which plugin it comes from, and the next three when they are

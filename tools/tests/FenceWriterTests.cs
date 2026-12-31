@@ -14,7 +14,7 @@ public class FenceWriterTests
     const int Persistent = 0x400, Disabled = 0x800;
 
     static readonly FenceWriter.Post Post = FenceWriter.Post.Read();
-    static readonly FormKey Servant = FormKey.Factory("6C920B:SkystoneCastle.esp"), StayAtPost = FormKey.Factory("025BFC:Skyrim.esm");
+    static readonly FormKey Servant = FormKey.Factory("6C920B:SkystoneCastle.esp");
 
     readonly SkyrimMod game = new(ModKey.FromFileName("Skyrim.esm"), Release);
     readonly SkyrimMod castle = new(ModKey.FromFileName("SkystoneCastle.esp"), Release);
@@ -44,7 +44,7 @@ public class FenceWriterTests
     static T Property<T>(PlacedNpc person, string name) where T : ScriptProperty => Assert.IsType<T>(Assert.Single(Assert.Single(person.VirtualMachineAdapter.Scripts).Properties, p => p.Name == name));
 
     [Fact]
-    public void He_borrows_a_face_of_the_game_and_keeps_to_his_post()
+    public void He_borrows_a_face_of_the_game_and_waits_for_his_post()
     {
         var npc = main.Npcs[Write().Base.FormKey];
         Assert.Equal("BSC_NpcFence", npc.EditorID);
@@ -54,7 +54,7 @@ public class FenceWriterTests
         Assert.Equal(face.Voice.FormKey, npc.Voice.FormKey);
         Assert.Equal(GoodsFactory.Vanilla(Post.Outfit), npc.DefaultOutfit.FormKey);
         Assert.True(npc.Configuration.Flags.HasFlag(NpcConfiguration.Flag.Essential));
-        Assert.Equal([StayAtPost], npc.Packages.Select(p => p.FormKey));
+        Assert.Empty(npc.Packages);
         Assert.Contains(npc.Factions, f => f.Faction.FormKey == RoomWriter.Residents);
     }
 

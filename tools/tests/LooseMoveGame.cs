@@ -13,8 +13,14 @@ abstract class LooseMoveGame : Papyrus.IHost
         public int Type { get; init; }
         public int Id { get; init; }
         public (double X, double Y, double Z) At { get; set; }
-        /// <summary>Where the plugin placed it: <c>MoveToMyEditorLocation</c> brings it back there.</summary>
+        /// <summary>It lies there, but the game has not loaded its model yet.</summary>
+        public bool Undrawn { get; set; }
+        /// <summary>For someone, where the save first met them: what <c>DefaultStayAtEditorLocation</c> brings them back to.</summary>
         public (double X, double Y, double Z)? Home { get; init; }
+        /// <summary>The reference that a piece leaves behind when a script lets go of it and puts it into this container.</summary>
+        public string PutInto { get; set; }
+        /// <summary>Times that someone was told to look at what to do again.</summary>
+        public int Told { get; set; }
         public bool On { get; set; } = true;
         public bool Moved { get; set; }
         public bool IsMannequin { get; set; }
@@ -64,8 +70,16 @@ abstract class LooseMoveGame : Papyrus.IHost
         return thing;
     }
 
+    /// <summary>A piece that a script let go of there, then put into a container: the room still has its reference, deleted. As in a save of 2026-12-31, where 78 of 83 were such.</summary>
+    public Thing DropInto(string container, int type, string name, double x, double y, double z)
+    {
+        var thing = Drop(type, name, x, y, z);
+        thing.PutInto = container;
+        return thing;
+    }
+
     /// <param name="id">Its FormID; one of the game by default.</param>
-    /// <param name="home">Where the plugin placed it; where it stands by default.</param>
+    /// <param name="home">Where the save first met it; where it stands by default.</param>
     public Thing Person(string name, double x, double y, double z, int id = 0, (double X, double Y, double Z)? home = null)
     {
         var who = new Thing(name) { Type = 43, Id = id != 0 ? id : 0x14 + Things.Count, At = (x, y, z), Home = home ?? (x, y, z) };
@@ -129,6 +143,9 @@ abstract class LooseMoveGame : Papyrus.IHost
             case (Thing, "GetFormID"): return thing.Id;
             case (Thing, "GetNumItems"): return 0;
             case (Thing, "IsDisabled"): return !thing.On;
+            case (Thing, "IsDeleted"): return thing.PutInto != null;
+            case (Thing, "Is3DLoaded"): return Inside && thing.On && thing.PutInto == null && !thing.Undrawn;
+            case (Thing, "EvaluatePackage"): thing.Told++; return null;
             case (Thing, "SetMotionType"): return null;
             case (Thing, "GetPositionX"): return thing.At.X;
             case (Thing, "GetPositionY"): return thing.At.Y;
@@ -137,10 +154,9 @@ abstract class LooseMoveGame : Papyrus.IHost
             case (Thing, "MoveTo"):
                 var to = (arguments[0] as Thing ?? carrier).At;
                 double By(int i) => arguments.Length > i ? Convert.ToDouble(arguments[i]) : 0;
+                // What his save shows: the piece comes out of its container, lies in the room, and belongs to the container: stolen.
+                thing.PutInto = null;
                 (thing.At, thing.Moved) = ((to.X + By(1), to.Y + By(2), to.Z + By(3)), true);
-                return null;
-            case (Thing, "MoveToMyEditorLocation"):
-                (thing.At, thing.Moved) = (thing.Home ?? throw new NotSupportedException($"{thing.Name} was not placed by a plugin"), true);
                 return null;
             default: throw new NotSupportedException($"{target}.{function}");
         }

@@ -51,6 +51,7 @@ sealed class WingWriter(PluginBuilder plugin, Cell cell)
             foreach (var piece in room.Pieces) plugin.Place(cell, $"{Prefix}:{room.Key}", ThemeWriter.Mesh(piece), default);
         new WingMoveWriter(plugin, cell).Write(shell.Move ?? throw new InvalidOperationException("wing/shell.json: no move, so what lay about in the wing of 1.0 stays under its walls"));
         new FenceWriter(plugin, cell).Write(FenceWriter.Post.Read());
+        new PostWriter(plugin, cell).Write();
         var glass = shell.Glass is [var x, var y, var z] ? new P3Float(x, y, z) : throw new InvalidOperationException("wing/shell.json: no glass, so the empty places of a collection in the wing stay opaque");
         Exhibits.Template(plugin, cell, Exhibits.PlainTemplate, "BSC_WingPlainTemplateRef", glass);
         Exhibits.Template(plugin, cell, Exhibits.GlassTemplate, "BSC_WingGlassTemplateRef", glass + new P3Float(Apart, 0, 0));

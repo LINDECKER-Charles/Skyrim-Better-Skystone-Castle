@@ -151,6 +151,9 @@ sealed class PluginBuilder
 
     public FormKey Key(string name) => keys[name];
 
+    /// <inheritdoc cref="FormKeyStore.Find"/>
+    public FormKey? Known(string fullName) => keys.Find(fullName);
+
     /// <inheritdoc cref="FormKeyStore.Fixed"/>
     public FormKey Fixed(string name, uint id) => keys.Fixed(name, id);
 
@@ -503,6 +506,14 @@ sealed class PluginBuilder
     /// <summary>Adds a condition to what the people of the castle do: they no longer walk into a room that is not built.</summary>
     public void Restrict(FormKey package, Condition condition) =>
         masters.ResolveContext<IPackage, IPackageGetter>(package).GetOrAddAsOverride(mod).Conditions.Add(condition);
+
+    /// <summary>Someone of this plugin does this and nothing else, whatever they did before.</summary>
+    public void Occupy(FormKey npc, Package package)
+    {
+        var who = mod.Npcs[npc];
+        who.Packages.Clear();
+        who.Packages.Add(package.ToLink<IPackageGetter>());
+    }
 
     PlacedObject Change(FormKey reference, string editorId)
     {

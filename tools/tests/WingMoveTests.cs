@@ -122,45 +122,48 @@ public class WingMoveTests
         Assert.False(body.Moved);
     }
 
-    /// <summary>The apothecary, beside his register, and his stall in the plugin.</summary>
-    static readonly (double X, double Y, double Z) Stall = (6776, 9755, 0), BesideStall = (6700, 9824, 0);
+    /// <summary>The apothecary's stall in 1.0.1, where a save keeps him, and the one of today.</summary>
+    static readonly (double X, double Y, double Z) Former = (7174, 9868, 0), Stall = (6776, 9755, 0);
 
     [Fact]
-    public void A_keeper_goes_back_to_his_stall_and_a_follower_to_the_entrance()
+    public void A_keeper_goes_to_his_post_and_a_follower_to_the_entrance()
     {
         var game = new Game();
         var follower = game.Person("follower", 9728, 9728, 0);
-        var keeper = game.Keeper(1, BesideStall, Stall);
+        var keeper = game.Keeper(1, Former, Stall);
         game.Visit();
         Assert.Equal(Stall, keeper.At);
+        Assert.Equal(1, keeper.Told);
         Assert.Equal(Arrival, follower.At);
     }
 
-    /// <summary>He leaves as soon as the keeper is sent: the move is not done, so only the way people are sent can have put the keeper at his stall.</summary>
+    /// <summary>He leaves as soon as the keeper is sent: the move is not done, and the keeper is at his post all the same.</summary>
     [Fact]
     public void A_keeper_is_never_sent_to_the_entrance()
     {
         var game = new Game();
-        var keeper = game.Keeper(1, BesideStall, Stall);
-        game.After("MoveToMyEditorLocation", () => game.Leave());
+        var keeper = game.Keeper(1, Former, Stall);
+        game.After("EvaluatePackage", () => game.Leave());
         game.Visit();
-        Assert.Equal(false, game.Move["Done"]);
         Assert.Equal(Stall, keeper.At);
     }
 
-    /// <summary>A save where an earlier build of the move sent every keeper to the entrance: the next load seats them, wherever the player is, and only once.</summary>
-    [Fact]
-    public void A_save_moved_before_seats_its_keepers_once()
+    /// <summary>His save of 2026-12-31: the move was never done, five merchants of six stood where their stalls used to be. The next load puts everyone at his post, wherever the player is,
+    /// and only once: afterwards their packages keep them there.</summary>
+    [Theory, InlineData(false), InlineData(true)]
+    public void A_load_puts_every_keeper_at_his_post_once(bool done)
     {
         var game = new Game();
-        game.Move["Done"] = true;
-        var keepers = Enumerable.Range(0, 7).Select(i => game.Keeper(i, Arrival, (6000 + 300 * i, 9000, 0))).ToList();
+        game.Move["Done"] = done;
+        var stalls = Enumerable.Range(0, 7).Select(i => (X: 6000.0 + 300 * i, Y: 9000.0, Z: 0.0)).ToList();
+        var keepers = stalls.Select((stall, i) => game.Keeper(i, Former, stall)).ToList();
         var follower = game.Person("follower", Arrival.X, Arrival.Y, Arrival.Z);
         game.Player.At = (-9000, 0, 0);
         game.Move.Call("Loaded");
-        Assert.All(keepers, k => Assert.Equal(k.Home, k.At));
+        Assert.Equal(stalls, keepers.Select(k => k.At));
+        Assert.All(keepers, k => Assert.Equal(1, k.Told));
         Assert.Equal(Arrival, follower.At);
-        Assert.Equal(true, game.Move["Seated"]);
+        Assert.Equal(true, game.Move["Posted"]);
 
         keepers[0].At = Arrival;
         game.Move.Call("Loaded");
@@ -169,39 +172,48 @@ public class WingMoveTests
         Assert.Empty(game.Said);
     }
 
-    [Fact]
-    public void A_visit_seats_them_too()
-    {
-        var game = new Game();
-        game.Move["Done"] = true;
-        var keeper = game.Keeper(6, Arrival, (7900, 8300, 0));
-        game.Visit();
-        Assert.Equal(keeper.Home, keeper.At);
-        Assert.Equal(true, game.Move["Seated"]);
-    }
-
-    /// <summary>A keeper the game does not find, as with a plugin older than the script, leaves the others to be seated.</summary>
+    /// <summary>A keeper the game does not find, as with a plugin older than the script, leaves the others to go to their posts.</summary>
     [Fact]
     public void A_missing_keeper_stops_nobody()
     {
         var game = new Game();
-        game.Move["Done"] = true;
-        var keeper = game.Keeper(3, Arrival, (9189, 10392, 0));
+        var keeper = game.Keeper(3, Former, (9189, 10392, 0));
         game.Move.Call("Loaded");
-        Assert.Equal(keeper.Home, keeper.At);
-        Assert.Equal(true, game.Move["Seated"]);
+        Assert.Equal((9189, 10392, 0), keeper.At);
+        Assert.Equal(true, game.Move["Posted"]);
     }
 
-    /// <summary>Before the move is done, the keepers wait for it: a save of an earlier version is not touched at load.</summary>
+    /// <summary>His save of 2026-12-31: the cart and the fence had let go of 78 pieces and put them into bins. Each visit pulled some of them out again, on the floor by the entrance, and the
+    /// move was never done.</summary>
     [Fact]
-    public void Nobody_is_seated_before_the_move()
+    public void What_went_into_a_bin_stays_there()
     {
-        var game = new Game();
-        game.Player.At = (-9000, 0, 0);
-        var keeper = game.Keeper(1, BesideStall, Stall);
-        game.Move.Call("Loaded");
-        Assert.False(keeper.Moved);
-        Assert.NotEqual(true, game.Move["Seated"]);
+        var game = Furnished();
+        var stored = Enumerable.Range(0, 78).Select(i => game.DropInto("BSC_BinHeavyArmorRef", i % 2 == 0 ? 26 : 41, $"stored {i}", 8200, 8300, -370)).ToList();
+        game.Visit();
+        Assert.All(stored, s => Assert.Equal(("BSC_BinHeavyArmorRef", false), (s.PutInto, s.Moved)));
+        Assert.Equal(Everything, game.Laid);
+        Assert.Equal(true, game.Move["Done"]);
+
+        var later = game.Drop(41, "bow", 8704, 9216, 0);
+        game.Visit();
+        Assert.False(later.Moved);
+    }
+
+    /// <summary>What the game has not drawn yet is neither moved nor forgotten: the next visit carries it.</summary>
+    [Fact]
+    public void A_piece_that_is_not_drawn_yet_waits_for_the_next_visit()
+    {
+        var game = Furnished();
+        var late = game.Drop(41, "bow", 8704, 9216, 0);
+        late.Undrawn = true;
+        game.Visit();
+        Assert.False(late.Moved);
+        Assert.Equal(false, game.Move["Done"]);
+        late.Undrawn = false;
+        game.Visit();
+        Assert.True(late.Moved);
+        Assert.Equal(true, game.Move["Done"]);
     }
 
     [Fact]
@@ -253,15 +265,17 @@ public class WingMoveTests
     sealed class Game() : LooseMoveGame("BSC_WingMove", WingMoveWriter.MoveId, Arrival, (Shell.Move.Laid[0], Shell.Move.Laid[1], Shell.Move.Laid[2]))
     {
         /// <summary>The numbers that the script looks up, in the order of <see cref="WingMoveWriter.Keepers"/>.</summary>
-        public static readonly IReadOnlyList<uint> KeeperIds = new ScriptSources(Repository.Scripts).LookedUpIn(WingMoveWriter.Script, "Keepers");
+        static readonly IReadOnlyList<uint> KeeperIds = new ScriptSources(Repository.Scripts).LookedUpIn(WingMoveWriter.Script, "Keepers"),
+            PostIds = new ScriptSources(Repository.Scripts).LookedUpIn(WingMoveWriter.Script, "Posts");
 
-        readonly Dictionary<int, Thing> keepers = [];
+        readonly Dictionary<int, Thing> found = [];
 
-        /// <param name="index">In <see cref="WingMoveWriter.Keepers"/>. The game finds no other keeper.</param>
-        public Thing Keeper(int index, (double X, double Y, double Z) at, (double X, double Y, double Z) home)
+        /// <param name="index">In <see cref="WingMoveWriter.Keepers"/>. The game finds no other keeper, and no other post.</param>
+        public Thing Keeper(int index, (double X, double Y, double Z) at, (double X, double Y, double Z) stall)
         {
-            var id = (int)KeeperIds[index];
-            return keepers[id] = Person(WingMoveWriter.Keepers[index], at.X, at.Y, at.Z, Ours + id, home);
+            var (id, post) = ((int)KeeperIds[index], (int)PostIds[index]);
+            found[post] = new Thing($"post {index}") { Id = Ours + post, At = stall };
+            return found[id] = Person(WingMoveWriter.Keepers[index], at.X, at.Y, at.Z, Ours + id);
         }
 
         protected override bool Answers(object target, string function, object[] arguments, out object answer)
@@ -269,8 +283,8 @@ public class WingMoveTests
             switch (target, function)
             {
                 case (Papyrus.Library { Name: "BSC_Hall" }, "PluginName"): answer = "BetterSkystoneCastle.esp"; return true;
-                case (Papyrus.Library { Name: "Game" }, "GetFormFromFile") when (string)arguments[1] == "BetterSkystoneCastle.esp" && KeeperIds.Contains((uint)(int)arguments[0]):
-                    answer = keepers.GetValueOrDefault((int)arguments[0]);
+                case (Papyrus.Library { Name: "Game" }, "GetFormFromFile") when (string)arguments[1] == "BetterSkystoneCastle.esp" && KeeperIds.Concat(PostIds).Contains((uint)(int)arguments[0]):
+                    answer = found.GetValueOrDefault((int)arguments[0]);
                     return true;
                 default: answer = null; return false;
             }
@@ -289,15 +303,28 @@ public class WingMoveAuditTests
         room = castle.Builder.AddCell("CraftingWing", Rooms.Crafting.Cell, "Crafting Wing", castle.Hall);
         new WingMoveWriter(castle.Builder, room).Write(new([0, -500, 0], [100, -400, 0]));
         var ids = new ScriptSources(Repository.Scripts).LookedUpIn(WingMoveWriter.Script, "Keepers");
-        for (int i = 0; i < WingMoveWriter.Keepers.Count; i++) room.Persistent.Add(Keeper(WingMoveWriter.Keepers[i], ids[i]));
+        for (int i = 0; i < WingMoveWriter.Keepers.Count; i++) room.Persistent.Add(Keeper(WingMoveWriter.Keepers[i], ids[i], i));
+        new PostWriter(castle.Builder, room).Write();
     }
 
-    PlacedNpc Keeper(string editorId, uint id)
+    PlacedNpc Keeper(string editorId, uint id, int number)
     {
-        var person = new PlacedNpc(new FormKey(castle.Main.ModKey, id), SkyrimRelease.SkyrimSE) { EditorID = editorId, MajorRecordFlagsRaw = 0x400 };
-        person.Base.SetTo(castle.Guard);
+        var npc = new Npc(new FormKey(castle.Main.ModKey, 0x01F000 + (uint)number), SkyrimRelease.SkyrimSE) { EditorID = $"Npc{number}" };
+        npc.Packages.Add(StayAtEditorLocation);
+        if (!castle.Main.Npcs.ContainsKey(npc.FormKey)) castle.Main.Npcs.Add(npc);
+        var person = new PlacedNpc(new FormKey(castle.Main.ModKey, id), SkyrimRelease.SkyrimSE)
+        {
+            EditorID = editorId, MajorRecordFlagsRaw = 0x400, Placement = new Placement { Position = new(300 * number, 200, 0), Rotation = new(0, 0, number) },
+        };
+        person.Base.SetTo(npc.FormKey);
         return person;
     }
+
+    static readonly IFormLinkGetter<IPackageGetter> StayAtEditorLocation = FormKey.Factory("025BFC:Skyrim.esm").ToLink<IPackageGetter>();
+
+    PlacedNpc Fence => room.Persistent.OfType<PlacedNpc>().Single(p => p.EditorID == FenceWriter.PersonId);
+
+    Package PackageOf(PlacedNpc person) => castle.Main.Packages[castle.Main.Npcs[person.Base.FormKey].Packages.Single().FormKey];
 
     PlacedObject Move => castle.Main.EnumerateMajorRecords<PlacedObject>().Single(p => p.FormKey.ID == WingMoveWriter.MoveId);
 
@@ -345,9 +372,58 @@ public class WingMoveAuditTests
     [Fact]
     public void A_keeper_that_the_script_does_not_look_up()
     {
-        room.Persistent.Remove(room.Persistent.Single(p => p.EditorID == FenceWriter.PersonId));
-        room.Persistent.Add(Keeper(FenceWriter.PersonId, 0x02FF00));
+        room.Persistent.Remove(Fence);
+        room.Persistent.Add(Keeper(FenceWriter.PersonId, 0x02FF00, WingMoveWriter.Keepers.Count - 1));
         Assert.Contains($"does not look up {FenceWriter.PersonId}", Assert.Single(Problems()));
+    }
+
+    /// <summary>As they were until 2026-12-31: <c>DefaultStayAtEditorLocation</c>, which means the place that a save remembers.</summary>
+    [Fact]
+    public void A_keeper_who_stays_where_the_save_first_met_him()
+    {
+        var npc = castle.Main.Npcs[Fence.Base.FormKey];
+        npc.Packages.Clear();
+        npc.Packages.Add(StayAtEditorLocation);
+        Assert.Contains($"{FenceWriter.PersonId} does not keep to his post", Assert.Single(Problems()));
+    }
+
+    [Fact]
+    public void A_keeper_who_wanders_about_his_post()
+    {
+        PackageOf(Fence).Data.Values.OfType<PackageDataLocation>().Single().Location.Radius = 500;
+        Assert.Contains($"{FenceWriter.PersonId} does not keep to his post", Assert.Single(Problems()));
+    }
+
+    [Fact]
+    public void A_keeper_who_leaves_his_post_at_night()
+    {
+        PackageOf(Fence).ScheduleHour = 8;
+        Assert.Contains($"{FenceWriter.PersonId} does not keep to his post", Assert.Single(Problems()));
+    }
+
+    [Fact]
+    public void A_keeper_whose_post_is_gone()
+    {
+        room.Persistent.Remove(room.Persistent.Single(p => p.FormKey.ID == PostWriter.FirstId));
+        Assert.Contains($"{WingMoveWriter.Keepers[0]} has no post", Assert.Single(Problems()));
+    }
+
+    [Fact]
+    public void A_stall_that_moved_without_its_post()
+    {
+        Fence.Placement.Position += new Noggog.P3Float(64, 0, 0);
+        Assert.Contains($"of {FenceWriter.PersonId} is not where he stands", Assert.Single(Problems()));
+    }
+
+    /// <summary>What the game reads to keep someone in place: the vanilla package of the same use (C00JorrvaskrFightBrillStayPut), on his marker.</summary>
+    [Fact]
+    public void His_package_is_the_one_of_the_game_on_his_marker()
+    {
+        var package = PackageOf(Fence);
+        Assert.Equal(FormKey.Factory("016FAA:Skyrim.esm"), package.PackageTemplate.FormKey);
+        Assert.Equal([0, 2, 4], package.Data.Keys.Select(k => (int)k).Order());
+        var place = Assert.IsType<PackageDataLocation>(package.Data[0]).Location;
+        Assert.Equal((0u, PostWriter.FirstId + 6), (place.Radius, Assert.IsType<LocationTarget>(place.Target).Link.FormKey.ID));
     }
 
     [Fact]
