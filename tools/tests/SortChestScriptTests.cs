@@ -54,11 +54,14 @@ public class SortChestScriptTests
         Assert.Contains("Hand(Item, Count, Self, akBin, akBin)", Body(source, "CleanBin"));
     }
 
-    /// <summary>No transfer of the mod forgets who owns what it moves: a stolen item never comes out clean for free.</summary>
+    /// <summary>No transfer of the mod forgets who owns what it moves: a stolen item never comes out clean for free. The fence is the one
+    /// that does, for a fee: its two transfers of a whole bin drop the owners on purpose, and nothing else of his moves goods at once.</summary>
     [Fact]
     public void Every_transfer_keeps_the_owner()
     {
-        var calls = Directory.GetFiles(Repository.Scripts, "*.psc")
+        var fence = Regex.Matches(Source("BSC_Fence"), @"RemoveAllItems\(([^\n]*)\)[ \t]*$", RegexOptions.Multiline).Select(m => m.Groups[1].Value).ToList();
+        Assert.Equal(new[] { "Hold, False, False", "akStore, False, True" }, fence);
+        var calls = Directory.GetFiles(Repository.Scripts, "*.psc").Where(f => Path.GetFileNameWithoutExtension(f) != "BSC_Fence")
             .SelectMany(f => Regex.Matches(Source(Path.GetFileNameWithoutExtension(f)), @"RemoveAllItems\(([^\n]*)\)[ \t]*$", RegexOptions.Multiline).Select(m => (Script: Path.GetFileNameWithoutExtension(f), Arguments: m.Groups[1].Value)))
             .ToList();
         Assert.NotEmpty(calls);
