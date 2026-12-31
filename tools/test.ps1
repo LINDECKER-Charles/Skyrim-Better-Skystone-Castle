@@ -130,6 +130,7 @@ $steps = @(@(
         New-ScriptStep 'release tests' (Join-Path $PSScriptRoot 'tests\release.tests.ps1')
         New-ScriptStep 'scope tests' (Join-Path $PSScriptRoot 'tests\scope.tests.ps1')
         New-ScriptStep 'papyrus tests' (Join-Path $PSScriptRoot 'tests\papyrus.tests.ps1')
+        New-ScriptStep 'replay tests' (Join-Path $PSScriptRoot 'tests\replay.tests.ps1')
         @{ Name = 'tools tests'; File = 'dotnet'; Arguments = @('test', (Join-Path $PSScriptRoot 'tests'), '-c', 'Release', '--no-build', '--nologo') }
     ) | ForEach-Object { $_.Light = $true; $_ })
 if ($game) {

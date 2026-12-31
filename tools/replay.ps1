@@ -8,8 +8,9 @@
     2. The tools and the plugins are built (tools/build.ps1 -WithoutContainers). Never left out: tools/works.ps1 -Replace starts from the plugin in work/Data, and
        an older one there would bring the former places back into plugins/.
     3. tools/works.ps1 -Replace: the replay, its comparison, its audit and the navigation meshes.
-    4. Of the rooms alone: the scenery, the levels of detail and the defects, and the defects of -Played with the models of a player.
-    5. tools/sync.ps1 -Force, only when all of them found nothing.
+    4. Of the rooms alone: the scenery and the levels of detail, then the defects, and the scenery with the models of -Played.
+    5. tools/sync.ps1 -Force, only when all of them found nothing. What -Played finds is said, but stops nothing: the mods of a player bring heavier
+       models, that go over the budget of a room without a fault of ours.
     Stops at the first step that fails and returns its exit code; plugins/ then only has what -Refit wrote. Logs are in work/logs/replay.
 
     What was changed in the Creation Kit and not synced yet is lost: sync first. Before the commit: tools/test.ps1 -Changed.
@@ -21,16 +22,16 @@
     Refits the crafting wing first, after a change of tools/works/layouts/wing/refit.json.
 
 .PARAMETER Played
-    The modlist.txt of a Mod Organizer 2 profile: also judges the rooms with the models that its mods replace.
+    The modlist.txt of a Mod Organizer 2 profile: also judges the scenery of the rooms with the models that its mods replace.
 
 .PARAMETER Throttle
-    How many judgments run side by side, 2 by default.
+    How many judgments run side by side: 2, or 1 when little memory is left. Each one takes 3 to 4.5 GB.
 
 .EXAMPLE
     .\tools\replay.ps1 -Cell BSC_CraftingWing
 #>
 [CmdletBinding()]
-param([Parameter(Mandatory)] [string[]] $Cell, [switch] $Refit, [string] $Played, [ValidateRange(1, 8)] [int] $Throttle = 2)
+param([Parameter(Mandatory)] [string[]] $Cell, [switch] $Refit, [string] $Played, [ValidateRange(1, 2)] [int] $Throttle = 2)
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
@@ -40,8 +41,8 @@ $layout = Get-RepoLayout
 $clock = [Diagnostics.Stopwatch]::StartNew()
 $script:peak = 0.0
 
-# Runs steps side by side, says how long each one took, and stops everything when one of them failed.
-function Invoke-Steps([object[]] $Steps) {
+# Runs steps side by side, says how long each one took, and stops everything when one of them failed, $Advice aside.
+function Invoke-Steps([object[]] $Steps, [string] $Advice = '') {
     $results = @(Invoke-Parallel -Steps $Steps -LogDir (Join-Path $layout.Root 'work\logs\replay') -Throttle $Throttle -Watch)
     $script:peak = [Math]::Max($script:peak, $script:PeakGB)
     foreach ($result in $results) {
@@ -49,14 +50,15 @@ function Invoke-Steps([object[]] $Steps) {
         Write-Host ('  {0}  {1} ({2} s, {3:N1} GB)' -f $state, $result.Name, $result.Seconds, $result.PeakGB)
     }
     $failed = @($results | Where-Object { $_.ExitCode -ne 0 })
-    if ($failed.Count -eq 0) { return }
     foreach ($result in $failed) {
         Write-Host "`n--- $($result.Name): $($result.Log)"
         $lines = @(Get-Content -LiteralPath $result.Log -Encoding UTF8 | Where-Object { $_.Trim() })
         $telling = @($lines | Where-Object { $_ -match '^(PROBLEM|DEFECT) |: error ' })
         $(if ($telling.Count -gt 0) { $telling } else { $lines }) | Select-Object -Last 40 | ForEach-Object { Write-Host $_ }
     }
-    Write-Host "`nreplay: stopped after $([int]$clock.Elapsed.TotalSeconds) s, plugins/ was not written."
+    $failed = @($failed | Where-Object { $_.Name -ne $Advice })
+    if ($failed.Count -eq 0) { return }
+    Write-Host "`nreplay: stopped after $([int]$clock.Elapsed.TotalSeconds) s, plugins/ was not written back."
     exit $failed[0].ExitCode
 }
 function New-Step([string] $Name, [string] $Script, [string[]] $Arguments = @()) { New-ScriptStep $Name (Join-Path $PSScriptRoot $Script) $Arguments }
@@ -78,12 +80,11 @@ Invoke-Steps @(
 )
 Invoke-Steps (New-Step 'works' 'works.ps1' @('-Replace', '-NoBuild'))
 $where = @('-NoBuild', '-Cell', ($rooms -join ','))
-$judges = @(
-    New-Step 'defects' 'scenery.ps1' (@('-Defects') + $where)
+Invoke-Steps @(
     New-Step 'levels of detail' 'scenery.ps1' (@('-Levels') + $where)
     New-Step 'scenery' 'scenery.ps1' (@('-ThemesOnlyIn', 'BSC_CollectionHall') + $where)
 )
-if ($Played) { $judges += New-Step 'defects as played' 'scenery.ps1' (@('-Defects', '-Played', $Played) + $where) }
-Invoke-Steps $judges
+$asPlayed = @(if ($Played) { New-Step 'scenery as played' 'scenery.ps1' (@('-ThemesOnlyIn', 'BSC_CollectionHall', '-Played', $Played) + $where) })
+Invoke-Steps (@(New-Step 'defects' 'scenery.ps1' (@('-Defects') + $where)) + $asPlayed) -Advice 'scenery as played'
 Invoke-Steps (New-Step 'sync' 'sync.ps1' '-Force')
 Write-Host ("`nreplay: {0} judged without a problem, plugins/ written, in {1} s. Peak of memory: {2:N1} GB. Next: tools/test.ps1 -Changed." -f ($rooms -join ', '), [int]$clock.Elapsed.TotalSeconds, $script:peak)
