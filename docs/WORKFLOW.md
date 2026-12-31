@@ -17,7 +17,7 @@ build  ->  edit in CK / xEdit (through MO2)  ->  save  ->  sync  ->  review diff
    prints `git status --short plugins`. It refuses when `plugins/` already has uncommitted changes (use `-Force` to
    override), when the lists of a collection no longer line up, or when a light plugin has a FormID out of range.
 5. Review the diff **per record**. Commit only intended changes.
-6. `.\tools\test.ps1` before pushing: every check that does not need the game to run ([below](#tests)).
+6. `.\tools\test.ps1 -Changed` before a commit, `.\tools\test.ps1` before a release: the checks that do not need the game to run ([below](#tests)).
 
 After a merge that changed the rooms of the hall or of the wing, replay the works: [`tools/works`](../tools/works/README.md#merging-the-works-with-other-branches).
 
@@ -25,31 +25,53 @@ Before switching branches, sync and commit (or stash) first: `work\Data` is not 
 
 ## Tests
 
-`.\tools\test.ps1` builds the sources of the checkout into `work\test`, never into `work\Data`: the installed mod is left alone. Logs are in
-`work\test\logs`. Measured on 2026-12-31: about 20 minutes of steps one after the other (11 minutes three at a time, 7 minutes and 25 GB of
-memory six at a time, as written). The longest: the tests of the tools (about 4 minutes), the levels of detail of every cell (3 to 7), the
-scenery of every cell (3.5), the replay of the works (2.5 to 4), the build (1.5 to 2), the themes of the Collection Hall (1.5 to 2), navmesh (1 to 1.5).
+Three commands, from the quickest to the one that decides. The last two build the sources of the checkout into `work\test`, never into `work\Data`: the
+installed mod is left alone. Logs are in `work\test\logs`; each step says how long it took and the most memory it used.
 
-`.\tools\test.ps1 -Changed` runs only what the files changed since `main` (or `-Since <revision>`) can reach, for a fix on the way:
+| When | Command | What it runs | What it lets through |
+|---|---|---|---|
+| A fix in a room | `.\tools\replay.ps1 -Cell <cell>` (`-Refit`, `-Played <modlist.txt>`) | Build, replay of the works, then the scenery, the levels of detail and the defects of that room. Writes `plugins/` only when all of them find nothing | Every other room, the tests of the tools, xEdit |
+| Before a commit | `.\tools\test.ps1 -Changed` | What the changed files can reach, and always `check-repo` and the tests of the tools | What was already wrong at `-Since`, and what changed outside the repository: the game, the mods, `local.settings.json` |
+| Before a release | `.\tools\test.ps1` | Everything | What only shows in the game |
 
-| Changed | Judged again |
+Measured on 2026-12-31, on a machine in use:
+
+| Step | Time |
 |---|---|
-| A cell of a plugin (`plugins/<plugin>/Cells/.../<cell> - <FormID>/`) | The scenery and the levels of detail of that cell and of the cells joined to it by a reference (load door, enable parent, linked reference, script property: a cell of the themes brings the showroom), the xEdit check of that plugin, the replay of the works |
-| A record taken out, a message, a navigation mesh | The xEdit check of its plugin, the replay of the works |
-| Any other record, the outside, `tools/scenery/` | The scenery and the levels of detail of every cell |
-| `assets/`, `tools/containers/` | The stand-ins, and every cell |
-| `tools/works/`, `tools/audit/`, `tools/navmesh/` | The replay of the works |
-| The header of a plugin, a script of `tools/` or `tools/lib/`, any path the rules do not know | Everything, as without `-Changed` |
+| Build without the models | 36 s when a script changed, 17 s otherwise |
+| The 125 scripts | 16 s and 4.1 GB with eight compilers side by side, 85 s with one, 1 s when nothing changed |
+| Replay of the works, with its audit and navmesh | 3.5 min |
+| Scenery, levels, defects of the crafting wing, and its scenery as played, four side by side | 1 min for all |
+| Tests of the tools (5946) | 3.5 min and about 1 GB. Neither another garbage collector (3 min) nor three processes (3.5 min) make them worth more settings |
+| Every cell, one step at a time | Levels of detail 3 to 7 min, scenery 3.5 min, themes of the Collection Hall 1.5 to 2 min |
+| Others | Replay check 2.5 to 4 min, navmesh 1 to 1.5 min, audit 30 to 70 s, xEdit under 1 min, textures and stand-ins 10 s each |
 
-The builds, `check-repo`, the tests of the tools, the audit, the textures and navmesh always run: they cross every cell, or cost little. The
-rules are in `tools/lib/Scope.ps1` and tested by `tools/tests/scope.tests.ps1`; what was left out is listed as skipped. The scenery of one cell
-takes about 45 seconds against 3.5 minutes for every cell, its levels of detail about 30 seconds against 3 to 7 minutes. The whole run stays the
-one for a merge and for a release.
+The three commands have not been timed from end to end yet. Six steps at a time took 25 GB of memory: test.ps1 runs two (`-Throttle`), and never the replay of
+the works beside the scenery.
+
+`-Changed` compares the working tree with the common ancestor of `HEAD` and `-Since` (`main` by default). That revision must have passed the whole run: nothing
+looks for what was already wrong there. `-Since HEAD` takes what is not committed yet, on a branch whose last commit passed.
+
+| Changed | Checked again |
+|---|---|
+| A cell of a plugin | The scenery and the levels of detail of that cell and of the cells joined to it by a reference (load door, enable parent, linked reference, script property), and what reads the plugins: audit, textures, navmesh, replay of the works, xEdit |
+| A record that cells place (statics, activators, containers, lights...) | The same, for the cells that place it. Every cell when anything else names it, or when it belongs to another plugin |
+| A record that the scenery never reads (people, packages, messages, globals, quests...) | No cell, unless its scripts change and name a reference or a form list |
+| Any other record: form lists, factions, texture sets, the outside, a type that is new here | Every cell |
+| `tools/scenery/accepted.json` | The cell of each line that changed |
+| `tools/scenery/models.json`, `models/` | The replay; every cell when a line changes or goes, none for a new one: a model without a line was refused |
+| `assets/`, `tools/containers/` | Every cell, the stand-ins, textures, navmesh, the replay |
+| `tools/works/`, `tools/audit/`, `tools/navmesh/` | The replay, the audit, navmesh |
+| `scripts/` | The compilation and the audit |
+| `docs/`, `tools/tests/` | Nothing more |
+| The header of a plugin, the code of `tools/scenery/`, a script of `tools/`, any path the rules do not know | Everything, as without `-Changed` |
+
+The rules are in `tools/lib/Scope.ps1`, each with its test in `tools/tests/scope.tests.ps1`. What was left out is listed as `SKIPPED`, never as passed.
 
 | Check | What it catches |
 |---|---|
 | `check-repo` | Forbidden files, invalid JSON, collection lists that no longer line up, FormIDs out of range or unknown to the scripts |
-| `check-repo tests`, `assets tests`, `release tests`, `tools tests` | A mistake in the tools: each check must report the defect planted in a made-up plugin (`tools/tests`) |
+| `check-repo tests`, `assets tests`, `release tests`, `papyrus tests`, `replay tests`, `tools tests` | A mistake in the tools: each check must report the defect planted in a made-up plugin (`tools/tests`) |
 | `audit` | Links to nothing, doors, script properties, spots of the collections, sorting rules, purchases, staff, guests and services, closed sections, [what the player has stored](#what-the-player-has-stored) (`tools/audit`) |
 | `containers build` | A [model or a material](../tools/containers/README.md) that cannot be built from its recipe. A texture or a model of the base game that stands in for a missing source is reported as skipped |
 | `stand-ins` | A stand-in that cannot take the place of a missing source: everything is built once more without the works of other authors, into `work\test\stand-ins` |
