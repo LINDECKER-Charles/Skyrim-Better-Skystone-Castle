@@ -42,6 +42,10 @@ Event OnPlayerLoadGame()
 	If Shaft
 		Shaft.Loaded()
 	EndIf
+	BSC_WingMove Wing = BSC_WingMove.Get()
+	If Wing
+		Wing.Loaded()
+	EndIf
 	BSC_HallMove Display = BSC_HallMove.Get()
 	If Display
 		Display.Loaded()
