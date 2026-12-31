@@ -49,10 +49,11 @@ and merchants that keep their FormIDs): see [`tools/works`](../tools/works/READM
 - **Register** on each counter: *Hand me the materials* gives everything the room's crafts need, *Put the materials back* sends
   what is left to its containers. The stations themselves only see what the player carries.
   Every piece of those kinds that the player carries goes back, not only what was lent. Gold is never taken.
-- **Fence**: Zhan'dari keeps to the clerk's table of the sorting rotunda, south-east. For 1,000 gold, every stolen piece in the bins of the
-  sorting cart and in the player's packs comes back clean, with its enchantment, temper and count. Worn pieces are taken off. When nothing is
-  stolen he says so and takes nothing; a player who cannot pay keeps everything as it was. He refuses while the cart sorts. A piece the game
-  will not let go of, such as a quest item, goes back stolen, and he says how many. See [How the fence works](#how-the-fence-works).
+- **Fence**: Zhan'dari keeps to the clerk's table of the sorting rotunda, south-east. For 1,000 gold, everything in the bins of the sorting
+  cart and every stolen piece in the player's packs comes back clean, with its enchantment, temper and count. When the bins are empty and
+  nothing on the player is stolen he says so and takes nothing; goods in the bins are paid for even when none was stolen, since the game
+  does not say which are. A player who cannot pay keeps everything as it was. He refuses while the cart sorts. A quest item stays stolen
+  where it is; on the player, he says how many. See [How the fence works](#how-the-fence-works).
 - **Books**: the register of the [Great Library](BOOKS.md) takes the papers and books of *Books and Notes* and of the recipes, with the copies in excess for its spare books. From the bookcases of spell tomes it only takes one of each title that it misses.
 - **Merchants** are [hired](CASTLE-WORKS.md#merchants-of-the-crafting-wing) with the contract on their counter. They trade at any hour. Their stock uses the vanilla merchant lists, chosen for the room: ingots, ores and leather at the
   smithy; weapons, armor and arrows at the armory; tomes, scrolls, soul gems, robes and staves at the enchanter; raw and cooked food at the
@@ -89,6 +90,9 @@ A save made in the wing of 1.0.1 or before meets new walls. What it keeps:
 - **What lay about** (a sword dropped on the floor, a potion left on a table of the old rooms) may now be in a wall or over the void.
   [`BSC_WingMove`](../scripts/Source/BSC_WingMove.psc) carries it, once, to one place by the entrance of the sorting hall, and tells the player.
   A player who saved inside is first moved to that entrance.
+- **People in the wing** go to that entrance too, but the six merchants and the fence: each goes back to their stall (`MoveToMyEditorLocation`).
+  The script looks them up by FormID, as a save that already holds it keeps the properties it had, and the audit compares those numbers with the
+  references. A save where an earlier build of the move sent them to the entrance gets them seated once, at the next load (`Seated`).
 - **The decoration themes do not dress the wing yet**: their pieces were drawn for the old rooms and were taken out. An element bought for the
   wing shows nothing there until they are laid again.
 - **Empty places of the cheese cellar** copy the glass of two templates of the wing (`BSC_WingPlainTemplateRef`, `BSC_WingGlassTemplateRef`),
@@ -116,10 +120,18 @@ enchantment, which is slower. The property `InspectGear` turns this off.
 ## How the fence works
 
 [`BSC_Fence`](../scripts/Source/BSC_Fence.psc) is on the placed NPC; talking to him opens a menu, as with the waitresses. It reads the bins
-from the cart's `RuleBins` and `OtherBin` at each visit, so a bin added later is cleaned too, and each bin once. For each source in turn,
-the bins and then the player, `RemoveAllStolenItems` moves the stolen pieces into `BSC_FenceHoldRef`, a chest under the floor. Each piece is
-then let go of on its own, loses its owner, person or faction, and goes back to its source as a reference, so that what it carries stays with it.
-A piece the game does not let go of goes back as it was. The price is taken at the end, and only if a piece came out clean.
+from the cart's `RuleBins` and `OtherBin` at each visit, so a bin added later is cleaned too, and each bin once.
+
+- **A bin** is emptied at once into `BSC_FenceHoldRef`, a chest under the floor, with `RemoveAllItems(Hold, False, False)`, then given
+  back the same way: `abKeepOwnership` False leaves the owners behind, as when the game hands an actor's goods to the player; quest items
+  stay in the bin. `RemoveAllStolenItems` is not used there: after a paid visit on 2026-12-31 (test build of the wing), the player's save still
+  held every stolen piece of the bins, soul gems included, and his purse was untouched, so it found nothing to take in a container.
+  Two natives per bin, so the bins take no script time worth counting.
+- **The player**: `RemoveAllStolenItems` moves his stolen pieces into the hold. Each piece is then let go of on its own, loses its owner,
+  person or faction, and goes back to him as a reference, so that what it carries stays with it. A piece the game does not let go of goes
+  back as it was, and he says how many. He is never emptied at once, so what he wears is not all taken off.
+- **The price** is taken at the end, once, if the bins held anything or a stolen piece of the player came out clean. The log gets one line,
+  `BSC_Fence: <kinds> kinds of goods from the bins, <count> stolen pieces from the player, <kept> kept`.
 
 - **The gold is checked first**: nothing moves for a player who cannot pay.
 - **A visit cut short** by a loaded game leaves pieces in the hold: the next visit gives them back, stolen, to where they came from.
@@ -161,9 +173,10 @@ away from the sorting chest of the old hub. Two of them remain, in the library a
 ## Limits
 
 - The show of the sorting was never seen in game: its script was only simulated, and its goods drawn.
-- The fence was only simulated (`tools/tests/FenceScriptTests.cs`). To check in game: that `RemoveAllStolenItems` takes the stolen pieces
-  out of a container as it does out of the player; what happens to a stolen quest item; that worn pieces come off and their favorites are
-  lost; that a stack comes back whole; that a faction owner goes as well as a person.
+- The fence was only simulated (`tools/tests/FenceScriptTests.cs`). To check in game: that a bin's stolen pieces, soul gems first, come back
+  clean (`abKeepOwnership` False is read from its name and from how Skyrim.esm uses it, not seen); that `RemoveAllStolenItems` takes the
+  stolen pieces the player carries, and whether it takes those he wears; what happens to a stolen quest item; that a stack comes back whole;
+  that a faction owner goes as well as a person. The castle's other chests (library, vaults, patch chests) are not cleaned.
 - Not tested in game: the look was only checked in renders and by [`tools/scenery`](../tools/scenery/README.md), which finds the pieces that float, show their back or cannot be reached, and the rules were only simulated over the 9,197 items (378 keys included) of the game and Skystone Castle. [`tools/test.ps1`](WORKFLOW.md#tests) replays them and checks where 32 known items land.
 - The navigation mesh is written by [`tools/navmesh`](../tools/navmesh/README.md): followers can come in, and a merchant who was moved walks back to their counter. Not seen in game yet.
 - The sorting cart is separate from [General Stores](mods/general-stores.md), whose home patch may add a chest to the armory. Neither feeds
