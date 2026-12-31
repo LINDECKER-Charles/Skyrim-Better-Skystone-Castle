@@ -101,6 +101,37 @@ public class WingMoveTests
         Assert.Equal((6144, 8704, 0), game.Player.At); // once is enough
     }
 
+    /// <summary>As long as something is left to carry, each load goes on with it, and leaves him where he saved: he walked there in the rooms of today.</summary>
+    [Theory, InlineData(false), InlineData(true)]
+    public void A_move_that_is_not_done_takes_him_to_the_entrance_once(bool firstLoadInside)
+    {
+        var game = Furnished();
+        game.Drop(41, "bow", 8704, 9216, 0).Undrawn = true;
+        game.Inside = firstLoadInside;
+        if (!firstLoadInside) game.Player.At = (-9000, 0, 0);
+        game.Move.Call("Loaded");
+        Assert.Equal(firstLoadInside ? Arrival : (-9000, 0, 0), game.Player.At);
+        Assert.Equal(false, game.Move["Done"]);
+
+        (game.Inside, game.Player.At) = (true, (6144, 8704, 0));
+        game.Move.Call("Loaded");
+        Assert.Equal((6144, 8704, 0), game.Player.At);
+        Assert.Equal(Everything, game.Laid); // and the move goes on
+    }
+
+    /// <summary>The room may tell the script that he is there before the load does: he still leaves the wall he saved in.</summary>
+    [Fact]
+    public void A_visit_that_begins_before_the_load_is_heard_of_changes_nothing()
+    {
+        var game = Furnished();
+        game.Drop(41, "bow", 8704, 9216, 0).Undrawn = true;
+        game.Visit();
+        Assert.Equal(true, game.Move["Posted"]);
+        (game.Inside, game.Player.At) = (true, (6144, 8704, 0));
+        game.Move.Call("Loaded");
+        Assert.Equal(Arrival, game.Player.At);
+    }
+
     [Fact]
     public void Whoever_loads_elsewhere_stays_there()
     {

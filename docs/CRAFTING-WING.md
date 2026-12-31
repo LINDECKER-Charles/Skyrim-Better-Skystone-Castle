@@ -91,7 +91,7 @@ A save made in the wing of 1.0.1 or before meets new walls. What it keeps:
   brings it there, as before.
 - **What lay about** (a sword dropped on the floor, a potion left on a table of the old rooms) may now be in a wall or over the void.
   [`BSC_WingMove`](../scripts/Source/BSC_WingMove.psc) carries it, once, to one place by the entrance of the sorting hall, and tells the player.
-  A player who saved inside is first moved to that entrance.
+  A player who saved inside is first moved to that entrance, at the first load only (`Settled`).
   A piece that a script puts into a container leaves its reference in the room, **deleted**, and `Cell.GetNthRef` still gives it: moving that one pulls the piece out of its
   container, onto the floor, stolen. A test build did so on 2026-12-31. `BSC_LastVisit` leaves deleted references alone.
 - **People in the wing** go to that entrance too, but the six merchants and the fence: each has a post, a marker at their stall (`BSC_<Merchant>Post`, `0F03C1` to `0F03C7`),

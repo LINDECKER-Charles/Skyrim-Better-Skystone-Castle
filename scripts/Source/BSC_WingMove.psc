@@ -6,6 +6,8 @@ The merchants of the wing and the fence stand at their posts instead: a save has
 
 Bool Property Posted Auto Hidden
 {The keepers were sent to their posts. False in a save made before.}
+Bool Property Settled Auto Hidden
+{A game was loaded since the walls changed: wherever he saves from then on, he stands in the rooms of today. False in a save made before.}
 
 ; None of these relies on an initial value.
 Float PlaceX
@@ -17,12 +19,16 @@ BSC_WingMove Function Get() Global
 	Return Game.GetFormFromFile(0x0F03C0, BSC_Hall.PluginName()) as BSC_WingMove
 EndFunction
 
-; For whoever hears that a game was loaded: a save made inside may stand in a wall, or over the void.
+; For whoever hears that a game was loaded: a save made inside the former rooms may stand in a wall, or over the void. The first load only: a move that takes several visits
+; does not take him back to the entrance each time.
 Function Loaded()
 	If !Done && IsHere()
-		Game.GetPlayer().MoveTo(Self)
+		If !Settled
+			Game.GetPlayer().MoveTo(Self)
+		EndIf
 		RegisterForSingleUpdate(1.0)
 	EndIf
+	Settled = True
 	Post()
 EndFunction
 
