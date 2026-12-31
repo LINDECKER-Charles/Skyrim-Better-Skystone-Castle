@@ -37,7 +37,8 @@ Requires [SKSE64](mods/skse64.md). Not tested in game yet.
   open it for the player. The cart, the register and the Great Library know that one only.
 - **Register** on each counter: *Hand me the materials* gives everything the room's crafts need, *Put the materials back* sends
   what is left to its containers. The stations themselves only see what the player carries.
-  Every piece of those kinds that the player carries goes back, not only what was lent. Gold is never taken.
+  Every piece of those kinds that the player carries goes back, not only what was lent. Gold is never taken. A stolen material stays stolen in
+  both directions: up to 1.0.1, handing it over made it clean.
 - **Books**: the register of the [Great Library](BOOKS.md) takes the papers and books of *Books and Notes* and of the recipes, with the copies in excess for its spare books. From the bookcases of spell tomes it only takes one of each title that it misses.
 - **Merchants** are [hired](CASTLE-WORKS.md#merchants-of-the-crafting-wing) with the contract on their counter. They trade at any hour. Their stock uses the vanilla merchant lists, chosen for the room: ingots, ores and leather at the
   smithy; weapons, armor and arrows at the armory; tomes, scrolls, soul gems, robes and staves at the enchanter; raw and cooked food at the
@@ -81,6 +82,11 @@ and a rule, not a script change.
 
 **Gear enchanted by the player** shares its base item with plain gear. The script takes out each plain piece to look for an
 enchantment, which is slower. The property `InspectGear` turns this off.
+
+A piece that a container drops belongs to that container, and so it was stolen once in its bin: up to 1.0.1 the cart marked plain
+weapons and armor this way. Each piece now goes back to nobody before it is stored, unless a person or a faction owns it: stolen gear
+stays stolen. The first time the cart is there with a later version, it cleans the gear of its bins once, in the bins where it is. A marked
+piece the player has taken out of the wing is cleaned by putting it in the cart once. Not tested in game yet.
 
 ## What shows while it sorts
 
