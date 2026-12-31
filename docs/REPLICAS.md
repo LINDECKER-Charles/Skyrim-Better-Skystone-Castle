@@ -29,6 +29,24 @@ The bench stands under the gallery, at the south end of the lower hall. It opens
 | Never does the quest, or keeps the item by leaving the quest unfinished | No recipe. The original can fill the place while no quest needs it |
 | Removes the mod | The replicas go with it. Materials are not given back |
 
+## What a replica costs
+
+*Replicas cost*, on the page *Settings* of the configuration menu, under *Prices*. Each click goes to the next choice, and the bench follows at once: there is nothing to wait for, and nothing to do when a
+game is loaded. A new game and an older save start on *Materials*.
+
+| Choice | The recipe asks for |
+|---|---|
+| *Materials*, by default | The materials of the tables below |
+| *Free* | Nothing |
+| *Gold* | As much gold as those materials are worth: the base value of each, times how many. 3 Sabre Cat Teeth, a Steel Ingot and Leather Strips make 29 gold for the Jagged Crown; from 5 gold for Arvak's Skull to 220 for the Crown of Barenziah |
+
+- **Only what the bench asks for changes.** When a recipe shows, what the replica is and where it goes stay the same whatever the choice.
+- **Gold is not the [level of prices](CASTLE-WORKS.md#levels-of-prices).** That level is for what is bought once. A replica is made again each time it is lost, and its materials have the price that the game gives them.
+- **Gold makes no money.** A replica is worth less than its materials, and a merchant pays less than its worth.
+- ***Free* does make some money**: make a replica, sell it, make it again. It brings 4 to 90 gold before the merchant's cut, one replica at a time, since the recipe only shows while the player has none.
+  That is the player's choice.
+- The gold is an ingredient of the recipe, as an ingot is, and the bench takes it from the player in the same way.
+
 ## What a quest takes for good: 13 items
 
 "Lost at" is the stage that the recipe waits for: any one of them, in any of the quests.
@@ -55,6 +73,7 @@ scripts of the game's archives, decompiled, which remove the same items in the s
 What the records cannot settle, to try in game:
 
 - The menu of the bench with no recipe at all.
+- *Gold*: a recipe whose only ingredient is gold, that the bench takes it, and refuses when the player has too little. *Free*: a recipe with no ingredient at all, that it shows and can be made.
 - `GetItemCount` on the chest of the collection: the game's own recipes only ask it of the player. If it answers nothing, a second replica could be made while the first is on display. Nothing worse.
 - The Lexicon when Septimus dies before he takes it: the quest goes on without 35 nor 40, the player keeps the original, and no recipe shows.
 - The Bloodstone Chalice belongs to the vampires' side of Dawnguard: the Dawnguard's side never sees it.
@@ -169,10 +188,12 @@ gives a piece another place.
 | Original against replica | `BSC_UniqueVault`: `Take` moves the original in, then the replica out. `BSC_ReplicaPiece` names the piece |
 | Rules | `ReplicaChecks` of the audit, which has its own list of what the quests take and of what is wanted elsewhere; each rule has a test that breaks it in `ReplicaTests` |
 
-A recipe has no script. For an item that a quest takes, its conditions read `(stage done OR stage done...) AND` no original and no replica on the player `AND` none in the chest of its part of the collection.
+A recipe has no script. Each replica has three, one for each choice of *Replicas cost*, which differ in what they ask for and in their last condition, `BSC_ReplicaCost == 0`, `1` or `2`. Whatever they cost, the conditions before it read the same.
+For an item that a quest takes, they read `(stage done OR stage done...) AND` no original and no replica on the player `AND` none in the chest of its part of the collection.
 For an item with `elsewhere`: `(stage done... OR` an original on the player `OR` one in the chest`) AND` no replica on the player `AND` none in the chest.
 
-FormIDs, never renumber: `0F0200` keyword, `0F0201` bench, `0F0202` the one of the room. Up to number 15, `0F0210` + number the replicas and `0F0220` + number the recipes; from 16 on, `0F0600` and `0F0680` + number, up to 127.
+FormIDs, never renumber: `0F0200` keyword, `0F0201` bench, `0F0202` the one of the room, `0F0203` the global `BSC_ReplicaCost`. Up to number 15, `0F0210` + number the replicas and `0F0220` + number the recipes for their materials; from 16 on, `0F0600` and `0F0680` + number, up to 127.
+The recipes for nothing are `0F0700` + number, those for gold `0F0780` + number, whatever the number.
 `0F04A1` is the question that an empty place asks.
 
 To add one: give the item a place in `uniques.json`, a line with the next number in `replicas.json`, its quest and stages in `ReplicaChecks.Game`, and the evidence above. A weapon needs `damage`, what is worn needs `armor`. The material must be a plain one
