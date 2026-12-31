@@ -17898,7 +17898,7 @@ Temporary:
   FormKey: 025B8B:BetterSkystoneCastle.esp
   Base: 025B8A:BetterSkystoneCastle.esp
   EnableParent:
-    Reference: 024906:BetterSkystoneCastle.esp
+    Reference: 024907:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 6254.2, 10416.9, 160
@@ -17912,7 +17912,7 @@ Temporary:
   FormKey: 025B8E:BetterSkystoneCastle.esp
   Base: 025B62:BetterSkystoneCastle.esp
   EnableParent:
-    Reference: 024906:BetterSkystoneCastle.esp
+    Reference: 024907:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 6283.2, 10416.9, 146.5
@@ -17921,7 +17921,7 @@ Temporary:
   FormKey: 025B90:BetterSkystoneCastle.esp
   Base: 025B8F:BetterSkystoneCastle.esp
   EnableParent:
-    Reference: 024906:BetterSkystoneCastle.esp
+    Reference: 024907:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 6297.8, 10416.9, 159.7
@@ -18318,7 +18318,7 @@ Temporary:
   FormKey: 025BF0:BetterSkystoneCastle.esp
   Base: 025B8A:BetterSkystoneCastle.esp
   EnableParent:
-    Reference: 024906:BetterSkystoneCastle.esp
+    Reference: 024907:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 5530, 9616, 13.6
@@ -20517,7 +20517,7 @@ Temporary:
   FormKey: 025DA4:BetterSkystoneCastle.esp
   Base: 025D2C:BetterSkystoneCastle.esp
   EnableParent:
-    Reference: 024907:BetterSkystoneCastle.esp
+    Reference: 024906:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 7260.4, 11429, 153.6
@@ -20526,7 +20526,7 @@ Temporary:
   FormKey: 025DA5:BetterSkystoneCastle.esp
   Base: 02555E:BetterSkystoneCastle.esp
   EnableParent:
-    Reference: 024907:BetterSkystoneCastle.esp
+    Reference: 024906:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 7260.4, 11429, 162.1
@@ -20535,7 +20535,7 @@ Temporary:
   FormKey: 025DA6:BetterSkystoneCastle.esp
   Base: 02555E:BetterSkystoneCastle.esp
   EnableParent:
-    Reference: 024907:BetterSkystoneCastle.esp
+    Reference: 024906:BetterSkystoneCastle.esp
     Unknown: 0x000000
   Placement:
     Position: 7260.4, 11429, 170.6
