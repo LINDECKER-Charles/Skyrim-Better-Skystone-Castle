@@ -414,62 +414,6 @@
    "radius": 0
   },
   {
-   "key": "mural45",
-   "base": "meshes\\dungeons\\nordic\\clutter\\norhosmuralbear01.nif",
-   "at": [
-    8705.4,
-    9217.4,
-    178
-   ],
-   "turn": [
-    0,
-    0,
-    135
-   ]
-  },
-  {
-   "key": "mural135",
-   "base": "meshes\\dungeons\\nordic\\clutter\\norhosmuralhawk01.nif",
-   "at": [
-    7678.6,
-    9217.4,
-    178
-   ],
-   "turn": [
-    0,
-    0,
-    45
-   ]
-  },
-  {
-   "key": "mural225",
-   "base": "meshes\\dungeons\\nordic\\clutter\\norhosmuraldragon01.nif",
-   "at": [
-    7678.6,
-    8190.6,
-    178
-   ],
-   "turn": [
-    0,
-    0,
-    315
-   ]
-  },
-  {
-   "key": "mural315",
-   "base": "meshes\\dungeons\\nordic\\clutter\\norhosmuralwolf01.nif",
-   "at": [
-    8705.4,
-    8190.6,
-    178
-   ],
-   "turn": [
-    0,
-    0,
-    225
-   ]
-  },
-  {
    "key": "neStatue",
    "base": "meshes\\clutter\\statues\\statueysgramor.nif",
    "at": [
@@ -838,7 +782,7 @@
    "at": [
     7579.9,
     8976.5,
-    127.3
+    139.0
    ],
    "turn": [
     0,

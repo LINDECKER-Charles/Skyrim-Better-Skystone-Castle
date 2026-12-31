@@ -70,6 +70,7 @@
     {"ref": "BSC_BinLeatherRef", "at": [9058.0, 9300.0, 0.0], "turn": 270.0, "marker": "0104B3"},
     {"ref": "BSC_BinAnimalPartsRef", "at": [9062.0, 9130.0, 0.0], "turn": 270.0, "marker": "0104B4"},
     {"ref": "010237", "at": [10190.0, 9240.0, 0.0]},
+    {"ref": "BSC_SortChestRef", "at": [8192.0, 8704.0, 2.4], "marker": "0104B6"},
     {"ref": "BSC_BinBuildingRef", "at": [10397.0, 9115.0, 0.0], "turn": 90.0, "marker": "0104B5"}
   ]
 }

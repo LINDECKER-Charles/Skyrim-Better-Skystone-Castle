@@ -1604,58 +1604,58 @@
   },
   {
    "key": "caseGold1",
-   "base": "meshes\\clutter\\quest\\tggoldenurnstatic01.nif",
+   "base": "meshes\\plants\\coinbagsmall.nif",
    "at": [
-    8654.0,
+    8650.0,
     10590.0,
-    56
+    55.9
    ],
    "turn": [
     0,
     0,
-    180
+    0
    ]
   },
   {
    "key": "caseGold2",
-   "base": "meshes\\clutter\\quest\\tggoldengobletstatic01.nif",
+   "base": "meshes\\dungeons\\mines\\ore\\ore_gold.nif",
    "at": [
-    8630.0,
-    10590.0,
-    59
+    8628.0,
+    10592.0,
+    59.9
    ],
    "turn": [
     0,
     0,
-    180
+    60
    ]
   },
   {
    "key": "caseGold3",
-   "base": "meshes\\clutter\\quest\\tggoldencandlestickstatic01.nif",
+   "base": "meshes\\plants\\coinbagsmall.nif",
    "at": [
     8606.0,
-    10590.0,
-    56
+    10588.0,
+    55.9
    ],
    "turn": [
     0,
     0,
-    270
+    120
    ]
   },
   {
    "key": "caseGold4",
-   "base": "meshes\\clutter\\quest\\tggoldenpitcherstatic01.nif",
+   "base": "meshes\\dungeons\\mines\\ore\\ore_gold.nif",
    "at": [
     8584.0,
     10590.0,
-    56
+    59.9
    ],
    "turn": [
     0,
     0,
-    180
+    200
    ]
   },
   {
