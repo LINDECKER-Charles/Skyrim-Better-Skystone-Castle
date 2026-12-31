@@ -14,6 +14,10 @@ sealed class WingMoveWriter(PluginBuilder plugin, Cell cell)
     /// <summary>Side of the square of free floor, from its south-west corner, where things are laid: the script spares what lies there.</summary>
     public const float Box = 300;
 
+    /// <summary>Who keeps a stall of the wing: the script sends each to the place where the plugin puts him, never to the entrance. It looks them up by number, as a save
+    /// that already holds the script keeps the properties it had: the audit compares those numbers with these references.</summary>
+    public static readonly IReadOnlyList<string> Keepers = [.. Catalog.Merchants.Select(m => m.Keeper), FenceWriter.PersonId];
+
     public void Write(WingWriter.Move places)
     {
         var place = plugin.Place(cell, $"{WingWriter.Prefix}:move:laid", PluginBuilder.Heading, At(places.Laid), default, 1, "BSC_CraftingWingLaid", persistent: true);
