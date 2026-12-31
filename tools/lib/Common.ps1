@@ -172,35 +172,63 @@ function New-ScriptStep {
     @{ Name = $Name; File = $shell; Arguments = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $Script) + $Arguments }
 }
 
+# Memory of a program and of all those it started, in GB, from the list of every process (Win32_Process).
+function Get-TreeMemory {
+    param([Parameter(Mandatory)] [int] $Id, [Parameter(Mandatory)] [object[]] $Processes)
+    $ids = New-Object 'System.Collections.Generic.HashSet[int]'
+    [void]$ids.Add($Id)
+    do { $more = @($Processes | Where-Object { $ids.Contains([int]$_.ParentProcessId) -and $ids.Add([int]$_.ProcessId) }) } while ($more.Count -gt 0)
+    ($Processes | Where-Object { $ids.Contains([int]$_.ProcessId) } | Measure-Object -Property WorkingSetSize -Sum).Sum / 1GB
+}
+
 # Runs programs side by side, at most $Throttle at a time. Each step has a Name, a File and Arguments, and writes to its own
-# log. Returns one result per step, in the same order: Name, ExitCode, Seconds, Log.
+# log. Two more keys are optional: Light, for a step that takes little memory and does not count in $Throttle; NotBeside, the pattern of the names that
+# must not run at the same time (it waits, and a later step may take its place). -Watch also reads their memory every two seconds.
+# Returns one result per step, in the same order: Name, ExitCode, Seconds, Log, PeakGB; the peak of all of them together goes to $script:PeakGB.
 function Invoke-Parallel {
     param(
         [Parameter(Mandatory)] [object[]] $Steps,
         [Parameter(Mandatory)] [string] $LogDir,
-        [int] $Throttle = 4
+        [int] $Throttle = 4,
+        [switch] $Watch
     )
 
     New-Item -ItemType Directory -Force -Path $LogDir | Out-Null
     $running = New-Object System.Collections.ArrayList
     $done = @{}
-    $waiting = New-Object System.Collections.Queue (, $Steps)
+    $waiting = New-Object System.Collections.ArrayList (, $Steps)
+    $sample = [Diagnostics.Stopwatch]::StartNew()
+    if ($Watch) { $script:PeakGB = 0.0 }
     while ($waiting.Count -gt 0 -or $running.Count -gt 0) {
-        while ($waiting.Count -gt 0 -and $running.Count -lt $Throttle) {
-            $step = $waiting.Dequeue()
+        foreach ($step in @($waiting)) {
+            if (-not $step['Light'] -and @($running | Where-Object { -not $_.Step['Light'] }).Count -ge $Throttle) { continue }
+            if (@($running | Where-Object { ($step['NotBeside'] -and $_.Step.Name -match $step['NotBeside']) -or ($_.Step['NotBeside'] -and $step.Name -match $_.Step['NotBeside']) }).Count -gt 0) { continue }
+            $waiting.Remove($step)
             $log = Join-Path $LogDir (($step.Name -replace '[^\w.-]+', '-') + '.log')
             $arguments = (@($step.Arguments) | ForEach-Object { Format-Argument $_ }) -join ' '
             $process = Start-Process -FilePath $step.File -ArgumentList $arguments -NoNewWindow -PassThru `
                 -RedirectStandardOutput $log -RedirectStandardError "$log.err"
             $null = $process.Handle # Without it, Windows PowerShell loses the exit code.
-            [void]$running.Add([pscustomobject]@{ Step = $step; Process = $process; Log = $log; Clock = [Diagnostics.Stopwatch]::StartNew() })
+            [void]$running.Add([pscustomobject]@{ Step = $step; Process = $process; Log = $log; Clock = [Diagnostics.Stopwatch]::StartNew(); PeakGB = 0.0 })
+        }
+
+        if ($Watch -and $sample.Elapsed.TotalSeconds -ge 2) {
+            $processes = @(Get-CimInstance Win32_Process -Property ProcessId, ParentProcessId, WorkingSetSize)
+            $total = 0.0
+            foreach ($job in $running) {
+                $used = Get-TreeMemory -Id $job.Process.Id -Processes $processes
+                $job.PeakGB = [Math]::Max($job.PeakGB, $used)
+                $total += $used
+            }
+            $script:PeakGB = [Math]::Max($script:PeakGB, $total)
+            $sample.Restart()
         }
 
         foreach ($job in @($running | Where-Object { $_.Process.HasExited })) {
             $job.Process.WaitForExit()
             Get-Content -LiteralPath "$($job.Log).err" -Encoding UTF8 | Add-Content -LiteralPath $job.Log -Encoding UTF8
             $done[$job.Step.Name] = [pscustomobject]@{
-                Name = $job.Step.Name; ExitCode = $job.Process.ExitCode; Seconds = [int]$job.Clock.Elapsed.TotalSeconds; Log = $job.Log
+                Name = $job.Step.Name; ExitCode = $job.Process.ExitCode; Seconds = [int]$job.Clock.Elapsed.TotalSeconds; Log = $job.Log; PeakGB = $job.PeakGB
             }
             $running.Remove($job)
         }

@@ -4,7 +4,8 @@
 
 .DESCRIPTION
     1. For each plugins/<Name>/ folder: Spriggit deserialize -> work/Data/<Name>.esp.
-    2. Compiles scripts/Source/*.psc with the Creation Kit PapyrusCompiler into work/Data/Scripts.
+    2. Compiles scripts/Source/*.psc with the Creation Kit PapyrusCompiler, several side by side, into work/Data/Scripts. Skipped when neither the sources, the stubs,
+       the compiler nor the .pex changed since the last compilation into that folder (work/stamps).
     3. Builds the models and textures of assets/ (tools/containers.ps1): the containers into work/Data/meshes/BSC/Containers, the others
        under work/Data/meshes and work/Data/textures. What they take from other authors is gathered by tools/assets.ps1.
     Each step is skipped cleanly when its sources do not exist yet. Writes only under work/.
@@ -23,6 +24,7 @@ param([string] $OutputPath, [switch] $WithoutContainers)
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'lib\Common.ps1')
+. (Join-Path $PSScriptRoot 'lib\Papyrus.ps1')
 
 $settings = Get-LocalSettings -Required 'gamePath', 'spriggitPath', 'papyrusCompilerPath'
 $layout = Get-RepoLayout
@@ -100,12 +102,14 @@ function Build-Scripts {
     $vanilla = Initialize-VanillaSources
     if (-not (Test-Path -LiteralPath $scripts)) { New-Item -ItemType Directory -Path $scripts | Out-Null }
 
-    # Stubs only declare members of other mods' scripts: imported, never compiled, so none of them can end up in Data.
-    $imports = ($layout.PapyrusSource, $layout.PapyrusStubs, (Get-SkseSources), $vanilla) -join ';'
-    & $settings.papyrusCompilerPath $layout.PapyrusSource `
-        "-f=TESV_Papyrus_Flags.flg" "-i=$imports" "-o=$scripts" -all
-    if ($LASTEXITCODE -ne 0) { throw "PapyrusCompiler failed with exit code $LASTEXITCODE." }
-    Write-Host "Compiled $($sources.Count) script(s) into $scripts"
+    # Compiling them takes most of a build: a replay or a test that changed no script does without it.
+    # The stamp is beside the build, never in it: a folder of the build can become a mod.
+    $name = if ($scripts.StartsWith($layout.Root, [StringComparison]::OrdinalIgnoreCase)) { $scripts.Substring($layout.Root.Length) } else { $scripts }
+    $stamp = Join-Path $layout.Root ('work\stamps\' + ($name.Trim('\') -replace '[\\/:]', '_') + '.sha256')
+    $compiled = Update-CompiledScripts -Source $layout.PapyrusSource -Stubs $layout.PapyrusStubs -Imports (Get-SkseSources), $vanilla `
+        -Compiler $settings.papyrusCompilerPath -Output $scripts -Stamp $stamp -WorkDir (Join-Path $layout.Root 'work\papyrus')
+    if ($compiled) { Write-Host "Compiled $($sources.Count) script(s) into $scripts" }
+    else { Write-Host "scripts/Source: unchanged since the last compilation into $scripts, not compiled again." }
 }
 
 function Build-Containers {
