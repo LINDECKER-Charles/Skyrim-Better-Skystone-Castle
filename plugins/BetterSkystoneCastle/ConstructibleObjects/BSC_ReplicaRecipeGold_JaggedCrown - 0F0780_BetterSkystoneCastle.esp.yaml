@@ -1,0 +1,69 @@
+FormKey: 0F0780:BetterSkystoneCastle.esp
+EditorID: BSC_ReplicaRecipeGold_JaggedCrown
+Items:
+- Item:
+    Item: 00000F:Skyrim.esm
+    Count: 29
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Flags:
+  - OR
+  Data:
+    MutagenObjectType: GetStageDoneConditionData
+    Quest: 02D75C:Skyrim.esm
+    Stage: 190
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Flags:
+  - OR
+  Data:
+    MutagenObjectType: GetStageDoneConditionData
+    Quest: 02D75C:Skyrim.esm
+    Stage: 220
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Flags:
+  - OR
+  Data:
+    MutagenObjectType: GetStageDoneConditionData
+    Quest: 02610B:Skyrim.esm
+    Stage: 190
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetStageDoneConditionData
+    Quest: 02610B:Skyrim.esm
+    Stage: 220
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetItemCountConditionData
+    RunOnType: Reference
+    Reference: 000014:Skyrim.esm
+    ItemOrList: 0DA750:Skyrim.esm
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetItemCountConditionData
+    RunOnType: Reference
+    Reference: 022625:BetterSkystoneCastle.esp
+    ItemOrList: 0DA750:Skyrim.esm
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetItemCountConditionData
+    RunOnType: Reference
+    Reference: 000014:Skyrim.esm
+    ItemOrList: 0F0210:BetterSkystoneCastle.esp
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetItemCountConditionData
+    RunOnType: Reference
+    Reference: 022625:BetterSkystoneCastle.esp
+    ItemOrList: 0F0210:BetterSkystoneCastle.esp
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 0F0203:BetterSkystoneCastle.esp
+  ComparisonValue: 2
+CreatedObject: 0F0210:BetterSkystoneCastle.esp
+WorkbenchKeyword: 0F0200:BetterSkystoneCastle.esp
+CreatedObjectCount: 1

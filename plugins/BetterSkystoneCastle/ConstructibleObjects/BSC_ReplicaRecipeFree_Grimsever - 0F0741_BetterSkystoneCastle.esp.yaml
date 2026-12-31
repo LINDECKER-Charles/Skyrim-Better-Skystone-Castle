@@ -1,0 +1,55 @@
+FormKey: 0F0741:BetterSkystoneCastle.esp
+EditorID: BSC_ReplicaRecipeFree_Grimsever
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Flags:
+  - OR
+  Data:
+    MutagenObjectType: GetStageDoneConditionData
+    Quest: 05331C:Skyrim.esm
+    Stage: 30
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Flags:
+  - OR
+  Data:
+    MutagenObjectType: GetStageDoneConditionData
+    Quest: 05331C:Skyrim.esm
+    Stage: 200
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  CompareOperator: GreaterThan
+  Flags:
+  - OR
+  Data:
+    MutagenObjectType: GetItemCountConditionData
+    RunOnType: Reference
+    Reference: 000014:Skyrim.esm
+    ItemOrList: 053379:Skyrim.esm
+- MutagenObjectType: ConditionFloat
+  CompareOperator: GreaterThan
+  Data:
+    MutagenObjectType: GetItemCountConditionData
+    RunOnType: Reference
+    Reference: 022394:BetterSkystoneCastle.esp
+    ItemOrList: 053379:Skyrim.esm
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetItemCountConditionData
+    RunOnType: Reference
+    Reference: 000014:Skyrim.esm
+    ItemOrList: 0F0641:BetterSkystoneCastle.esp
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetItemCountConditionData
+    RunOnType: Reference
+    Reference: 022394:BetterSkystoneCastle.esp
+    ItemOrList: 0F0641:BetterSkystoneCastle.esp
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 0F0203:BetterSkystoneCastle.esp
+  ComparisonValue: 1
+CreatedObject: 0F0641:BetterSkystoneCastle.esp
+WorkbenchKeyword: 0F0200:BetterSkystoneCastle.esp
+CreatedObjectCount: 1

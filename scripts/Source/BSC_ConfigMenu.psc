@@ -47,6 +47,7 @@ Int ArmoryOption
 Int LibraryOption
 Int LevelOption
 Int PriceOption
+Int ReplicaOption
 ; Number of the theme on the page, 0 on the other pages.
 Int PageTheme
 ; Whether the page is one of the developer's. Nothing is given nor taken on another one.
@@ -71,7 +72,7 @@ String ShownPage
 ; The menu of a save made by an earlier version is updated too: SkyUI calls OnVersionUpdate for both. Raise it whenever a page, or a variable
 ; that must not keep its old value, changes.
 Int Function GetVersion()
-	Return 10
+	Return 11
 EndFunction
 
 Event OnVersionUpdate(Int a_version)
@@ -112,6 +113,8 @@ Event OnOptionHighlight(Int a_option)
 		SetInfoText(BSC_Detail.Describe(BSC_Detail.Level()))
 	ElseIf a_option == PriceOption
 		SetInfoText(BSC_PriceLevel.Describe(BSC_PriceLevel.Level()))
+	ElseIf a_option == ReplicaOption
+		SetInfoText(BSC_ReplicaCost.Describe(BSC_ReplicaCost.Choice()))
 	ElseIf a_option == RefreshOption
 		SetInfoText("Turns every decoration of the themes off and on again once, so that a piece that shows when it should not, or the reverse, catches up. Runs when the menu closes, and is the longest of all.")
 	ElseIf BedOf(a_option) >= 0
@@ -134,6 +137,8 @@ Event OnOptionSelect(Int a_option)
 		TurnLevel()
 	ElseIf a_option == PriceOption
 		TurnPrices()
+	ElseIf a_option == ReplicaOption
+		TurnReplicaCost()
 	ElseIf a_option == RefreshOption
 		RequestRefresh()
 	ElseIf BedOf(a_option) >= 0
@@ -210,6 +215,7 @@ Function ForgetOptions()
 	LibraryOption = -1
 	LevelOption = -1
 	PriceOption = -1
+	ReplicaOption = -1
 	PageTheme = 0
 	About = new String[128]
 	Listed = new BSC_Purchase[128]
@@ -344,6 +350,7 @@ Function ShowSettings()
 	AddEmptyOption()
 	AddHeaderOption("Prices")
 	PriceOption = AddTextOption("Price level", BSC_PriceLevel.Name(BSC_PriceLevel.Level()))
+	ShowReplicaCost()
 	AddEmptyOption()
 	AddHeaderOption("Customs of the castle")
 	ShowBath()
@@ -671,6 +678,22 @@ Function TurnPrices()
 	BSC_Castle.PriceSign()
 	SetTextOptionValue(PriceOption, BSC_PriceLevel.Name(BSC_PriceLevel.Level()))
 	SetInfoText(BSC_PriceLevel.Describe(BSC_PriceLevel.Level()))
+EndFunction
+
+; The setting came with a later version than the bench: greyed out while the plugin does not have it.
+Function ShowReplicaCost()
+	If BSC_ReplicaCost.Setting()
+		ReplicaOption = AddTextOption("Replicas cost", BSC_ReplicaCost.Name(BSC_ReplicaCost.Choice()))
+	Else
+		AddTextOption("Replicas cost", "Not ready yet", OPTION_FLAG_DISABLED)
+	EndIf
+EndFunction
+
+; Materials, free, gold, and back to the materials. Each replica has a recipe for each: the bench follows at once, and nothing waits for the menu to close.
+Function TurnReplicaCost()
+	BSC_ReplicaCost.SetChoice((BSC_ReplicaCost.Choice() + 1) % 3)
+	SetTextOptionValue(ReplicaOption, BSC_ReplicaCost.Name(BSC_ReplicaCost.Choice()))
+	SetInfoText(BSC_ReplicaCost.Describe(BSC_ReplicaCost.Choice()))
 EndFunction
 
 ; A save made before the service at the tables keeps the staff it had then: the waitress is only known to the service.

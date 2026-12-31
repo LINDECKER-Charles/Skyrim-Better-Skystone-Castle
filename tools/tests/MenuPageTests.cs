@@ -68,7 +68,7 @@ public class MenuPageTests
             foreach (string todo in new[] { "OnOptionSelect", "OnOptionDefault", "OnOptionHighlight" })
             {
                 game.Open(page);
-                var allowed = game.Lines.Where(l => page == "Settings" && l.Text is "Level of detail" or "Price level" or "Undress in the baths" or "Refresh the decorations" || page == "VIP Quarters" && l.Value.StartsWith("Follower")).Select(l => l.Option).ToList();
+                var allowed = game.Lines.Where(l => page == "Settings" && l.Text is "Level of detail" or "Price level" or "Replicas cost" or "Undress in the baths" or "Refresh the decorations" || page == "VIP Quarters" && l.Value.StartsWith("Follower")).Select(l => l.Option).ToList();
                 int first = 256 * (1 + Array.IndexOf(game.Pages, page));
                 foreach (int option in Enumerable.Range(first, 128).Except(todo == "OnOptionSelect" ? allowed : []))
                 {
@@ -132,7 +132,7 @@ public class MenuPageTests
     {
         var game = Counted();
         game.Open("Settings");
-        Assert.Equal(["Level of detail", "Price level", "Undress in the baths", "Refresh the decorations", "Changes"], game.Lines.Where(l => l.Kind is not ("header" or "empty")).Select(l => l.Text));
+        Assert.Equal(["Level of detail", "Price level", "Replicas cost", "Undress in the baths", "Refresh the decorations", "Changes"], game.Lines.Where(l => l.Kind is not ("header" or "empty")).Select(l => l.Text));
         game.Select("Undress in the baths");
         Assert.Equal(0, game.Bath.Value);
         game.Select("Refresh the decorations");
@@ -181,6 +181,49 @@ public class MenuPageTests
             Assert.Equal($"{hall} gold", game.ValueOf("Dining Hall"));
             Assert.Equal($"{merchant} gold", game.ValueOf(Catalog.Merchants[0].Title));
         }
+    }
+
+    /// <summary>Materials, free, gold, and back: the recipes follow the global at once, so nothing waits for the menu to close.</summary>
+    [Fact]
+    public void What_replicas_cost_turns_and_the_bench_follows_at_once()
+    {
+        var game = Counted(full: false);
+        game.Open("Settings");
+        Assert.Equal("Materials", game.ValueOf("Replicas cost"));
+        foreach (var (cost, name) in new[] { (1, "Free"), (2, "Gold"), (0, "Materials") })
+        {
+            game.Changes.Clear();
+            game.Select("Replicas cost");
+            Assert.Equal(cost, game.ReplicaCost.Value);
+            Assert.All(game.Changes, c => Assert.EndsWith("Setting.SetValueInt", c));
+            Assert.Contains("Replica Workbench", game.Info);
+            game.Open("Settings");
+            Assert.Equal((name, "None"), (game.ValueOf("Replicas cost"), game.ValueOf("Changes")));
+            Assert.InRange(game.Tell(game.Lines.Single(l => l.Text == "Replicas cost")).Length, 1, 220);
+        }
+    }
+
+    /// <summary>A value that no choice has, from the console: the menu shows the materials, and the next click goes to Free.</summary>
+    [Fact]
+    public void A_cost_that_is_no_choice_reads_as_the_materials()
+    {
+        var game = Counted(full: false);
+        game.ReplicaCost.Value = 7;
+        game.Open("Settings");
+        Assert.Equal("Materials", game.ValueOf("Replicas cost"));
+        game.Select("Replicas cost");
+        Assert.Equal(1, game.ReplicaCost.Value);
+    }
+
+    /// <summary>A plugin without the setting: the line is greyed out, and a click changes nothing.</summary>
+    [Fact]
+    public void Without_the_setting_the_line_is_greyed_out()
+    {
+        var game = Counted(full: false);
+        game.ForgetReplicaCost();
+        game.Open("Settings");
+        var line = game.Lines.Single(l => l.Text == "Replicas cost");
+        Assert.Equal(("Not ready yet", true), (line.Value, line.Grey));
     }
 
     [Theory, MemberData(nameof(PlayerPages))]

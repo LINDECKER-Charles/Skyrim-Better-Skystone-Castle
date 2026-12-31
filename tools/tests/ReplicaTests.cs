@@ -12,7 +12,7 @@ namespace CastleTests;
 /// <summary>The replicas that the works write pass the audit, and a defect in any of them is found.</summary>
 public class ReplicaTests
 {
-    static readonly FormKey Player = FormKey.Factory("000014:Skyrim.esm");
+    static readonly FormKey Player = FormKey.Factory("000014:Skyrim.esm"), Gold = FormKey.Factory("00000F:Skyrim.esm");
 
     readonly MiniThemeAudit themed = new() { Losses = MiniReplicas.Losses };
     readonly SkyrimMod main;
@@ -25,7 +25,9 @@ public class ReplicaTests
 
     IReadOnlyList<string> Problems() => themed.Problems();
     void Finds(string text) => Assert.Contains(Problems(), p => p.Contains(text));
-    ConstructibleObject Recipe => main.ConstructibleObjects.Single(r => r.EditorID == "BSC_ReplicaRecipe_Rock");
+    ConstructibleObject Recipe => RecipeAt(Replicas.Cost.Materials);
+    ConstructibleObject RecipeAt(Replicas.Cost cost, string of = "rock") => main.ConstructibleObjects.Single(r => r.EditorID == ReplicaWriter.RecipeEditorId(of, cost));
+    GlobalShort Cost => (GlobalShort)main.Globals.Single(g => g.EditorID == "BSC_ReplicaCost");
     MiscItem Copy => main.MiscItems.Single(i => i.EditorID == "BSC_Replica_Rock");
     Furniture Bench => main.Furniture.Single(f => f.EditorID == "BSC_ReplicaWorkbench");
     FormList List(string name) => main.FormLists.Single(l => l.EditorID == name);
@@ -44,7 +46,7 @@ public class ReplicaTests
         var stages = conditions.TakeWhile(c => c.Data is GetStageDoneConditionData).ToList();
         Assert.Equal([(MiniCastle.RockQuest, 20), (MiniCastle.OtherQuest, 10), (MiniCastle.OtherQuest, 20)], stages.Select(c => (GetStageDoneConditionData)c.Data).Select(d => (d.Quest.Link.FormKey, d.Stage)));
         Assert.Equal([true, true, false], stages.Select(c => c.Flags.HasFlag(Condition.Flag.OR)));
-        var none = conditions.Skip(3).ToList();
+        var none = conditions.Skip(3).SkipLast(1).ToList();
         Assert.All(none, c => Assert.Equal((CompareOperator.EqualTo, 0f, false), (c.CompareOperator, c.ComparisonValue, c.Flags.HasFlag(Condition.Flag.OR))));
         Assert.Equal([(Player, MiniUniques.Rock), (Chest, MiniUniques.Rock), (Player, Copy.FormKey), (Chest, Copy.FormKey)],
             none.Select(c => (c.Data.Reference.FormKey, ((GetItemCountConditionData)c.Data).ItemOrList.Link.FormKey)));
@@ -56,15 +58,159 @@ public class ReplicaTests
     {
         var conditions = SwordRecipe.Conditions.Cast<ConditionFloat>().ToList();
         Assert.Equal((MiniCastle.OtherQuest, 10), conditions[0].Data is GetStageDoneConditionData told ? (told.Quest.Link.FormKey, told.Stage) : default);
-        Assert.Equal([true, true, true, true, false, false, false], conditions.Select(c => c.Flags.HasFlag(Condition.Flag.OR)));
-        var counts = conditions.Skip(1).Select(c => (c.Data.Reference.FormKey, ((GetItemCountConditionData)c.Data).ItemOrList.Link.FormKey, c.CompareOperator)).ToList();
+        Assert.Equal([true, true, true, true, false, false, false, false], conditions.Select(c => c.Flags.HasFlag(Condition.Flag.OR)));
+        var counts = conditions.Skip(1).SkipLast(1).Select(c => (c.Data.Reference.FormKey, ((GetItemCountConditionData)c.Data).ItemOrList.Link.FormKey, c.CompareOperator)).ToList();
         var copy = new FormKey(main.ModKey, 0x0F0610);
         Assert.Equal([(Player, MiniUniques.Sword, CompareOperator.GreaterThan), (Chest, MiniUniques.Sword, CompareOperator.GreaterThan), (Player, MiniUniques.MagicSword, CompareOperator.GreaterThan),
             (Chest, MiniUniques.MagicSword, CompareOperator.GreaterThan), (Player, copy, CompareOperator.EqualTo), (Chest, copy, CompareOperator.EqualTo)], counts);
         Assert.Equal(0x0F0690u, SwordRecipe.FormKey.ID);
     }
 
-    ConstructibleObject SwordRecipe => main.ConstructibleObjects.Single(r => r.EditorID == "BSC_ReplicaRecipe_Sword");
+    ConstructibleObject SwordRecipe => RecipeAt(Replicas.Cost.Materials, "sword");
+
+    // ---- What a replica costs
+
+    /// <summary>One recipe for each cost, and the global shows one at a time: its value is the last condition, which holds with all the others.</summary>
+    [Theory]
+    [InlineData("rock", 0x0F0220, 0x0F0700, 0x0F0780)]
+    [InlineData("crown", 0x0F0221, 0x0F0701, 0x0F0781)]
+    [InlineData("sword", 0x0F0690, 0x0F0710, 0x0F0790)]
+    public void A_replica_has_a_recipe_for_each_cost(string of, uint materials, uint free, uint gold)
+    {
+        var recipes = Enum.GetValues<Replicas.Cost>().Select(c => RecipeAt(c, of)).ToList();
+        Assert.Equal([materials, free, gold], recipes.Select(r => r.FormKey.ID));
+        foreach (var (recipe, cost) in recipes.Zip(Enum.GetValues<Replicas.Cost>()))
+        {
+            var last = (ConditionFloat)recipe.Conditions[^1];
+            Assert.Equal((Cost.FormKey, CompareOperator.EqualTo, (float)(int)cost, false),
+                (((GetGlobalValueConditionData)last.Data).Global.Link.FormKey, last.CompareOperator, last.ComparisonValue, last.Flags.HasFlag(Condition.Flag.OR)));
+        }
+        var shown = recipes.Select(r => r.Conditions.SkipLast(1).Cast<ConditionFloat>().Select(c => (c.Data.GetType(), c.CompareOperator, c.ComparisonValue, c.Flags, c.Data.Reference.FormKey,
+            (c.Data as GetItemCountConditionData)?.ItemOrList.Link.FormKey, (c.Data as GetStageDoneConditionData)?.Stage)).ToList()).ToList();
+        Assert.All(shown, s => Assert.Equal(shown[0], s));
+        Assert.Equal(recipes[0].CreatedObject.FormKey, Assert.Single(recipes.Select(r => r.CreatedObject.FormKey).Distinct()));
+    }
+
+    /// <summary>Gold is worth 1: the recipe asks for what the materials are worth, so the replica, which sells for less, is still no way to make gold.</summary>
+    [Theory]
+    [InlineData("rock", 5)]
+    [InlineData("crown", 20)]
+    public void A_replica_costs_its_materials_nothing_or_their_worth(string of, int worth)
+    {
+        Assert.NotEmpty(RecipeAt(Replicas.Cost.Materials, of).Items);
+        Assert.True(RecipeAt(Replicas.Cost.Free, of).Items is null or { Count: 0 });
+        var paid = Assert.Single(RecipeAt(Replicas.Cost.Gold, of).Items);
+        Assert.Equal((Gold, worth), (paid.Item.Item.FormKey, paid.Item.Count));
+    }
+
+    /// <summary>A save made before the setting reads 0: the materials, as before.</summary>
+    [Fact]
+    public void Replicas_cost_their_materials_until_the_player_says_otherwise() => Assert.Equal((Replicas.CostId, (short)0), (Cost.FormKey.ID, Cost.Data));
+
+    /// <summary>The recipes that 1.0.1 delivered keep their numbers; the two others of each replica have blocks of their own, which nothing else uses.</summary>
+    [Fact]
+    public void The_recipes_of_the_materials_keep_their_formids()
+    {
+        var keys = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, uint>>(File.ReadAllText(Path.Combine(Repository.Tools, "works", "formkeys.json")));
+        var replicas = Replicas.Read().Items;
+        Assert.All(replicas, r => Assert.Equal(r.RecipeId, keys["replica:recipe:" + r.Of]));
+        var added = replicas.SelectMany(r => new[] { r.RecipeIdAt(Replicas.Cost.Free), r.RecipeIdAt(Replicas.Cost.Gold) }).Append(Replicas.CostId).ToList();
+        Assert.Equal(added.Count, added.Distinct().Count());
+        var others = keys.Where(k => !k.Key.StartsWith("replica:recipe:free:", StringComparison.Ordinal) && !k.Key.StartsWith("replica:recipe:gold:", StringComparison.Ordinal) && k.Key != "glob:ReplicaCost").Select(k => k.Value).ToHashSet();
+        Assert.DoesNotContain(added, others.Contains);
+    }
+
+    [Fact]
+    public void A_recipe_that_shows_whatever_the_cost()
+    {
+        RecipeAt(Replicas.Cost.Free).Conditions.RemoveAt(RecipeAt(Replicas.Cost.Free).Conditions.Count - 1);
+        Finds("BSC_ReplicaRecipeFree_Rock does not end with BSC_ReplicaCost == 0, 1 or 2");
+        Finds("BSC_Replica_Rock has 0 recipes for the cost Free");
+    }
+
+    /// <summary>With OR, the recipe would show at that cost whatever the player has.</summary>
+    [Fact]
+    public void A_cost_that_is_enough_by_itself()
+    {
+        RecipeAt(Replicas.Cost.Gold).Conditions[^2].Flags |= Condition.Flag.OR;
+        Finds("BSC_ReplicaRecipeGold_Rock does not show when BSC_ReplicaRecipe_Rock does");
+    }
+
+    [Fact]
+    public void Two_recipes_for_the_same_cost()
+    {
+        ((ConditionFloat)RecipeAt(Replicas.Cost.Gold).Conditions[^1]).ComparisonValue = 1;
+        Finds("BSC_Replica_Rock has 2 recipes for the cost Free");
+        Finds("BSC_Replica_Rock has 0 recipes for the cost Gold");
+    }
+
+    [Fact]
+    public void A_cost_on_another_global()
+    {
+        var other = themed.Castle.Builder.Global("other", "BSC_Other");
+        ((GetGlobalValueConditionData)RecipeAt(Replicas.Cost.Gold).Conditions[^1].Data).Global.Link.SetTo(other);
+        Finds("BSC_ReplicaRecipeGold_Rock does not end with BSC_ReplicaCost");
+    }
+
+    [Theory]
+    [InlineData(1, 3)]
+    [InlineData(2, 0)]
+    [InlineData(2, 6)]
+    public void A_recipe_of_another_cost_that_shows_otherwise(int cost, int condition)
+    {
+        RecipeAt((Replicas.Cost)cost).Conditions.RemoveAt(condition);
+        Finds($"{ReplicaWriter.RecipeEditorId("rock", (Replicas.Cost)cost)} does not show when BSC_ReplicaRecipe_Rock does");
+    }
+
+    [Fact]
+    public void A_recipe_for_nothing_that_asks_for_something()
+    {
+        RecipeAt(Replicas.Cost.Free).Items = [.. Recipe.Items.Select(i => i.DeepCopy())];
+        Finds("BSC_ReplicaRecipeFree_Rock is the recipe that costs nothing, and asks for Gravel");
+    }
+
+    [Theory]
+    [InlineData(4, false)]
+    [InlineData(1, false)]
+    [InlineData(5, true)]
+    public void Gold_that_is_not_what_the_materials_are_worth(int count, bool withMaterial)
+    {
+        var gold = RecipeAt(Replicas.Cost.Gold);
+        gold.Items[0].Item.Count = count;
+        if (withMaterial) gold.Items.Add(Recipe.Items[0].DeepCopy());
+        Finds("BSC_ReplicaRecipeGold_Rock must ask for 5 gold, what the materials of BSC_ReplicaRecipe_Rock are worth, and nothing else");
+    }
+
+    [Fact]
+    public void Gold_follows_the_materials()
+    {
+        Recipe.Items[0].Item.Count = 2;
+        Finds("BSC_ReplicaRecipeGold_Rock must ask for 10 gold");
+    }
+
+    [Fact]
+    public void A_cost_that_does_not_start_with_the_materials()
+    {
+        Cost.Data = 2;
+        Finds("does not start at 0: a replica would not cost its materials in a new game");
+    }
+
+    [Fact]
+    public void A_cost_that_is_missing()
+    {
+        main.Globals.Remove(Cost.FormKey);
+        Finds("the global BSC_ReplicaCost is missing");
+    }
+
+    [Fact]
+    public void A_cost_that_the_menu_would_not_find()
+    {
+        main.Globals.Remove(Cost.FormKey);
+        var elsewhere = themed.Castle.Builder.Global("elsewhere", "BSC_ReplicaCost");
+        foreach (var recipe in main.ConstructibleObjects) if (recipe.Conditions[^1].Data is GetGlobalValueConditionData data) data.Global.Link.SetTo(elsewhere);
+        Finds("is not where BSC_ReplicaCost looks for it");
+        Assert.DoesNotContain(Problems(), p => p.Contains("recipes for the cost"));
+    }
 
     [Fact]
     public void A_replica_of_a_weapon_has_no_power()
@@ -185,15 +331,15 @@ public class ReplicaTests
     [Fact]
     public void A_replica_without_a_recipe()
     {
-        main.ConstructibleObjects.Remove(Recipe.FormKey);
-        Finds("BSC_Replica_Rock has 0 recipes");
+        foreach (var cost in Enum.GetValues<Replicas.Cost>()) main.ConstructibleObjects.Remove(RecipeAt(cost).FormKey);
+        Finds("BSC_Replica_Rock has no recipe");
     }
 
     [Fact]
     public void Two_recipes_for_a_replica()
     {
         main.ConstructibleObjects.Add((ConstructibleObject)Recipe.Duplicate(new(main.ModKey, 0x0F023F)));
-        Finds("BSC_Replica_Rock has 2 recipes");
+        Finds("BSC_Replica_Rock has 2 recipes for the cost Materials");
     }
 
     [Fact]

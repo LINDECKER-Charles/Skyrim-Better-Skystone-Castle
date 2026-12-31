@@ -104,7 +104,7 @@ One theme is enough to dress the castle: with the castle itself, a whole one cos
 
 - **What follows the level**: the castle itself, the sections, the merchants, the people for hire and the elements of the themes. Offers, refusals, contracts and the
   pages of the menu tell the new price at once.
-- **What does not**: meals, drinks, lessons, carriage, the envoy's fee, and what the guests pay. They come back day after day, and are set on what the game
+- **What does not**: meals, drinks, lessons, carriage, the envoy's fee, what the guests pay, and the [replicas](REPLICAS.md#what-a-replica-costs), which have a setting of their own. They come back day after day, and are set on what the game
   itself asks for such things: a cheaper castle would make the guests richer, and a dearer one would make a bowl of soup absurd.
 - **Nothing already bought changes, and no gold is given back**, at any level: ending a contract refunds nothing, so there is nothing to gain by
   hiring at one level and dismissing at another. The message only tells what hiring again would cost now.
@@ -199,7 +199,7 @@ nothing back.
 | **Collections** | [Unique items](UNIQUE-ITEMS.md) by part of the Deep Armory, [books](BOOKS.md) by section of the library, its papers, one line per [collection](mods/collections.md) of another mod, [Skyshards](mods/skyshards.md) by hold |
 | **Gardens** | The beds planted in each part of the [Terraced Gardens](TERRACED-GARDENS.md), and the gardener |
 | **Hall of the Dragon Hunters**, **Imperial Court**, **Dwemer Arcanum** | One page per theme: followed or not, elements owned, then each element, *Yours* or its price |
-| **Settings** | *Level of detail*: each click goes to the next of the [four levels](#levels-of-detail), and the castle follows once the menu closes. *Price level*: each click goes to the next of the [four levels](#levels-of-prices); the prices follow at once, and nothing already bought changes. *Undress in the baths*: on by default; cleared, the player keeps their clothes in the baths of the Dining Hall and of the Company Hall, and the other people do not depend on it. *Refresh the decorations*: a repair, sets every piece of the themes back to what is owned and followed, once the menu closes |
+| **Settings** | *Level of detail*: each click goes to the next of the [four levels](#levels-of-detail), and the castle follows once the menu closes. *Price level*: each click goes to the next of the [four levels](#levels-of-prices); the prices follow at once, and nothing already bought changes. *Replicas cost*: *Materials*, *Free* or *Gold*, [what the Replica Workbench asks for](REPLICAS.md#what-a-replica-costs); the bench follows at once. *Undress in the baths*: on by default; cleared, the player keeps their clothes in the baths of the Dining Hall and of the Company Hall, and the other people do not depend on it. *Refresh the decorations*: a repair, sets every piece of the themes back to what is owned and followed, once the menu closes |
 
 What is not built is greyed out. *Patch not installed*: point at the line to read which patch, and that it needs its mod. *Counting...* shows for some seconds after a game is
 loaded, while the chests are read, and after a cabinet of papers was opened. The game stands still behind the menu: close it for a few seconds.
@@ -261,6 +261,7 @@ when the player comes in, after each ledger, lectern and change made in the menu
 |---|---|
 | [`BSC_Purchase`](../scripts/Source/BSC_Purchase.psc) | Price, offer, payment, and the marker that shows what was bought. `GetPrice` is the only one that reads the price |
 | [`BSC_PriceLevel`](../scripts/Source/BSC_PriceLevel.psc) | The [level of prices](#levels-of-prices), and what a price becomes at each |
+| [`BSC_ReplicaCost`](../scripts/Source/BSC_ReplicaCost.psc) | [What a replica costs](REPLICAS.md#what-a-replica-costs): the choice of the player, its name and what the menu says of it |
 | [`BSC_Castle`](../scripts/Source/BSC_Castle.psc), [`BSC_SignPrice`](../scripts/Source/BSC_SignPrice.psc) | The purchase of the castle itself: what its sign does, and what it asks for. The second one stands by the sign and looks again on each arrival |
 | [`BSC_Section`](../scripts/Source/BSC_Section.psc), [`BSC_VipSection`](../scripts/Source/BSC_VipSection.psc) | A purchase that also blocks the doors that load the section. The second one also opens the VIP Quarters to the followers |
 | [`BSC_Merchant`](../scripts/Source/BSC_Merchant.psc) | A purchase that also brings in a merchant |
@@ -293,6 +294,7 @@ plugin whose rooms have changed.
 | `BSC_BathUndress` (`0F000A`), `BSC_LaterPurchases` (`0F000B`) | The switch of the baths, and the sections that came after the first saves, such as the Deep Armory (`0F0005`), the Great Library (`0F0063`) and the five parts of the Terraced Gardens: a save keeps the list of `BSC_WorksQuest` as it was. Looked up by FormID: never renumber them |
 | `BSC_DevMenu` (`0F00A0`) | 1 while the configuration menu shows the [pages of the developer](#for-the-developer), 0 in the plugin. Looked up by FormID: never renumber it |
 | `BSC_PriceLevel` (`0F0360`), `BSC_CastlePrice1` to `BSC_CastlePrice3` (`0F0361` to `0F0363`) | The [level of prices](#levels-of-prices): 0 as made, 1 very high, 2 low, 3 medium. The question of the sign at the levels 1 to 3, with its price in its text. Looked up by FormID: never renumber them |
+| `BSC_ReplicaCost` (`0F0203`) | [What a replica costs](REPLICAS.md#what-a-replica-costs): 0 its materials, 1 nothing, 2 their worth in gold. The recipes read it. Looked up by FormID: never renumber it |
 | `BSC_HintLink` (`0F04A0`), `BSC_ReplicaChoice` (`0F04A1`) | What leads a chest to its [hints](HINTS.md), and the question of a place that may take the original or its [replica](REPLICAS.md). Looked up by FormID: never renumber them |
 | `BSC_SignPrice` | Stands by the sign that sells the castle, and wakes with it |
 | `BSC_Section<Name>Ref`, `BSC_Merchant<Name>Ref` | One marker per purchase, holds its script. In the Collection Hall, west of the walls |

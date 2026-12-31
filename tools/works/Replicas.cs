@@ -5,7 +5,7 @@ namespace CastleWorks;
 /// <summary>The copies that the player can make of the unique items that a quest takes back, or that have a place or a use elsewhere, from <c>replicas.json</c>. Records: <see cref="ReplicaWriter"/>.</summary>
 static class Replicas
 {
-    /// <summary>FormIDs kept for the workshop, up to 0F023F.</summary>
+    /// <summary>FormIDs kept for the workshop, up to 0F023F, then from 0F0600 to 0F07FF.</summary>
     public const uint KeywordId = 0x0F0200, BenchId = 0x0F0201, BenchRefId = 0x0F0202, FirstReplica = 0x0F0210, FirstRecipe = 0x0F0220;
 
     /// <summary>The first block was full after sixteen of them: from there on, both FormIDs come from these.</summary>
@@ -17,6 +17,13 @@ static class Replicas
 
     /// <summary>How many replicas the FormIDs leave room for.</summary>
     public const int Most = (int)(NextRecipe - NextReplica);
+
+    /// <summary><c>BSC_ReplicaCost</c>, which the configuration menu sets, in the first block. Each replica has a recipe for each <see cref="Cost"/>: the one of the materials
+    /// has <see cref="Item.RecipeId"/>, the two others came with the setting, in a block of their own, <see cref="Most"/> each.</summary>
+    public const uint CostId = 0x0F0203, FirstFreeRecipe = 0x0F0700, FirstGoldRecipe = FirstFreeRecipe + Most;
+
+    /// <summary>What a replica costs: the value of <c>BSC_ReplicaCost</c> that shows its recipe. A save made before it reads 0.</summary>
+    public enum Cost { Materials, Free, Gold }
 
     static uint IdOf(int number, uint early, uint next) => (number < Early ? early : next) + (uint)number;
 
@@ -38,6 +45,13 @@ static class Replicas
     {
         public uint Id => IdOf(Number, FirstReplica, NextReplica);
         public uint RecipeId => IdOf(Number, FirstRecipe, NextRecipe);
+        public uint RecipeIdAt(Cost cost) => cost switch
+        {
+            Cost.Materials => RecipeId,
+            Cost.Free => FirstFreeRecipe + (uint)Number,
+            Cost.Gold => FirstGoldRecipe + (uint)Number,
+            _ => throw new ArgumentOutOfRangeException(nameof(cost)),
+        };
         public FormKey In(ModKey mod) => new(mod, Id);
         public Loss[] Told => Lost ?? [];
     }
@@ -46,7 +60,7 @@ static class Replicas
     public sealed record Loss(string Quest, int[] Stages);
 
     /// <summary>Every FormID that the workshop uses.</summary>
-    public static IEnumerable<uint> Ids(Set set) => set.Items.SelectMany(i => new[] { i.Id, i.RecipeId }).Concat([KeywordId, BenchId, BenchRefId, WhichId]);
+    public static IEnumerable<uint> Ids(Set set) => set.Items.SelectMany(i => Enum.GetValues<Cost>().Select(i.RecipeIdAt).Prepend(i.Id)).Concat([KeywordId, BenchId, BenchRefId, WhichId, CostId]);
 
     public static Set Read() => Layout.Read<Set>("replicas");
 
