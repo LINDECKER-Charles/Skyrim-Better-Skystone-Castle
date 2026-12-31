@@ -201,11 +201,11 @@ public class FenceScriptTests
     [Fact]
     public void It_never_empties_a_container_at_once() => Assert.DoesNotMatch(@"\bRemoveAllItems\(", Text);
 
-    /// <summary>Once the cart has its own, both must say the same.</summary>
+    /// <summary>Once the cart has its own, both must do the same: their code, whatever each one's documentation says.</summary>
     [Fact]
     public void It_lets_go_of_a_piece_as_the_cart_does()
     {
-        static string Body(string source) => Regex.Match(source, @"^Function Disown\(ObjectReference akPiece\)\n(.*?)^EndFunction", RegexOptions.Singleline | RegexOptions.Multiline) is { Success: true } m ? m.Groups[1].Value : null;
+        static string Body(string source) => Regex.Match(source, @"^Function Disown\(ObjectReference akPiece\)\n(?:\{.*?\}\n)?(.*?)^EndFunction", RegexOptions.Singleline | RegexOptions.Multiline) is { Success: true } m ? m.Groups[1].Value : null;
         var cart = Body(FenceGame.Source("BSC_SortChest"));
         Assert.NotNull(Body(FenceGame.Source("BSC_Fence")));
         if (cart != null) Assert.Equal(cart, Body(FenceGame.Source("BSC_Fence")));
