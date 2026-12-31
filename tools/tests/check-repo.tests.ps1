@@ -179,6 +179,7 @@ try {
     Test-That 'the memory of a program counts that of the programs it started' {
         $processes = @(@(1, 0, 1), @(2, 1, 2), @(3, 2, 4), @(4, 9, 8) | ForEach-Object { [pscustomobject]@{ ProcessId = $_[0]; ParentProcessId = $_[1]; WorkingSetSize = $_[2] * 1GB } })
         Assert-Equal '7' (Get-TreeMemory -Id 1 -Processes $processes)
+        Assert-Equal '0' (Get-TreeMemory -Id 5 -Processes $processes)
     }
 
     # ---- check-repo as a whole

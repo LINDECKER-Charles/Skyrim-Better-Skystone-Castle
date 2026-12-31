@@ -178,7 +178,9 @@ function Get-TreeMemory {
     $ids = New-Object 'System.Collections.Generic.HashSet[int]'
     [void]$ids.Add($Id)
     do { $more = @($Processes | Where-Object { $ids.Contains([int]$_.ParentProcessId) -and $ids.Add([int]$_.ProcessId) }) } while ($more.Count -gt 0)
-    ($Processes | Where-Object { $ids.Contains([int]$_.ProcessId) } | Measure-Object -Property WorkingSetSize -Sum).Sum / 1GB
+    $bytes = 0.0 # None is left when it has just ended.
+    foreach ($process in $Processes) { if ($ids.Contains([int]$process.ProcessId)) { $bytes += $process.WorkingSetSize } }
+    $bytes / 1GB
 }
 
 # Runs programs side by side, at most $Throttle at a time. Each step has a Name, a File and Arguments, and writes to its own
