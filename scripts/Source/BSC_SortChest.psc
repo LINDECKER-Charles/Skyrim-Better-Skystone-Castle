@@ -38,10 +38,20 @@ Int Property TraitDrink = 2 AutoReadOnly Hidden
 Int Property TraitPoison = 3 AutoReadOnly Hidden
 Int Property TraitRestore = 4 AutoReadOnly Hidden
 
+; Up to 1.0.1 the gear the cart stored belonged to the cart, which made it stolen: true once the bins have their gear back.
+Bool Cleaned
+
 Event OnLoad()
 	; A save made while sorting must not leave the cart locked.
 	BlockActivation(False)
 	GoToState("Ready")
+	If !Cleaned
+		GoToState("Sorting")
+		BlockActivation(True)
+		CleanBins()
+		BlockActivation(False)
+		GoToState("Ready")
+	EndIf
 EndEvent
 
 Auto State Ready
@@ -121,23 +131,64 @@ Int Function Store(Form akItem, ObjectReference akSource)
 EndFunction
 
 Function StoreGear(Form akItem, Int aiType, Int aiCount, ObjectReference akSource)
+	Hand(akItem, aiCount, akSource, FindBin(akItem, aiType, TraitNone), FindBin(akItem, aiType, TraitEnchanted))
+EndFunction
+
+Function Hand(Form akItem, Int aiCount, ObjectReference akSource, ObjectReference akPlainBin, ObjectReference akEnchantedBin)
 {Gear enchanted by the player shares its base item with plain gear: only a reference of the piece tells them apart.}
-	ObjectReference PlainBin = FindBin(akItem, aiType, TraitNone)
-	ObjectReference EnchantedBin = FindBin(akItem, aiType, TraitEnchanted)
 	Int Left = aiCount
 	While Left > 0
 		ObjectReference Piece = akSource.DropObject(akItem, 1)
 		If !Piece
-			akSource.RemoveItem(akItem, Left, True, PlainBin)
+			akSource.RemoveItem(akItem, Left, True, akPlainBin)
 			Return
 		EndIf
 
+		Disown(Piece)
 		If Piece.GetEnchantment()
-			EnchantedBin.AddItem(Piece, 1, True)
+			akEnchantedBin.AddItem(Piece, 1, True)
 		Else
-			PlainBin.AddItem(Piece, 1, True)
+			akPlainBin.AddItem(Piece, 1, True)
 		EndIf
 		Left -= 1
+	EndWhile
+EndFunction
+
+Function Disown(ObjectReference akPiece)
+{A container owns what it drops, and so the piece would be stolen once stored: it goes back to nobody, as it was inside. A piece that a person or a faction
+owns stays theirs.}
+	If !akPiece.GetActorOwner() && !akPiece.GetFactionOwner()
+		akPiece.SetActorOwner(None)
+	EndIf
+EndFunction
+
+Function CleanBins()
+{Gives back to nobody the gear that the cart owned up to 1.0.1, in the bins where it is, and only once.}
+	Int Index = RuleBins.Length
+	While Index > 0
+		Index -= 1
+		If (RuleTypes[Index] == TypeArmor || RuleTypes[Index] == TypeWeapon) && RuleBins.Find(RuleBins[Index]) == Index
+			CleanBin(RuleBins[Index])
+		EndIf
+	EndWhile
+	If RuleBins.Find(OtherBin) < 0
+		CleanBin(OtherBin)
+	EndIf
+	Cleaned = True
+EndFunction
+
+Function CleanBin(ObjectReference akBin)
+	Int Index = akBin.GetNumItems()
+	While Index > 0
+		Index -= 1
+		Form Item = akBin.GetNthForm(Index)
+		; What the cart still holds would mix with the pieces of the bin.
+		If Item && (Item.GetType() == TypeArmor || Item.GetType() == TypeWeapon) && GetItemCount(Item) == 0
+			Int Count = akBin.GetItemCount(Item)
+			; Through the cart and back: the piece of a bin is only told apart once dropped.
+			akBin.RemoveItem(Item, Count, True, Self)
+			Hand(Item, Count, Self, akBin, akBin)
+		EndIf
 	EndWhile
 EndFunction
 
