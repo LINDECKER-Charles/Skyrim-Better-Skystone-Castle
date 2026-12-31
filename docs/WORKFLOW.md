@@ -25,8 +25,26 @@ Before switching branches, sync and commit (or stash) first: `work\Data` is not 
 
 ## Tests
 
-`.\tools\test.ps1` takes about 30 seconds. It builds the sources of the checkout into `work\test`, never into `work\Data`: the installed
-mod is left alone. Logs are in `work\test\logs`.
+`.\tools\test.ps1` builds the sources of the checkout into `work\test`, never into `work\Data`: the installed mod is left alone. Logs are in
+`work\test\logs`. Measured on 2026-12-31: about 20 minutes of steps one after the other (11 minutes three at a time, 7 minutes and 25 GB of
+memory six at a time, as written). The longest: the tests of the tools (about 4 minutes), the levels of detail of every cell (3 to 7), the
+scenery of every cell (3.5), the replay of the works (2.5 to 4), the build (1.5 to 2), the themes of the Collection Hall (1.5 to 2), navmesh (1 to 1.5).
+
+`.\tools\test.ps1 -Changed` runs only what the files changed since `main` (or `-Since <revision>`) can reach, for a fix on the way:
+
+| Changed | Judged again |
+|---|---|
+| A cell of a plugin (`plugins/<plugin>/Cells/.../<cell> - <FormID>/`) | The scenery and the levels of detail of that cell and of the cells its load doors lead to, the xEdit check of that plugin, the replay of the works |
+| A record taken out, a message, a navigation mesh | The xEdit check of its plugin, the replay of the works |
+| Any other record, the outside, `tools/scenery/` | The scenery and the levels of detail of every cell |
+| `assets/`, `tools/containers/` | The stand-ins, and every cell |
+| `tools/works/`, `tools/audit/`, `tools/navmesh/` | The replay of the works |
+| The header of a plugin, a script of `tools/` or `tools/lib/`, any path the rules do not know | Everything, as without `-Changed` |
+
+The builds, `check-repo`, the tests of the tools, the audit, the textures and navmesh always run: they cross every cell, or cost little. The
+rules are in `tools/lib/Scope.ps1` and tested by `tools/tests/scope.tests.ps1`; what was left out is listed as skipped. The scenery of one cell
+takes about 45 seconds against 3.5 minutes for every cell, its levels of detail about 30 seconds against 3 to 7 minutes. The whole run stays the
+one for a merge and for a release.
 
 | Check | What it catches |
 |---|---|
@@ -41,6 +59,7 @@ mod is left alone. Logs are in `work\test\logs`.
 | `works` | The [works](../tools/works/README.md) can no longer be replayed on the current rooms |
 | `navmesh` | People can walk in the rooms of this mod as they are now, and through their doors ([details](../tools/navmesh/README.md)). Fails when furniture moved since the meshes were written: run `tools/navmesh.ps1`, then `tools/sync.ps1` |
 | `xEdit` | Its own error check. Needs `xDumpPath` in `local.settings.json`, otherwise reported as skipped |
+| `scope tests` | A rule of `-Changed` that would leave out a check that a change can reach |
 
 - `-WithoutGame` keeps the checks that need neither Skyrim nor the mods. CI runs it.
 - An item lands in the wrong container: add it to `tools/audit/SortingExamples.cs`, run, then correct the rule.
