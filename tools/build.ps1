@@ -4,7 +4,8 @@
 
 .DESCRIPTION
     1. For each plugins/<Name>/ folder: Spriggit deserialize -> work/Data/<Name>.esp.
-    2. Compiles scripts/Source/*.psc with the Creation Kit PapyrusCompiler into work/Data/Scripts.
+    2. Compiles scripts/Source/*.psc with the Creation Kit PapyrusCompiler into work/Data/Scripts. Skipped when neither the sources, the stubs
+       nor the compiler changed since the last compilation into that folder, and each script still has its .pex (Scripts\.sources.sha256).
     3. Builds the models and textures of assets/ (tools/containers.ps1): the containers into work/Data/meshes/BSC/Containers, the others
        under work/Data/meshes and work/Data/textures. What they take from other authors is gathered by tools/assets.ps1.
     Each step is skipped cleanly when its sources do not exist yet. Writes only under work/.
@@ -88,6 +89,15 @@ function Get-SkseSources {
     $sourceDir
 }
 
+# One line per file that the compilation reads from the repository, and the compiler: what makes the .pex of a folder current.
+function Get-ScriptsFingerprint {
+    param([Parameter(Mandatory)] [string[]] $Folders)
+    $files = @($Folders | Where-Object { Test-Path -LiteralPath $_ } | ForEach-Object { Get-ChildItem -LiteralPath $_ -Filter '*.psc' -File } | Sort-Object FullName)
+    $compiler = Get-Item -LiteralPath $settings.papyrusCompilerPath
+    $lines = @($files | ForEach-Object { "$((Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash) $($_.Directory.Name)/$($_.Name)" })
+    ($lines + "$($compiler.FullName) $($compiler.Length) $($compiler.LastWriteTimeUtc.Ticks)") -join "`n"
+}
+
 function Build-Scripts {
     $sources = @(Get-ChildItem -LiteralPath $layout.PapyrusSource -Filter '*.psc' -File -ErrorAction SilentlyContinue)
     if ($sources.Count -eq 0) {
@@ -100,11 +110,22 @@ function Build-Scripts {
     $vanilla = Initialize-VanillaSources
     if (-not (Test-Path -LiteralPath $scripts)) { New-Item -ItemType Directory -Path $scripts | Out-Null }
 
+    # Compiling the 125 scripts takes most of a build: a replay or a test that changed no script does without it.
+    $stamp = Join-Path $scripts '.sources.sha256'
+    $fingerprint = Get-ScriptsFingerprint @($layout.PapyrusSource, $layout.PapyrusStubs)
+    $missing = @($sources | Where-Object { -not (Test-Path -LiteralPath (Join-Path $scripts ($_.BaseName + '.pex'))) })
+    if ($missing.Count -eq 0 -and (Test-Path -LiteralPath $stamp) -and [IO.File]::ReadAllText($stamp) -ceq $fingerprint) {
+        Write-Host "scripts/Source: unchanged since the last compilation into $scripts, not compiled again."
+        return
+    }
+    if (Test-Path -LiteralPath $stamp) { Remove-Item -LiteralPath $stamp }
+
     # Stubs only declare members of other mods' scripts: imported, never compiled, so none of them can end up in Data.
     $imports = ($layout.PapyrusSource, $layout.PapyrusStubs, (Get-SkseSources), $vanilla) -join ';'
     & $settings.papyrusCompilerPath $layout.PapyrusSource `
         "-f=TESV_Papyrus_Flags.flg" "-i=$imports" "-o=$scripts" -all
     if ($LASTEXITCODE -ne 0) { throw "PapyrusCompiler failed with exit code $LASTEXITCODE." }
+    [IO.File]::WriteAllText($stamp, $fingerprint)
     Write-Host "Compiled $($sources.Count) script(s) into $scripts"
 }
 
