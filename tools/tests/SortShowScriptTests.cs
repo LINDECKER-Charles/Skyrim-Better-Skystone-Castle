@@ -7,6 +7,20 @@ public class SortShowScriptTests
 {
     public static IEnumerable<object[]> Seeds => Enumerable.Range(1, 60).Select(s => new object[] { s });
 
+    /// <summary>The cart moved to the middle of the sorting hall in 1.1.0: the marker and the goods start from the places of the plugin, wherever a save left them.</summary>
+    [Fact]
+    public void The_show_starts_from_the_places_of_the_plugin()
+    {
+        var stage = new Stage();
+        stage.Play();
+        stage.Run(1.0);
+        Assert.True(stage.Placed);
+        Assert.True(stage.Shown > 0);
+        stage.End();
+        stage.RunToTheEnd();
+        stage.IsAtRest();
+    }
+
     [Theory, InlineData(0.0), InlineData(0.4), InlineData(3.0), InlineData(8.0)]
     public void It_lasts_as_long_as_the_sorting_and_long_enough_to_be_seen(double sorting)
     {
@@ -319,6 +333,9 @@ public class SortShowScriptTests
 sealed class Stage : Papyrus.IHost
 {
     public const double Height = 100;
+
+    /// <summary>The marker went back to its place in the plugin: a save of 0.3 to 1.1.0-essai.2 keeps the cart show 256 units north of the cart.</summary>
+    public bool Placed;
     const double Start = 20;
 
     public sealed class Good(int number)
@@ -494,6 +511,7 @@ sealed class Stage : Papyrus.IHost
             (Papyrus.Instance, "RemoveItem") => Items--,
             (Papyrus.Instance, "BlockActivation" or "GoToState") => null,
             (Papyrus.Instance, "GetParentCell") => room,
+            (Papyrus.Instance, "MoveToMyEditorLocation") => Placed = true,
             (Papyrus.Instance, "GetPositionX" or "GetPositionY") => 0.0,
             (Papyrus.Instance, "GetPositionZ") => Height,
             (Papyrus.Instance, "RegisterForSingleUpdate") => Next = Now + (double)arguments[0],
@@ -542,6 +560,7 @@ sealed class Stage : Papyrus.IHost
                 (good.X, good.Y, good.Z, good.Goal) = (0, 0, Height, null);
                 return null;
             case "EnableNoWait":
+                Assert.True(Placed, "the goods leave from where a save left the marker");
                 Assert.True((bool)arguments[0]);
                 (good.On, good.WasOn, good.Fading, good.Since) = (true, true, false, Now);
                 Shown++;

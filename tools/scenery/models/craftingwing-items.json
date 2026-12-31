@@ -55,8 +55,6 @@
   "meshes\\plants\\floramountainflower01blue.nif": { "mount": "Stands" },
   "meshes\\plants\\floramountainflower01purple.nif": { "mount": "Stands" },
   "meshes\\plants\\floranightshade01.nif": { "mount": "Stands" },
-  "meshes\\plants\\glowingmushroom01.nif": { "mount": "Stands", "cloth": false },
-  "meshes\\plants\\glowingmushroomsingle01.nif": { "mount": "Stands", "cloth": false },
   "meshes\\plants\\hangingmoss01.nif": { "mount": "Hung" },
   "meshes\\plants\\leek01.nif": { "mount": "Stands", "up": null },
   "meshes\\plants\\mountainflower01blue.nif": { "mount": "Stands" },

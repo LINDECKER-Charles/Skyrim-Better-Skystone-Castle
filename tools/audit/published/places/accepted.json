@@ -45,5 +45,17 @@
     "what": [
       "02149B:BetterSkystoneCastle.esp"
     ]
+  },
+  {
+    "why": "Where the show of the sorting cart starts: the cart stands in the middle of the hall since 1.1.0, and BSC_SortShow sends its marker and its goods to the places of the plugin before each sorting (SortShowScriptTests.The_show_starts_from_the_places_of_the_plugin).",
+    "what": [
+      "024E5A:BetterSkystoneCastle.esp",
+      "024E5C:BetterSkystoneCastle.esp",
+      "024E5E:BetterSkystoneCastle.esp",
+      "024E60:BetterSkystoneCastle.esp",
+      "024E62:BetterSkystoneCastle.esp",
+      "024E64:BetterSkystoneCastle.esp",
+      "0F0340:BetterSkystoneCastle.esp"
+    ]
   }
 ]
