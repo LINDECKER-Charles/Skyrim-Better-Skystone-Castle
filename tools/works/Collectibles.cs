@@ -97,14 +97,25 @@ sealed record Collectibles(string Plugin, Collectibles.Item[] Items)
 
     // ---- Measuring
 
-    /// <summary>Reads the items of a collection mod.</summary>
+    /// <summary>Reads the items of a collection mod: its misc items, or the misc items and food whose EditorID <paramref name="only"/> matches whole.</summary>
     /// <param name="files">Models of the game and of the mod.</param>
-    public static Collectibles Measure(ISkyrimModGetter mod, GameFiles files) =>
-        new(mod.ModKey.FileName, mod.MiscItems.Where(i => i.FormKey.ModKey == mod.ModKey).OrderBy(i => i.FormKey.ID)
+    /// <param name="only">A regular expression: a mod of food has no misc item, and some of its items are not collectibles (the cut halves of a cheese).</param>
+    public static Collectibles Measure(ISkyrimModGetter mod, GameFiles files, string only = null) =>
+        new(mod.ModKey.FileName, Chosen(mod, only)
             .Select(i => Measure(i, files, mod.EnumerateMajorRecords<IPlacedObjectGetter>().Where(r => r.Base.FormKey == i.FormKey).Select(r => r.Scale ?? 1).Distinct().Order().ToArray())).ToArray());
 
-    static Item Measure(IMiscItemGetter item, GameFiles files, float[] shown)
+    /// <summary>The items of the mod that <see cref="Measure(ISkyrimModGetter, GameFiles, string)"/> reads, in the order of their FormIDs.</summary>
+    public static IReadOnlyList<IItemGetter> Chosen(ISkyrimModGetter mod, string only = null)
     {
+        var pattern = only is null ? null : new Regex($"^(?:{only})$", RegexOptions.CultureInvariant);
+        IEnumerable<IItemGetter> items = pattern is null ? mod.MiscItems : mod.MiscItems.Cast<IItemGetter>().Concat(mod.Ingestibles);
+        return [.. items.Where(i => i.FormKey.ModKey == mod.ModKey && (pattern is null || pattern.IsMatch(i.EditorID ?? ""))).OrderBy(i => i.FormKey.ID)];
+    }
+
+    static Item Measure(IItemGetter thing, GameFiles files, float[] shown)
+    {
+        var item = (IModeledGetter)thing;
+        string name = (thing as Mutagen.Bethesda.Plugins.Aspects.INamedGetter)?.Name;
         if (item.Model?.File.GivenPath is not { } mesh) throw new InvalidOperationException($"{item} has no model");
         string path = GameFiles.ModelPath(mesh);
         var bytes = files.Read(path) ?? throw new InvalidOperationException($"{item}: {path} is in none of the folders");
@@ -118,7 +129,7 @@ sealed record Collectibles(string Plugin, Collectibles.Item[] Items)
         var hide = wrong.Select(s => s.Name).Where(n => n.Length > 0).Distinct(StringComparer.OrdinalIgnoreCase).Where(n => Wrong([n]).Count < wrong.Count).ToArray();
         var left = Wrong(hide).Select(s => $"{s.Name} ({s.Opaque ?? s.Odd})").ToArray();
         var skins = item.Model.AlternateTextures?.Select(t => new Skin(t.Name, t.Index, t.NewTexture.FormKey.ToString())).ToArray();
-        return new($"{item.FormKey.ID:X6}", item.EditorID, item.Name?.String, mesh, Rounded(low), Rounded(high), shapes, skins is { Length: > 0 } ? skins : null, Some(moves), model.Collision.Count == 0,
+        return new($"{thing.FormKey.ID:X6}", thing.EditorID, name, mesh, Rounded(low), Rounded(high), shapes, skins is { Length: > 0 } ? skins : null, Some(moves), model.Collision.Count == 0,
             Some(hide), Some(left), Some(shown), model.Foot is { } foot ? MathF.Round(foot, 3) : null);
 
         List<GlassShapes.Shape> Wrong(string[] names) => GlassShapes.After(nodes, names) is var after ? [.. after.Opaque, .. after.Odd] : null;

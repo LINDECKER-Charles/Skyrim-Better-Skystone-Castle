@@ -22,7 +22,7 @@ sealed class PileWriter
     public const string ControllerKey = "showroom:controller", ControllerScript = "BSC_Showroom", GlassScript = "BSC_GlassPiece";
 
     /// <summary>Records of the glass of the Collection Hall, made by hand.</summary>
-    const string Plain = "BSC_PlainTemplate", Glass = "BSC_GlassTemplate", Stone = "BSC_CastStone";
+    const string Plain = Exhibits.PlainTemplate, Glass = Exhibits.GlassTemplate, Stone = Exhibits.Stone;
 
     /// <summary>The element that lights the great hall, in every theme.</summary>
     const string Lamps = "HallLight";

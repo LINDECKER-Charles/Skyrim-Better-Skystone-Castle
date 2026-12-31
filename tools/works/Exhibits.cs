@@ -19,6 +19,19 @@ static class Exhibits
     /// <summary>The book of a collection.</summary>
     public const string Register = "BSC_CollectionRegister";
 
+    /// <summary>What BSC_Glass copies onto a cast: the plain look, then the glass.</summary>
+    public const string PlainTemplate = "BSC_PlainTemplate", GlassTemplate = "BSC_GlassTemplate";
+
+    /// <summary>A template of <see cref="PlainTemplate"/> or <see cref="GlassTemplate"/> for the casts of one room, out of their sight: BSC_Glass copies
+    /// only a loaded one. Always there and held in place.</summary>
+    public static PlacedObject Template(PluginBuilder plugin, Cell cell, string template, string editorId, P3Float at)
+    {
+        var shown = plugin.Records.FirstOrDefault(r => r.EditorID == template) ?? throw new InvalidOperationException($"the glass needs {template} of the plugin");
+        var placed = plugin.Place(cell, "ref:" + editorId, shown.FormKey, at, default, 1, editorId, persistent: true);
+        placed.MajorRecordFlagsRaw |= HeldInPlace;
+        return placed;
+    }
+
     /// <summary>Most casts and shapes that one marker can hide: a Papyrus array.</summary>
     public const int MostHidden = 128;
 
