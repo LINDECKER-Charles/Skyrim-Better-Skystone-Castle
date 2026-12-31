@@ -38,6 +38,9 @@ Measured on 2026-12-31, on a machine in use:
 
 | Step | Time |
 |---|---|
+| `test.ps1`, everything, two steps at a time | 9 min, 14.2 GB |
+| `test.ps1 -Changed` after a change of a script and its tests | 4.5 min, 5 GB: the tests of the tools take 4 of them |
+| `test.ps1 -Changed` after a change in the crafting wing | About 5 min, 10 GB |
 | Build without the models | 36 s when a script changed, 17 s otherwise |
 | The 125 scripts | 16 s and 4.1 GB with eight compilers side by side, 85 s with one, 1 s when nothing changed |
 | Replay of the works, with its audit and navmesh | 3.5 min |
@@ -46,7 +49,7 @@ Measured on 2026-12-31, on a machine in use:
 | Every cell, one step at a time | Levels of detail 3 to 7 min, scenery 3.5 min, themes of the Collection Hall 1.5 to 2 min |
 | Others | Replay check 2.5 to 4 min, navmesh 1 to 1.5 min, audit 30 to 70 s, xEdit under 1 min, textures and stand-ins 10 s each |
 
-The three commands have not been timed from end to end yet. Six steps at a time took 25 GB of memory: test.ps1 runs two (`-Throttle`), and never the replay of
+`replay.ps1` has not been timed from end to end yet. Six steps at a time took 25 GB of memory: test.ps1 runs two (`-Throttle`), and never the replay of
 the works beside the scenery.
 
 `-Changed` compares the working tree with the common ancestor of `HEAD` and `-Since` (`main` by default). That revision must have passed the whole run: nothing
