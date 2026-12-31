@@ -1,0 +1,22 @@
+FormKey: 026135:BetterSkystoneCastle.esp
+EditorID: BSC_OfferMerchantFence
+Description:
+  TargetLanguage: English
+  Value: >-
+    Zhan'dari offers to keep the clerk's table of the sorting rotunda, and to clean the stolen goods of the sorting bins and of your packs, for a fee each time.
+
+
+    Price: %.0f gold.
+Name:
+  TargetLanguage: English
+  Value: Fence (Zhan'dari)
+INAM: 0x00000000
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Hire
+- Text:
+    TargetLanguage: English
+    Value: Not now

@@ -2,6 +2,6 @@ FormKey: 026124:BetterSkystoneCastle.esp
 EditorID: BSC_FenceWorking
 Description:
   TargetLanguage: English
-  Value: Zhan'dari goes through the bins and your packs.
+  Value: "Zhan'dari goes through your packs, then the bins. It takes up to a minute when they are full: stay in the wing until he is done."
 INAM: 0x00000000
 DisplayTime: 2

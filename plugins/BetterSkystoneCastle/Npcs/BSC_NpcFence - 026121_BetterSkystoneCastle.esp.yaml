@@ -28,7 +28,7 @@ AIData:
   Mood: Happy
   Assistance: HelpsFriendsAndAllies
 Packages:
-- 025BFC:Skyrim.esm
+- 026131:BetterSkystoneCastle.esp
 Class: 013256:Skyrim.esm
 Name:
   TargetLanguage: English
