@@ -1,0 +1,11 @@
+FormKey: 0009E5:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_Hint_0008D9
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A whole one is in the Drunken Huntsman, in Whiterun. The food stall and general goods of Eastmarch sell it.
+Name:
+  TargetLanguage: English
+  Value: Midsummer Caraway Cheese
+INAM: 0x00000000
+Flags:
+- MessageBox

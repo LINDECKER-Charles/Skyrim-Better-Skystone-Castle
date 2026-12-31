@@ -1,0 +1,11 @@
+FormKey: 0009ED:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_Hint_0008F5
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A whole one lies outdoors in Karthwasten, one in Understone Keep, in Markarth.
+Name:
+  TargetLanguage: English
+  Value: Dibella's Bounty
+INAM: 0x00000000
+Flags:
+- MessageBox

@@ -1,0 +1,11 @@
+FormKey: 0009D5:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_Hint_0008A4
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A whole one is in Candlehearth Hall, in Windhelm. Merchants of Eastmarch sometimes sell it.
+Name:
+  TargetLanguage: English
+  Value: Hearthmelt Cheese
+INAM: 0x00000000
+Flags:
+- MessageBox

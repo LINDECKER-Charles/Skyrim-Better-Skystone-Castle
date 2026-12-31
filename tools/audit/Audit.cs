@@ -38,6 +38,7 @@ static class Audit
         Check("loading sign", ProgressChecks.Run);
         Check("move into the new Deep Armory", ArmoryMoveChecks.Run);
         Check("move around the shaft", ShaftMoveChecks.Run);
+        Check("move into the rebuilt crafting wing", WingMoveChecks.Run);
         Check("move into the gallery", HallMoveChecks.Run);
         Check("decoration themes", (p, r) => ThemeChecks.Run(p, themes, r));
         Check("FormID blocks", (p, r) => BlockChecks.Run(p, themes, r));

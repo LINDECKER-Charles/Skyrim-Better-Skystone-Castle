@@ -1,0 +1,26 @@
+FormKey: 000A22:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_ACE_Cheese_sakura
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 000937:AdditionalCheese.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-AdditionalCheese.esp
+ObjectBounds:
+  First: -8, -8, 0
+  Second: 8, 8, 5
+Name:
+  TargetLanguage: English
+  Value: Gildergreen Blossom Cheese
+Model:
+  File: additionalcheese\sakura.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

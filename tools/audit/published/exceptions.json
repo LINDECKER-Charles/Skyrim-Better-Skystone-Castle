@@ -1,6 +1,8 @@
 [
   { "rule": "floor", "what": ["0214B4:BetterSkystoneCastle.esp"], "carrier": "0F03B1:BetterSkystoneCastle.esp", "script": "BSC_ShaftMove", "test": "ShaftMoveTests.A_move_that_dies_anywhere_loses_nothing",
     "why": "One alcove of the room of 0.3 is a wall now: what lay there is laid by the entrance, and what hangs on the racks stays." },
+  { "rule": "floor", "what": ["010000:BetterSkystoneCastle.esp"], "carrier": "0F03C0:BetterSkystoneCastle.esp", "script": "BSC_WingMove", "test": "WingMoveTests.A_move_that_dies_anywhere_loses_nothing",
+    "why": "The crafting wing of 1.0 has new walls: what lay under them or over the void is laid by the entrance of the sorting hall." },
   { "rule": "moved", "what": ["020C5A:BetterSkystoneCastle.esp", "020C5B:BetterSkystoneCastle.esp", "020C5C:BetterSkystoneCastle.esp", "020C5D:BetterSkystoneCastle.esp", "020C5E:BetterSkystoneCastle.esp",
       "020C5F:BetterSkystoneCastle.esp", "020C60:BetterSkystoneCastle.esp", "020C61:BetterSkystoneCastle.esp", "020C62:BetterSkystoneCastle.esp", "020C63:BetterSkystoneCastle.esp"],
     "carrier": "0F0441:BetterSkystoneCastle.esp", "script": "BSC_PoolRacks", "test": "PoolRacksTests.A_weapon_follows_its_rack",

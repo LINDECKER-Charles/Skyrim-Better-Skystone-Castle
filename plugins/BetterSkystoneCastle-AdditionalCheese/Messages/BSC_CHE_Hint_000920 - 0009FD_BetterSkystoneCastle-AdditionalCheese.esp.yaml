@@ -1,0 +1,11 @@
+FormKey: 0009FD:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_Hint_000920
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A whole one is in the Silver-Blood Inn, in Markarth, and one in the Old Hroldan Inn.
+Name:
+  TargetLanguage: English
+  Value: Hanging Whey Ball
+INAM: 0x00000000
+Flags:
+- MessageBox

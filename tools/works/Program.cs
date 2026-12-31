@@ -14,6 +14,8 @@ using Mutagen.Bethesda.Skyrim;
 //     Called by tools/supports.ps1: one pedestal under each piece of the collection patches, the same in every theme.
 //   regroup <folder of the text of the plugins>
 //     Called by tools/regroup.ps1: the collections, group by group, in the gallery of the guests.
+//   refit <folder of the text of the plugins>
+//     Called by tools/refit.ps1: the crafting wing, as layouts/wing/refit.json says.
 //   poses <game Data> <castle plugin> <folder of our built files> <output> [<kind or part of a key>...]
 //     Every unique item as the Deep Armory shows it, hanging then lying, in rows of eight: a list of references to draw, and what each one measures.
 //   bays <game Data> <castle plugin> <folder of our built files> <output> [<bays, as a file of layouts/deeparmory>]
@@ -27,6 +29,7 @@ using Mutagen.Bethesda.Skyrim;
 //   detail <plugin>
 //     What a version that is published puts behind the markers of the levels of detail, to keep in layouts/delivereddetail.json.
 //   collectibles <output> <plugin of a collection mod> <plugins whose models it uses, the game first>... [--versions <other copies of the plugin, whose files are read last>...] [--detail]
+//     [--only <regular expression of the EditorIDs>]: misc items and food whose EditorID it matches, for a mod of food.
 //     What the pieces of the mod are, to keep in layouts/collectibles: see docs/mods/collections.md.
 //   whereabouts <output> <any file that names the items by FormKey> <plugins in load order>...
 //     Where each item comes from, as the records say it: the evidence behind the hints of the empty places (docs/HINTS.md).
@@ -37,6 +40,7 @@ try
 {
     if (args[0] == "supports") return Supports.Run(args[1]);
     if (args[0] == "regroup") return Regroup.Run(args[1]);
+    if (args[0] == "refit") return WingRefit.Run(args[1]);
     if (args[0] == "plan")
     {
         HallPlanDrawing.Write(HallPlan.Read(), args[1]);
@@ -87,10 +91,12 @@ static ISkyrimModGetter Open(string file) => SkyrimMod.CreateFromBinaryOverlay(f
 
 static int Measure(string output, string plugin, string[] rest)
 {
+    string only = rest.SkipWhile(a => a != "--only").Skip(1).FirstOrDefault();
+    rest = [.. rest.Where((a, i) => a != "--only" && (i == 0 || rest[i - 1] != "--only"))];
     var others = rest.TakeWhile(a => a != "--versions" && a != "--detail");
     var files = new CastleScenery.GameFiles(others.Append(plugin), fallbacks: rest.SkipWhile(a => a != "--versions").Skip(1).Where(a => a != "--detail"));
     var mod = Open(plugin);
-    var found = Collectibles.Measure(mod, files);
+    var found = Collectibles.Measure(mod, files, only);
     if (rest.Contains("--detail"))
         foreach (var model in found.Items.GroupBy(i => i.Mesh, StringComparer.OrdinalIgnoreCase))
         {

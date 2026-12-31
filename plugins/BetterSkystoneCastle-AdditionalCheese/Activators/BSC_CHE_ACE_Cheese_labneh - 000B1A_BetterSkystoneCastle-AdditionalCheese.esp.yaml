@@ -1,0 +1,26 @@
+FormKey: 000B1A:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_ACE_Cheese_labneh
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 000930:AdditionalCheese.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-AdditionalCheese.esp
+ObjectBounds:
+  First: -9, -9, 0
+  Second: 9, 9, 8
+Name:
+  TargetLanguage: English
+  Value: Oiled Curd Pearls
+Model:
+  File: additionalcheese\labneh.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

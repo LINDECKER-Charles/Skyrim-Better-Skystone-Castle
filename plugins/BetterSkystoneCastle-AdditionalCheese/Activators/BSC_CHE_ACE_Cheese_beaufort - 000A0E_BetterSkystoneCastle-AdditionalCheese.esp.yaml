@@ -1,0 +1,26 @@
+FormKey: 000A0E:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_ACE_Cheese_beaufort
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 000828:AdditionalCheese.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-AdditionalCheese.esp
+ObjectBounds:
+  First: -19, -19, 0
+  Second: 19, 19, 9
+Name:
+  TargetLanguage: English
+  Value: Highpasture Wheel
+Model:
+  File: additionalcheese\beaufort.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

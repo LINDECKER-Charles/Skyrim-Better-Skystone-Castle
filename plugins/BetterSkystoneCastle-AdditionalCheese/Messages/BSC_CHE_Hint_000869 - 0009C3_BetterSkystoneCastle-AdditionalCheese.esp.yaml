@@ -1,0 +1,11 @@
+FormKey: 0009C3:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_Hint_000869
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A whole one is in the Frostfruit Inn, in Rorikstead, and another at the Whiterun market.
+Name:
+  TargetLanguage: English
+  Value: Haystack Cheese
+INAM: 0x00000000
+Flags:
+- MessageBox

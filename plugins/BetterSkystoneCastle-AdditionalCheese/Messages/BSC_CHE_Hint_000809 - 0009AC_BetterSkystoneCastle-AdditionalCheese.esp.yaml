@@ -1,0 +1,11 @@
+FormKey: 0009AC:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_Hint_000809
+Description:
+  TargetLanguage: English
+  Value: "I do not carry it. Merchants of Falkreath sell it: the Dead Man's Drink and the general store. None lies whole that I know of. In the cheese mod's menu, Cheesemonger's cellar makes sure they have one."
+Name:
+  TargetLanguage: English
+  Value: Old Abbey Square
+INAM: 0x00000000
+Flags:
+- MessageBox

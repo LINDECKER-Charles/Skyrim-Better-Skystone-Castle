@@ -10,7 +10,7 @@ namespace CastleTests;
 public class MasterRegisterTests
 {
     static readonly string[] Titles = ["More Colorful Collectibles", "HP Lovecraft Books", "World of Ducky", "Golden Egg Treasure Hunt", "Additional Hearthfire Dolls", "Skyrim's Unique Treasures",
-        "BadGremlins Collection", "Immersive Stolen Goods", "100 Demon Skulls"];
+        "BadGremlins Collection", "Immersive Stolen Goods", "100 Demon Skulls", "Additional Cheese"];
 
     [Fact]
     public void Everything_carried_goes_to_its_collection()
@@ -20,7 +20,7 @@ public class MasterRegisterTests
         room.Use(0);
 
         Assert.Equal(["Cheese"], room.Bag.Select(i => i.Name));
-        Assert.Equal([3, 0, 5, 0, 0, 1, 0, 0, 0], room.Chests.Select(c => c.Count));
+        Assert.Equal([3, 0, 5, 0, 0, 1, 0, 0, 0, 0], room.Chests.Select(c => c.Count));
         Assert.Equal("9 new pieces are on display.\\n\\nMore Colorful Collectibles: 3\\nWorld of Ducky: 5\\nSkyrim's Unique Treasures: 1", room.Report);
         Assert.All(Enumerable.Range(0, room.Vaults.Length), v => Assert.Equal(room.Chests[v].Count, room.Shown(v)));
     }
@@ -153,10 +153,10 @@ public class MasterRegisterTests
         var room = new Room();
         room.Carry(room.Of(6, 3), room.Of(7, 2), room.Of(8, 100));
         room.Use(0);
-        Assert.Equal([0, 0, 0, 0, 0, 0, 3, 2, 100], room.Chests.Select(c => c.Count));
+        Assert.Equal([0, 0, 0, 0, 0, 0, 3, 2, 100, 0], room.Chests.Select(c => c.Count));
         Assert.Equal("105 new pieces are on display.\\n\\nBadGremlins Collection: 3\\nImmersive Stolen Goods: 2\\n100 Demon Skulls: 100", room.Report);
         room.Use(1);
-        Assert.StartsWith("Collection Hall: 105 of 680 pieces on display.", room.Report);
+        Assert.StartsWith("Collection Hall: 105 of 780 pieces on display.", room.Report);
     }
 
     /// <summary>A save made before 0.4.0 holds a list of seven patches: it must not hide the three that came after.</summary>
@@ -167,9 +167,9 @@ public class MasterRegisterTests
         room.KeepSeven();
         room.Carry(room.Of(0, 1), room.Of(6, 2), room.Of(8, 4));
         room.Use(0);
-        Assert.Equal([1, 0, 0, 0, 0, 0, 2, 0, 4], room.Chests.Select(c => c.Count));
+        Assert.Equal([1, 0, 0, 0, 0, 0, 2, 0, 4, 0], room.Chests.Select(c => c.Count));
         room.Use(1);
-        Assert.StartsWith("Collection Hall: 7 of 680 pieces on display.", room.Report);
+        Assert.StartsWith("Collection Hall: 7 of 780 pieces on display.", room.Report);
     }
 
     /// The first seconds after a load: the works have not looked for the patches yet, and no chest has counted.
@@ -713,11 +713,11 @@ sealed class Room : Papyrus.IHost
     sealed record Setting(string Name);
     sealed record Sign;
 
-    static readonly int[] HallSizes = [96, 73, 47, 50, 41, 162, 78, 33, 100], ArmorySizes = [60, 55, 55, 55, 55, 55];
-    static readonly string[] Patches = ["MoreColorfulCollectibles", "LovecraftBooks", "WorldOfDucky", "GoldenEggs", "HearthfireDolls", "UniqueTreasures", "BadGremlins", "StolenGoods", "DemonSkulls"];
+    static readonly int[] HallSizes = [96, 73, 47, 50, 41, 162, 78, 33, 100, 100], ArmorySizes = [60, 55, 55, 55, 55, 55];
+    static readonly string[] Patches = ["MoreColorfulCollectibles", "LovecraftBooks", "WorldOfDucky", "GoldenEggs", "HearthfireDolls", "UniqueTreasures", "BadGremlins", "StolenGoods", "DemonSkulls", "AdditionalCheese"];
 
     /// <summary>Of the Skyshards, among the patches: the chests after it are one further than in <see cref="Patches"/>.</summary>
-    const int MapRank = 6, Ranks = 10;
+    const int MapRank = 6, Ranks = 11;
 
     readonly bool armory;
     readonly int[] installed;

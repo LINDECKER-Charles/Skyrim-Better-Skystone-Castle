@@ -1,0 +1,11 @@
+FormKey: 000A0D:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_Hint_000941
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A whole one is in Sadri's Used Wares, in Windhelm. Khajiit caravans carry it too.
+Name:
+  TargetLanguage: English
+  Value: Crimson-Dyed Cheese
+INAM: 0x00000000
+Flags:
+- MessageBox

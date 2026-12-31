@@ -15,19 +15,50 @@ namespace CastleTests;
 /// <summary>What the works write for a collection mod passes the audit, and a defect in any of it is found. The places are made up; the pieces are some of those that were measured.</summary>
 public sealed class CollectionWriterTests : IDisposable
 {
-    const string Skulls = "DemonSkulls", Stolen = "StolenGoods", Gremlins = "BadGremlins";
+    const string Skulls = "DemonSkulls", Stolen = "StolenGoods", Gremlins = "BadGremlins", Cheese = "AdditionalCheese";
 
     readonly string folder = Directory.CreateTempSubdirectory("collection-").FullName;
     public void Dispose() => Directory.Delete(folder, true);
 
     string Keys => Path.Combine(folder, "keys", "patch.json");
-    MiniCollection Write(string patch, Func<CollectionLayout, CollectionLayout> change = null) => new(patch, Keys, change);
+    MiniCollection Write(string patch, Func<CollectionLayout, CollectionLayout> change = null, Action<MiniCastle> before = null) => new(patch, Keys, change, before);
 
     [Theory]
     [InlineData(Skulls)]
     [InlineData(Stolen)]
     [InlineData(Gremlins)]
+    [InlineData(Cheese)]
     public void What_the_works_write_has_no_problem(string patch) => Assert.Empty(Write(patch).Problems());
+
+    /// <summary>The cheese cellar of the crafting wing: outside the hall, the empty places copy the glass templates of their own room, those of the
+    /// hall not being loaded there.</summary>
+    [Fact]
+    public void Empty_places_outside_the_hall_copy_the_templates_of_their_room()
+    {
+        PlacedObject plain = null, glass = null;
+        var made = Write(Skulls, l => l with { Room = Library }, castle =>
+        {
+            plain = Exhibits.Template(castle.Builder, castle.Library, Exhibits.PlainTemplate, "BSC_LibraryPlainTemplateRef", new(0, 0, 8192));
+            glass = Exhibits.Template(castle.Builder, castle.Library, Exhibits.GlassTemplate, "BSC_LibraryGlassTemplateRef", new(160, 0, 8192));
+        });
+        var casts = Casts(made);
+        Assert.Equal(made.Mod.Items.Length, casts.Count);
+        Assert.All(casts, c => Assert.Equal((plain.FormKey, glass.FormKey), (c.One("PlainTemplate"), c.One("GlassTemplate"))));
+        Assert.Empty(made.Problems());
+    }
+
+    [Fact]
+    public void A_room_without_glass_templates_is_refused() =>
+        Assert.Contains($"{Library} has no BSC_PlainTemplate of its own", Assert.Throws<InvalidOperationException>(() => Write(Skulls, l => l with { Room = Library })).Message);
+
+    /// <summary>Those of the hall take the templates of the hall, which the script finds by itself: the patches made before keep their records.</summary>
+    [Fact]
+    public void Empty_places_of_the_hall_are_given_no_templates() =>
+        Assert.All(Casts(Write(Skulls)), c => Assert.True(c.One("PlainTemplate").IsNull && c.One("GlassTemplate").IsNull));
+
+    const string Library = "BSC_GreatLibrary";
+
+    static List<IScriptEntryGetter> Casts(MiniCollection made) => [.. made.Patch.Activators.Select(a => a.Script("BSC_CollectionSpot")).Where(s => s != null)];
 
     [Theory]
     [InlineData(Skulls)]
@@ -285,11 +316,35 @@ public sealed class CollectionWriterTests : IDisposable
         Assert.Contains(castle.Problems(), p => p.Contains("is the chest of a patch"));
     }
 
+    /// <summary>A mod of food has no misc item: the measuring step takes the food that its pattern names, and only that.</summary>
+    [Fact]
+    public void Food_is_measured_only_when_named()
+    {
+        var mod = new SkyrimMod(ModKey.FromFileName("Cheeses.esp"), SkyrimRelease.SkyrimSE);
+        mod.MiscItems.Add(new MiscItem(mod, "Knife"));
+        foreach (string name in new[] { "ACE_Cheese_brie", "ACE_Cheese_brie_cut", "ACE_Cheese_brie_piece", "ACE_Cheese_comte", "FoodApple" }) mod.Ingestibles.Add(new Ingestible(mod, name));
+        Assert.Equal(["Knife"], Collectibles.Chosen(mod).Select(i => i.EditorID));
+        Assert.Equal(["ACE_Cheese_brie", "ACE_Cheese_comte"], Collectibles.Chosen(mod, @"ACE_Cheese_[a-z_]+?(?<!_cut)(?<!_piece)").Select(i => i.EditorID));
+    }
+
+    /// <summary>The cheeses are shelved in the cellar of the crafting wing, every one of them, and the description of the patch says so.</summary>
+    [Fact]
+    public void The_cheeses_go_to_the_cellar_of_the_wing()
+    {
+        var layout = CollectionLayout.ReadAll().Single(l => l.Patch == Cheese);
+        Assert.Equal(("BSC_CraftingWing", "CHE"), (layout.Room, layout.Tag));
+        Assert.Contains("cellar", layout.Where);
+        Assert.Equal(Collectibles.Read(Cheese).Items.Select(i => i.Id).Order(), layout.Pieces.Select(p => p.Item).Order());
+        var cellar = WingWriter.Shell.Read().Rooms["cheese"];
+        Assert.All(layout.Pieces, p => Assert.True(p.At[0] > (cellar[0] - .5f) * 512 && p.At[0] < (cellar[2] + .5f) * 512 && p.At[1] > (cellar[1] - .5f) * 512 && p.At[1] < (cellar[3] + .5f) * 512, $"{p.Item} is out of the cellar"));
+    }
+
     /// <summary>What was measured holds together: every item once, a size, numbered textures on shapes that are there, and nothing that would stay opaque on a cast.</summary>
     [Theory]
     [InlineData(Skulls, 100)]
     [InlineData(Stolen, 33)]
     [InlineData(Gremlins, 78)]
+    [InlineData(Cheese, 100)]
     public void What_was_measured_holds_together(string patch, int count)
     {
         var items = Collectibles.Read(patch).Items;
@@ -314,12 +369,14 @@ sealed class MiniCollection
         ["DemonSkulls"] = ("DSK", "100 Demon Skulls", ["BoneHumanSkullFull_DW_001", "BoneHumanSkullFull_DW_002", "BoneHumanSkullFull_DW_003"]),
         ["StolenGoods"] = ("ISG", "Immersive Stolen Goods", ["ISG_DancingSprigganStatue", "ISG_CopperDeer", "ISG_RearingHorse", "ISG_Bottleship", "ISG_Windchimes"]),
         ["BadGremlins"] = ("BGC", "BadGremlins Collection", ["1acrab", "1akilltree", "1adeadfairy", "1ascarecrow"]),
+        ["AdditionalCheese"] = ("CHE", "Additional Cheese", ["ACE_Cheese_neufchatel", "ACE_Cheese_livarot", "ACE_Cheese_pont_leveque"]),
     };
 
     readonly MiniCastle castle = new();
     readonly SkyrimMod other;
 
-    public MiniCollection(string patch, string keyFile, Func<CollectionLayout, CollectionLayout> change = null)
+    /// <param name="before">What the castle gets before the patch is written.</param>
+    public MiniCollection(string patch, string keyFile, Func<CollectionLayout, CollectionLayout> change = null, Action<MiniCastle> before = null)
     {
         var (tag, title, chosen) = Chosen[patch];
         var all = Collectibles.Read(patch);
@@ -328,6 +385,7 @@ sealed class MiniCollection
         if (change != null) Layout = change(Layout);
         other = Original();
         AddToMain();
+        before?.Invoke(castle);
         Keys = FormKeyStore.OfPatch(keyFile, ModKey.FromFileName(Layout.Plugin));
         Patch = CollectionWriter.Write(Layout, Mod, Before, Keys);
         var hints = Layout.Pieces.Select(p => Layout.Item(p, Mod.Plugin).IDString()).Order().Select((id, i) => (Id: id, Hint: new Hints.Hint("Behind the barn.", "the barn", i)));
@@ -388,7 +446,10 @@ sealed class MiniCollection
         {
             var model = new Model { File = item.Mesh };
             if (item.Skins != null) model.AlternateTextures = new(item.Skins.Select(s => Exhibits.Skin(s.Shape, s.Index, FormKey.Factory(s.Texture))));
-            mod.MiscItems.Add(new MiscItem(new FormKey(mod.ModKey, Convert.ToUInt32(item.Id, 16)), SkyrimRelease.SkyrimSE) { EditorID = item.EditorId, Name = item.Name, Model = model });
+            var key = new FormKey(mod.ModKey, Convert.ToUInt32(item.Id, 16));
+            // The cheeses are food: a collection is not made of misc items only.
+            if (Layout.Patch == "AdditionalCheese") mod.Ingestibles.Add(new Ingestible(key, SkyrimRelease.SkyrimSE) { EditorID = item.EditorId, Name = item.Name, Model = model });
+            else mod.MiscItems.Add(new MiscItem(key, SkyrimRelease.SkyrimSE) { EditorID = item.EditorId, Name = item.Name, Model = model });
         }
         return mod;
     }

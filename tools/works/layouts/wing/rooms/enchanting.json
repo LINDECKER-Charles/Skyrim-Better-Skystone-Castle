@@ -1,0 +1,1305 @@
+{
+ "key": "enchanting",
+ "pieces": [
+  {
+   "key": "caseNE1",
+   "base": "meshes\\architecture\\winterhold\\winterholdbookcase01.nif",
+   "at": [
+    6418.1,
+    9326.3,
+    0.0
+   ],
+   "turn": [
+    0,
+    0,
+    23.77
+   ]
+  },
+  {
+   "key": "caseNE2",
+   "base": "meshes\\architecture\\winterhold\\winterholdbookcase01.nif",
+   "at": [
+    6492.6,
+    9287.8,
+    0.0
+   ],
+   "turn": [
+    0,
+    0,
+    30.84
+   ]
+  },
+  {
+   "key": "caseNE2Candle",
+   "base": "086017:Skyrim.esm",
+   "at": [
+    6493.7,
+    9289.5,
+    202
+   ],
+   "turn": [
+    0,
+    0,
+    30.84
+   ]
+  },
+  {
+   "key": "caseNE3",
+   "base": "meshes\\architecture\\winterhold\\winterholdbookcase01.nif",
+   "at": [
+    6727.8,
+    9052.6,
+    0.0
+   ],
+   "turn": [
+    0,
+    0,
+    59.16
+   ]
+  },
+  {
+   "key": "caseNE3Candle",
+   "base": "086017:Skyrim.esm",
+   "at": [
+    6729.5,
+    9053.7,
+    202
+   ],
+   "turn": [
+    0,
+    0,
+    59.16
+   ]
+  },
+  {
+   "key": "caseNE4",
+   "base": "meshes\\architecture\\winterhold\\winterholdbookcase01.nif",
+   "at": [
+    6766.3,
+    8978.1,
+    0.0
+   ],
+   "turn": [
+    0,
+    0,
+    66.23
+   ]
+  },
+  {
+   "key": "lightNE1",
+   "base": "088238:Skyrim.esm",
+   "at": [
+    6682.6,
+    8990.4,
+    240
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ],
+   "radius": 420
+  },
+  {
+   "key": "lightNE2",
+   "base": "088238:Skyrim.esm",
+   "at": [
+    6430.4,
+    9242.6,
+    240
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ],
+   "radius": 420
+  },
+  {
+   "key": "caseNW1",
+   "base": "meshes\\architecture\\winterhold\\winterholdbookcase01.nif",
+   "at": [
+    5521.7,
+    8978.1,
+    0.0
+   ],
+   "turn": [
+    0,
+    0,
+    293.77
+   ]
+  },
+  {
+   "key": "caseNW2",
+   "base": "meshes\\architecture\\winterhold\\winterholdbookcase01.nif",
+   "at": [
+    5560.2,
+    9052.6,
+    0.0
+   ],
+   "turn": [
+    0,
+    0,
+    300.84
+   ]
+  },
+  {
+   "key": "caseNW2Candle",
+   "base": "086017:Skyrim.esm",
+   "at": [
+    5558.5,
+    9053.7,
+    202
+   ],
+   "turn": [
+    0,
+    0,
+    300.84
+   ]
+  },
+  {
+   "key": "caseNW3",
+   "base": "meshes\\architecture\\winterhold\\winterholdbookcase01.nif",
+   "at": [
+    5795.4,
+    9287.8,
+    0.0
+   ],
+   "turn": [
+    0,
+    0,
+    329.16
+   ]
+  },
+  {
+   "key": "caseNW3Candle",
+   "base": "086017:Skyrim.esm",
+   "at": [
+    5794.3,
+    9289.5,
+    202
+   ],
+   "turn": [
+    0,
+    0,
+    329.16
+   ]
+  },
+  {
+   "key": "caseNW4",
+   "base": "meshes\\architecture\\winterhold\\winterholdbookcase01.nif",
+   "at": [
+    5869.9,
+    9326.3,
+    0.0
+   ],
+   "turn": [
+    0,
+    0,
+    336.23
+   ]
+  },
+  {
+   "key": "lightNW1",
+   "base": "088238:Skyrim.esm",
+   "at": [
+    5857.6,
+    9242.6,
+    240
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ],
+   "radius": 420
+  },
+  {
+   "key": "lightNW2",
+   "base": "088238:Skyrim.esm",
+   "at": [
+    5605.4,
+    8990.4,
+    240
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ],
+   "radius": 420
+  },
+  {
+   "key": "hornSW1",
+   "base": "01F249:Skyrim.esm",
+   "at": [
+    5529.1,
+    8443.0,
+    0.0
+   ],
+   "turn": [
+    0,
+    0,
+    247
+   ]
+  },
+  {
+   "key": "lightSW1",
+   "base": "088238:Skyrim.esm",
+   "at": [
+    5564.1,
+    8457.8,
+    150
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ]
+  },
+  {
+   "key": "hornSW2",
+   "base": "01F249:Skyrim.esm",
+   "at": [
+    5883.0,
+    8089.1,
+    0.0
+   ],
+   "turn": [
+    0,
+    0,
+    203
+   ]
+  },
+  {
+   "key": "lightSW2",
+   "base": "088238:Skyrim.esm",
+   "at": [
+    5897.8,
+    8124.1,
+    150
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ]
+  },
+  {
+   "key": "counterL",
+   "base": "028B0E:Skyrim.esm",
+   "at": [
+    6506.8,
+    8296.0,
+    0.0
+   ],
+   "turn": [
+    0,
+    0,
+    45
+   ]
+  },
+  {
+   "key": "counter1",
+   "base": "028B10:Skyrim.esm",
+   "at": [
+    6506.8,
+    8296.0,
+    0.0
+   ],
+   "turn": [
+    0,
+    0,
+    45
+   ]
+  },
+  {
+   "key": "counter2",
+   "base": "028B10:Skyrim.esm",
+   "at": [
+    6552.0,
+    8341.2,
+    0.0
+   ],
+   "turn": [
+    0,
+    0,
+    45
+   ]
+  },
+  {
+   "key": "counterR",
+   "base": "028B0F:Skyrim.esm",
+   "at": [
+    6552.0,
+    8341.2,
+    0.0
+   ],
+   "turn": [
+    0,
+    0,
+    45
+   ]
+  },
+  {
+   "key": "counterGemHolder",
+   "base": "0481AD:Skyrim.esm",
+   "at": [
+    6478.5,
+    8267.7,
+    78.0
+   ],
+   "turn": [
+    0,
+    0,
+    45
+   ]
+  },
+  {
+   "key": "counterGem",
+   "base": "10D18B:Skyrim.esm",
+   "at": [
+    6478.5,
+    8267.7,
+    106
+   ],
+   "turn": [
+    0,
+    0,
+    65
+   ]
+  },
+  {
+   "key": "caseSE1",
+   "base": "meshes\\architecture\\winterhold\\winterholdbookcase01.nif",
+   "at": [
+    6732.8,
+    8355.9,
+    0.0
+   ],
+   "turn": [
+    0,
+    0,
+    120.59
+   ]
+  },
+  {
+   "key": "caseSE2",
+   "base": "meshes\\architecture\\winterhold\\winterholdbookcase01.nif",
+   "at": [
+    6685.7,
+    8286.4,
+    0.0
+   ],
+   "turn": [
+    0,
+    0,
+    127.63
+   ]
+  },
+  {
+   "key": "caseSE2Candle",
+   "base": "086017:Skyrim.esm",
+   "at": [
+    6687.3,
+    8285.2,
+    202
+   ],
+   "turn": [
+    0,
+    0,
+    127.63
+   ]
+  },
+  {
+   "key": "sideboard",
+   "base": "0C29DD:Skyrim.esm",
+   "at": [
+    6631.9,
+    8216.1,
+    0.0
+   ],
+   "turn": [
+    0,
+    0,
+    135.0
+   ]
+  },
+  {
+   "key": "sbGemHolder1",
+   "base": "0481AD:Skyrim.esm",
+   "at": [
+    6646.0,
+    8238.7,
+    63.0
+   ],
+   "turn": [
+    0,
+    0,
+    135.0
+   ]
+  },
+  {
+   "key": "sbGem1",
+   "base": "10D18B:Skyrim.esm",
+   "at": [
+    6646.0,
+    8238.7,
+    91.0
+   ],
+   "turn": [
+    0,
+    0,
+    155.0
+   ]
+  },
+  {
+   "key": "sbGemHolder2",
+   "base": "0481AD:Skyrim.esm",
+   "at": [
+    6609.3,
+    8202.0,
+    63.0
+   ],
+   "turn": [
+    0,
+    0,
+    135.0
+   ]
+  },
+  {
+   "key": "sbGem2",
+   "base": "04E4E8:Skyrim.esm",
+   "at": [
+    6609.3,
+    8202.0,
+    80.0
+   ],
+   "turn": [
+    0,
+    0,
+    155.0
+   ]
+  },
+  {
+   "key": "sbShards",
+   "base": "meshes\\dlc01\\clutter\\dlc01soulgembowlfull.nif",
+   "at": [
+    6629.1,
+    8218.9,
+    59.9
+   ],
+   "turn": [
+    0,
+    0,
+    135.0
+   ]
+  },
+  {
+   "key": "caseSE3",
+   "base": "meshes\\architecture\\winterhold\\winterholdbookcase01.nif",
+   "at": [
+    6561.6,
+    8162.3,
+    0.0
+   ],
+   "turn": [
+    0,
+    0,
+    142.37
+   ]
+  },
+  {
+   "key": "caseSE3Candle",
+   "base": "086017:Skyrim.esm",
+   "at": [
+    6562.8,
+    8160.7,
+    202
+   ],
+   "turn": [
+    0,
+    0,
+    142.37
+   ]
+  },
+  {
+   "key": "caseSE4",
+   "base": "meshes\\architecture\\winterhold\\winterholdbookcase01.nif",
+   "at": [
+    6492.1,
+    8115.2,
+    0.0
+   ],
+   "turn": [
+    0,
+    0,
+    149.41
+   ]
+  },
+  {
+   "key": "lightShop",
+   "base": "088238:Skyrim.esm",
+   "at": [
+    6568.3,
+    8279.7,
+    230
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ],
+   "radius": 380
+  },
+  {
+   "key": "wEndTable",
+   "base": "0D5ACF:Skyrim.esm",
+   "at": [
+    4953,
+    8583.0,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    270
+   ]
+  },
+  {
+   "key": "wShards",
+   "base": "meshes\\dlc01\\clutter\\dlc01soulgembowlfull.nif",
+   "at": [
+    4953.0,
+    8583.0,
+    59.9
+   ],
+   "turn": [
+    0,
+    0,
+    30
+   ]
+  },
+  {
+   "key": "wGemStand",
+   "base": "0481B0:Skyrim.esm",
+   "at": [
+    4999,
+    8583.0,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "wGem",
+   "base": "10D18B:Skyrim.esm",
+   "at": [
+    4999,
+    8583.0,
+    73
+   ],
+   "turn": [
+    0,
+    0,
+    20
+   ]
+  },
+  {
+   "key": "wHorn1",
+   "base": "01F249:Skyrim.esm",
+   "at": [
+    5140,
+    8864.0,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    270
+   ]
+  },
+  {
+   "key": "wHorn2",
+   "base": "01F249:Skyrim.esm",
+   "at": [
+    5140,
+    8544.0,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    270
+   ]
+  },
+  {
+   "key": "wRug",
+   "base": "0B9645:Skyrim.esm",
+   "at": [
+    5170,
+    8704.0,
+    0.5
+   ],
+   "turn": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "key": "wMagelight",
+   "base": "meshes\\magic\\lightspellstaticlight.nif",
+   "at": [
+    5040,
+    8704.0,
+    300
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ]
+  },
+  {
+   "key": "wLight",
+   "base": "088238:Skyrim.esm",
+   "at": [
+    5140,
+    8704.0,
+    170
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ],
+   "radius": 300
+  },
+  {
+   "key": "wGlow",
+   "base": "06ED58:Skyrim.esm",
+   "at": [
+    5000,
+    8704.0,
+    230
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ],
+   "radius": 192
+  },
+  {
+   "key": "postW",
+   "base": "10967C:Skyrim.esm",
+   "at": [
+    4948,
+    8704.0,
+    375
+   ],
+   "turn": [
+    0,
+    0,
+    90
+   ],
+   "scale": 1.15
+  },
+  {
+   "key": "bannerW",
+   "base": "109676:Skyrim.esm",
+   "at": [
+    4943.0,
+    8704.0,
+    372
+   ],
+   "turn": [
+    0,
+    0,
+    180
+   ]
+  },
+  {
+   "key": "sEndTable",
+   "base": "0D5ACF:Skyrim.esm",
+   "at": [
+    6043.0,
+    7513,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    180
+   ]
+  },
+  {
+   "key": "sGemHolder",
+   "base": "0481AD:Skyrim.esm",
+   "at": [
+    6049.0,
+    7513.0,
+    63
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "sGem",
+   "base": "04E4E8:Skyrim.esm",
+   "at": [
+    6049.0,
+    7513.0,
+    80
+   ],
+   "turn": [
+    0,
+    0,
+    20
+   ]
+  },
+  {
+   "key": "sCandle",
+   "base": "01F24A:Skyrim.esm",
+   "at": [
+    6033.0,
+    7509.0,
+    63
+   ],
+   "turn": [
+    0,
+    0,
+    180
+   ]
+  },
+  {
+   "key": "sHorn1",
+   "base": "01F249:Skyrim.esm",
+   "at": [
+    6304.0,
+    7700,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    180
+   ]
+  },
+  {
+   "key": "sHorn2",
+   "base": "01F249:Skyrim.esm",
+   "at": [
+    5984.0,
+    7700,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    180
+   ]
+  },
+  {
+   "key": "sRug",
+   "base": "0B9645:Skyrim.esm",
+   "at": [
+    6144.0,
+    7720,
+    0.5
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "sMagelight",
+   "base": "meshes\\magic\\lightspellstaticlight.nif",
+   "at": [
+    6144.0,
+    7600,
+    320
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ]
+  },
+  {
+   "key": "sLight",
+   "base": "088238:Skyrim.esm",
+   "at": [
+    6144.0,
+    7700,
+    170
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ],
+   "radius": 300
+  },
+  {
+   "key": "sGlow",
+   "base": "06ED58:Skyrim.esm",
+   "at": [
+    6144.0,
+    7550,
+    240
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ],
+   "radius": 192
+  },
+  {
+   "key": "postS",
+   "base": "10967C:Skyrim.esm",
+   "at": [
+    6144.0,
+    7508,
+    375
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.15
+  },
+  {
+   "key": "bannerS",
+   "base": "109676:Skyrim.esm",
+   "at": [
+    6144.0,
+    7503.0,
+    372
+   ],
+   "turn": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "key": "post1",
+   "base": "10967C:Skyrim.esm",
+   "at": [
+    6600.1,
+    9160.1,
+    433
+   ],
+   "turn": [
+    0,
+    0,
+    225
+   ],
+   "scale": 1.15
+  },
+  {
+   "key": "banner1",
+   "base": "109676:Skyrim.esm",
+   "at": [
+    6603.6,
+    9163.6,
+    430
+   ],
+   "turn": [
+    0,
+    0,
+    315
+   ],
+   "scale": 1.15
+  },
+  {
+   "key": "post2",
+   "base": "10967C:Skyrim.esm",
+   "at": [
+    5687.9,
+    9160.1,
+    433
+   ],
+   "turn": [
+    0,
+    0,
+    135
+   ],
+   "scale": 1.15
+  },
+  {
+   "key": "banner2",
+   "base": "109676:Skyrim.esm",
+   "at": [
+    5684.4,
+    9163.6,
+    430
+   ],
+   "turn": [
+    0,
+    0,
+    225
+   ],
+   "scale": 1.15
+  },
+  {
+   "key": "post3",
+   "base": "10967C:Skyrim.esm",
+   "at": [
+    5687.9,
+    8247.9,
+    433
+   ],
+   "turn": [
+    0,
+    0,
+    45
+   ],
+   "scale": 1.15
+  },
+  {
+   "key": "banner3",
+   "base": "109676:Skyrim.esm",
+   "at": [
+    5684.4,
+    8244.4,
+    430
+   ],
+   "turn": [
+    0,
+    0,
+    135
+   ],
+   "scale": 1.15
+  },
+  {
+   "key": "post4",
+   "base": "10967C:Skyrim.esm",
+   "at": [
+    6600.1,
+    8247.9,
+    433
+   ],
+   "turn": [
+    0,
+    0,
+    315
+   ],
+   "scale": 1.15
+  },
+  {
+   "key": "banner4",
+   "base": "109676:Skyrim.esm",
+   "at": [
+    6603.6,
+    8244.4,
+    430
+   ],
+   "turn": [
+    0,
+    0,
+    45
+   ],
+   "scale": 1.15
+  },
+  {
+   "key": "rugCentre",
+   "base": "0954A3:Skyrim.esm",
+   "at": [
+    6144.0,
+    8704.0,
+    0.5
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.5
+  },
+  {
+   "key": "magelight",
+   "base": "meshes\\magic\\lightspellstaticlight.nif",
+   "at": [
+    6144.0,
+    8704.0,
+    420
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ]
+  },
+  {
+   "key": "lightCentre",
+   "base": "0FFF48:Skyrim.esm",
+   "at": [
+    6144.0,
+    8704.0,
+    440
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ],
+   "radius": 700
+  },
+  {
+   "key": "upCase1a",
+   "base": "meshes\\architecture\\winterhold\\winterholdbookcase01.nif",
+   "at": [
+    6595.7,
+    9215.0,
+    640
+   ],
+   "turn": [
+    0,
+    0,
+    41.47
+   ]
+  },
+  {
+   "key": "upCase1Candle",
+   "base": "086017:Skyrim.esm",
+   "at": [
+    6597.0,
+    9216.5,
+    842
+   ],
+   "turn": [
+    0,
+    0,
+    41.47
+   ]
+  },
+  {
+   "key": "upCase1b",
+   "base": "meshes\\architecture\\winterhold\\winterholdbookcase01.nif",
+   "at": [
+    6655.0,
+    9155.7,
+    640
+   ],
+   "turn": [
+    0,
+    0,
+    48.53
+   ]
+  },
+  {
+   "key": "upLight1",
+   "base": "088238:Skyrim.esm",
+   "at": [
+    6575.3,
+    9135.3,
+    880
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ],
+   "radius": 420
+  },
+  {
+   "key": "upCase2a",
+   "base": "meshes\\architecture\\winterhold\\winterholdbookcase01.nif",
+   "at": [
+    5633.0,
+    9155.7,
+    640
+   ],
+   "turn": [
+    0,
+    0,
+    311.47
+   ]
+  },
+  {
+   "key": "upCase2Candle",
+   "base": "086017:Skyrim.esm",
+   "at": [
+    5631.5,
+    9157.0,
+    842
+   ],
+   "turn": [
+    0,
+    0,
+    311.47
+   ]
+  },
+  {
+   "key": "upCase2b",
+   "base": "meshes\\architecture\\winterhold\\winterholdbookcase01.nif",
+   "at": [
+    5692.3,
+    9215.0,
+    640
+   ],
+   "turn": [
+    0,
+    0,
+    318.53
+   ]
+  },
+  {
+   "key": "upLight2",
+   "base": "088238:Skyrim.esm",
+   "at": [
+    5712.7,
+    9135.3,
+    880
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ],
+   "radius": 420
+  },
+  {
+   "key": "upCase3a",
+   "base": "meshes\\architecture\\winterhold\\winterholdbookcase01.nif",
+   "at": [
+    5692.3,
+    8193.0,
+    640
+   ],
+   "turn": [
+    0,
+    0,
+    221.47
+   ]
+  },
+  {
+   "key": "upCase3Candle",
+   "base": "086017:Skyrim.esm",
+   "at": [
+    5691.0,
+    8191.5,
+    842
+   ],
+   "turn": [
+    0,
+    0,
+    221.47
+   ]
+  },
+  {
+   "key": "upCase3b",
+   "base": "meshes\\architecture\\winterhold\\winterholdbookcase01.nif",
+   "at": [
+    5633.0,
+    8252.3,
+    640
+   ],
+   "turn": [
+    0,
+    0,
+    228.53
+   ]
+  },
+  {
+   "key": "upLight3",
+   "base": "088238:Skyrim.esm",
+   "at": [
+    5712.7,
+    8272.7,
+    880
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ],
+   "radius": 420
+  },
+  {
+   "key": "upCase4a",
+   "base": "meshes\\architecture\\winterhold\\winterholdbookcase01.nif",
+   "at": [
+    6655.0,
+    8252.3,
+    640
+   ],
+   "turn": [
+    0,
+    0,
+    131.47
+   ]
+  },
+  {
+   "key": "upCase4Candle",
+   "base": "086017:Skyrim.esm",
+   "at": [
+    6656.5,
+    8251.0,
+    842
+   ],
+   "turn": [
+    0,
+    0,
+    131.47
+   ]
+  },
+  {
+   "key": "upCase4b",
+   "base": "meshes\\architecture\\winterhold\\winterholdbookcase01.nif",
+   "at": [
+    6595.7,
+    8193.0,
+    640
+   ],
+   "turn": [
+    0,
+    0,
+    138.53
+   ]
+  },
+  {
+   "key": "upLight4",
+   "base": "088238:Skyrim.esm",
+   "at": [
+    6575.3,
+    8272.7,
+    880
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ],
+   "radius": 420
+  },
+  {
+   "key": "capstone",
+   "base": "0A5A20:Skyrim.esm",
+   "at": [
+    6144.0,
+    8704.0,
+    2326.6
+   ],
+   "turn": [
+    180,
+    0,
+    0
+   ],
+   "scale": 1.06
+  }
+ ]
+}

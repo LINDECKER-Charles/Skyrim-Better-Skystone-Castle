@@ -1,0 +1,11 @@
+FormKey: 0009DB:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_Hint_0008B9
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A whole one lies in the guardhouse of Morthal.
+Name:
+  TargetLanguage: English
+  Value: Peppered Troll Egg
+INAM: 0x00000000
+Flags:
+- MessageBox

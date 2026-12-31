@@ -1,0 +1,35 @@
+FormKey: 000AF3:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_ACE_Cheese_couronne_lochoiseSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: GlassTemplate
+      Object: 0260ED:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 000866:AdditionalCheese.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: PlainTemplate
+      Object: 0260EC:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-AdditionalCheese.esp
+ObjectBounds:
+  First: -9, -9, 0
+  Second: 9, 9, 6
+Name:
+  TargetLanguage: English
+  Value: Jagged Crown Cheese
+Model:
+  File: additionalcheese\couronne_lochoise.nif
+  AlternateTextures:
+  - Name: couronne_lochoise:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

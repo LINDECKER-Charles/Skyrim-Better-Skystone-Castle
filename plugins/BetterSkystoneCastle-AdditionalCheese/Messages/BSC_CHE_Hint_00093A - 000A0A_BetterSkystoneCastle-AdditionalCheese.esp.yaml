@@ -1,0 +1,11 @@
+FormKey: 000A0A:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_Hint_00093A
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A whole one is in the Solitude Lighthouse, one in Arnleif and Sons, in Markarth. Khajiit caravans carry it.
+Name:
+  TargetLanguage: English
+  Value: Yarn-Ball Cheese
+INAM: 0x00000000
+Flags:
+- MessageBox

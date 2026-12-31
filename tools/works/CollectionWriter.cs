@@ -30,7 +30,7 @@ static class CollectionWriter
         var patch = new SkyrimMod(ModKey.FromFileName(layout.Plugin), SkyrimRelease.SkyrimSE) { IsSmallMaster = true };
         patch.ModHeader.Stats.Version = HeaderVersion;
         patch.ModHeader.Author = "LINDECKER Charles";
-        patch.ModHeader.Description = $"{layout.Title} on display in the Skystone Collection Hall. Requires Better Skystone Castle and the original mod.";
+        patch.ModHeader.Description = $"{layout.Title} on display in {layout.Where}. Requires Better Skystone Castle and the original mod.";
         var plugin = PluginBuilder.OfPatch(patch, keys, before.ToImmutableLinkCache<ISkyrimMod, ISkyrimModGetter>());
         new Room(layout, mod, plugin, plugin.CellOf(plugin.Find<ICellGetter>(layout.Room).FormKey)).Furnish();
         patch.ModHeader.Stats.NextFormID = keys.NextFormID;
@@ -63,6 +63,21 @@ static class CollectionWriter
     {
         readonly string name = $"BSC_{layout.Tag}_";
         readonly Dictionary<string, FormKey> named = new();
+        readonly ScriptProperty[] glazing = Glazing(plugin, layout.Room);
+
+        /// The glass templates of a room other than the hall, given to its empty places: BSC_Glass copies only a loaded one, and those of the hall
+        /// are not loaded there. None in the hall, where BSC_CollectionSpot takes its own.
+        static ScriptProperty[] Glazing(PluginBuilder plugin, string room)
+        {
+            if (room == CollectionLayout.Hall) return [];
+            var placed = plugin.Find<ICellGetter>(room).Persistent.OfType<IPlacedObjectGetter>().ToList();
+            FormKey In(string template)
+            {
+                var shown = plugin.Find<IStaticGetter>(template).FormKey;
+                return placed.SingleOrDefault(p => p.Base.FormKey == shown)?.FormKey ?? throw new InvalidOperationException($"{room} has no {template} of its own: its empty places would stay opaque");
+            }
+            return [Scripts.Of("PlainTemplate", In(Exhibits.PlainTemplate)), Scripts.Of("GlassTemplate", In(Exhibits.GlassTemplate))];
+        }
 
         public void Furnish()
         {
@@ -110,7 +125,7 @@ static class CollectionWriter
             piece.VirtualMachineAdapter = Scripts.Attach("BSC_CollectionPiece", Scripts.Of("Item", entry), Scripts.Of("Vault", vault), Scripts.Of("NotOwnedMessage", Say("NotOwned")));
             var cast = Record($"cast:{id}", name + item.EditorId + "Spot", item, "Place",
                 place.Cast is { } plain ? Exhibits.Cast(plain.Mesh, plain.Shapes.Select(s => (s, (FormKey?)Named<ITextureSetGetter>(Exhibits.Stone))).ToList()) : Exhibits.Cast(item.Mesh, item.Shapes.Select(s => (s.Name, s.Kind == Collectibles.Kind.Wall ? (FormKey?)null : Named<ITextureSetGetter>(s.Goes ? Exhibits.Clear : Exhibits.Stone))).ToList()));
-            cast.VirtualMachineAdapter = Scripts.Attach("BSC_CollectionSpot", Scripts.Of("Item", entry), Scripts.Of("Vault", vault), Scripts.Of("NotCarriedMessage", Say("NotCarried")));
+            cast.VirtualMachineAdapter = Scripts.Attach("BSC_CollectionSpot", [Scripts.Of("Item", entry), Scripts.Of("Vault", vault), Scripts.Of("NotCarriedMessage", Say("NotCarried")), .. glazing]);
             if (place.Cast == null) hidden.AddRange((item.Hide ?? []).Select(shape => (cast.FormKey, shape)));
 
             var real = Exhibits.ShowPiece(plugin, cell, $"ref:{id}", piece.FormKey, layout.From + Seat(place, item), new(0, 0, place.Turn * Geometry.Degree), place.Scale);

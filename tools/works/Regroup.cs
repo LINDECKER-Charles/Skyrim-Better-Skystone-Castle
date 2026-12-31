@@ -111,7 +111,7 @@ static class Regroup
         static string Text(P3Float v) => string.Create(CultureInfo.InvariantCulture, $"{v.X + 0f}, {v.Y + 0f}, {v.Z + 0f}");
     }
 
-    static List<List<string>> Split(string text)
+    internal static List<List<string>> Split(string text)
     {
         var records = new List<List<string>>();
         foreach (string line in text.Split('\n'))
@@ -123,7 +123,7 @@ static class Regroup
     static uint? NumberOf(List<string> record, string plugin) =>
         record.Count > 1 && Reference(plugin).Match(record[1]) is { Success: true } own && record[1].StartsWith("  FormKey: ", StringComparison.Ordinal) ? Convert.ToUInt32(own.Groups[1].Value, 16) : null;
 
-    static Regex Reference(string plugin) => new(@"\b([0-9A-F]{6}):" + Regex.Escape(plugin), RegexOptions.CultureInvariant);
+    internal static Regex Reference(string plugin) => new(@"\b([0-9A-F]{6}):" + Regex.Escape(plugin), RegexOptions.CultureInvariant);
 
     static IReadOnlyList<uint> Numbers(string ranges) => ranges == "" ? [] : Retired.Parse(ranges).Order().ToList();
 

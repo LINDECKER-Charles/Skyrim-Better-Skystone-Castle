@@ -50,7 +50,9 @@ public sealed class FormKeyStoreTests : IDisposable
     {
         var keys = new FormKeyStore(Path.Combine(Repository.Tools, "works", "formkeys.json"), Mod);
         var known = keys.MainIds.Values.Concat(keys.ThemeIds.Values.SelectMany(t => t.Values)).ToHashSet();
-        Assert.Empty(Retired.Read()[Mod].Except(known));
+        // Below the works, the numbers come from the Creation Kit, as the references of the first crafting wing: no run gives them, they cannot have a key,
+        // and the audit keeps the next FormID of the plugin past them.
+        Assert.Empty(Retired.Read()[Mod].Where(id => id >= FormKeyStore.First).Except(known));
         Assert.Equal(1829, Retired.Read().Where(p => p.Key != Mod).Sum(p => p.Value.Count));
     }
 

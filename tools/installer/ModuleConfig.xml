@@ -185,6 +185,25 @@ For BGCollectables.esp, the file that merges the four parts of the mod. The four
                 </dependencyType>
               </typeDescriptor>
             </plugin>
+            <plugin name="Additional Cheese">
+              <description>The 100 cheeses on the shelves of the cheese cellar, through the kitchen of the crafting wing.</description>
+              <files>
+                <file source="Patches\BetterSkystoneCastle-AdditionalCheese.esp" destination="BetterSkystoneCastle-AdditionalCheese.esp" priority="0"/>
+              </files>
+              <typeDescriptor>
+                <dependencyType>
+                  <defaultType name="NotUsable"/>
+                  <patterns>
+                    <pattern>
+                      <dependencies operator="And">
+                        <fileDependency file="AdditionalCheese.esp" state="Active"/>
+                      </dependencies>
+                      <type name="Recommended"/>
+                    </pattern>
+                  </patterns>
+                </dependencyType>
+              </typeDescriptor>
+            </plugin>
             <plugin name="Skyshards (ESL version only)">
               <description>The 108 Skyshards on the war map of the Great Library, and journeys to the ones you found.
 

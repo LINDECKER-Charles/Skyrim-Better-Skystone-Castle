@@ -1,0 +1,2716 @@
+{
+ "key": "alchemy",
+ "pieces": [
+  {
+   "key": "benchShelfL",
+   "base": "0C29DB:Skyrim.esm",
+   "at": [
+    6012.0,
+    10412.9,
+    0.0
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "benchShelfR",
+   "base": "0C29DB:Skyrim.esm",
+   "at": [
+    6276.0,
+    10412.9,
+    0.0
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "benchL16_1",
+   "base": "meshes\\clutter\\glazedjugsmall01.nif",
+   "at": [
+    6012.0,
+    10416.9,
+    15.6
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "benchL61_1",
+   "base": "meshes\\clutter\\glazedcup01.nif",
+   "at": [
+    5992.7,
+    10416.9,
+    61.1
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "benchL61_2",
+   "base": "meshes\\clutter\\ingredients\\saltpile.nif",
+   "at": [
+    6012.0,
+    10416.9,
+    64.1
+   ],
+   "turn": [
+    0,
+    0,
+    37.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "benchL61_3",
+   "base": "meshes\\clutter\\ingredients\\bonemeal01.nif",
+   "at": [
+    6031.3,
+    10416.9,
+    64.1
+   ],
+   "turn": [
+    0,
+    0,
+    74.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "benchL104_1",
+   "base": "meshes\\clutter\\potions\\potionhealthlesser.nif",
+   "at": [
+    5988.8,
+    10416.9,
+    103.8
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "benchL104_2",
+   "base": "meshes\\clutter\\potions\\potionmagickalesser.nif",
+   "at": [
+    6000.4,
+    10416.9,
+    103.8
+   ],
+   "turn": [
+    0,
+    0,
+    37.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "benchL104_3",
+   "base": "meshes\\clutter\\potions\\potionstaminalesser.nif",
+   "at": [
+    6012.0,
+    10416.9,
+    103.8
+   ],
+   "turn": [
+    0,
+    0,
+    74.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "benchL104_4",
+   "base": "meshes\\clutter\\potions\\potionhealthgreat.nif",
+   "at": [
+    6023.6,
+    10416.9,
+    103.8
+   ],
+   "turn": [
+    0,
+    0,
+    111.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "benchL104_5",
+   "base": "meshes\\clutter\\potions\\potionfortifyskill01.nif",
+   "at": [
+    6035.2,
+    10416.9,
+    103.8
+   ],
+   "turn": [
+    0,
+    0,
+    148.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "benchL146_1",
+   "base": "meshes\\clutter\\books\\basicbook04.nif",
+   "at": [
+    5990.2,
+    10416.9,
+    148.5
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "benchL146_2",
+   "base": "meshes\\plants\\nirnroot01.nif",
+   "at": [
+    6004.8,
+    10416.9,
+    178.4
+   ],
+   "turn": [
+    0,
+    0,
+    37.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "benchL146_3",
+   "base": "meshes\\clutter\\glazedcup01.nif",
+   "at": [
+    6019.2,
+    10416.9,
+    146.5
+   ],
+   "turn": [
+    0,
+    0,
+    74.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "benchL146_4",
+   "base": "meshes\\clutter\\ingredients\\glowdust01.nif",
+   "at": [
+    6033.8,
+    10416.9,
+    149.5
+   ],
+   "turn": [
+    0,
+    0,
+    111.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "benchL202_1",
+   "base": "meshes\\clutter\\tolfdirsalembic01\\alchemytolfdirsalembic01.nif",
+   "at": [
+    5997.5,
+    10416.9,
+    200.1
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "benchL202_2",
+   "base": "0C841C:Skyrim.esm",
+   "at": [
+    6026.5,
+    10416.9,
+    201.9
+   ],
+   "turn": [
+    0,
+    0,
+    37.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "benchR16_1",
+   "base": "meshes\\clutter\\glazedcup01.nif",
+   "at": [
+    6261.5,
+    10416.9,
+    15.6
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "benchR16_2",
+   "base": "meshes\\clutter\\glazedjugsmall01.nif",
+   "at": [
+    6290.5,
+    10416.9,
+    15.6
+   ],
+   "turn": [
+    0,
+    0,
+    37.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "benchR61_1",
+   "base": "meshes\\clutter\\ingredients\\firesaltpile.nif",
+   "at": [
+    6256.7,
+    10416.9,
+    64.3
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "benchR61_2",
+   "base": "meshes\\clutter\\ingredients\\frostsalts.nif",
+   "at": [
+    6276.0,
+    10416.9,
+    60.9
+   ],
+   "turn": [
+    0,
+    0,
+    37.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "benchR61_3",
+   "base": "meshes\\clutter\\ingredients\\voidsalts.nif",
+   "at": [
+    6295.3,
+    10416.9,
+    60.9
+   ],
+   "turn": [
+    0,
+    0,
+    74.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "benchR104_1",
+   "base": "meshes\\clutter\\potions\\potionresistfire50.nif",
+   "at": [
+    6252.8,
+    10416.9,
+    103.8
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "benchR104_2",
+   "base": "meshes\\clutter\\potions\\potionresistfrost50.nif",
+   "at": [
+    6264.4,
+    10416.9,
+    103.8
+   ],
+   "turn": [
+    0,
+    0,
+    37.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "benchR104_3",
+   "base": "meshes\\clutter\\ingredients\\frostbitevenom01.nif",
+   "at": [
+    6276.0,
+    10416.9,
+    103.6
+   ],
+   "turn": [
+    0,
+    0,
+    74.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "benchR104_4",
+   "base": "meshes\\clutter\\potions\\potionmagickagreat.nif",
+   "at": [
+    6287.6,
+    10416.9,
+    103.8
+   ],
+   "turn": [
+    0,
+    0,
+    111.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "benchR104_5",
+   "base": "meshes\\clutter\\potions\\potionstaminagreat.nif",
+   "at": [
+    6299.2,
+    10416.9,
+    103.8
+   ],
+   "turn": [
+    0,
+    0,
+    148.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "benchR146_1",
+   "base": "meshes\\plants\\mushroom03.nif",
+   "at": [
+    6254.2,
+    10416.9,
+    160.0
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "benchR146_2",
+   "base": "meshes\\plants\\glowingmushroom01.nif",
+   "at": [
+    6268.8,
+    10416.9,
+    158.1
+   ],
+   "turn": [
+    0,
+    0,
+    37.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "benchR146_3",
+   "base": "meshes\\clutter\\glazedcup01.nif",
+   "at": [
+    6283.2,
+    10416.9,
+    146.5
+   ],
+   "turn": [
+    0,
+    0,
+    74.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "benchR146_4",
+   "base": "meshes\\plants\\elvesear01.nif",
+   "at": [
+    6297.8,
+    10416.9,
+    159.7
+   ],
+   "turn": [
+    0,
+    0,
+    111.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "benchR202_1",
+   "base": "0C842B:Skyrim.esm",
+   "at": [
+    6261.5,
+    10416.9,
+    201.9
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "benchR202_3",
+   "base": "meshes\\animobjects\\animobjectmortar.nif",
+   "at": [
+    6284.4,
+    10420.7,
+    205.6
+   ],
+   "turn": [
+    -114.15,
+    0.0,
+    22.09
+   ],
+   "scale": 1
+  },
+  {
+   "key": "benchWall",
+   "base": "meshes\\furniture\\noble\\noblewallshelf02.nif",
+   "at": [
+    6139.9,
+    10463.5,
+    63.7
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "benchWall_cup1",
+   "base": "meshes\\clutter\\glazedcup01.nif",
+   "at": [
+    6080.0,
+    10447.0,
+    195.8
+   ],
+   "turn": [
+    0,
+    0,
+    80.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "benchWall_heal",
+   "base": "meshes\\clutter\\potions\\potionhealthextra.nif",
+   "at": [
+    6095.0,
+    10447.0,
+    195.8
+   ],
+   "turn": [
+    0,
+    0,
+    185.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "benchWall_mag",
+   "base": "meshes\\clutter\\potions\\potionmagickaextra.nif",
+   "at": [
+    6106.0,
+    10447.0,
+    195.8
+   ],
+   "turn": [
+    0,
+    0,
+    262.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "benchWall_jug",
+   "base": "meshes\\clutter\\glazedjuglarge01.nif",
+   "at": [
+    6128.0,
+    10447.0,
+    195.8
+   ],
+   "turn": [
+    0,
+    0,
+    56.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "benchWall_venom1",
+   "base": "meshes\\clutter\\ingredients\\frostbitevenom01.nif",
+   "at": [
+    6151.0,
+    10447.0,
+    195.6
+   ],
+   "turn": [
+    0,
+    0,
+    217.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "benchWall_venom2",
+   "base": "meshes\\clutter\\ingredients\\frostbitevenom01.nif",
+   "at": [
+    6160.0,
+    10447.0,
+    195.6
+   ],
+   "turn": [
+    0,
+    0,
+    280.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "benchWall_pot",
+   "base": "meshes\\clutter\\glazedpot02.nif",
+   "at": [
+    6182.0,
+    10447.0,
+    195.8
+   ],
+   "turn": [
+    0,
+    0,
+    74.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "benchWall_fire",
+   "base": "meshes\\clutter\\potions\\potionresistfire50.nif",
+   "at": [
+    6205.0,
+    10447.0,
+    195.8
+   ],
+   "turn": [
+    0,
+    0,
+    235.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "benchHerb1",
+   "base": "meshes\\plants\\hanginggarlicbraid01.nif",
+   "at": [
+    6082.0,
+    10450.0,
+    191.4
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "benchHerb2",
+   "base": "meshes\\plants\\hangingelvesear01.nif",
+   "at": [
+    6110.0,
+    10450.0,
+    176.5
+   ],
+   "turn": [
+    0,
+    0,
+    180.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "benchHerb3",
+   "base": "meshes\\plants\\hangingfrostmirriam01.nif",
+   "at": [
+    6140.0,
+    10449.0,
+    183.2
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "benchHerb4",
+   "base": "meshes\\plants\\hangingelvesear01.nif",
+   "at": [
+    6170.0,
+    10450.0,
+    176.5
+   ],
+   "turn": [
+    0,
+    0,
+    180.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "benchHerb5",
+   "base": "meshes\\plants\\hanginggarlicbraid01.nif",
+   "at": [
+    6200.0,
+    10450.0,
+    191.4
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "benchSconceL",
+   "base": "meshes\\clutter\\candles\\candlehornwall01.nif",
+   "at": [
+    5942.0,
+    10355.0,
+    185.0
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "benchSconceLightL",
+   "base": "03611F:Skyrim.esm",
+   "at": [
+    5942.0,
+    10334.0,
+    200.0
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ],
+   "scale": 1,
+   "radius": -40
+  },
+  {
+   "key": "benchSconceR",
+   "base": "meshes\\clutter\\candles\\candlehornwall01.nif",
+   "at": [
+    6346.0,
+    10355.0,
+    185.0
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "benchSconceLightR",
+   "base": "03611F:Skyrim.esm",
+   "at": [
+    6346.0,
+    10334.0,
+    200.0
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ],
+   "scale": 1,
+   "radius": -40
+  },
+  {
+   "key": "entrySconceL",
+   "base": "meshes\\clutter\\candles\\candlehornwall01.nif",
+   "at": [
+    5942.0,
+    9613.0,
+    185.0
+   ],
+   "turn": [
+    0,
+    0,
+    180.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "entrySconceLightL",
+   "base": "03611F:Skyrim.esm",
+   "at": [
+    5942.0,
+    9634.0,
+    200.0
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ],
+   "scale": 1,
+   "radius": 60
+  },
+  {
+   "key": "entrySconceR",
+   "base": "meshes\\clutter\\candles\\candlehornwall01.nif",
+   "at": [
+    6346.0,
+    9613.0,
+    185.0
+   ],
+   "turn": [
+    0,
+    0,
+    180.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "entrySconceLightR",
+   "base": "03611F:Skyrim.esm",
+   "at": [
+    6346.0,
+    9634.0,
+    200.0
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ],
+   "scale": 1,
+   "radius": 60
+  },
+  {
+   "key": "benchRug",
+   "base": "093D3D:Skyrim.esm",
+   "at": [
+    6144.0,
+    10175.0,
+    0.0
+   ],
+   "turn": [
+    0,
+    0,
+    90.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "entryRunner",
+   "base": "0BF9D5:Skyrim.esm",
+   "at": [
+    6144.0,
+    9880.0,
+    0.2
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "ingShelf",
+   "base": "0C29DB:Skyrim.esm",
+   "at": [
+    5764.0,
+    10412.9,
+    0.0
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "ingS16_1",
+   "base": "meshes\\clutter\\glazedjugsmall01.nif",
+   "at": [
+    5749.5,
+    10416.9,
+    15.6
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "ingS16_2",
+   "base": "meshes\\clutter\\glazedcup01.nif",
+   "at": [
+    5778.5,
+    10416.9,
+    15.6
+   ],
+   "turn": [
+    0,
+    0,
+    37.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "ingS61_1",
+   "base": "meshes\\plants\\tundracotton01.nif",
+   "at": [
+    5744.7,
+    10416.9,
+    81.6
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "ingS61_2",
+   "base": "meshes\\plants\\elvesear01.nif",
+   "at": [
+    5764.0,
+    10416.9,
+    74.3
+   ],
+   "turn": [
+    0,
+    0,
+    37.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "ingS61_3",
+   "base": "meshes\\plants\\mountainflower01blue.nif",
+   "at": [
+    5783.3,
+    10416.9,
+    68.4
+   ],
+   "turn": [
+    0,
+    0,
+    74.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "ingS104_1",
+   "base": "meshes\\plants\\snowberry.nif",
+   "at": [
+    5744.7,
+    10416.9,
+    104.0
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "ingS104_2",
+   "base": "meshes\\plants\\mushroom03.nif",
+   "at": [
+    5764.0,
+    10416.9,
+    117.3
+   ],
+   "turn": [
+    0,
+    0,
+    37.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "ingS104_3",
+   "base": "meshes\\clutter\\ingredients\\saltpile.nif",
+   "at": [
+    5783.3,
+    10416.9,
+    106.8
+   ],
+   "turn": [
+    0,
+    0,
+    74.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "ingS146_1",
+   "base": "meshes\\clutter\\ingredients\\hagfeathers.nif",
+   "at": [
+    5749.5,
+    10416.9,
+    147.8
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "ingS146_2",
+   "base": "meshes\\clutter\\glazedjugsmall01.nif",
+   "at": [
+    5778.5,
+    10416.9,
+    146.5
+   ],
+   "turn": [
+    0,
+    0,
+    37.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "ingS202_1",
+   "base": "meshes\\clutter\\basket01.nif",
+   "at": [
+    5764.0,
+    10416.9,
+    201.9
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "ingBarrel",
+   "base": "10C0E3:Skyrim.esm",
+   "at": [
+    5469.8,
+    10403.0,
+    0.0
+   ],
+   "turn": [
+    0,
+    0,
+    270.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "ingBarrelBasket",
+   "base": "meshes\\clutter\\basket05.nif",
+   "at": [
+    5469.8,
+    10403.0,
+    78.1
+   ],
+   "turn": [
+    0,
+    0,
+    30.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "ingWall",
+   "base": "meshes\\furniture\\noble\\noblewallshelf02.nif",
+   "at": [
+    5635.9,
+    10463.5,
+    63.7
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "ingHerb1",
+   "base": "meshes\\plants\\hangingelvesear01.nif",
+   "at": [
+    5582.0,
+    10450.0,
+    176.5
+   ],
+   "turn": [
+    0,
+    0,
+    180.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "ingHerb2",
+   "base": "meshes\\plants\\hangingfrostmirriam01.nif",
+   "at": [
+    5610.0,
+    10449.0,
+    183.2
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "ingHerb3",
+   "base": "meshes\\plants\\hangingelvesear01.nif",
+   "at": [
+    5638.0,
+    10450.0,
+    176.5
+   ],
+   "turn": [
+    0,
+    0,
+    180.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "ingHerb4",
+   "base": "meshes\\plants\\hangingfrostmirriam01.nif",
+   "at": [
+    5664.0,
+    10449.0,
+    183.2
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "ingHerb5",
+   "base": "meshes\\plants\\hangingelvesear01.nif",
+   "at": [
+    5692.0,
+    10450.0,
+    176.5
+   ],
+   "turn": [
+    0,
+    0,
+    180.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "ingWall_1",
+   "base": "meshes\\clutter\\basket01.nif",
+   "at": [
+    5585.6,
+    10446.5,
+    195.8
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "ingWall_2",
+   "base": "meshes\\clutter\\glazedjugsmall01.nif",
+   "at": [
+    5612.8,
+    10447.0,
+    195.8
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "ingWall_3",
+   "base": "meshes\\clutter\\glazedpot01.nif",
+   "at": [
+    5640.0,
+    10445.4,
+    195.8
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "ingWall_4",
+   "base": "meshes\\plants\\lavender01.nif",
+   "at": [
+    5667.2,
+    10447.0,
+    202.0
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "ingWall_5",
+   "base": "meshes\\clutter\\glazedcup01.nif",
+   "at": [
+    5694.4,
+    10447.0,
+    195.8
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "gardenBed",
+   "base": "meshes\\_byoh\\architecture\\byohhouse\\byohbyohgreenhsplanter01.nif",
+   "at": [
+    5496.1,
+    10238.0,
+    0.0
+   ],
+   "turn": [
+    0,
+    0,
+    90.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "garden1",
+   "base": "meshes\\plants\\floralavender01.nif",
+   "at": [
+    5502.9,
+    10154.0,
+    40.5
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ],
+   "scale": 0.7
+  },
+  {
+   "key": "garden2",
+   "base": "meshes\\plants\\floramountainflower01blue.nif",
+   "at": [
+    5503.1,
+    10182.0,
+    40.5
+   ],
+   "turn": [
+    0,
+    0,
+    47.0
+   ],
+   "scale": 0.9
+  },
+  {
+   "key": "garden3",
+   "base": "meshes\\plants\\floranightshade01.nif",
+   "at": [
+    5489.1,
+    10210.0,
+    40.5
+   ],
+   "turn": [
+    0,
+    0,
+    94.0
+   ],
+   "scale": 0.75
+  },
+  {
+   "key": "garden4",
+   "base": "meshes\\plants\\floratundracotton01.nif",
+   "at": [
+    5503.1,
+    10238.0,
+    40.5
+   ],
+   "turn": [
+    0,
+    0,
+    141.0
+   ],
+   "scale": 1.0
+  },
+  {
+   "key": "garden5",
+   "base": "meshes\\plants\\floralavender01.nif",
+   "at": [
+    5489.1,
+    10266.0,
+    40.5
+   ],
+   "turn": [
+    0,
+    0,
+    188.0
+   ],
+   "scale": 0.7
+  },
+  {
+   "key": "garden6",
+   "base": "meshes\\plants\\floramountainflower01purple.nif",
+   "at": [
+    5503.1,
+    10294.0,
+    40.5
+   ],
+   "turn": [
+    0,
+    0,
+    235.0
+   ],
+   "scale": 0.9
+  },
+  {
+   "key": "garden7",
+   "base": "meshes\\plants\\floranightshade01.nif",
+   "at": [
+    5489.1,
+    10322.0,
+    40.5
+   ],
+   "turn": [
+    0,
+    0,
+    282.0
+   ],
+   "scale": 0.75
+  },
+  {
+   "key": "gardenBasket1",
+   "base": "0B9FD2:Skyrim.esm",
+   "at": [
+    5408.4,
+    10170.0,
+    190.0
+   ],
+   "turn": [
+    0,
+    0,
+    270.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "gardenBasket2",
+   "base": "0B9FD3:Skyrim.esm",
+   "at": [
+    5408.4,
+    10326.0,
+    190.0
+   ],
+   "turn": [
+    0,
+    0,
+    270.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "poisonCauldron",
+   "base": "05B8F1:Skyrim.esm",
+   "at": [
+    5480.0,
+    9578.0,
+    0.0
+   ],
+   "turn": [
+    0,
+    0,
+    30.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "poisonCauldronSkull",
+   "base": "0C49EF:Skyrim.esm",
+   "at": [
+    5518.0,
+    9556.0,
+    9.0
+   ],
+   "turn": [
+    0,
+    0,
+    120.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "poisonGlowCap1",
+   "base": "meshes\\plants\\glowingmushroomsingle01.nif",
+   "at": [
+    5462.0,
+    9638.0,
+    12.9
+   ],
+   "turn": [
+    0,
+    0,
+    20.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "poisonGlowCap2",
+   "base": "meshes\\plants\\glowingmushroomsingle01.nif",
+   "at": [
+    5530.0,
+    9616.0,
+    12.9
+   ],
+   "turn": [
+    0,
+    0,
+    200.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "poisonTable",
+   "base": "02F239:Skyrim.esm",
+   "at": [
+    5486.8,
+    9850.0,
+    0.0
+   ],
+   "turn": [
+    0,
+    0,
+    270.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "poisonApparatus",
+   "base": "meshes\\furniture\\alchemyworkstation.nif",
+   "at": [
+    5538.4,
+    9850.0,
+    -1.9
+   ],
+   "turn": [
+    0,
+    0,
+    270.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "poisonT_skull1",
+   "base": "0C49EF:Skyrim.esm",
+   "at": [
+    5456.8,
+    9812.0,
+    71.0
+   ],
+   "turn": [
+    0,
+    0,
+    80.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "poisonT_candle",
+   "base": "0C56C4:Skyrim.esm",
+   "at": [
+    5524.8,
+    9890.0,
+    63.1
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "poisonCandleLight",
+   "base": "0B9BE7:Skyrim.esm",
+   "at": [
+    5524.8,
+    9890.0,
+    89.1
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ],
+   "scale": 1,
+   "radius": -28
+  },
+  {
+   "key": "poisonT_bell",
+   "base": "meshes\\plants\\deathbell01.nif",
+   "at": [
+    5520.8,
+    9814.0,
+    63.0
+   ],
+   "turn": [
+    0,
+    0,
+    20.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "poisonT_eggs",
+   "base": "meshes\\clutter\\ingredients\\spideregg01.nif",
+   "at": [
+    5452.8,
+    9886.0,
+    68.0
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "poisonT_p1",
+   "base": "meshes\\clutter\\potions\\poisondamagehealth01.nif",
+   "at": [
+    5522.8,
+    9870.0,
+    62.1
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "poisonT_p2",
+   "base": "meshes\\clutter\\potions\\poisonparalyze01.nif",
+   "at": [
+    5524.8,
+    9832.0,
+    62.1
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "poisonWall",
+   "base": "0C4BE5:Skyrim.esm",
+   "at": [
+    5408.5,
+    9742.0,
+    64.6
+   ],
+   "turn": [
+    0,
+    0,
+    270.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "poisonWall_1",
+   "base": "0C49EF:Skyrim.esm",
+   "at": [
+    5425.0,
+    9707.0,
+    204.7
+   ],
+   "turn": [
+    0,
+    0,
+    90.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "poisonWall_2",
+   "base": "meshes\\clutter\\potions\\poisonweaknessfire.nif",
+   "at": [
+    5425.0,
+    9721.0,
+    195.8
+   ],
+   "turn": [
+    0,
+    0,
+    90.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "poisonWall_3",
+   "base": "meshes\\clutter\\potions\\poisondamagehealth02.nif",
+   "at": [
+    5425.0,
+    9735.0,
+    195.8
+   ],
+   "turn": [
+    0,
+    0,
+    90.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "poisonWall_4",
+   "base": "meshes\\clutter\\ingredients\\frostbitevenom01.nif",
+   "at": [
+    5425.0,
+    9749.0,
+    195.6
+   ],
+   "turn": [
+    0,
+    0,
+    90.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "poisonWall_5",
+   "base": "meshes\\clutter\\potions\\poisonweaknessmagicka.nif",
+   "at": [
+    5425.0,
+    9763.0,
+    195.8
+   ],
+   "turn": [
+    0,
+    0,
+    90.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "poisonWall_6",
+   "base": "meshes\\plants\\deathbell01.nif",
+   "at": [
+    5425.0,
+    9777.0,
+    196.7
+   ],
+   "turn": [
+    0,
+    0,
+    90.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "cauldronWall",
+   "base": "meshes\\furniture\\noble\\noblewallshelf02.nif",
+   "at": [
+    5408.5,
+    9595.9,
+    53.7
+   ],
+   "turn": [
+    0,
+    0,
+    270.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "cauldronWall_1",
+   "base": "meshes\\clutter\\ingredients\\spideregg01.nif",
+   "at": [
+    5425.0,
+    9561.0,
+    191.7
+   ],
+   "turn": [
+    0,
+    0,
+    90.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "cauldronWall_2",
+   "base": "meshes\\plants\\deathbell01.nif",
+   "at": [
+    5425.0,
+    9587.0,
+    186.7
+   ],
+   "turn": [
+    0,
+    0,
+    90.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "cauldronWall_3",
+   "base": "meshes\\clutter\\glazedcup01.nif",
+   "at": [
+    5425.0,
+    9613.0,
+    185.8
+   ],
+   "turn": [
+    0,
+    0,
+    90.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "cauldronWall_4",
+   "base": "meshes\\clutter\\ingredients\\hagfeathers.nif",
+   "at": [
+    5425.0,
+    9639.0,
+    187.0
+   ],
+   "turn": [
+    0,
+    0,
+    90.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "cauldronHerb1",
+   "base": "meshes\\plants\\hangingelvesear01.nif",
+   "at": [
+    5420.0,
+    9560.0,
+    166.5
+   ],
+   "turn": [
+    0,
+    0,
+    90.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "cauldronHerb2",
+   "base": "meshes\\plants\\hangingfrostmirriam01.nif",
+   "at": [
+    5423.0,
+    9592.0,
+    173.2
+   ],
+   "turn": [
+    0,
+    0,
+    270.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "poisonGlow",
+   "base": "0F7CC2:Skyrim.esm",
+   "at": [
+    5500.0,
+    9700.0,
+    70.0
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ],
+   "scale": 1,
+   "radius": -96
+  },
+  {
+   "key": "potionWall",
+   "base": "meshes\\furniture\\noble\\noblewallshelf02.nif",
+   "at": [
+    6659.9,
+    10463.5,
+    95.7
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "potionWall_1",
+   "base": "meshes\\clutter\\glazedjugsmall01.nif",
+   "at": [
+    6628.1,
+    10447.0,
+    227.8
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "potionWall_2",
+   "base": "meshes\\clutter\\potions\\potionfortifyhealthlesser.nif",
+   "at": [
+    6640.4,
+    10447.0,
+    227.8
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "potionWall_3",
+   "base": "meshes\\clutter\\potions\\potionfortifycarrylesser.nif",
+   "at": [
+    6652.7,
+    10447.0,
+    227.8
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "potionWall_4",
+   "base": "meshes\\clutter\\potions\\potionresistfrost50.nif",
+   "at": [
+    6665.0,
+    10447.0,
+    227.8
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "potionWall_5",
+   "base": "meshes\\clutter\\potions\\potionstaminagreat.nif",
+   "at": [
+    6677.3,
+    10447.0,
+    227.8
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "potionWall_6",
+   "base": "meshes\\clutter\\potions\\potionmagickagreat.nif",
+   "at": [
+    6689.6,
+    10447.0,
+    227.8
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "potionWall_7",
+   "base": "meshes\\clutter\\glazedcup01.nif",
+   "at": [
+    6701.9,
+    10447.0,
+    227.8
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "potionLight",
+   "base": "03611F:Skyrim.esm",
+   "at": [
+    6664.0,
+    10380.0,
+    205.0
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ],
+   "scale": 1,
+   "radius": -76
+  },
+  {
+   "key": "potionCandle",
+   "base": "0C841C:Skyrim.esm",
+   "at": [
+    6604.0,
+    10418.0,
+    0.1
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "counter1",
+   "base": "028B10:Skyrim.esm",
+   "at": [
+    6700.0,
+    9696.0,
+    0.0
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "counter2",
+   "base": "028B10:Skyrim.esm",
+   "at": [
+    6700.0,
+    9760.0,
+    0.0
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "counter3",
+   "base": "028B10:Skyrim.esm",
+   "at": [
+    6700.0,
+    9824.0,
+    0.0
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "counterEndS",
+   "base": "028B0E:Skyrim.esm",
+   "at": [
+    6700.0,
+    9696.0,
+    0.0
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "counterEndN",
+   "base": "028B0F:Skyrim.esm",
+   "at": [
+    6700.0,
+    9824.0,
+    0.0
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "counterLantern",
+   "base": "02D847:Skyrim.esm",
+   "at": [
+    6696.0,
+    9868.0,
+    79.8
+   ],
+   "turn": [
+    0,
+    0,
+    20.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "counterLight",
+   "base": "03611F:Skyrim.esm",
+   "at": [
+    6696.0,
+    9868.0,
+    125.0
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ],
+   "scale": 1,
+   "radius": -56
+  },
+  {
+   "key": "counterMortar",
+   "base": "meshes\\animobjects\\animobjectmortar.nif",
+   "at": [
+    6687.9,
+    9671.8,
+    81.8
+   ],
+   "turn": [
+    -114.15,
+    0.0,
+    22.09
+   ],
+   "scale": 1
+  },
+  {
+   "key": "counterPot1",
+   "base": "meshes\\clutter\\potions\\potionhealthlesser.nif",
+   "at": [
+    6710.0,
+    9650.0,
+    78.1
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "counterPot2",
+   "base": "meshes\\clutter\\potions\\potionstaminalesser.nif",
+   "at": [
+    6718.0,
+    9658.0,
+    78.1
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "counterPot3",
+   "base": "meshes\\clutter\\potions\\potionmagickalesser.nif",
+   "at": [
+    6712.0,
+    9666.0,
+    78.1
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "counterBowl",
+   "base": "meshes\\clutter\\glazedbowl02.nif",
+   "at": [
+    6690.0,
+    9706.0,
+    78.1
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "counterBook1",
+   "base": "meshes\\clutter\\books\\basicbook03.nif",
+   "at": [
+    6714.0,
+    9730.0,
+    80.1
+   ],
+   "turn": [
+    0,
+    0,
+    95.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "counterBook2",
+   "base": "meshes\\clutter\\books\\basicbook07.nif",
+   "at": [
+    6714.0,
+    9730.0,
+    84.2
+   ],
+   "turn": [
+    0,
+    0,
+    80.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "shopWall",
+   "base": "meshes\\furniture\\noble\\noblewallshelf02.nif",
+   "at": [
+    6879.5,
+    9768.1,
+    63.7
+   ],
+   "turn": [
+    0,
+    0,
+    90.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "shopWall_1",
+   "base": "meshes\\clutter\\glazedpot02.nif",
+   "at": [
+    6863.0,
+    9700.4,
+    195.8
+   ],
+   "turn": [
+    0,
+    0,
+    90.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "shopWall_2",
+   "base": "meshes\\clutter\\potions\\potionhealthgreat.nif",
+   "at": [
+    6863.0,
+    9721.3,
+    195.8
+   ],
+   "turn": [
+    0,
+    0,
+    90.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "shopWall_3",
+   "base": "meshes\\clutter\\potions\\potionhealthgreat.nif",
+   "at": [
+    6863.0,
+    9742.1,
+    195.8
+   ],
+   "turn": [
+    0,
+    0,
+    90.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "shopWall_4",
+   "base": "meshes\\clutter\\potions\\potionmagickagreat.nif",
+   "at": [
+    6863.0,
+    9763.0,
+    195.8
+   ],
+   "turn": [
+    0,
+    0,
+    90.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "shopWall_5",
+   "base": "meshes\\clutter\\potions\\potionmagickagreat.nif",
+   "at": [
+    6863.0,
+    9783.9,
+    195.8
+   ],
+   "turn": [
+    0,
+    0,
+    90.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "shopWall_6",
+   "base": "meshes\\clutter\\potions\\potionstaminagreat.nif",
+   "at": [
+    6863.0,
+    9804.7,
+    195.8
+   ],
+   "turn": [
+    0,
+    0,
+    90.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "shopWall_7",
+   "base": "meshes\\clutter\\potions\\potionfortifyskill01.nif",
+   "at": [
+    6863.0,
+    9825.6,
+    195.8
+   ],
+   "turn": [
+    0,
+    0,
+    90.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "shopWall2",
+   "base": "meshes\\furniture\\noble\\noblewallshelf02.nif",
+   "at": [
+    6879.5,
+    9614.1,
+    43.7
+   ],
+   "turn": [
+    0,
+    0,
+    90.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "shopWall2_1",
+   "base": "meshes\\clutter\\basket01.nif",
+   "at": [
+    6862.5,
+    9569.5,
+    175.8
+   ],
+   "turn": [
+    0,
+    0,
+    90.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "shopWall2_2",
+   "base": "meshes\\plants\\mountainflower01blue.nif",
+   "at": [
+    6863.0,
+    9596.5,
+    183.1
+   ],
+   "turn": [
+    0,
+    0,
+    90.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "shopWall2_3",
+   "base": "meshes\\plants\\snowberry.nif",
+   "at": [
+    6863.0,
+    9623.5,
+    175.9
+   ],
+   "turn": [
+    0,
+    0,
+    90.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "shopWall2_4",
+   "base": "meshes\\clutter\\glazedcup01.nif",
+   "at": [
+    6863.0,
+    9650.5,
+    175.8
+   ],
+   "turn": [
+    0,
+    0,
+    90.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "shopHerb1",
+   "base": "meshes\\plants\\hangingfrostmirriam01.nif",
+   "at": [
+    6865.0,
+    9602.0,
+    163.2
+   ],
+   "turn": [
+    0,
+    0,
+    90.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "shopHerb2",
+   "base": "meshes\\plants\\hangingelvesear01.nif",
+   "at": [
+    6866.0,
+    9628.0,
+    156.5
+   ],
+   "turn": [
+    0,
+    0,
+    270.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "shopHerb3",
+   "base": "meshes\\plants\\hangingfrostmirriam01.nif",
+   "at": [
+    6865.0,
+    9652.0,
+    163.2
+   ],
+   "turn": [
+    0,
+    0,
+    90.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "lectern",
+   "base": "0F4B4B:Skyrim.esm",
+   "at": [
+    5590.0,
+    9556.4,
+    0.0
+   ],
+   "turn": [
+    0,
+    0,
+    180.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "recipeWall",
+   "base": "0C4BE5:Skyrim.esm",
+   "at": [
+    5724.0,
+    9504.5,
+    64.6
+   ],
+   "turn": [
+    0,
+    0,
+    180.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "recipeWall_1",
+   "base": "meshes\\clutter\\books\\basicbook01.nif",
+   "at": [
+    5689.0,
+    9521.0,
+    197.8
+   ],
+   "turn": [
+    0,
+    0,
+    180.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "recipeWall_2",
+   "base": "meshes\\clutter\\books\\basicbook03.nif",
+   "at": [
+    5703.0,
+    9521.0,
+    197.8
+   ],
+   "turn": [
+    0,
+    0,
+    180.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "recipeWall_3",
+   "base": "meshes\\clutter\\books\\basicbook05.nif",
+   "at": [
+    5717.0,
+    9521.0,
+    197.7
+   ],
+   "turn": [
+    0,
+    0,
+    180.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "recipeWall_4",
+   "base": "0C56C4:Skyrim.esm",
+   "at": [
+    5731.0,
+    9521.0,
+    195.8
+   ],
+   "turn": [
+    0,
+    0,
+    180.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "recipeWall_5",
+   "base": "meshes\\clutter\\quest\\tgparchment01.nif",
+   "at": [
+    5745.0,
+    9521.0,
+    198.4
+   ],
+   "turn": [
+    0,
+    0,
+    180.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "recipeWall_6",
+   "base": "meshes\\clutter\\books\\basicbook06.nif",
+   "at": [
+    5759.0,
+    9521.0,
+    197.7
+   ],
+   "turn": [
+    0,
+    0,
+    180.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "lecternWall",
+   "base": "0C4BE5:Skyrim.esm",
+   "at": [
+    5590.0,
+    9504.5,
+    54.6
+   ],
+   "turn": [
+    0,
+    0,
+    180.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "lecternWall_book1",
+   "base": "meshes\\clutter\\books\\basicbook04.nif",
+   "at": [
+    5560.0,
+    9521.0,
+    187.8
+   ],
+   "turn": [
+    0,
+    0,
+    180.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "lecternWall_book2",
+   "base": "meshes\\clutter\\books\\basicbook07.nif",
+   "at": [
+    5561.0,
+    9521.0,
+    191.8
+   ],
+   "turn": [
+    0,
+    0,
+    170.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "lecternWall_book3",
+   "base": "meshes\\clutter\\books\\basicbook01.nif",
+   "at": [
+    5559.0,
+    9522.0,
+    195.9
+   ],
+   "turn": [
+    0,
+    0,
+    186.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "lecternWall_candle",
+   "base": "0C56C4:Skyrim.esm",
+   "at": [
+    5598.0,
+    9519.0,
+    185.8
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "lecternWall_ink",
+   "base": "meshes\\clutter\\common\\inkwell01.nif",
+   "at": [
+    5622.0,
+    9519.0,
+    185.8
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "lecternWall_quill",
+   "base": "meshes\\clutter\\common\\quill01.nif",
+   "at": [
+    5626.0,
+    9518.0,
+    201.7
+   ],
+   "turn": [
+    0,
+    0,
+    30.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "recipeLight",
+   "base": "0B9BE7:Skyrim.esm",
+   "at": [
+    5724.0,
+    9536.0,
+    210.0
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ],
+   "scale": 1,
+   "radius": 40
+  },
+  {
+   "key": "chandelierW",
+   "base": "024F20:Skyrim.esm",
+   "at": [
+    5760.0,
+    9992.0,
+    387.0
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "chandelierLightW",
+   "base": "03611F:Skyrim.esm",
+   "at": [
+    5760.0,
+    9992.0,
+    397.0
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ],
+   "scale": 1,
+   "radius": 384
+  },
+  {
+   "key": "chandelierE",
+   "base": "024F20:Skyrim.esm",
+   "at": [
+    6528.0,
+    9992.0,
+    387.0
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ],
+   "scale": 1
+  },
+  {
+   "key": "chandelierLightE",
+   "base": "03611F:Skyrim.esm",
+   "at": [
+    6528.0,
+    9992.0,
+    397.0
+   ],
+   "turn": [
+    0,
+    0,
+    0.0
+   ],
+   "scale": 1,
+   "radius": 384
+  }
+ ]
+}

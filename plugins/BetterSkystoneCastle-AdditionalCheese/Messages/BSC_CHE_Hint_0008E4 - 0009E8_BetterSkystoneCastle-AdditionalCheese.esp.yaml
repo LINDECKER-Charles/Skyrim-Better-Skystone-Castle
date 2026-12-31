@@ -1,0 +1,11 @@
+FormKey: 0009E8:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_Hint_0008E4
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A whole one lies in Black-Briar Lodge, in the Rift. Food stalls and general goods of Whiterun sell it.
+Name:
+  TargetLanguage: English
+  Value: Rorikstead Gold Wheel
+INAM: 0x00000000
+Flags:
+- MessageBox

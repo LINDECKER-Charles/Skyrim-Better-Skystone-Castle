@@ -1,0 +1,11 @@
+FormKey: 0009D1:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_Hint_000898
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A whole one lies at the Whiterun market. Another is deep in Deepwood Redoubt, held by Forsworn, in the Reach.
+Name:
+  TargetLanguage: English
+  Value: Double-Keel Wheel
+INAM: 0x00000000
+Flags:
+- MessageBox

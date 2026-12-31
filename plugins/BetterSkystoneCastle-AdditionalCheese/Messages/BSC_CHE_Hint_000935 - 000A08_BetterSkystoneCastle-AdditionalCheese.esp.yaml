@@ -1,0 +1,11 @@
+FormKey: 000A08:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_Hint_000935
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A whole one is in the Arcanaeum, at the College of Winterhold, and one in Fort Kastav.
+Name:
+  TargetLanguage: English
+  Value: Trail Curds
+INAM: 0x00000000
+Flags:
+- MessageBox

@@ -1,0 +1,11 @@
+FormKey: 0009B0:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_Hint_00081F
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A whole one is in Jorrvaskr, in Whiterun. Inns of the Pale, as in Dawnstar, sell it now and then.
+Name:
+  TargetLanguage: English
+  Value: Snowbear Cheese
+INAM: 0x00000000
+Flags:
+- MessageBox

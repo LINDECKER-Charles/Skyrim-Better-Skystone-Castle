@@ -35,7 +35,7 @@ sealed class UniqueWriter
     readonly Dictionary<string, FormKey> entries = new();
 
     /// <summary>Records of the glass and of the registers of the Collection Hall, made by hand.</summary>
-    const string Plain = "BSC_PlainTemplate", Glass = "BSC_GlassTemplate", Register = Exhibits.Register;
+    const string Plain = Exhibits.PlainTemplate, Glass = Exhibits.GlassTemplate, Register = Exhibits.Register;
 
     readonly PluginBuilder plugin;
     readonly Cell cell;

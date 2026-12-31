@@ -1,0 +1,11 @@
+FormKey: 0009B8:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_Hint_000845
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A whole one is in the Dead Man's Drink, in Falkreath, another in the Palace of the Kings, in Windhelm.
+Name:
+  TargetLanguage: English
+  Value: Farmhand's Button
+INAM: 0x00000000
+Flags:
+- MessageBox

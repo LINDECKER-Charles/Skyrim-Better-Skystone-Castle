@@ -1,0 +1,11 @@
+FormKey: 0009CD:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_Hint_00088C
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A whole one is in Black-Briar Manor, in Riften, and one in Jorgen and Lami's House, in Morthal.
+Name:
+  TargetLanguage: English
+  Value: Shipwright's Beam
+INAM: 0x00000000
+Flags:
+- MessageBox

@@ -1,0 +1,11 @@
+FormKey: 0009EB:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_Hint_0008EF
+Description:
+  TargetLanguage: English
+  Value: "I do not carry it. The merchants of Whiterun Hold sell it: food stalls and general goods above all. None lies whole that I know of. In the cheese mod's menu, Cheesemonger's cellar makes sure they have one."
+Name:
+  TargetLanguage: English
+  Value: Breadloaf Cheese
+INAM: 0x00000000
+Flags:
+- MessageBox

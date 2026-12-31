@@ -39,5 +39,11 @@
       "020C62:BetterSkystoneCastle.esp",
       "020C63:BetterSkystoneCastle.esp"
     ]
+  },
+  {
+    "why": "The witness of the walls of the crafting wing that a delivered theme hid: BSC_ThemeShells only asks whether its model is loaded, never where it stands, and no script moves it. The wing was rebuilt in 1.1.0; of those walls only its entrance is left, so the witness copies that one.",
+    "what": [
+      "02149B:BetterSkystoneCastle.esp"
+    ]
   }
 ]

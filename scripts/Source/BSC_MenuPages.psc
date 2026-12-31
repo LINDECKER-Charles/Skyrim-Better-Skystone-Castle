@@ -176,7 +176,7 @@ Function Collections(BSC_ConfigMenu akMenu) Global
 	If Vaults[0]
 		String[] Parts = PartTitles()
 		While Index < Vaults.Length && Index < Parts.Length
-			AddSum(akMenu, Parts[Index], BSC_Tally.Of(Vaults[Index] as BSC_CollectionVault), "In the Deep Armory. The register of this part places every piece you carry, and shows what is missing.")
+			AddVault(akMenu, Parts[Index], Vaults[Index] as BSC_CollectionVault, "In the Deep Armory. The register of this part places every piece you carry, and shows what is missing.")
 			Index += 1
 		EndWhile
 	EndIf
@@ -203,14 +203,17 @@ Function Collections(BSC_ConfigMenu akMenu) Global
 	Form[] Patches = Works.KnownPatches()
 	String[] Files
 	Int MapRank = BSC_Tally.MapRank()
+	Int CheeseRank = BSC_Tally.CheeseRank()
 	While Index < Names.Length
 		BSC_CollectionVault Vault = Patches[Index] as BSC_CollectionVault
 		If Index == MapRank
 			; its own part comes below
 		ElseIf !Known
 			AddCounting(akMenu, Names[Index])
+		ElseIf Vault && Index == CheeseRank
+			AddVault(akMenu, Names[Index], Vault, "In the cheese cellar of the crafting wing, through the kitchen. The register by its door shelves every cheese you carry, and shows what is missing. The Register of the Whole Hall does it too.")
 		ElseIf Vault
-			AddSum(akMenu, Names[Index], BSC_Tally.Of(Vault), "In the Collection Hall. The register beside its chest places every piece you carry for it, and shows what is missing. The Register of the Whole Hall does it for all the collections at once.")
+			AddVault(akMenu, Names[Index], Vault, "In the Collection Hall. The register beside its chest places every piece you carry for it, and shows what is missing. The Register of the Whole Hall does it for all the collections at once.")
 		Else
 			If !Files
 				Files = BSC_Tally.PatchNames() ; not for a player who has them all: the page opens at once
@@ -502,6 +505,16 @@ Function AddSum(BSC_ConfigMenu akMenu, String asText, Int[] aiSum, String asAbou
 		AddCounting(akMenu, asText)
 	Else
 		akMenu.AddLine(asText, aiSum[0] + " of " + aiSum[1], asAbout)
+	EndIf
+EndFunction
+
+; The line of one vault, read straight from it: a page of every collection makes no sum of each, and opens at once.
+Function AddVault(BSC_ConfigMenu akMenu, String asText, BSC_CollectionVault akVault, String asAbout) Global
+	Int Held = akVault.KnownHeld()
+	If Held < 0
+		AddCounting(akMenu, asText)
+	Else
+		akMenu.AddLine(asText, Held + " of " + akVault.KnownTotal(), asAbout)
 	EndIf
 EndFunction
 

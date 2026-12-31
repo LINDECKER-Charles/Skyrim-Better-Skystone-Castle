@@ -1,0 +1,11 @@
+FormKey: 0009B7:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_Hint_000842
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A whole one lies in the Jarl's Longhouse, in Falkreath. The general store there sometimes sells it.
+Name:
+  TargetLanguage: English
+  Value: Sprucebark Cheese
+INAM: 0x00000000
+Flags:
+- MessageBox

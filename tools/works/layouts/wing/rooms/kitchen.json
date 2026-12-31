@@ -1,0 +1,1377 @@
+{
+ "key": "kitchen",
+ "pieces": [
+  {
+   "key": "hearth",
+   "base": "057596:Skyrim.esm",
+   "at": [
+    7200,
+    9652.0,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    180
+   ],
+   "scale": 1.25
+  },
+  {
+   "key": "hearthFire",
+   "base": "035F4A:Skyrim.esm",
+   "at": [
+    7200,
+    9652.0,
+    90.0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": 0.8
+  },
+  {
+   "key": "hearthGlow",
+   "base": "02EB0E:Skyrim.esm",
+   "at": [
+    7200,
+    9652.0,
+    106.0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": 0.55
+  },
+  {
+   "key": "hearthLight",
+   "base": "0A56A9:Skyrim.esm",
+   "at": [
+    7200,
+    9692.0,
+    160.0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "radius": 150
+  },
+  {
+   "key": "roastSpit",
+   "base": "035F50:Skyrim.esm",
+   "at": [
+    7200,
+    9652.0,
+    90.0
+   ],
+   "turn": [
+    0,
+    0,
+    90
+   ],
+   "scale": 0.6
+  },
+  {
+   "key": "roast",
+   "base": "meshes\\clutter\\sovngarde\\sovroastoxleg01.nif",
+   "at": [
+    7200,
+    9652.0,
+    146.0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": 0.8
+  },
+  {
+   "key": "potFire",
+   "base": "meshes\\clutter\\woodfires\\campfire01off.nif",
+   "at": [
+    7200,
+    9774.4,
+    0.85
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": 0.4
+  },
+  {
+   "key": "potFlames",
+   "base": "033DA9:Skyrim.esm",
+   "at": [
+    7200,
+    9774.4,
+    2
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": 0.24
+  },
+  {
+   "key": "potSpit",
+   "base": "035F50:Skyrim.esm",
+   "at": [
+    7200,
+    9774.4,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "key": "potLight",
+   "base": "0CD065:Skyrim.esm",
+   "at": [
+    7200,
+    9774.4,
+    50
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "shelfS",
+   "base": "0C29DB:Skyrim.esm",
+   "at": [
+    7752.0,
+    9590.0,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    180
+   ]
+  },
+  {
+   "key": "shelfS1p0",
+   "base": "meshes\\clutter\\dining set\\basicwoodenplate01.nif",
+   "at": [
+    7763.0,
+    9586.0,
+    61
+   ],
+   "turn": [
+    0,
+    0,
+    180
+   ]
+  },
+  {
+   "key": "shelfS1p1",
+   "base": "meshes\\clutter\\dining set\\basicwoodenplate01.nif",
+   "at": [
+    7763.0,
+    9586.0,
+    65
+   ],
+   "turn": [
+    0,
+    0,
+    180
+   ]
+  },
+  {
+   "key": "shelfS1p2",
+   "base": "meshes\\clutter\\dining set\\basicwoodenplate01.nif",
+   "at": [
+    7763.0,
+    9586.0,
+    69
+   ],
+   "turn": [
+    0,
+    0,
+    180
+   ]
+  },
+  {
+   "key": "shelfS1w",
+   "base": "meshes\\clutter\\food\\cheesewedge01.nif",
+   "at": [
+    7732.0,
+    9586.0,
+    61
+   ],
+   "turn": [
+    0,
+    0,
+    210
+   ]
+  },
+  {
+   "key": "shelfS2p0",
+   "base": "meshes\\clutter\\glazedbowl01.nif",
+   "at": [
+    7774.0,
+    9587.0,
+    104
+   ],
+   "turn": [
+    0,
+    0,
+    180
+   ]
+  },
+  {
+   "key": "shelfS2p1",
+   "base": "meshes\\clutter\\glazedbowl02.nif",
+   "at": [
+    7750.0,
+    9587.0,
+    104
+   ],
+   "turn": [
+    0,
+    0,
+    180
+   ]
+  },
+  {
+   "key": "shelfS2p2",
+   "base": "meshes\\clutter\\glazedjugsmall01.nif",
+   "at": [
+    7727.0,
+    9587.0,
+    104
+   ],
+   "turn": [
+    0,
+    0,
+    180
+   ]
+  },
+  {
+   "key": "shelfS3p0",
+   "base": "meshes\\clutter\\glazedjuglarge01.nif",
+   "at": [
+    7774.0,
+    9587.0,
+    146
+   ],
+   "turn": [
+    0,
+    0,
+    180
+   ]
+  },
+  {
+   "key": "shelfS3p1",
+   "base": "meshes\\clutter\\glazedpot02.nif",
+   "at": [
+    7752.0,
+    9587.0,
+    146
+   ],
+   "turn": [
+    0,
+    0,
+    180
+   ]
+  },
+  {
+   "key": "shelfS3p2",
+   "base": "meshes\\clutter\\glazedpot01.nif",
+   "at": [
+    7730.0,
+    9587.0,
+    146
+   ],
+   "turn": [
+    0,
+    0,
+    180
+   ]
+  },
+  {
+   "key": "shelfS0p0",
+   "base": "meshes\\clutter\\food\\cheesewheel01a.nif",
+   "at": [
+    7772.0,
+    9588.0,
+    16
+   ],
+   "turn": [
+    0,
+    0,
+    180
+   ]
+  },
+  {
+   "key": "shelfS0p1",
+   "base": "meshes\\clutter\\food\\cheesewheel01a.nif",
+   "at": [
+    7734.0,
+    9588.0,
+    16
+   ],
+   "turn": [
+    0,
+    0,
+    210
+   ]
+  },
+  {
+   "key": "basketS",
+   "base": "meshes\\clutter\\basket04.nif",
+   "at": [
+    7545,
+    9594,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    30
+   ]
+  },
+  {
+   "key": "basketSveg1",
+   "base": "meshes\\plants\\cabbage01.nif",
+   "at": [
+    7545,
+    9594,
+    11
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "prep1",
+   "base": "101E97:Skyrim.esm",
+   "at": [
+    7010.0,
+    9676.0,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    270
+   ]
+  },
+  {
+   "key": "prep2",
+   "base": "101E97:Skyrim.esm",
+   "at": [
+    7010.0,
+    9812.0,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    270
+   ]
+  },
+  {
+   "key": "herbShelf",
+   "base": "0C4BE3:Skyrim.esm",
+   "at": [
+    6944,
+    9744,
+    80
+   ],
+   "turn": [
+    0,
+    0,
+    270
+   ]
+  },
+  {
+   "key": "hang1",
+   "base": "meshes\\clutter\\deadanimals\\hangingrabbit01.nif",
+   "at": [
+    6976.3,
+    9726.6,
+    198.4
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "hang2",
+   "base": "meshes\\plants\\hangingfrostmirriam01.nif",
+   "at": [
+    6962.3,
+    9744.5,
+    201.1
+   ],
+   "turn": [
+    0,
+    0,
+    270
+   ]
+  },
+  {
+   "key": "hang3",
+   "base": "meshes\\plants\\hanginggarlicbraid01.nif",
+   "at": [
+    6962.0,
+    9775.7,
+    209.3
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "hang4",
+   "base": "meshes\\clutter\\deadanimals\\hangingpheasant02.nif",
+   "at": [
+    6980.5,
+    9807.1,
+    205.0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "topPlank",
+   "base": "meshes\\clutter\\dining set\\basicwoodenplate01.nif",
+   "at": [
+    7012.0,
+    9648.0,
+    63
+   ],
+   "turn": [
+    0,
+    0,
+    270
+   ]
+  },
+  {
+   "key": "topBeef",
+   "base": "meshes\\clutter\\ingredients\\beefmeat.nif",
+   "at": [
+    7012.0,
+    9646.0,
+    66
+   ],
+   "turn": [
+    0,
+    0,
+    290
+   ]
+  },
+  {
+   "key": "topKnife",
+   "base": "meshes\\clutter\\dining set\\basicknife01.nif",
+   "at": [
+    7016.0,
+    9674.0,
+    64
+   ],
+   "turn": [
+    0,
+    0,
+    350
+   ]
+  },
+  {
+   "key": "topBowl",
+   "base": "meshes\\clutter\\glazedbowl02.nif",
+   "at": [
+    7008.0,
+    9704.0,
+    63
+   ],
+   "turn": [
+    0,
+    0,
+    270
+   ]
+  },
+  {
+   "key": "topPotato1",
+   "base": "meshes\\plants\\potato01.nif",
+   "at": [
+    7010.0,
+    9702.0,
+    75
+   ],
+   "turn": [
+    0,
+    0,
+    300
+   ]
+  },
+  {
+   "key": "topPotato2",
+   "base": "meshes\\plants\\potato01.nif",
+   "at": [
+    7005.0,
+    9708.0,
+    76
+   ],
+   "turn": [
+    0,
+    0,
+    30
+   ]
+  },
+  {
+   "key": "topLeek1",
+   "base": "meshes\\plants\\leek01.nif",
+   "at": [
+    7018.0,
+    9744.0,
+    68.65
+   ],
+   "turn": [
+    90,
+    0,
+    270
+   ]
+  },
+  {
+   "key": "topLeek2",
+   "base": "meshes\\plants\\leek01.nif",
+   "at": [
+    7004.0,
+    9744.0,
+    68.75
+   ],
+   "turn": [
+    90,
+    0,
+    285
+   ]
+  },
+  {
+   "key": "topCabbage",
+   "base": "meshes\\plants\\cabbage01.nif",
+   "at": [
+    7010.0,
+    9770.0,
+    73
+   ],
+   "turn": [
+    0,
+    0,
+    270
+   ]
+  },
+  {
+   "key": "topIron",
+   "base": "meshes\\clutter\\kitchen\\castironpotmedium01.nif",
+   "at": [
+    7010.0,
+    9802.0,
+    63
+   ],
+   "turn": [
+    0,
+    0,
+    270
+   ]
+  },
+  {
+   "key": "topSalmon",
+   "base": "meshes\\clutter\\dining set\\basicwoodenplate01.nif",
+   "at": [
+    7012.0,
+    9836.0,
+    63
+   ],
+   "turn": [
+    0,
+    0,
+    270
+   ]
+  },
+  {
+   "key": "topSalmon2",
+   "base": "meshes\\clutter\\deadanimals\\salmonmeat01.nif",
+   "at": [
+    7012.0,
+    9832.0,
+    66
+   ],
+   "turn": [
+    0,
+    0,
+    270
+   ]
+  },
+  {
+   "key": "topSalmon3",
+   "base": "meshes\\clutter\\deadanimals\\salmonmeat01.nif",
+   "at": [
+    7013.0,
+    9840.0,
+    66
+   ],
+   "turn": [
+    0,
+    0,
+    310
+   ]
+  },
+  {
+   "key": "topJug",
+   "base": "meshes\\clutter\\glazedjuglarge01.nif",
+   "at": [
+    7004.0,
+    9862.0,
+    63
+   ],
+   "turn": [
+    0,
+    0,
+    270
+   ]
+  },
+  {
+   "key": "topBread",
+   "base": "meshes\\clutter\\food\\bread01a.nif",
+   "at": [
+    7006.0,
+    9622.0,
+    63
+   ],
+   "turn": [
+    0,
+    0,
+    330
+   ]
+  },
+  {
+   "key": "barEnd",
+   "base": "02702C:Skyrim.esm",
+   "at": [
+    7745,
+    10144,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "bar1",
+   "base": "02702E:Skyrim.esm",
+   "at": [
+    7745,
+    10144,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "bar2",
+   "base": "02702E:Skyrim.esm",
+   "at": [
+    7745,
+    10208,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "barCandle",
+   "base": "01F24A:Skyrim.esm",
+   "at": [
+    7724,
+    10128,
+    78
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "barCandleLight",
+   "base": "0B9BE7:Skyrim.esm",
+   "at": [
+    7724,
+    10128,
+    112
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "barMug1",
+   "base": "meshes\\clutter\\ingredients\\mead01.nif",
+   "at": [
+    7729,
+    10226,
+    78
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "barPlate",
+   "base": "meshes\\clutter\\dining set\\basicwoodenplate01.nif",
+   "at": [
+    7755,
+    10124,
+    78
+   ],
+   "turn": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "key": "barBread",
+   "base": "meshes\\clutter\\food\\bread01b.nif",
+   "at": [
+    7755,
+    10122,
+    81
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "backShelf",
+   "base": "0C4BE3:Skyrim.esm",
+   "at": [
+    7904.0,
+    10208.0,
+    70
+   ],
+   "turn": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "key": "backShelf0",
+   "base": "meshes\\clutter\\wine\\winebottle01b.nif",
+   "at": [
+    7884.0,
+    10264.0,
+    202
+   ],
+   "turn": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "key": "backShelf1",
+   "base": "meshes\\clutter\\wine\\winebottle02b.nif",
+   "at": [
+    7884.0,
+    10244.0,
+    202
+   ],
+   "turn": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "key": "backShelf2",
+   "base": "meshes\\clutter\\glazedjugsmall01.nif",
+   "at": [
+    7884.0,
+    10214.0,
+    202
+   ],
+   "turn": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "key": "backShelf3",
+   "base": "meshes\\clutter\\ingredients\\mead01.nif",
+   "at": [
+    7884.0,
+    10194.0,
+    202
+   ],
+   "turn": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "key": "backShelf4",
+   "base": "meshes\\clutter\\ingredients\\mead01.nif",
+   "at": [
+    7884.0,
+    10182.0,
+    202
+   ],
+   "turn": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "key": "backShelf5",
+   "base": "meshes\\clutter\\glazedjuglarge01.nif",
+   "at": [
+    7884.0,
+    10154.0,
+    202
+   ],
+   "turn": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "key": "backShelf6",
+   "base": "meshes\\clutter\\wine\\winebottle02b.nif",
+   "at": [
+    7884.0,
+    10136.0,
+    202
+   ],
+   "turn": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "key": "barrelN",
+   "base": "10C0E3:Skyrim.esm",
+   "at": [
+    7668,
+    10368,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "kegN",
+   "base": "01E3A3:Skyrim.esm",
+   "at": [
+    7668,
+    10372,
+    80
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "drinkShelf",
+   "base": "0C4BE5:Skyrim.esm",
+   "at": [
+    7578.0,
+    10464.0,
+    70
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "drinkShelf0",
+   "base": "meshes\\clutter\\wine\\winebottle02b.nif",
+   "at": [
+    7542.0,
+    10444.0,
+    201
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "drinkShelf1",
+   "base": "meshes\\clutter\\wine\\winebottle01b.nif",
+   "at": [
+    7556.0,
+    10444.0,
+    201
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "drinkShelf2",
+   "base": "meshes\\clutter\\glazedjugsmall01.nif",
+   "at": [
+    7572.0,
+    10444.0,
+    201
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "drinkShelf3",
+   "base": "meshes\\clutter\\wine\\winebottle01b.nif",
+   "at": [
+    7590.0,
+    10444.0,
+    201
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "drinkShelf4",
+   "base": "meshes\\clutter\\wine\\winebottle02b.nif",
+   "at": [
+    7606.0,
+    10444.0,
+    201
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "drinkShelf5",
+   "base": "meshes\\clutter\\wine\\winebottle02b.nif",
+   "at": [
+    7618.0,
+    10444.0,
+    201
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "cheeseBarrel",
+   "base": "10C0E3:Skyrim.esm",
+   "at": [
+    7420,
+    10320,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "cheese0",
+   "base": "meshes\\clutter\\food\\cheesewheel01a.nif",
+   "at": [
+    7420,
+    10320,
+    78.5
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "cheese1",
+   "base": "meshes\\clutter\\food\\cheesewheel01a.nif",
+   "at": [
+    7421,
+    10319,
+    94.5
+   ],
+   "turn": [
+    0,
+    0,
+    25
+   ]
+  },
+  {
+   "key": "ringSW",
+   "base": "038B0B:Skyrim.esm",
+   "at": [
+    7140,
+    9900,
+    411
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "ringSE",
+   "base": "038B0B:Skyrim.esm",
+   "at": [
+    7680,
+    9728,
+    411
+   ],
+   "turn": [
+    0,
+    0,
+    45
+   ]
+  },
+  {
+   "key": "chandelierNE",
+   "base": "024F20:Skyrim.esm",
+   "at": [
+    7680,
+    10240,
+    388
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "chandelierLightNE",
+   "base": "02EE05:Skyrim.esm",
+   "at": [
+    7680,
+    10240,
+    358
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "radius": 200
+  },
+  {
+   "key": "chandelierNW",
+   "base": "024F20:Skyrim.esm",
+   "at": [
+    7168,
+    10240,
+    388
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "chandelierLightNW",
+   "base": "02EE05:Skyrim.esm",
+   "at": [
+    7168,
+    10240,
+    358
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "radius": 200
+  },
+  {
+   "key": "ringSW0",
+   "base": "meshes\\clutter\\deadanimals\\hangingrabbit01.nif",
+   "at": [
+    7125.7,
+    9902.9,
+    401.9
+   ],
+   "turn": [
+    0,
+    0,
+    180
+   ]
+  },
+  {
+   "key": "ringSW1",
+   "base": "meshes\\clutter\\deadanimals\\hangingpheasant02.nif",
+   "at": [
+    7156.5,
+    9911.8,
+    408.5
+   ],
+   "turn": [
+    0,
+    0,
+    300
+   ]
+  },
+  {
+   "key": "ringSW2",
+   "base": "meshes\\plants\\hangingelvesear01.nif",
+   "at": [
+    7125.8,
+    9891.4,
+    397.9
+   ],
+   "turn": [
+    0,
+    0,
+    60
+   ]
+  },
+  {
+   "key": "ringSE0",
+   "base": "meshes\\clutter\\deadanimals\\hangingrabbit01.nif",
+   "at": [
+    7665.7,
+    9730.9,
+    401.9
+   ],
+   "turn": [
+    0,
+    0,
+    180
+   ]
+  },
+  {
+   "key": "ringSE1",
+   "base": "meshes\\clutter\\deadanimals\\hangingpheasant02.nif",
+   "at": [
+    7696.5,
+    9739.8,
+    408.5
+   ],
+   "turn": [
+    0,
+    0,
+    300
+   ]
+  },
+  {
+   "key": "ringSE2",
+   "base": "meshes\\plants\\hangingelvesear01.nif",
+   "at": [
+    7665.8,
+    9719.4,
+    397.9
+   ],
+   "turn": [
+    0,
+    0,
+    60
+   ]
+  },
+  {
+   "key": "sackHearth1",
+   "base": "meshes\\clutter\\containers\\miscsacklarge.nif",
+   "at": [
+    7340,
+    9606,
+    28
+   ],
+   "turn": [
+    0,
+    0,
+    10
+   ]
+  },
+  {
+   "key": "sackHearth2",
+   "base": "meshes\\clutter\\containers\\miscsack02small.nif",
+   "at": [
+    7336,
+    9660,
+    16
+   ],
+   "turn": [
+    0,
+    0,
+    80
+   ]
+  },
+  {
+   "key": "firewoodHearth",
+   "base": "0185B6:Skyrim.esm",
+   "at": [
+    7372,
+    9790,
+    1
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "rug",
+   "base": "0CE659:Skyrim.esm",
+   "at": [
+    7424,
+    9984,
+    1
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "bannerS",
+   "base": "078020:Skyrim.esm",
+   "at": [
+    7650,
+    9567,
+    500
+   ],
+   "turn": [
+    0,
+    0,
+    180
+   ],
+   "scale": 1.2
+  },
+  {
+   "key": "bannerN",
+   "base": "078020:Skyrim.esm",
+   "at": [
+    7690,
+    10401,
+    500
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1.2
+  },
+  {
+   "key": "bannerW",
+   "base": "078020:Skyrim.esm",
+   "at": [
+    7007,
+    9744,
+    500
+   ],
+   "turn": [
+    0,
+    0,
+    270
+   ],
+   "scale": 1.2
+  },
+  {
+   "key": "bannerE",
+   "base": "078020:Skyrim.esm",
+   "at": [
+    7841,
+    10208,
+    500
+   ],
+   "turn": [
+    0,
+    0,
+    90
+   ],
+   "scale": 1.2
+  },
+  {
+   "key": "wallBasketS",
+   "base": "0B9E20:Skyrim.esm",
+   "at": [
+    7422,
+    9557,
+    200
+   ],
+   "turn": [
+    0,
+    0,
+    180
+   ]
+  },
+  {
+   "key": "wallBasketW",
+   "base": "0B9E20:Skyrim.esm",
+   "at": [
+    6997,
+    9984,
+    210
+   ],
+   "turn": [
+    0,
+    0,
+    270
+   ]
+  }
+ ]
+}

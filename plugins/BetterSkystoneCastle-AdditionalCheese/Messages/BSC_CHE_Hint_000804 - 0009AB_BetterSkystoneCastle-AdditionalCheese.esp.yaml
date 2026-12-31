@@ -1,0 +1,11 @@
+FormKey: 0009AB:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_Hint_000804
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A whole one is in Jala's House, in Solitude. Food stalls and general goods of Solitude sell it too.
+Name:
+  TargetLanguage: English
+  Value: Legate's Stripe Cheese
+INAM: 0x00000000
+Flags:
+- MessageBox

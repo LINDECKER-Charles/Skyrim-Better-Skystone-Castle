@@ -1,0 +1,11 @@
+FormKey: 0009FC:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_Hint_00091D
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. The food stalls and general goods of Solitude sell it. None lies whole that I know of. In the cheese mod's menu, Cheesemonger's cellar makes sure they have one.
+Name:
+  TargetLanguage: English
+  Value: Holdfast Yellow
+INAM: 0x00000000
+Flags:
+- MessageBox

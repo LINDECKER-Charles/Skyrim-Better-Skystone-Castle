@@ -1,0 +1,26 @@
+FormKey: 000A6A:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_ACE_Cheese_danablu
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0008E1:AdditionalCheese.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-AdditionalCheese.esp
+ObjectBounds:
+  First: -11, -11, 0
+  Second: 11, 11, 11
+Name:
+  TargetLanguage: English
+  Value: Frostvein Blue
+Model:
+  File: additionalcheese\danablu.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

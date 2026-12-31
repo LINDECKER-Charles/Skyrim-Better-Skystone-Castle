@@ -1,0 +1,26 @@
+FormKey: 000A3E:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_ACE_Cheese_graukase
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0008B4:AdditionalCheese.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-AdditionalCheese.esp
+ObjectBounds:
+  First: -12, -9, 0
+  Second: 12, 7, 10
+Name:
+  TargetLanguage: English
+  Value: Greywater Cheese
+Model:
+  File: additionalcheese\graukase.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

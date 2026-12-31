@@ -1,0 +1,11 @@
+FormKey: 000A0B:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_Hint_00093B
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A whole one lies in Dragonsreach, in Whiterun. Khajiit caravans carry it too.
+Name:
+  TargetLanguage: English
+  Value: Flame-Crusted Cheese
+INAM: 0x00000000
+Flags:
+- MessageBox

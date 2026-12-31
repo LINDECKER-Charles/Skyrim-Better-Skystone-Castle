@@ -1,0 +1,11 @@
+FormKey: 0009BF:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_Hint_00085D
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A whole one is in Falion's House, in Morthal. The inns of the Pale also sell it now and then.
+Name:
+  TargetLanguage: English
+  Value: Snowfurrow Cheese
+INAM: 0x00000000
+Flags:
+- MessageBox

@@ -10,13 +10,17 @@ namespace CastleWorks;
 /// <param name="Title">The mod, as the player knows it.</param>
 /// <param name="Room">EditorID of the cell, a room of the main plugin.</param>
 /// <param name="Origin">Of the places below, in the cell: that of the rooms of <c>gallery.json</c>.</param>
+/// <param name="Where">The room, as the description of the patch names it.</param>
 /// <param name="Chest">Its foot.</param>
 /// <param name="Lectern">Foot of the lectern that the register lies on.</param>
 /// <param name="Supports">What the patch places under the pieces: pedestals, and whatever else is a record of the main plugin or of the game.</param>
 /// <param name="Pieces">Every item of the mod, once, in the order of the lists. The order may change from one version to the next, never the FormID of a piece.</param>
 sealed record CollectionLayout(string Patch, string Tag, string Title, CollectionLayout.Foot Chest, CollectionLayout.Foot Lectern, CollectionLayout.Stand[] Pieces, Layout.Piece[] Supports = null,
-    float[] Origin = null, string Room = "BSC_CollectionHall")
+    float[] Origin = null, string Room = CollectionLayout.Hall, string Where = "the Skystone Collection Hall")
 {
+    /// <summary>The room of the collections, whose glass templates the empty places take unless they are given those of theirs.</summary>
+    public const string Hall = "BSC_CollectionHall";
+
     /// <summary>The cell coordinates of the middle of the court.</summary>
     static readonly float[] Court = [24576, 8192, 8192];
 

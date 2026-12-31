@@ -4,5 +4,5 @@ ObjectBounds:
   First: -26, -25, 0
   Second: 26, 25, 36
 Model:
-  File: Clutter\Basket05.nif
+  File: clutter\basket05.nif
 Unused: 0x000000

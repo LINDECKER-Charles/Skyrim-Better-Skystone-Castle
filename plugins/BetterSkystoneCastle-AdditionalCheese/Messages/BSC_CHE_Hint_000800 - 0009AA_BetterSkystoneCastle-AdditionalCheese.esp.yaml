@@ -1,0 +1,11 @@
+FormKey: 0009AA:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_Hint_000800
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A whole one lies in the Temple of Mara, in Riften. Another is at the Riften market.
+Name:
+  TargetLanguage: English
+  Value: Sweetheart Cheese
+INAM: 0x00000000
+Flags:
+- MessageBox

@@ -1,0 +1,11 @@
+FormKey: 000A05:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_Hint_000931
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Whole ones lie at the markets of Whiterun, Solitude and Windhelm. Khajiit caravans carry it too.
+Name:
+  TargetLanguage: English
+  Value: Desert Stone Cheese
+INAM: 0x00000000
+Flags:
+- MessageBox

@@ -1,0 +1,11 @@
+FormKey: 0009F6:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_Hint_00090E
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A whole one is in Warmaiden's, in Whiterun. Merchants of Falkreath sell it too.
+Name:
+  TargetLanguage: English
+  Value: Wolfpelt Cheese
+INAM: 0x00000000
+Flags:
+- MessageBox

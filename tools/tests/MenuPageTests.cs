@@ -269,7 +269,7 @@ public class MenuPageTests
         Assert.All(game.Lines.Where(l => l.Kind == "text"), l => Assert.False(l.Grey, l.Text));
         Assert.Equal(
             ["Skystone Castle: Yours", "Sections built: 18 of 18", "Merchants hired: 6 of 6", $"People hired: {People.All.Count()} of {People.All.Count()}", "Guests staying: 10 of 10", "Followers housed: 20 of 20",
-                "Expedition: None under way", $"Theme: {Themes[0]}", "Elements owned: 30 of 30", "Unique items: 323 of 323", "Replicas: 6 of 6", "Books: 605 of 605", "Papers: 346 of 346", "Collections of other mods: 680 of 680", "Skyshards: 108 of 108", "Beds planted: 52 of 52"],
+                "Expedition: None under way", $"Theme: {Themes[0]}", "Elements owned: 30 of 30", "Unique items: 323 of 323", "Replicas: 6 of 6", "Books: 605 of 605", "Papers: 346 of 346", "Collections of other mods: 780 of 780", "Skyshards: 108 of 108", "Beds planted: 52 of 52"],
             game.Lines.Where(l => l.Kind == "text").Select(l => $"{l.Text}: {l.Value}"));
     }
 
@@ -557,7 +557,7 @@ public class MenuPageTests
         var game = Counted(full: false);
         ((MenuGame.Setting)game.Menu["PreviewAll"]).Value = 1;
         game.Open("Overview");
-        Assert.Equal("0 of 680", game.ValueOf("Collections of other mods"));
+        Assert.Equal("0 of 780", game.ValueOf("Collections of other mods"));
     }
 
     [Fact]

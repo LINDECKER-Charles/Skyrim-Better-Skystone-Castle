@@ -1,15 +1,16 @@
 # Crafting wing
 
-The **Skystone Crafting Wing** is a new area behind the double door at the back of the Skystone Armory, in the axis of its entrance. A central hall
-holds the sorting cart; six rooms around it each have their stations, their containers and a merchant. It replaces the
+The **Skystone Crafting Wing** is a new area behind the double door at the back of the Skystone Armory, in the axis of its entrance. A domed
+rotunda holds the sorting cart; a second one, to the west, is the enchanting tower; six vaulted rooms of different sizes open off them and
+off the halls, each with its stations, its containers and a merchant, and a cheese cellar opens off the kitchen. It replaces the
 [old workshop](#the-old-workshop) of the armory.
 
 The **door** is the load door of Castle Volkihar (`CasExFreeLgDoorLoad01`) in the wall made for it, under the arch where a fireplace stood.
 A large ruin brazier burns on each side and the castle's red shield hangs above, so that it is seen from the arrival point. Before, a
 small door stood on the west wall by the entrance: the bench of the castle is back there. In an older save, `BSC_Fixture` moves the
 door to its new place when the armory loads.
-The fireplace of the hub burns three log fires (`FXfireWithEmbersLogs01`), as the hall of Skystone Castle does; the braziers of the forge burn inside their bowl.
-The gold claws on Hearthfire pedestals are gone from the hub and the treasury. Not tested in game.
+The kitchen cooks over an arched hearth of Solitude with a spit; the smithy has its own hearth on the east wall, where log fires burn
+(`FXfireWithEmbersLogs01`), as in the hall of Skystone Castle; the braziers of the forge burn inside their bowl. Not tested in game.
 
 **Drop everything into the sorting cart and close it: each item goes to the container that keeps its kind.**
 
@@ -17,18 +18,28 @@ Requires [SKSE64](mods/skse64.md). Not tested in game yet.
 
 ## Rooms
 
-| Room | Stations | Containers | Merchant |
-|---|---|---|---|
-| Enchanting (blue banners, west) | Arcane enchanter, staff enchanter | Soul Gems, Enchanted Weapons, Enchanted Armor, Enchanted Clothing and Jewelry, Staves, Scrolls, one bookcase of spell tomes per school (Alteration, Conjuration, Destruction, Illusion, Restoration), Other Spell Tomes | Ilmarwen, spells and soul gems |
-| Alchemy (green, west) | Alchemy lab | Ingredients, Healing, Magicka, Stamina and Other Potions, Poisons, Recipes | Thalorin, apothecary |
-| Smithy (red, east) | Forge, smelter, tanning rack, anvil, wood chopping block | Ingots, Ores and Scrap Metal, Leather and Hides, Bones, Scales and Tusks, Building Materials | Gorzhak, blacksmith |
-| Armory (black, east) | Workbench, grindstone | One-Handed Weapons, Two-Handed Weapons, Bows and Crossbows, Arrows and Bolts, Light Armor, Heavy Armor, Shields | Cassida, weapons, armor and arrows |
-| Kitchen (dark red, north) | Cooking pot, oven | Cooking Ingredients, Prepared Meals, Drinks | Hrodvar, food and drinks |
-| Treasury and library (blue, north) | - | Gems, Jewelry, Clothing, Books and Notes, Keys and Tools, Miscellaneous | Mirabeth, general goods and jewelry |
+The wing was [rebuilt](#the-rebuild-of-the-wing) after 1.0.1: the hub was large and empty, the rooms small and crowded, and the alchemy lab and the
+enchanter stood in the middle of their rooms. Each room now has the shape its trade needs, its stations stand against a wall or in a bay of
+their own, and its containers line the walls, facing into the room.
+
+| Room | Shape | Stations | Containers | Merchant |
+|---|---|---|---|---|
+| Sorting (middle) | Domed rotunda with a balcony ring, the cart in the middle | - | The sorting cart | - |
+| Enchanting (blue, west) | Domed rotunda, like the sorting hall, with two dead-end niches | Arcane enchanter, staff enchanter | Soul Gems, Enchanted Weapons, Enchanted Armor, Enchanted Clothing and Jewelry, Staves, Scrolls, one bookcase of spell tomes per school (Alteration, Conjuration, Destruction, Illusion, Restoration), Other Spell Tomes | Ilmarwen, spells and soul gems |
+| Alchemy (green, north-west) | Vaulted, 3 bays by 2 | Alchemy lab | Ingredients, Healing, Magicka, Stamina and Other Potions, Poisons, Recipes | Thalorin, apothecary |
+| Kitchen (dark red, north) | Vaulted, 2 by 2, the hearth on its south wall | Cooking pot, oven | Cooking Ingredients, Prepared Meals, Drinks | Hrodvar, food and drinks |
+| Cheese cellar (north, through the kitchen) | Vaulted, 2 by 2, racks along the walls | - | The 100 cheeses of [Additional Cheese](mods/additional-cheese.md), with its patch | - |
+| Treasury and library (blue, north) | Vaulted, 3 by 3 | - | Gems, Jewelry, Clothing, Books and Notes, Keys and Tools, Miscellaneous | Mirabeth, general goods and jewelry |
+| Smithy (red, east) | Vaulted, 3 by 3, the hearth on its east wall | Forge, smelter, tanning rack, anvil, wood chopping block | Ingots, Ores and Scrap Metal, Leather and Hides, Bones, Scales and Tusks, Building Materials | Gorzhak, blacksmith |
+| Armory (black, north-east) | Vaulted gallery, 4 bays by 2 | Workbench, grindstone | One-Handed Weapons, Two-Handed Weapons, Bows and Crossbows, Arrows and Bolts, Light Armor, Heavy Armor, Shields | Cassida, weapons, armor and arrows |
+
+The walls are the Dawnguard kit of Castle Volkihar, as before. The rooms and their dressing are written by `WingWriter` from
+`tools/works/layouts/wing/` (`shell.json` for the walls, `rooms/<room>.json` for each room, `refit.json` for the containers, stations, registers
+and merchants that keep their FormIDs): see [`tools/works`](../tools/works/README.md).
 
 ## In game
 
-- **Sorting cart**: in the middle of the hub, it can be walked around. Sorting starts when it is closed, and a message gives the number of
+- **Sorting cart**: in the middle of the sorting rotunda, it can be walked around. Sorting starts when it is closed, and a message gives the number of
   items. The cart cannot be opened while it works. While it does, [a few goods rise out of the heap](#what-shows-while-it-sorts).
 - **Containers** show what they hold, so that nobody has to read their name: swords in a basket, red potions on a shelf, a rack of
   staves, crates of ore. They are ordinary containers with no respawn flag, and can be filled and emptied by hand. What they show is
@@ -39,6 +50,10 @@ Requires [SKSE64](mods/skse64.md). Not tested in game yet.
   what is left to its containers. The stations themselves only see what the player carries.
   Every piece of those kinds that the player carries goes back, not only what was lent. Gold is never taken. A stolen material stays stolen in
   both directions: up to 1.0.1, handing it over made it clean.
+- **Fence**: Zhan'dari keeps to the clerk's table of the sorting rotunda, south-east. For 1,000 gold, every stolen piece in the bins of the
+  sorting cart and in the player's packs comes back clean, with its enchantment, temper and count. Worn pieces are taken off. When nothing is
+  stolen he says so and takes nothing; a player who cannot pay keeps everything as it was. He refuses while the cart sorts. A piece the game
+  will not let go of, such as a quest item, goes back stolen, and he says how many. See [How the fence works](#how-the-fence-works).
 - **Books**: the register of the [Great Library](BOOKS.md) takes the papers and books of *Books and Notes* and of the recipes, with the copies in excess for its spare books. From the bookcases of spell tomes it only takes one of each title that it misses.
 - **Merchants** are [hired](CASTLE-WORKS.md#merchants-of-the-crafting-wing) with the contract on their counter. They trade at any hour. Their stock uses the vanilla merchant lists, chosen for the room: ingots, ores and leather at the
   smithy; weapons, armor and arrows at the armory; tomes, scrolls, soul gems, robes and staves at the enchanter; raw and cooked food at the
@@ -66,6 +81,22 @@ The workshop of the armory (main hall and three alcoves) becomes a weapon hall, 
 
 In a save where the armory was already visited, the game may keep the old stations visible. Not tested.
 
+## The rebuild of the wing
+
+A save made in the wing of 1.0.1 or before meets new walls. What it keeps:
+
+- **Containers, stations, registers and merchants** keep their FormIDs and what they hold. Each stands on its marker and `BSC_Fixture`
+  brings it there, as before.
+- **What lay about** (a sword dropped on the floor, a potion left on a table of the old rooms) may now be in a wall or over the void.
+  [`BSC_WingMove`](../scripts/Source/BSC_WingMove.psc) carries it, once, to one place by the entrance of the sorting hall, and tells the player.
+  A player who saved inside is first moved to that entrance.
+- **The decoration themes do not dress the wing yet**: their pieces were drawn for the old rooms and were taken out. An element bought for the
+  wing shows nothing there until they are laid again.
+- **Empty places of the cheese cellar** copy the glass of two templates of the wing (`BSC_WingPlainTemplateRef`, `BSC_WingGlassTemplateRef`),
+  not those of the Collection Hall, which are not loaded here.
+
+Not tested in game.
+
 ## How sorting works
 
 [`BSC_SortChest`](../scripts/Source/BSC_SortChest.psc) holds a table of rules in four parallel arrays: form type, trait,
@@ -87,6 +118,20 @@ A piece that a container drops belongs to that container, and so it was stolen o
 weapons and armor this way. Each piece now goes back to nobody before it is stored, unless a person or a faction owns it: stolen gear
 stays stolen. The first time the cart is there with a later version, it cleans the gear of its bins once, in the bins where it is. A marked
 piece the player has taken out of the wing is cleaned by putting it in the cart once. Not tested in game yet.
+
+## How the fence works
+
+[`BSC_Fence`](../scripts/Source/BSC_Fence.psc) is on the placed NPC; talking to him opens a menu, as with the waitresses. It reads the bins
+from the cart's `RuleBins` and `OtherBin` at each visit, so a bin added later is cleaned too, and each bin once. For each source in turn,
+the bins and then the player, `RemoveAllStolenItems` moves the stolen pieces into `BSC_FenceHoldRef`, a chest under the floor. Each piece is
+then let go of on its own, loses its owner, person or faction, and goes back to its source as a reference, so that what it carries stays with it.
+A piece the game does not let go of goes back as it was. The price is taken at the end, and only if a piece came out clean.
+
+- **The gold is checked first**: nothing moves for a player who cannot pay.
+- **A visit cut short** by a loaded game leaves pieces in the hold: the next visit gives them back, stolen, to where they came from.
+- **Fee**: the property `Fee` of `BSC_FenceRef`, written from `tools/works/layouts/wing/fence.json`. It does not follow the
+  [price level](CASTLE-WORKS.md), as other repeated services.
+- **He stays at his post** (`DefaultStayAtEditorLocation`): out of the paths and out of the squares where `BSC_WingMove` lays things.
 
 ## What shows while it sorts
 
@@ -116,12 +161,15 @@ The cooking pot of the game hangs 42 units in front of its own origin, where the
 (`Spit01`) goes through its hook: move the four together. The hearth is the campfire of the game (`Campfire01Off`) at 0.4, the size of the pot; the flames, at 0.24, end
 under the soup.
 
-The recipe `HubFloor` replaces the floor of the middle of the hub. The piece of the base game is one solid block: an invisible wall that kept the player
-away from the sorting chest.
+The recipe `HubFloor` replaces the middle floor piece of the kit, which in the base game is one solid block: an invisible wall that kept the player
+away from the sorting chest of the old hub. Two of them remain, in the library and in the smithy.
 
 ## Limits
 
 - The show of the sorting was never seen in game: its script was only simulated, and its goods drawn.
+- The fence was only simulated (`tools/tests/FenceScriptTests.cs`). To check in game: that `RemoveAllStolenItems` takes the stolen pieces
+  out of a container as it does out of the player; what happens to a stolen quest item; that worn pieces come off and their favorites are
+  lost; that a stack comes back whole; that a faction owner goes as well as a person.
 - Not tested in game: the look was only checked in renders and by [`tools/scenery`](../tools/scenery/README.md), which finds the pieces that float, show their back or cannot be reached, and the rules were only simulated over the 9,197 items (378 keys included) of the game and Skystone Castle. [`tools/test.ps1`](WORKFLOW.md#tests) replays them and checks where 32 known items land.
 - The navigation mesh is written by [`tools/navmesh`](../tools/navmesh/README.md): followers can come in, and a merchant who was moved walks back to their counter. Not seen in game yet.
 - The sorting cart is separate from [General Stores](mods/general-stores.md), whose home patch may add a chest to the armory. Neither feeds
@@ -150,9 +198,14 @@ A container stands on an `XMarkerHeading` it is linked to. A save keeps a contai
 | `BSC_ShowCart_Closing`, `BSC_ClosingLid`, `BSC_ClosingCover` | The sound that ends a show, whose number is the one of the place plus `10` (`0F0350` for the cart), and the two that they play |
 | `BSC_Bin<Kind>`, `BSC_Bin<Kind>Ref` | A container and its placed reference |
 | `BSC_BooksShelf`, `BSC_BooksShelf<N>Ref` | The other bookcases of the library: the model of `BSC_BinBooks`, and `BSC_RegisterStand` that opens `BSC_BinBooksRef` |
-| `BSC_HubFloor` | Floor and ceiling of the middle of the hub |
+| `BSC_HubFloor` | Middle floor and ceiling piece of the kit, without the solid block of the base game |
+| `BSC_WingMove` | Carries once what lay about in the wing of 1.0.1 to the entrance of the sorting hall, `0F03C0` |
+| `BSC_WingPlainTemplateRef`, `BSC_WingGlassTemplateRef` | The two templates whose glass the empty places of the cheese cellar copy |
 | `BSC_Sort<Kind>` | Form lists used as filters |
 | `BSC_Register<Room>Ref`, `BSC_Lent<Room>` | Register, and the list of what it lent (empty in the plugin, filled during play) |
 | `BSC_Vendor<Room>`, `BSC_Stock<Room>Ref` | Vendor faction, and its stock chest under the floor |
+| `BSC_NpcFence`, `BSC_FenceRef` | The fence and where he stands, by the clerk's table of the sorting rotunda |
+| `BSC_FenceHold`, `BSC_FenceHoldRef` | The chest under the floor where the stolen pieces wait while he works |
+| `BSC_MenuFence`, `BSC_Fence<Message>` | His menu and what he says |
 
 **Never delete a container or the sorting cart in the Creation Kit**: the rules point to them. Move them instead.

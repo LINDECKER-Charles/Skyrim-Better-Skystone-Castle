@@ -1,0 +1,26 @@
+FormKey: 000B9A:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_ACE_Cheese_gaperon
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 000857:AdditionalCheese.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-AdditionalCheese.esp
+ObjectBounds:
+  First: -8, -8, 0
+  Second: 8, 8, 14
+Name:
+  TargetLanguage: English
+  Value: Giant's Toe Cheese
+Model:
+  File: additionalcheese\gaperon.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

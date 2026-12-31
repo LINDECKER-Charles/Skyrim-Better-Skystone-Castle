@@ -1,0 +1,26 @@
+FormKey: 000ABA:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_ACE_Cheese_mahon
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0008FC:AdditionalCheese.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-AdditionalCheese.esp
+ObjectBounds:
+  First: -12, -12, 0
+  Second: 12, 12, 9
+Name:
+  TargetLanguage: English
+  Value: East Empire Cushion
+Model:
+  File: additionalcheese\mahon.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

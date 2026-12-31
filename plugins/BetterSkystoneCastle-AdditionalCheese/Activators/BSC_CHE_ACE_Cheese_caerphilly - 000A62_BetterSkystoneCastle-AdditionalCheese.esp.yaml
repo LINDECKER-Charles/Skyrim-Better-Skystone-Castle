@@ -1,0 +1,26 @@
+FormKey: 000A62:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_ACE_Cheese_caerphilly
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0008BF:AdditionalCheese.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-AdditionalCheese.esp
+ObjectBounds:
+  First: -13, -13, 0
+  Second: 13, 13, 7
+Name:
+  TargetLanguage: English
+  Value: Miner's Crumble
+Model:
+  File: additionalcheese\caerphilly.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

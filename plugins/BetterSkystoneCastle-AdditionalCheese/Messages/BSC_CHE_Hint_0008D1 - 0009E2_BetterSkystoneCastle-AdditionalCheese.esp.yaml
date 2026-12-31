@@ -1,0 +1,11 @@
+FormKey: 0009E2:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_Hint_0008D1
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A whole one is in the cellar of the Frozen Hearth, in Winterhold, and one at the Solitude market.
+Name:
+  TargetLanguage: English
+  Value: Caramel Whey Block
+INAM: 0x00000000
+Flags:
+- MessageBox

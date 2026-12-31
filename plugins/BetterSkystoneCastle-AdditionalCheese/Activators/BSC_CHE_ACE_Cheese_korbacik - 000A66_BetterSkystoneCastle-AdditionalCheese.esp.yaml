@@ -1,0 +1,26 @@
+FormKey: 000A66:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_ACE_Cheese_korbacik
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 000919:AdditionalCheese.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-AdditionalCheese.esp
+ObjectBounds:
+  First: -12, -4, 0
+  Second: 12, 4, 2
+Name:
+  TargetLanguage: English
+  Value: Whipcord Cheese
+Model:
+  File: additionalcheese\korbacik.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

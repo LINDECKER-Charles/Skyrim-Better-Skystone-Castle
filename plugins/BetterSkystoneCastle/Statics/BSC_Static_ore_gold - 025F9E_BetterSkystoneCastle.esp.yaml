@@ -1,0 +1,5 @@
+FormKey: 025F9E:BetterSkystoneCastle.esp
+EditorID: BSC_Static_ore_gold
+Model:
+  File: dungeons\mines\ore\ore_gold.nif
+Unused: 0x000000

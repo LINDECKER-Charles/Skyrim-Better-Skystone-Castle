@@ -1,0 +1,12 @@
+FormKey: 02611F:BetterSkystoneCastle.esp
+EditorID: BSC_FenceHold
+ObjectBounds:
+  First: -48, -23, 0
+  Second: 48, 26, 49
+Name:
+  TargetLanguage: English
+  Value: Hold
+Model:
+  File: Clutter\Upperclass\UpperChest01.nif
+OpenSound: 03C86D:Skyrim.esm
+CloseSound: 03C870:Skyrim.esm

@@ -1,0 +1,11 @@
+FormKey: 0009F3:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_Hint_000904
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A southern cheese. None lies whole that I know of. Khajiit caravans carry it, and other merchants now and then import it. In the cheese mod's menu, Cheesemonger's cellar makes sure the caravans have one.
+Name:
+  TargetLanguage: English
+  Value: Alik'r Palm Wheel
+INAM: 0x00000000
+Flags:
+- MessageBox

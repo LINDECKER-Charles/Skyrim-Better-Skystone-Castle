@@ -1,0 +1,1705 @@
+{
+ "key": "library",
+ "pieces": [
+  {
+   "key": "bannerW1Post",
+   "base": "10967C:Skyrim.esm",
+   "at": [
+    7552.0,
+    10752.0,
+    470
+   ],
+   "turn": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "key": "bannerW1",
+   "base": "0D2031:Skyrim.esm",
+   "at": [
+    7552.0,
+    10752.0,
+    467
+   ],
+   "turn": [
+    0,
+    0,
+    180
+   ]
+  },
+  {
+   "key": "bannerW2Post",
+   "base": "10967C:Skyrim.esm",
+   "at": [
+    7552.0,
+    11264.0,
+    470
+   ],
+   "turn": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "key": "bannerW2",
+   "base": "0D2031:Skyrim.esm",
+   "at": [
+    7552.0,
+    11264.0,
+    467
+   ],
+   "turn": [
+    0,
+    0,
+    180
+   ]
+  },
+  {
+   "key": "bannerW3Post",
+   "base": "10967C:Skyrim.esm",
+   "at": [
+    7552.0,
+    11776.0,
+    470
+   ],
+   "turn": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "key": "bannerW3",
+   "base": "0D2031:Skyrim.esm",
+   "at": [
+    7552.0,
+    11776.0,
+    467
+   ],
+   "turn": [
+    0,
+    0,
+    180
+   ]
+  },
+  {
+   "key": "sconceW1",
+   "base": "05D6E4:Skyrim.esm",
+   "at": [
+    7505.0,
+    11008.0,
+    190
+   ],
+   "turn": [
+    0,
+    0,
+    180
+   ]
+  },
+  {
+   "key": "sconceW1Light",
+   "base": "088238:Skyrim.esm",
+   "at": [
+    7526.0,
+    11008.0,
+    208
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "sconceW2",
+   "base": "05D6E4:Skyrim.esm",
+   "at": [
+    7505.0,
+    11520.0,
+    190
+   ],
+   "turn": [
+    0,
+    0,
+    180
+   ]
+  },
+  {
+   "key": "sconceW2Light",
+   "base": "088238:Skyrim.esm",
+   "at": [
+    7526.0,
+    11520.0,
+    208
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "chandelierW",
+   "base": "05F21D:Skyrim.esm",
+   "at": [
+    7680,
+    11264,
+    301
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "chandelierWLight",
+   "base": "088238:Skyrim.esm",
+   "at": [
+    7680,
+    11264,
+    280
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "radius": 200
+  },
+  {
+   "key": "desk",
+   "base": "0D70ED:Skyrim.esm",
+   "at": [
+    7680,
+    11954,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "deskChair",
+   "base": "06B691:Skyrim.esm",
+   "at": [
+    7690,
+    11862,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "deskBook",
+   "base": "08ADAF:Skyrim.esm",
+   "at": [
+    7684,
+    11932,
+    63
+   ],
+   "turn": [
+    0,
+    0,
+    8
+   ]
+  },
+  {
+   "key": "deskBooks1",
+   "base": "meshes\\clutter\\books\\basicbook03.nif",
+   "at": [
+    7742,
+    11940,
+    63
+   ],
+   "turn": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "key": "deskBooks2",
+   "base": "meshes\\clutter\\books\\basicbook05a.nif",
+   "at": [
+    7743,
+    11940,
+    68
+   ],
+   "turn": [
+    0,
+    0,
+    84
+   ]
+  },
+  {
+   "key": "deskInk",
+   "base": "meshes\\clutter\\common\\inkwell01.nif",
+   "at": [
+    7718,
+    11920,
+    63
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "deskQuill",
+   "base": "meshes\\clutter\\common\\quill01.nif",
+   "at": [
+    7724,
+    11924,
+    64
+   ],
+   "turn": [
+    0,
+    0,
+    30
+   ]
+  },
+  {
+   "key": "deskParch",
+   "base": "meshes\\clutter\\quest\\tgparchment01.nif",
+   "at": [
+    7640,
+    11924,
+    63
+   ],
+   "turn": [
+    0,
+    0,
+    15
+   ]
+  },
+  {
+   "key": "deskShelf",
+   "base": "0C4BE5:Skyrim.esm",
+   "at": [
+    7680,
+    11999,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "shelfBook1",
+   "base": "meshes\\clutter\\books\\basicbook01.nif",
+   "at": [
+    7640,
+    11982,
+    131
+   ],
+   "turn": [
+    0,
+    90,
+    0
+   ]
+  },
+  {
+   "key": "shelfBook2",
+   "base": "meshes\\clutter\\books\\basicbook04a.nif",
+   "at": [
+    7652,
+    11982,
+    131
+   ],
+   "turn": [
+    0,
+    90,
+    0
+   ]
+  },
+  {
+   "key": "shelfBook3",
+   "base": "meshes\\clutter\\books\\basicbook06.nif",
+   "at": [
+    7664,
+    11982,
+    131
+   ],
+   "turn": [
+    0,
+    90,
+    0
+   ]
+  },
+  {
+   "key": "shelfBook4",
+   "base": "meshes\\clutter\\books\\basicbook07.nif",
+   "at": [
+    7676,
+    11982,
+    131
+   ],
+   "turn": [
+    0,
+    90,
+    0
+   ]
+  },
+  {
+   "key": "shelfBook5",
+   "base": "meshes\\clutter\\books\\basicbook03a.nif",
+   "at": [
+    7688,
+    11982,
+    131
+   ],
+   "turn": [
+    0,
+    90,
+    0
+   ]
+  },
+  {
+   "key": "shelfBook6",
+   "base": "meshes\\clutter\\books\\basicbook05a.nif",
+   "at": [
+    7700,
+    11982,
+    131
+   ],
+   "turn": [
+    0,
+    90,
+    0
+   ]
+  },
+  {
+   "key": "deskCandleFloor",
+   "base": "05F222:Skyrim.esm",
+   "at": [
+    7812,
+    11932,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "deskLight",
+   "base": "088238:Skyrim.esm",
+   "at": [
+    7800,
+    11908,
+    135
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "lectern",
+   "base": "0F4B4B:Skyrim.esm",
+   "at": [
+    8192,
+    11924,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "lecternBook",
+   "base": "08ADAF:Skyrim.esm",
+   "at": [
+    8192,
+    11922,
+    98.6
+   ],
+   "turn": [
+    -20,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "candelabraW",
+   "base": "05F222:Skyrim.esm",
+   "at": [
+    8087,
+    11934,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "candelabraE",
+   "base": "05F222:Skyrim.esm",
+   "at": [
+    8297,
+    11934,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "lecternLight",
+   "base": "088238:Skyrim.esm",
+   "at": [
+    8192,
+    11864,
+    160
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "bannerNMPost",
+   "base": "10967C:Skyrim.esm",
+   "at": [
+    8192,
+    11904,
+    470
+   ],
+   "turn": [
+    0,
+    0,
+    180
+   ]
+  },
+  {
+   "key": "bannerNM",
+   "base": "0D2031:Skyrim.esm",
+   "at": [
+    8192,
+    11904,
+    467
+   ],
+   "turn": [
+    0,
+    0,
+    270
+   ],
+   "scale": 1.35
+  },
+  {
+   "key": "scrollCase",
+   "base": "meshes\\clutter\\displaycases\\displaycaselgangled01.nif",
+   "at": [
+    7680,
+    10592,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    180
+   ]
+  },
+  {
+   "key": "scrollCase1",
+   "base": "048783:Skyrim.esm",
+   "at": [
+    7680.0,
+    10596.0,
+    62
+   ],
+   "turn": [
+    0,
+    0,
+    180
+   ],
+   "scale": 0.95
+  },
+  {
+   "key": "scrollCase2",
+   "base": "meshes\\clutter\\books\\basicbook04.nif",
+   "at": [
+    7650.0,
+    10590.0,
+    59.2
+   ],
+   "turn": [
+    12,
+    0,
+    180
+   ]
+  },
+  {
+   "key": "scrollCase3",
+   "base": "meshes\\clutter\\books\\basicbook01.nif",
+   "at": [
+    7712.0,
+    10590.0,
+    59.2
+   ],
+   "turn": [
+    12,
+    0,
+    180
+   ]
+  },
+  {
+   "key": "scrollCandleW",
+   "base": "05F222:Skyrim.esm",
+   "at": [
+    7570,
+    10596,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "scrollCandleE",
+   "base": "05F222:Skyrim.esm",
+   "at": [
+    7790,
+    10596,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "scrollLight",
+   "base": "088238:Skyrim.esm",
+   "at": [
+    7680,
+    10640,
+    150
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "readRug",
+   "base": "0B958D:Skyrim.esm",
+   "at": [
+    7800,
+    11264,
+    0.5
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "readTable",
+   "base": "0C29DE:Skyrim.esm",
+   "at": [
+    7800,
+    11264,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "readChairN",
+   "base": "06B691:Skyrim.esm",
+   "at": [
+    7800,
+    11356,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    180
+   ]
+  },
+  {
+   "key": "readChairS",
+   "base": "06B691:Skyrim.esm",
+   "at": [
+    7800,
+    11172,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "readBook1",
+   "base": "meshes\\clutter\\books\\basicbook04.nif",
+   "at": [
+    7782,
+    11250,
+    64
+   ],
+   "turn": [
+    0,
+    0,
+    30
+   ]
+  },
+  {
+   "key": "readBook2",
+   "base": "meshes\\clutter\\books\\basicbook04a.nif",
+   "at": [
+    7780,
+    11286,
+    64
+   ],
+   "turn": [
+    0,
+    0,
+    75
+   ]
+  },
+  {
+   "key": "readBook3",
+   "base": "meshes\\clutter\\books\\basicbook06.nif",
+   "at": [
+    7780,
+    11286,
+    69
+   ],
+   "turn": [
+    0,
+    0,
+    68
+   ]
+  },
+  {
+   "key": "readInk",
+   "base": "meshes\\clutter\\common\\inkwell01.nif",
+   "at": [
+    7824,
+    11240,
+    64
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "readQuill",
+   "base": "meshes\\clutter\\common\\quill01.nif",
+   "at": [
+    7828,
+    11246,
+    65
+   ],
+   "turn": [
+    0,
+    0,
+    120
+   ]
+  },
+  {
+   "key": "readParch",
+   "base": "meshes\\clutter\\quest\\tgparchment01.nif",
+   "at": [
+    7814,
+    11282,
+    64
+   ],
+   "turn": [
+    0,
+    0,
+    200
+   ]
+  },
+  {
+   "key": "studyTable",
+   "base": "0D4A2C:Skyrim.esm",
+   "at": [
+    7790,
+    10850,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "studyChair",
+   "base": "06B691:Skyrim.esm",
+   "at": [
+    7790,
+    10930,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    180
+   ]
+  },
+  {
+   "key": "studyBowl",
+   "base": "meshes\\clutter\\dwemer\\dwemerbowl01.nif",
+   "at": [
+    7792,
+    10846,
+    63
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "studyGyro",
+   "base": "meshes\\clutter\\dwemer\\dwarvengyro.nif",
+   "at": [
+    7764,
+    10824,
+    75
+   ],
+   "turn": [
+    0,
+    0,
+    30
+   ]
+  },
+  {
+   "key": "studyBook",
+   "base": "meshes\\clutter\\books\\basicbook04a.nif",
+   "at": [
+    7818,
+    10868,
+    64
+   ],
+   "turn": [
+    0,
+    0,
+    20
+   ]
+  },
+  {
+   "key": "studyParch",
+   "base": "meshes\\clutter\\quest\\tgparchment01.nif",
+   "at": [
+    7777,
+    10878,
+    64
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "studyInk",
+   "base": "meshes\\clutter\\common\\inkwell01.nif",
+   "at": [
+    7820,
+    10828,
+    64
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "bannerE1Post",
+   "base": "10967C:Skyrim.esm",
+   "at": [
+    8832.0,
+    10752.0,
+    470
+   ],
+   "turn": [
+    0,
+    0,
+    270
+   ]
+  },
+  {
+   "key": "bannerE1",
+   "base": "0D2025:Skyrim.esm",
+   "at": [
+    8832.0,
+    10752.0,
+    467
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "bannerE2Post",
+   "base": "10967C:Skyrim.esm",
+   "at": [
+    8832.0,
+    11264.0,
+    470
+   ],
+   "turn": [
+    0,
+    0,
+    270
+   ]
+  },
+  {
+   "key": "bannerE2",
+   "base": "0D2025:Skyrim.esm",
+   "at": [
+    8832.0,
+    11264.0,
+    467
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "bannerE3Post",
+   "base": "10967C:Skyrim.esm",
+   "at": [
+    8832.0,
+    11776.0,
+    470
+   ],
+   "turn": [
+    0,
+    0,
+    270
+   ]
+  },
+  {
+   "key": "bannerE3",
+   "base": "0D2025:Skyrim.esm",
+   "at": [
+    8832.0,
+    11776.0,
+    467
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "sconceE1",
+   "base": "05D6E4:Skyrim.esm",
+   "at": [
+    8879.0,
+    11008.0,
+    190
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "sconceE1Light",
+   "base": "088238:Skyrim.esm",
+   "at": [
+    8858.0,
+    11008.0,
+    208
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "sconceE2",
+   "base": "05D6E4:Skyrim.esm",
+   "at": [
+    8879.0,
+    11520.0,
+    190
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "sconceE2Light",
+   "base": "088238:Skyrim.esm",
+   "at": [
+    8858.0,
+    11520.0,
+    208
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "chandelierE",
+   "base": "05F21D:Skyrim.esm",
+   "at": [
+    8704,
+    11264,
+    301
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "chandelierELight",
+   "base": "088238:Skyrim.esm",
+   "at": [
+    8704,
+    11264,
+    280
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "radius": 200
+  },
+  {
+   "key": "counter1",
+   "base": "028B10:Skyrim.esm",
+   "at": [
+    8560,
+    11640,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    270
+   ]
+  },
+  {
+   "key": "counter2",
+   "base": "028B10:Skyrim.esm",
+   "at": [
+    8624,
+    11640,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    270
+   ]
+  },
+  {
+   "key": "counter3",
+   "base": "028B10:Skyrim.esm",
+   "at": [
+    8688,
+    11640,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    270
+   ]
+  },
+  {
+   "key": "counterEndW",
+   "base": "028B0F:Skyrim.esm",
+   "at": [
+    8560,
+    11640,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    270
+   ]
+  },
+  {
+   "key": "counterEndE",
+   "base": "028B0E:Skyrim.esm",
+   "at": [
+    8688,
+    11640,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    270
+   ]
+  },
+  {
+   "key": "counterCandle",
+   "base": "086017:Skyrim.esm",
+   "at": [
+    8728,
+    11650,
+    78
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "counterLight",
+   "base": "088238:Skyrim.esm",
+   "at": [
+    8728,
+    11630,
+    125
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "counterCoins",
+   "base": "meshes\\dlc02\\clutter\\dlc2coinpile02.nif",
+   "at": [
+    8700,
+    11636,
+    78
+   ],
+   "turn": [
+    0,
+    0,
+    30
+   ],
+   "scale": 0.5
+  },
+  {
+   "key": "counterBox",
+   "base": "meshes\\clutter\\common\\strongbox01.nif",
+   "at": [
+    8510,
+    11646,
+    78
+   ],
+   "turn": [
+    0,
+    0,
+    180
+   ]
+  },
+  {
+   "key": "counterPurse",
+   "base": "meshes\\plants\\coinbagsmall.nif",
+   "at": [
+    8530,
+    11626,
+    78
+   ],
+   "turn": [
+    0,
+    0,
+    40
+   ]
+  },
+  {
+   "key": "rugCounter",
+   "base": "093D43:Skyrim.esm",
+   "at": [
+    8624,
+    11435,
+    0.5
+   ],
+   "turn": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "key": "chestGold",
+   "base": "0FC597:Skyrim.esm",
+   "at": [
+    8580,
+    11932,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    180
+   ]
+  },
+  {
+   "key": "coinsN1",
+   "base": "meshes\\dlc02\\clutter\\dlc2coinpile01.nif",
+   "at": [
+    8520,
+    11830,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    20
+   ]
+  },
+  {
+   "key": "coinsN2",
+   "base": "meshes\\dlc02\\clutter\\dlc2coinpile02.nif",
+   "at": [
+    8668,
+    11908,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    200
+   ],
+   "scale": 0.8
+  },
+  {
+   "key": "goldShelf",
+   "base": "meshes\\furniture\\noble\\nobleshelf01.nif",
+   "at": [
+    8800,
+    11940,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "gold1",
+   "base": "meshes\\clutter\\quest\\tggoldenurnstatic01.nif",
+   "at": [
+    8772,
+    11934,
+    90
+   ],
+   "turn": [
+    0,
+    0,
+    180
+   ]
+  },
+  {
+   "key": "gold2",
+   "base": "meshes\\clutter\\quest\\tggoldengobletstatic01.nif",
+   "at": [
+    8800,
+    11934,
+    93
+   ],
+   "turn": [
+    0,
+    0,
+    180
+   ]
+  },
+  {
+   "key": "gold3",
+   "base": "meshes\\clutter\\quest\\tggoldenpitcherstatic01.nif",
+   "at": [
+    8828,
+    11934,
+    90
+   ],
+   "turn": [
+    0,
+    0,
+    180
+   ]
+  },
+  {
+   "key": "gold4",
+   "base": "meshes\\clutter\\quest\\tggoldenurnstatic01.nif",
+   "at": [
+    8800,
+    11946,
+    121
+   ],
+   "turn": [
+    0,
+    0,
+    180
+   ]
+  },
+  {
+   "key": "goldCoins",
+   "base": "meshes\\dlc02\\clutter\\dlc2coinpile02.nif",
+   "at": [
+    8800,
+    11951,
+    158
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": 0.36
+  },
+  {
+   "key": "safe",
+   "base": "meshes\\clutter\\containers\\safeandlock01.nif",
+   "at": [
+    8871,
+    11800,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    180
+   ]
+  },
+  {
+   "key": "safeBox",
+   "base": "meshes\\clutter\\common\\strongbox01.nif",
+   "at": [
+    8871,
+    11800,
+    67
+   ],
+   "turn": [
+    0,
+    0,
+    270
+   ]
+  },
+  {
+   "key": "caseGems",
+   "base": "meshes\\clutter\\displaycases\\displaycaselgangled01.nif",
+   "at": [
+    8864,
+    11264,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "key": "caseGems1",
+   "base": "meshes\\clutter\\quest\\barenziahsjewelrybox.nif",
+   "at": [
+    8864.0,
+    11264.0,
+    58
+   ],
+   "turn": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "key": "caseGems2",
+   "base": "meshes\\clutter\\gemstones\\ruby.nif",
+   "at": [
+    8858.0,
+    11308.0,
+    58
+   ],
+   "turn": [
+    0,
+    0,
+    90
+   ],
+   "scale": 1.5
+  },
+  {
+   "key": "caseGems3",
+   "base": "meshes\\clutter\\gemstones\\sapphire.nif",
+   "at": [
+    8862.0,
+    11300.0,
+    58
+   ],
+   "turn": [
+    0,
+    0,
+    120
+   ],
+   "scale": 1.5
+  },
+  {
+   "key": "caseGems4",
+   "base": "meshes\\clutter\\gemstones\\emerald.nif",
+   "at": [
+    8857.0,
+    11292.0,
+    58
+   ],
+   "turn": [
+    0,
+    0,
+    150
+   ],
+   "scale": 1.5
+  },
+  {
+   "key": "caseGems5",
+   "base": "meshes\\clutter\\gemstones\\diamond.nif",
+   "at": [
+    8858.0,
+    11234.0,
+    59
+   ],
+   "turn": [
+    0,
+    0,
+    90
+   ],
+   "scale": 1.3
+  },
+  {
+   "key": "caseGems6",
+   "base": "meshes\\clutter\\gemstones\\amethyst.nif",
+   "at": [
+    8863.0,
+    11226.0,
+    58
+   ],
+   "turn": [
+    0,
+    0,
+    135
+   ],
+   "scale": 1.5
+  },
+  {
+   "key": "caseGems7",
+   "base": "meshes\\clutter\\gemstones\\garnet.nif",
+   "at": [
+    8857.0,
+    11218.0,
+    58
+   ],
+   "turn": [
+    0,
+    0,
+    100
+   ],
+   "scale": 1.5
+  },
+  {
+   "key": "caseGems8",
+   "base": "meshes\\armor\\amuletsandrings\\goldringdiamondgo.nif",
+   "at": [
+    8872.0,
+    11304.0,
+    58
+   ],
+   "turn": [
+    0,
+    0,
+    90
+   ],
+   "scale": 1.5
+  },
+  {
+   "key": "caseGems9",
+   "base": "meshes\\armor\\amuletsandrings\\goldringdiamondgo.nif",
+   "at": [
+    8873.0,
+    11294.0,
+    58
+   ],
+   "turn": [
+    0,
+    0,
+    90
+   ],
+   "scale": 1.5
+  },
+  {
+   "key": "caseGems10",
+   "base": "meshes\\armor\\amuletsandrings\\goldamuletgemsgo.nif",
+   "at": [
+    8872.0,
+    11226.0,
+    58
+   ],
+   "turn": [
+    0,
+    0,
+    180
+   ],
+   "scale": 1.2
+  },
+  {
+   "key": "caseGems11",
+   "base": "meshes\\armor\\amuletsandrings\\goldringsapphirego.nif",
+   "at": [
+    8874.0,
+    11236.0,
+    58
+   ],
+   "turn": [
+    0,
+    0,
+    90
+   ],
+   "scale": 1.5
+  },
+  {
+   "key": "countTable",
+   "base": "0D4A2C:Skyrim.esm",
+   "at": [
+    8650,
+    10960,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "countChair",
+   "base": "06B691:Skyrim.esm",
+   "at": [
+    8568,
+    10960,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "key": "countCoins1",
+   "base": "meshes\\dlc02\\clutter\\dlc2coinpile02.nif",
+   "at": [
+    8658,
+    10970,
+    64
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "scale": 0.55
+  },
+  {
+   "key": "countCoins2",
+   "base": "meshes\\dlc02\\clutter\\dlc2coinpile01.nif",
+   "at": [
+    8664,
+    10938,
+    64
+   ],
+   "turn": [
+    0,
+    0,
+    90
+   ],
+   "scale": 0.4
+  },
+  {
+   "key": "countPurse",
+   "base": "meshes\\plants\\coinbagsmall.nif",
+   "at": [
+    8630,
+    10984,
+    64
+   ],
+   "turn": [
+    0,
+    0,
+    200
+   ]
+  },
+  {
+   "key": "countBox",
+   "base": "meshes\\clutter\\common\\strongbox01.nif",
+   "at": [
+    8632,
+    10940,
+    64
+   ],
+   "turn": [
+    0,
+    0,
+    270
+   ]
+  },
+  {
+   "key": "caseGold",
+   "base": "meshes\\clutter\\displaycases\\displaycaselgangled01.nif",
+   "at": [
+    8620,
+    10592,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    180
+   ]
+  },
+  {
+   "key": "caseGold1",
+   "base": "meshes\\clutter\\quest\\tggoldenurnstatic01.nif",
+   "at": [
+    8654.0,
+    10590.0,
+    56
+   ],
+   "turn": [
+    0,
+    0,
+    180
+   ]
+  },
+  {
+   "key": "caseGold2",
+   "base": "meshes\\clutter\\quest\\tggoldengobletstatic01.nif",
+   "at": [
+    8630.0,
+    10590.0,
+    59
+   ],
+   "turn": [
+    0,
+    0,
+    180
+   ]
+  },
+  {
+   "key": "caseGold3",
+   "base": "meshes\\clutter\\quest\\tggoldencandlestickstatic01.nif",
+   "at": [
+    8606.0,
+    10590.0,
+    56
+   ],
+   "turn": [
+    0,
+    0,
+    270
+   ]
+  },
+  {
+   "key": "caseGold4",
+   "base": "meshes\\clutter\\quest\\tggoldenpitcherstatic01.nif",
+   "at": [
+    8584.0,
+    10590.0,
+    56
+   ],
+   "turn": [
+    0,
+    0,
+    180
+   ]
+  },
+  {
+   "key": "rugMid",
+   "base": "0DEE11:Skyrim.esm",
+   "at": [
+    8192,
+    11200,
+    0.5
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "chandelier",
+   "base": "05F21D:Skyrim.esm",
+   "at": [
+    8192,
+    11264,
+    327
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "chandelierLight",
+   "base": "0625E0:Skyrim.esm",
+   "at": [
+    8192,
+    11264,
+    300
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "radius": 250
+  }
+ ]
+}

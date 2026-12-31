@@ -1,0 +1,26 @@
+FormKey: 000B5A:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_ACE_Cheese_taleggio
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 000885:AdditionalCheese.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-AdditionalCheese.esp
+ObjectBounds:
+  First: -11, -11, 0
+  Second: 11, 11, 6
+Name:
+  TargetLanguage: English
+  Value: Damp-Cellar Slab
+Model:
+  File: additionalcheese\taleggio.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

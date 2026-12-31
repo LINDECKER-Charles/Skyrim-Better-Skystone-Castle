@@ -1,0 +1,11 @@
+FormKey: 0009CC:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_Hint_000889
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A whole one is in the Thaumaturgist's Hut, in Morthal, and one in the Drunken Huntsman, in Whiterun.
+Name:
+  TargetLanguage: English
+  Value: Mossback Cheese
+INAM: 0x00000000
+Flags:
+- MessageBox

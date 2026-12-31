@@ -1,0 +1,26 @@
+FormKey: 000B32:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_ACE_Cheese_idiazabal
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 00090B:AdditionalCheese.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-AdditionalCheese.esp
+ObjectBounds:
+  First: -11, -11, 0
+  Second: 11, 11, 12
+Name:
+  TargetLanguage: English
+  Value: Smoked Shepherd's Wheel
+Model:
+  File: additionalcheese\idiazabal.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

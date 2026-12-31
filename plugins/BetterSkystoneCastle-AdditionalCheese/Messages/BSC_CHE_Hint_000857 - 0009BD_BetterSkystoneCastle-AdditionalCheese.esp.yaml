@@ -1,0 +1,11 @@
+FormKey: 0009BD:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_Hint_000857
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A whole one is in Dragonsreach, in Whiterun, and another at the Whiterun market.
+Name:
+  TargetLanguage: English
+  Value: Giant's Toe Cheese
+INAM: 0x00000000
+Flags:
+- MessageBox

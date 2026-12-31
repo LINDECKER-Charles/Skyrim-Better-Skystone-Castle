@@ -163,6 +163,17 @@ sealed class FormKeyStore
         }
     }
 
+    /// <summary>The name as the file of this scope already spells it, whatever its case, or the name itself when it has no number yet: a
+    /// mesh that a new layout spells otherwise keeps the FormID that it was published with.</summary>
+    /// <param name="name">Without the prefix of the scope.</param>
+    public string Spelling(string name)
+    {
+        string full = own.Prefix + name;
+        if (own.Ids.ContainsKey(full)) return name;
+        string known = own.Ids.Keys.FirstOrDefault(k => string.Equals(k, full, StringComparison.OrdinalIgnoreCase));
+        return known == null ? name : known[own.Prefix.Length..];
+    }
+
     /// <summary>Keeps a FormID without writing its record, so that it is never handed out to anything else: a group nobody shows yet, a
     /// mesh that may come. Its record may still be written later in the run, under the same name.</summary>
     /// <param name="name">Without the prefix of the scope.</param>

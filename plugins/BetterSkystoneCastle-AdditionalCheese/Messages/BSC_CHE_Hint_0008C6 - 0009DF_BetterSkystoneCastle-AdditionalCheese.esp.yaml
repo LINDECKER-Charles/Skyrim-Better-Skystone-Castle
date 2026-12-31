@@ -1,0 +1,11 @@
+FormKey: 0009DF:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_Hint_0008C6
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A whole one is in the living quarters of Jorrvaskr, in Whiterun. Merchants of the hold sometimes sell it.
+Name:
+  TargetLanguage: English
+  Value: Clothbound Holdfast
+INAM: 0x00000000
+Flags:
+- MessageBox

@@ -1,0 +1,2546 @@
+FormKey: 010000:BetterSkystoneCastle.esp
+EditorID: BSC_CraftingWing
+Name:
+  TargetLanguage: English
+  Value: Skystone Crafting Wing
+Flags:
+- IsInteriorCell
+Lighting:
+  AmbientColor: '#00000000'
+  DirectionalColor: '#00000000'
+  FogNearColor: '#00595F66'
+  FogFar: 12000
+  DirectionalRotationZ: 90
+  FogClipDistance: 12000
+  FogPower: 0.7
+  AmbientColors:
+    DirectionalXPlus: '#00594B3B'
+    DirectionalXMinus: '#00484B36'
+    DirectionalYPlus: '#00514E39'
+    DirectionalYMinus: '#00514739'
+    DirectionalZPlus: '#00262319'
+    DirectionalZMinus: '#007B7258'
+    Specular: '#00000000'
+    Scale: 1
+  FogFarColor: '#00565845'
+  FogMax: 1
+  LightFadeBegin: 12000
+  LightFadeEnd: 13000
+  Inherits:
+  - AmbientColor
+  - DirectionalColor
+LightingTemplate: 06AB01:Skyrim.esm
+Location: 3EEDE1:SkystoneCastle.esp
+Owner: 000DB1:Skyrim.esm
+AcousticSpace: 0C5B6D:Skyrim.esm
+EncounterZone: 0F90B1:Skyrim.esm
+Music: 06D542:Skyrim.esm
+Persistent:
+- MutagenObjectType: PlacedObject
+  FormKey: 000800:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_CHE_Chest
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_CollectionVault
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Items
+        Object: 000B9E:BetterSkystoneCastle-AdditionalCheese.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Pieces
+        Object: 000B9F:BetterSkystoneCastle-AdditionalCheese.esp
+  Base: 000807:BetterSkystoneCastle.esp
+  Scale: 0.8
+  LinkedReferences:
+  - Reference: 000BA0:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 6912, 10674, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 0009A9:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_CHE_HintList
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_HintList
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Hints
+        Object: 0009A8:BetterSkystoneCastle-AdditionalCheese.esp
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 6912, 10674, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 000A10:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000A0E:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 6490.4487, 10809.674, 16.97
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000A14:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000A12:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 6490.4146, 10849.107, 16.97
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000A18:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000A16:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 6490.5947, 10800.965, 61.97
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000A1C:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000A1A:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 6490.48, 10857.254, 61.97
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000A20:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000A1E:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 6490.5, 10799.4, 107
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000A24:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000A22:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 6490.4736, 10824.075, 107
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000A28:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000A26:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 6490.398, 10860.392, 107
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000A2C:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000A2A:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 6490.5107, 10883.257, 107
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000A30:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000A2E:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 6491.0537, 10798.009, 153.6
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000A34:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000A32:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 6490.9844, 10856.299, 153.6
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000A38:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000A36:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 6490.521, 11158.224, 16.97
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000A3C:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000A3A:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 6490.4844, 11196.382, 16.97
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000A40:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000A3E:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 6489.6577, 11153.439, 61.97
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000A44:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000A42:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 6490.592, 11185.97, 61.97
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000A48:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000A46:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 6490.4453, 11149.647, 107
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000A4C:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000A4A:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 6490.479, 11173.828, 107
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000A50:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000A4E:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 6491.85, 11205.646, 107
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000A54:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000A52:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 6490.548, 11233.139, 107
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000A58:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000A56:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 6490.881, 11167.977, 153.6
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000A5C:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000A5A:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 6491.1514, 11211.447, 153.6
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000A60:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000A5E:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 6490.454, 11294.679, 16.97
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000A64:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000A62:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 6490.501, 11329.379, 16.97
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000A68:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000A66:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 6490.5957, 11290.632, 61.97
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000A6C:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000A6A:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 6490.487, 11343.308, 61.97
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000A70:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000A6E:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 6490.593, 11289.823, 107
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000A74:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000A72:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 6490.4497, 11313.047, 107
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000A78:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000A76:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 6490.537, 11348.455, 107
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000A7C:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000A7A:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 6490.4893, 11372.604, 107
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000A80:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000A7E:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 6490.9873, 11286.535, 153.6
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000A84:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000A82:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 6490.9995, 11350.391, 153.6
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000A88:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000A86:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 6542.7417, 11429.53, 16.97
+- MutagenObjectType: PlacedObject
+  FormKey: 000A8C:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000A8A:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 6577.319, 11429.58, 16.97
+- MutagenObjectType: PlacedObject
+  FormKey: 000A90:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000A8E:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 6538.9673, 11429.569, 61.97
+- MutagenObjectType: PlacedObject
+  FormKey: 000A94:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000A92:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 6594.108, 11429.682, 61.97
+- MutagenObjectType: PlacedObject
+  FormKey: 000A98:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000A96:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 6537.0977, 11429.166, 107
+- MutagenObjectType: PlacedObject
+  FormKey: 000A9C:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000A9A:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 6561.953, 11429.475, 107
+- MutagenObjectType: PlacedObject
+  FormKey: 000AA0:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000A9E:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 6597.346, 11430.325, 107
+- MutagenObjectType: PlacedObject
+  FormKey: 000AA4:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000AA2:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 6621.395, 11429.499, 107
+- MutagenObjectType: PlacedObject
+  FormKey: 000AA8:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000AA6:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 6558.036, 11429.033, 153.6
+- MutagenObjectType: PlacedObject
+  FormKey: 000AAC:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000AAA:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 6577.77, 11428.982, 153.6
+- MutagenObjectType: PlacedObject
+  FormKey: 000AB0:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000AAE:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 6624.307, 11428.9, 153.6
+- MutagenObjectType: PlacedObject
+  FormKey: 000AB4:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000AB2:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 6684.3223, 11429.528, 16.97
+- MutagenObjectType: PlacedObject
+  FormKey: 000AB8:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000AB6:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 6723.4487, 11429.516, 16.97
+- MutagenObjectType: PlacedObject
+  FormKey: 000ABC:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000ABA:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 6681.4556, 11429.537, 61.97
+- MutagenObjectType: PlacedObject
+  FormKey: 000AC0:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000ABE:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 6713.338, 11429.488, 61.97
+- MutagenObjectType: PlacedObject
+  FormKey: 000AC4:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000AC2:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 6688.607, 11429.48, 107
+- MutagenObjectType: PlacedObject
+  FormKey: 000AC8:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000AC6:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 6705.509, 11429.466, 107
+- MutagenObjectType: PlacedObject
+  FormKey: 000ACC:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000ACA:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 6758.5986, 11429.483, 107
+- MutagenObjectType: PlacedObject
+  FormKey: 000AD0:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000ACE:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 6672.206, 11429.017, 153.6
+- MutagenObjectType: PlacedObject
+  FormKey: 000AD4:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000AD2:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 6717.371, 11428.971, 153.6
+- MutagenObjectType: PlacedObject
+  FormKey: 000AD8:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000AD6:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 6738.562, 11429.023, 153.6
+- MutagenObjectType: PlacedObject
+  FormKey: 000ADC:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000ADA:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 7070.0083, 11429.531, 16.97
+- MutagenObjectType: PlacedObject
+  FormKey: 000AE0:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000ADE:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 7104.7383, 11429.511, 16.97
+- MutagenObjectType: PlacedObject
+  FormKey: 000AE4:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000AE2:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 7066.607, 11429.427, 61.97
+- MutagenObjectType: PlacedObject
+  FormKey: 000AE8:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000AE6:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 7119.0234, 11429.523, 61.97
+- MutagenObjectType: PlacedObject
+  FormKey: 000AEC:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000AEA:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 7067.3955, 11426.819, 107
+- MutagenObjectType: PlacedObject
+  FormKey: 000AF0:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000AEE:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 7088.097, 11429.189, 107
+- MutagenObjectType: PlacedObject
+  FormKey: 000AF4:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000AF2:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 7125.22, 11429.486, 107
+- MutagenObjectType: PlacedObject
+  FormKey: 000AF8:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000AF6:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 7148.9995, 11429.478, 107
+- MutagenObjectType: PlacedObject
+  FormKey: 000AFC:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000AFA:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 7061.529, 11429.0205, 153.6
+- MutagenObjectType: PlacedObject
+  FormKey: 000B00:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000AFE:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 7125.719, 11428.979, 153.6
+- MutagenObjectType: PlacedObject
+  FormKey: 000B04:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000B02:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 7209.9863, 11429.503, 16.97
+- MutagenObjectType: PlacedObject
+  FormKey: 000B08:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000B06:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 7244.711, 11429.497, 16.97
+- MutagenObjectType: PlacedObject
+  FormKey: 000B0C:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000B0A:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 7206.58, 11429.528, 61.97
+- MutagenObjectType: PlacedObject
+  FormKey: 000B10:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000B0E:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 7262.919, 11429.172, 61.97
+- MutagenObjectType: PlacedObject
+  FormKey: 000B14:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000B12:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 7207.3906, 11429.562, 107
+- MutagenObjectType: PlacedObject
+  FormKey: 000B18:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000B16:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 7234.6665, 11429.435, 107
+- MutagenObjectType: PlacedObject
+  FormKey: 000B1C:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000B1A:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 7285.7, 11429.5, 107
+- MutagenObjectType: PlacedObject
+  FormKey: 000B20:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000B1E:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 7203.9624, 11428.892, 153.6
+- MutagenObjectType: PlacedObject
+  FormKey: 000B24:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000B22:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 7231.5894, 11428.949, 153.6
+- MutagenObjectType: PlacedObject
+  FormKey: 000B28:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000B26:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 7333.5034, 11362.982, 16.97
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000B2C:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000B2A:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 7333.524, 11325.424, 16.97
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000B30:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000B2E:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 7333.464, 11366.748, 61.97
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000B34:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000B32:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 7333.489, 11334.616, 61.97
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000B38:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000B36:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 7333.6294, 11371.169, 107
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000B3C:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000B3A:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 7333.5, 11347.1, 107
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000B40:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000B3E:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 7333.524, 11310.412, 107
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000B44:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000B42:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 7333.5034, 11286.636, 107
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000B48:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000B46:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 7333.056, 11374.971, 153.6
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000B4C:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000B4A:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 7333.032, 11325.895, 153.6
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000B50:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000B4E:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 7333.531, 11226.651, 16.97
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000B54:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000B52:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 7329.106, 11192.5205, 16.97
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000B58:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000B56:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 7333.4766, 11229.179, 61.97
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000B5C:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000B5A:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 7333.519, 11177.061, 61.97
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000B60:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000B5E:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 7332.3677, 11234.866, 107
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000B64:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000B62:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 7333.652, 11208.888, 107
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000B68:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000B66:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 7333.5137, 11172.758, 107
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000B6C:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000B6A:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 7333.5015, 11147.9, 107
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000B70:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000B6E:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 7333.0586, 11233.957, 153.6
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000B74:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000B72:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 7332.9805, 11209.738, 153.6
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000B78:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000B76:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 7333.564, 10876.875, 16.97
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000B7C:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000B7A:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 7333.5195, 10842.694, 16.97
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000B80:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000B7E:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 7333.343, 10879.357, 61.97
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000B84:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000B82:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 7333.4277, 10823.314, 61.97
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000B88:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000B86:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 7333.5166, 10881.398, 107
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000B8C:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000B8A:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 7333.4785, 10858.873, 107
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000B90:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000B8E:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 7333.4805, 10822.548, 107
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000B94:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000B92:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 7333.5044, 10797.782, 107
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000B98:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000B96:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 7333, 10860.106, 153.6
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000B9C:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536873984
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  - 0x20000000
+  Base: 000B9A:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 7333.0576, 10814.955, 153.6
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000BA0:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_CHE_ChestSpot
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Scale: 0.8
+  LinkedReferences:
+  - KeywordOrReference: 0F04A0:BetterSkystoneCastle.esp
+    Reference: 0009A9:BetterSkystoneCastle-AdditionalCheese.esp
+  Placement:
+    Position: 6912, 10674, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 000BA2:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: BSC_CHE_Register
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: BSC_CollectionLedger
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Menu
+        Object: 000801:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: NothingToStoreMessage
+        Object: 000803:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: ReturnedMessage
+        Object: 000804:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: StoredMessage
+        Object: 000802:BetterSkystoneCastle.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Vault
+        Object: 000800:BetterSkystoneCastle-AdditionalCheese.esp
+  Base: 000808:BetterSkystoneCastle.esp
+  Scale: 0.95
+  Placement:
+    Position: 7316.5195, 10696.52, 98.92
+    Rotation: -0.3711348, 0.34792006, 0.7194411
+Temporary:
+- MutagenObjectType: PlacedObject
+  FormKey: 000A11:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000A0F:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000A10:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 6490.4487, 10809.674, 16.97
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000A15:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000A13:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000A14:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 6490.4146, 10849.107, 16.97
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000A19:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000A17:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000A18:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 6490.5947, 10800.965, 61.97
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000A1D:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000A1B:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000A1C:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 6490.48, 10857.254, 61.97
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000A21:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000A1F:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000A20:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 6490.5, 10799.4, 107
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000A25:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000A23:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000A24:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 6490.4736, 10824.075, 107
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000A29:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000A27:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000A28:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 6490.398, 10860.392, 107
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000A2D:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000A2B:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000A2C:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 6490.5107, 10883.257, 107
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000A31:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000A2F:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000A30:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 6491.0537, 10798.009, 153.6
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000A35:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000A33:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000A34:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 6490.9844, 10856.299, 153.6
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000A39:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000A37:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000A38:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 6490.521, 11158.224, 16.97
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000A3D:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000A3B:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000A3C:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 6490.4844, 11196.382, 16.97
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000A41:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000A3F:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000A40:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 6489.6577, 11153.439, 61.97
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000A45:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000A43:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000A44:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 6490.592, 11185.97, 61.97
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000A49:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000A47:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000A48:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 6490.4453, 11149.647, 107
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000A4D:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000A4B:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000A4C:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 6490.479, 11173.828, 107
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000A51:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000A4F:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000A50:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 6491.85, 11205.646, 107
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000A55:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000A53:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000A54:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 6490.548, 11233.139, 107
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000A59:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000A57:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000A58:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 6490.881, 11167.977, 153.6
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000A5D:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000A5B:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000A5C:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 6491.1514, 11211.447, 153.6
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000A61:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000A5F:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000A60:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 6490.454, 11294.679, 16.97
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000A65:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000A63:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000A64:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 6490.501, 11329.379, 16.97
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000A69:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000A67:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000A68:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 6490.5957, 11290.632, 61.97
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000A6D:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000A6B:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000A6C:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 6490.487, 11343.308, 61.97
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000A71:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000A6F:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000A70:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 6490.593, 11289.823, 107
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000A75:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000A73:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000A74:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 6490.4497, 11313.047, 107
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000A79:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000A77:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000A78:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 6490.537, 11348.455, 107
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000A7D:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000A7B:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000A7C:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 6490.4893, 11372.604, 107
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000A81:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000A7F:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000A80:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 6490.9873, 11286.535, 153.6
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000A85:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000A83:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000A84:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 6490.9995, 11350.391, 153.6
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000A89:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000A87:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000A88:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 6542.7417, 11429.53, 16.97
+- MutagenObjectType: PlacedObject
+  FormKey: 000A8D:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000A8B:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000A8C:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 6577.319, 11429.58, 16.97
+- MutagenObjectType: PlacedObject
+  FormKey: 000A91:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000A8F:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000A90:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 6538.9673, 11429.569, 61.97
+- MutagenObjectType: PlacedObject
+  FormKey: 000A95:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000A93:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000A94:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 6594.108, 11429.682, 61.97
+- MutagenObjectType: PlacedObject
+  FormKey: 000A99:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000A97:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000A98:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 6537.0977, 11429.166, 107
+- MutagenObjectType: PlacedObject
+  FormKey: 000A9D:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000A9B:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000A9C:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 6561.953, 11429.475, 107
+- MutagenObjectType: PlacedObject
+  FormKey: 000AA1:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000A9F:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000AA0:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 6597.346, 11430.325, 107
+- MutagenObjectType: PlacedObject
+  FormKey: 000AA5:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000AA3:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000AA4:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 6621.395, 11429.499, 107
+- MutagenObjectType: PlacedObject
+  FormKey: 000AA9:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000AA7:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000AA8:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 6558.036, 11429.033, 153.6
+- MutagenObjectType: PlacedObject
+  FormKey: 000AAD:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000AAB:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000AAC:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 6577.77, 11428.982, 153.6
+- MutagenObjectType: PlacedObject
+  FormKey: 000AB1:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000AAF:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000AB0:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 6624.307, 11428.9, 153.6
+- MutagenObjectType: PlacedObject
+  FormKey: 000AB5:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000AB3:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000AB4:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 6684.3223, 11429.528, 16.97
+- MutagenObjectType: PlacedObject
+  FormKey: 000AB9:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000AB7:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000AB8:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 6723.4487, 11429.516, 16.97
+- MutagenObjectType: PlacedObject
+  FormKey: 000ABD:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000ABB:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000ABC:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 6681.4556, 11429.537, 61.97
+- MutagenObjectType: PlacedObject
+  FormKey: 000AC1:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000ABF:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000AC0:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 6713.338, 11429.488, 61.97
+- MutagenObjectType: PlacedObject
+  FormKey: 000AC5:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000AC3:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000AC4:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 6688.607, 11429.48, 107
+- MutagenObjectType: PlacedObject
+  FormKey: 000AC9:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000AC7:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000AC8:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 6705.509, 11429.466, 107
+- MutagenObjectType: PlacedObject
+  FormKey: 000ACD:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000ACB:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000ACC:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 6758.5986, 11429.483, 107
+- MutagenObjectType: PlacedObject
+  FormKey: 000AD1:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000ACF:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000AD0:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 6672.206, 11429.017, 153.6
+- MutagenObjectType: PlacedObject
+  FormKey: 000AD5:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000AD3:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000AD4:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 6717.371, 11428.971, 153.6
+- MutagenObjectType: PlacedObject
+  FormKey: 000AD9:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000AD7:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000AD8:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 6738.562, 11429.023, 153.6
+- MutagenObjectType: PlacedObject
+  FormKey: 000ADD:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000ADB:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000ADC:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 7070.0083, 11429.531, 16.97
+- MutagenObjectType: PlacedObject
+  FormKey: 000AE1:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000ADF:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000AE0:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 7104.7383, 11429.511, 16.97
+- MutagenObjectType: PlacedObject
+  FormKey: 000AE5:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000AE3:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000AE4:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 7066.607, 11429.427, 61.97
+- MutagenObjectType: PlacedObject
+  FormKey: 000AE9:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000AE7:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000AE8:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 7119.0234, 11429.523, 61.97
+- MutagenObjectType: PlacedObject
+  FormKey: 000AED:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000AEB:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000AEC:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 7067.3955, 11426.819, 107
+- MutagenObjectType: PlacedObject
+  FormKey: 000AF1:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000AEF:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000AF0:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 7088.097, 11429.189, 107
+- MutagenObjectType: PlacedObject
+  FormKey: 000AF5:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000AF3:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000AF4:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 7125.22, 11429.486, 107
+- MutagenObjectType: PlacedObject
+  FormKey: 000AF9:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000AF7:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000AF8:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 7148.9995, 11429.478, 107
+- MutagenObjectType: PlacedObject
+  FormKey: 000AFD:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000AFB:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000AFC:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 7061.529, 11429.0205, 153.6
+- MutagenObjectType: PlacedObject
+  FormKey: 000B01:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000AFF:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000B00:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 7125.719, 11428.979, 153.6
+- MutagenObjectType: PlacedObject
+  FormKey: 000B05:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000B03:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000B04:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 7209.9863, 11429.503, 16.97
+- MutagenObjectType: PlacedObject
+  FormKey: 000B09:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000B07:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000B08:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 7244.711, 11429.497, 16.97
+- MutagenObjectType: PlacedObject
+  FormKey: 000B0D:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000B0B:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000B0C:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 7206.58, 11429.528, 61.97
+- MutagenObjectType: PlacedObject
+  FormKey: 000B11:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000B0F:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000B10:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 7262.919, 11429.172, 61.97
+- MutagenObjectType: PlacedObject
+  FormKey: 000B15:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000B13:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000B14:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 7207.3906, 11429.562, 107
+- MutagenObjectType: PlacedObject
+  FormKey: 000B19:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000B17:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000B18:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 7234.6665, 11429.435, 107
+- MutagenObjectType: PlacedObject
+  FormKey: 000B1D:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000B1B:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000B1C:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 7285.7, 11429.5, 107
+- MutagenObjectType: PlacedObject
+  FormKey: 000B21:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000B1F:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000B20:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 7203.9624, 11428.892, 153.6
+- MutagenObjectType: PlacedObject
+  FormKey: 000B25:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000B23:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000B24:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 7231.5894, 11428.949, 153.6
+- MutagenObjectType: PlacedObject
+  FormKey: 000B29:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000B27:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000B28:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 7333.5034, 11362.982, 16.97
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000B2D:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000B2B:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000B2C:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 7333.524, 11325.424, 16.97
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000B31:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000B2F:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000B30:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 7333.464, 11366.748, 61.97
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000B35:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000B33:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000B34:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 7333.489, 11334.616, 61.97
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000B39:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000B37:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000B38:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 7333.6294, 11371.169, 107
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000B3D:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000B3B:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000B3C:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 7333.5, 11347.1, 107
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000B41:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000B3F:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000B40:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 7333.524, 11310.412, 107
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000B45:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000B43:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000B44:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 7333.5034, 11286.636, 107
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000B49:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000B47:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000B48:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 7333.056, 11374.971, 153.6
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000B4D:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000B4B:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000B4C:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 7333.032, 11325.895, 153.6
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000B51:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000B4F:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000B50:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 7333.531, 11226.651, 16.97
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000B55:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000B53:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000B54:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 7329.106, 11192.5205, 16.97
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000B59:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000B57:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000B58:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 7333.4766, 11229.179, 61.97
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000B5D:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000B5B:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000B5C:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 7333.519, 11177.061, 61.97
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000B61:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000B5F:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000B60:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 7332.3677, 11234.866, 107
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000B65:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000B63:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000B64:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 7333.652, 11208.888, 107
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000B69:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000B67:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000B68:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 7333.5137, 11172.758, 107
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000B6D:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000B6B:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000B6C:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 7333.5015, 11147.9, 107
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000B71:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000B6F:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000B70:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 7333.0586, 11233.957, 153.6
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000B75:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000B73:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000B74:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 7332.9805, 11209.738, 153.6
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000B79:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000B77:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000B78:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 7333.564, 10876.875, 16.97
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000B7D:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000B7B:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000B7C:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 7333.5195, 10842.694, 16.97
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000B81:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000B7F:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000B80:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 7333.343, 10879.357, 61.97
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000B85:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000B83:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000B84:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 7333.4277, 10823.314, 61.97
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000B89:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000B87:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000B88:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 7333.5166, 10881.398, 107
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000B8D:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000B8B:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000B8C:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 7333.4785, 10858.873, 107
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000B91:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000B8F:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000B90:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 7333.4805, 10822.548, 107
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000B95:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000B93:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000B94:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 7333.5044, 10797.782, 107
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000B99:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000B97:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000B98:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 7333, 10860.106, 153.6
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000B9D:BetterSkystoneCastle-AdditionalCheese.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 000B9B:BetterSkystoneCastle-AdditionalCheese.esp
+  EnableParent:
+    Reference: 000B9C:BetterSkystoneCastle-AdditionalCheese.esp
+    Flags:
+    - SetEnableStateToOppositeOfParent
+    Unknown: 0x000000
+  Placement:
+    Position: 7333.0576, 10814.955, 153.6
+    Rotation: 0, 0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000BA1:BetterSkystoneCastle-AdditionalCheese.esp
+  Base: 0F4B4B:Skyrim.esm
+  Placement:
+    Position: 7320, 10700, 0
+    Rotation: 0, 0, 0.7853982

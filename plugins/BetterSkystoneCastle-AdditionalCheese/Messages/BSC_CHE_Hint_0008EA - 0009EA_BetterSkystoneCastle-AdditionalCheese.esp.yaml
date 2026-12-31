@@ -1,0 +1,11 @@
+FormKey: 0009EA:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_Hint_0008EA
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A whole one lies outdoors in Karthwasten, in the Reach. Another is in Larak's Longhouse, at Mor Khazgur.
+Name:
+  TargetLanguage: English
+  Value: Lexicon Cube
+INAM: 0x00000000
+Flags:
+- MessageBox

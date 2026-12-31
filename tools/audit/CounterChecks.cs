@@ -1,12 +1,13 @@
 using System.Numerics;
 using Mutagen.Bethesda;
+using Mutagen.Bethesda.Plugins.Cache;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Skyrim;
 
 namespace CastleAudit;
 
 /// <summary>The counters of the merchants: their register and the contract that hires them lie wholly on the counter, and not on each other. Works on the bounds of the
-/// records: what else lies there, in models whose bounds are wrong, is seen on a picture.</summary>
+/// records, turned with their references: what else lies there, in models whose bounds are wrong, is seen on a picture.</summary>
 static class CounterChecks
 {
     const string Offer = "BSC_WorksOffer", Merchant = "BSC_Merchant", Register = "BSC_StewardRegister";
@@ -17,11 +18,52 @@ static class CounterChecks
     /// How far the bottom of a book may be from the top of what holds it.
     const float Lying = 3;
 
-    readonly record struct Box(IPlacedObjectGetter Piece, Vector3 Low, Vector3 High)
+    /// <summary>A model as placed: the corners of its bounds in the world, and those bounds in its own frame, at its scale. A counter set on a slant
+    /// keeps its own edges: a box square to the world around it would reach over the floor and bring the books on it together.</summary>
+    readonly record struct Box(IPlacedObjectGetter Piece, IReadOnlyList<Vector3> Corners, Vector3 Low, Vector3 High)
     {
-        public bool Holds(Box book) => MathF.Abs(High.Z - book.Low.Z) <= Lying && Low.X - Slack <= book.Low.X && Low.Y - Slack <= book.Low.Y && High.X + Slack >= book.High.X && High.Y + Slack >= book.High.Y;
+        public static Box? Of(ILinkCache links, IPlacedObjectGetter placed)
+        {
+            var corners = Placing.Corners(links, placed);
+            if (corners.Count == 0) return null;
+            var own = corners.Select(c => Placing.Into(placed, c)).ToList();
+            return new Box(placed, corners, own.Aggregate(Vector3.Min), own.Aggregate(Vector3.Max));
+        }
 
-        public bool Meets(Box other) => Low.X < other.High.X && other.Low.X < High.X && Low.Y < other.High.Y && other.Low.Y < High.Y && Low.Z < other.High.Z && other.Low.Z < High.Z;
+        float Top => Corners.Max(Height);
+
+        float Bottom => Corners.Min(Height);
+
+        static float Height(Vector3 corner) => corner.Z;
+
+        /// The book lies on the top of this piece, every corner of it within the edges of that top.
+        public bool Holds(Box book)
+        {
+            var (piece, low, high) = (Piece, Low, High);
+            return MathF.Abs(Top - book.Bottom) <= Lying && book.Corners.Select(c => Placing.Into(piece, c))
+                .All(c => c.X >= low.X - Slack && c.X <= high.X + Slack && c.Y >= low.Y - Slack && c.Y <= high.Y + Slack);
+        }
+
+        /// No side of either box sets the two apart. The models lie flat: their sides and the floor are the only ones that can.
+        public bool Meets(Box other)
+        {
+            var me = this;
+            return Sides().Concat(other.Sides()).Append(Vector3.UnitZ).All(side => Overlap(me.Span(side), other.Span(side)));
+        }
+
+        IEnumerable<Vector3> Sides()
+        {
+            var turning = Placing.Turning(Piece.Placement.Rotation);
+            return [Vector3.TransformNormal(Vector3.UnitX, turning), Vector3.TransformNormal(Vector3.UnitY, turning)];
+        }
+
+        (float Low, float High) Span(Vector3 side)
+        {
+            var spans = Corners.Select(c => Vector3.Dot(c, side)).ToList();
+            return (spans.Min(), spans.Max());
+        }
+
+        static bool Overlap((float Low, float High) one, (float Low, float High) other) => one.Low < other.High && other.Low < one.High;
     }
 
     public static void Run(PluginSet plugins, Report report)
@@ -35,7 +77,7 @@ static class CounterChecks
             if (offers.Count + books.Count == 0) continue;
 
             (contracts, registers) = (contracts + offers.Count, registers + books.Count);
-            var boxes = placed.Select(p => Placing.Bounds(plugins.Links, p) is var (low, high) ? new Box(p, low, high) : default).Where(b => b.Piece != null).ToDictionary(b => b.Piece.FormKey);
+            var boxes = placed.Select(p => Box.Of(plugins.Links, p)).OfType<Box>().ToDictionary(b => b.Piece.FormKey);
             foreach (var book in offers.Concat(books))
                 if (!boxes.TryGetValue(book.FormKey, out var box)) report.Problem($"{book} has no bounds: nothing tells whether it lies on its counter");
                 else if (!boxes.Values.Any(b => b.Piece != book && b.Holds(box))) report.Problem($"{book} does not lie wholly on a counter");

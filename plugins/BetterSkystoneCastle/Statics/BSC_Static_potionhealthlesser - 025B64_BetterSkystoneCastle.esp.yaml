@@ -1,0 +1,5 @@
+FormKey: 025B64:BetterSkystoneCastle.esp
+EditorID: BSC_Static_potionhealthlesser
+Model:
+  File: clutter\potions\potionhealthlesser.nif
+Unused: 0x000000

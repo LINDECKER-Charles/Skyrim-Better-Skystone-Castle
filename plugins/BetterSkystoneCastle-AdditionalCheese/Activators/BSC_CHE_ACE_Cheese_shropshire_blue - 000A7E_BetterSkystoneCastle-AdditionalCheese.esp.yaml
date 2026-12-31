@@ -1,0 +1,26 @@
+FormKey: 000A7E:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_ACE_Cheese_shropshire_blue
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0008C2:AdditionalCheese.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-AdditionalCheese.esp
+ObjectBounds:
+  First: -10, -10, 0
+  Second: 10, 10, 24
+Name:
+  TargetLanguage: English
+  Value: Dusk-Vein Blue
+Model:
+  File: additionalcheese\shropshire_blue.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

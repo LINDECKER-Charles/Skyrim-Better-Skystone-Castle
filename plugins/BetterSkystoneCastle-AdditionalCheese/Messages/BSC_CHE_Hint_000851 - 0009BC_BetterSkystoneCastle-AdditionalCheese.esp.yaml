@@ -1,0 +1,11 @@
+FormKey: 0009BC:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_Hint_000851
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A whole one lies outdoors in Karthwasten, in the Reach. The food stall of Markarth sells it.
+Name:
+  TargetLanguage: English
+  Value: Karth Ewe Wheel
+INAM: 0x00000000
+Flags:
+- MessageBox

@@ -1,0 +1,7 @@
+FormKey: 026126:BetterSkystoneCastle.esp
+EditorID: BSC_FenceTooPoor
+Description:
+  TargetLanguage: English
+  Value: That will be %.0f gold. Nothing was moved.
+INAM: 0x00000000
+DisplayTime: 2

@@ -1,0 +1,11 @@
+FormKey: 0009F4:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_Hint_000907
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A whole one is in Black-Briar Manor, in Riften, and one in Bilegulch Mine, in Falkreath Hold.
+Name:
+  TargetLanguage: English
+  Value: Leaf-Wrapped Blue
+INAM: 0x00000000
+Flags:
+- MessageBox

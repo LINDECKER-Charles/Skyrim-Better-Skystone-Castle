@@ -7,6 +7,11 @@ Form Property Item Auto
 BSC_CollectionVault Property Vault Auto
 {Storage chest of the collection.}
 Message Property NotCarriedMessage Auto
+ObjectReference Property PlainTemplate Auto
+{BSC_PlainTemplate in the room of the place, for a collection shown outside the Collection Hall: only a loaded template can be copied.
+None in the hall, whose own templates BSC_Glass.Glaze takes.}
+ObjectReference Property GlassTemplate Auto
+{BSC_GlassTemplate in that room, given with PlainTemplate.}
 
 ; Number of times the 3D was loaded, and whether a pass of Prepare runs, and has been asked for again.
 Int Loads
@@ -44,13 +49,21 @@ Function Prepare()
 			Asked = True
 		Else
 			Int Load = Loads
-			If Glazed != Load && BSC_Glass.Glaze(Self)
+			If Glazed != Load && Glaze()
 				HideShapes()
 				Glazed = Load
 			EndIf
 		EndIf
 	EndWhile
 	Preparing = False
+EndFunction
+
+; With the templates of its room when it was given them, else with those of the hall.
+Bool Function Glaze()
+	If PlainTemplate && GlassTemplate
+		Return BSC_Glass.GlazeWith(Self, PlainTemplate, GlassTemplate)
+	EndIf
+	Return BSC_Glass.Glaze(Self)
 EndFunction
 
 ; A save keeps what was frozen where an earlier version had it. The linked marker, the one of its piece, is where the installed version wants both.

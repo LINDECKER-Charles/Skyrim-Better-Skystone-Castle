@@ -1,0 +1,11 @@
+FormKey: 0009F2:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_Hint_000902
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Whole ones lie at the Windhelm market and in the Temple of Talos there.
+Name:
+  TargetLanguage: English
+  Value: Throat-Choker Cheese
+INAM: 0x00000000
+Flags:
+- MessageBox

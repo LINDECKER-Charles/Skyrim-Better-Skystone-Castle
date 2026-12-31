@@ -15,6 +15,7 @@ register and a chest: **a player who has the mod enables the patch, and that par
 | `BetterSkystoneCastle-BadGremlins.esp` | [BadGremlins Collection](badgremlins-collection.md), ESL version | 78 |
 | `BetterSkystoneCastle-StolenGoods.esp` | [Immersive Stolen Goods](immersive-stolen-goods.md) | 33 |
 | `BetterSkystoneCastle-DemonSkulls.esp` | [100 Demon Skulls](100-demon-skulls.md) | 100 |
+| `BetterSkystoneCastle-AdditionalCheese.esp` | [Additional Cheese](additional-cheese.md) | 100 cheeses, in the cheese cellar of the [crafting wing](../CRAFTING-WING.md) |
 | `BetterSkystoneCastle-Skyshards.esp` | [Skyshards](skyshards.md), ESL version | 108 Skyshards on the war map of the Skyshard Arcanaeum, in the [Great Library](../GREAT-LIBRARY.md) |
 
 ## In game

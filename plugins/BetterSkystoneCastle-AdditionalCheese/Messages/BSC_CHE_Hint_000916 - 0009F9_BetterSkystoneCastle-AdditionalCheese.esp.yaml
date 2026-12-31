@@ -1,0 +1,11 @@
+FormKey: 0009F9:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_Hint_000916
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A rare cheese. A whole one is in the shop of the Solitude blacksmith, one in Vittoria Vici's House.
+Name:
+  TargetLanguage: English
+  Value: Moth Priest's Scroll
+INAM: 0x00000000
+Flags:
+- MessageBox

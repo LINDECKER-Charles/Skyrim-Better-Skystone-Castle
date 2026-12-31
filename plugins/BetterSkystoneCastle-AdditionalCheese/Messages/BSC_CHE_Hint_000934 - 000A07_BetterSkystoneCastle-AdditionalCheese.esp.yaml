@@ -1,0 +1,11 @@
+FormKey: 000A07:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_Hint_000934
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Whole ones are in the Arcanaeum and the Hall of Countenance, at the College of Winterhold.
+Name:
+  TargetLanguage: English
+  Value: Yak-Bead String
+INAM: 0x00000000
+Flags:
+- MessageBox

@@ -1,0 +1,11 @@
+FormKey: 0009F5:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_Hint_00090B
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A whole one lies in the cellar of Mor Khazgur, in the Reach. The food stall of Markarth sells it.
+Name:
+  TargetLanguage: English
+  Value: Smoked Shepherd's Wheel
+INAM: 0x00000000
+Flags:
+- MessageBox

@@ -1,0 +1,11 @@
+FormKey: 0009B1:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_Hint_000824
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A whole one is in Haelga's Bunkhouse, in Riften. The food stall and general goods of the Rift sell it.
+Name:
+  TargetLanguage: English
+  Value: Second Milking Cheese
+INAM: 0x00000000
+Flags:
+- MessageBox

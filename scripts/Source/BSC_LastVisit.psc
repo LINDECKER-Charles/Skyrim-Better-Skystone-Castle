@@ -217,7 +217,7 @@ EndFunction
 Function LearnOrigins()
 	Ours = GetFormID() / 0x1000000
 	OfCastle = Game.GetFormFromFile(0x3EEDE2, "SkystoneCastle.esp").GetFormID() / 0x1000000
-	Int[] Lights = new Int[10]
+	Int[] Lights = new Int[11]
 	Lights[0] = LightOf("GoldenEggs")
 	Lights[1] = LightOf("HearthfireDolls")
 	Lights[2] = LightOf("LovecraftBooks")
@@ -228,6 +228,7 @@ Function LearnOrigins()
 	Lights[7] = LightOf("BadGremlins")
 	Lights[8] = LightOf("StolenGoods")
 	Lights[9] = LightOf("DemonSkulls")
+	Lights[10] = LightOf("AdditionalCheese")
 	OurLights = Lights
 EndFunction
 

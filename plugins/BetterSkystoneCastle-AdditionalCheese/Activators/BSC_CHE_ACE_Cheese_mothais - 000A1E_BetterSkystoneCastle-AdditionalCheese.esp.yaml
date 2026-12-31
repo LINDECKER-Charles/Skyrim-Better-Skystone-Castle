@@ -1,0 +1,26 @@
+FormKey: 000A1E:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_ACE_Cheese_mothais
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 000870:AdditionalCheese.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-AdditionalCheese.esp
+ObjectBounds:
+  First: -11, -7, 0
+  Second: 11, 7, 3
+Name:
+  TargetLanguage: English
+  Value: Leaf-Bed Cheese
+Model:
+  File: additionalcheese\mothais.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

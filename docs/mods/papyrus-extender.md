@@ -17,6 +17,7 @@
 
 - Why a script: a texture set changes the pictures of a mesh, never its opacity, and the meshes of the collectibles are not ours to edit.
 - It copies from a reference that is loaded. The two templates stand behind the walls of the hall: `BSC_PlainTemplateRef` and `BSC_GlassTemplateRef`.
+  A room outside the hall has its own pair, given to each of its places (`PlainTemplate`, `GlassTemplate` of `BSC_CollectionSpot`): the cheese cellar of the [crafting wing](../CRAFTING-WING.md#the-rebuild-of-the-wing).
 - The change is not saved: the places ask for it again each time the hall loads.
 
 ### What `SetShaderType` does

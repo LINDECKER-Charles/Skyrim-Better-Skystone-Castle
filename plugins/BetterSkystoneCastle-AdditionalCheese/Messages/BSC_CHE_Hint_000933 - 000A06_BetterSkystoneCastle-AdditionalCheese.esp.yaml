@@ -1,0 +1,11 @@
+FormKey: 000A06:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_Hint_000933
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A rare cheese. A whole one is in the Winking Skeever, in Solitude, one in the Temple of Dibella, in Markarth.
+Name:
+  TargetLanguage: English
+  Value: Milk Fan
+INAM: 0x00000000
+Flags:
+- MessageBox

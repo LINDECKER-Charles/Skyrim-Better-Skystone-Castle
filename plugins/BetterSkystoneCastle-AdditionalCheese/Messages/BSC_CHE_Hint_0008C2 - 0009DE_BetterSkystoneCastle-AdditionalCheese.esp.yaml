@@ -1,0 +1,11 @@
+FormKey: 0009DE:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_Hint_0008C2
+Description:
+  TargetLanguage: English
+  Value: "I do not carry it. None lies whole that I know of. An uncommon cheese of Falkreath Hold: ask at the Dead Man's Drink or the general store. In the cheese mod's menu, Cheesemonger's cellar makes sure they have one."
+Name:
+  TargetLanguage: English
+  Value: Dusk-Vein Blue
+INAM: 0x00000000
+Flags:
+- MessageBox

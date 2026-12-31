@@ -1,0 +1,11 @@
+FormKey: 0009E4:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_Hint_0008D6
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. None lies whole that I know of. The food stall and general goods of Windhelm sometimes sell it. In the cheese mod's menu, Cheesemonger's cellar makes sure they have one.
+Name:
+  TargetLanguage: English
+  Value: Eastmarch Longkeep
+INAM: 0x00000000
+Flags:
+- MessageBox

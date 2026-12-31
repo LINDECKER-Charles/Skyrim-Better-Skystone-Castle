@@ -1,0 +1,11 @@
+FormKey: 0009F7:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_Hint_000911
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A whole one lies outdoors in Karthwasten, in the Reach. Merchants of the Reach sometimes sell it.
+Name:
+  TargetLanguage: English
+  Value: Thistle-Milk Cheese
+INAM: 0x00000000
+Flags:
+- MessageBox

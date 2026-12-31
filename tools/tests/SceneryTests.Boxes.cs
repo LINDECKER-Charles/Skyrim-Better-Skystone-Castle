@@ -175,6 +175,27 @@ public partial class SceneryTests
         Assert.Equal(chests[1].FormKey, Assert.Single(new SceneReader([mod], new MeshReader(new GameFiles([]))).Shown("Room")).FormKey);
     }
 
+    /// <summary>The fence of the crafting wing keeps the stolen pieces under the floor while he works: his chest is out of sight on purpose, and no other.</summary>
+    [Fact]
+    public void Only_the_hold_of_the_fence_is_out_of_sight()
+    {
+        var mod = new SkyrimMod(ModKey.FromFileName("BetterSkystoneCastle.esp"), SkyrimRelease.SkyrimSE);
+        var cell = new Cell(mod.GetNextFormKey(), SkyrimRelease.SkyrimSE) { EditorID = "Room", Flags = Mutagen.Bethesda.Skyrim.Cell.Flag.IsInteriorCell };
+        var chests = Enumerable.Range(0, 2).Select(_ => new PlacedObject(mod.GetNextFormKey(), SkyrimRelease.SkyrimSE)).ToList();
+        cell.Persistent.AddRange(chests);
+        var fence = new PlacedNpc(mod.GetNextFormKey(), SkyrimRelease.SkyrimSE)
+        {
+            VirtualMachineAdapter = new VirtualMachineAdapter
+            {
+                Scripts = { new ScriptEntry { Name = SceneReader.FenceScript, Properties = { new ScriptObjectProperty { Name = "Hold", Object = chests[0].ToLink<ISkyrimMajorRecordGetter>() } } } },
+            },
+        };
+        cell.Persistent.Add(fence);
+        mod.Cells.Records.Add(new CellBlock { SubBlocks = { new CellSubBlock { Cells = { cell } } } });
+
+        Assert.Equal(chests[1].FormKey, Assert.Single(new SceneReader([mod], new MeshReader(new GameFiles([]))).Shown("Room")).FormKey);
+    }
+
     /// The pages, keys and plates of the castle are clicked through the invisible model of a click trigger: it is read as a box, and must be reached.
     [Fact]
     public void An_invisible_click_trigger_buried_behind_a_shelf_is_out_of_reach()

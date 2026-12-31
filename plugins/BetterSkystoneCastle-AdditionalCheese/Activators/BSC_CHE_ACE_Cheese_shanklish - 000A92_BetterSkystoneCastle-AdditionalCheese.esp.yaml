@@ -1,0 +1,26 @@
+FormKey: 000A92:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_ACE_Cheese_shanklish
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 00092E:AdditionalCheese.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-AdditionalCheese.esp
+ObjectBounds:
+  First: -10, -8, 0
+  Second: 12, 8, 8
+Name:
+  TargetLanguage: English
+  Value: Ashlander Spice Balls
+Model:
+  File: additionalcheese\shanklish.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

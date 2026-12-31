@@ -1,0 +1,11 @@
+FormKey: 0009C8:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_Hint_00087C
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Whole ones are in the Winking Skeever and Radiant Raiment, in Solitude. Khajiit caravans carry it too.
+Name:
+  TargetLanguage: English
+  Value: Saddlebag Cheese
+INAM: 0x00000000
+Flags:
+- MessageBox

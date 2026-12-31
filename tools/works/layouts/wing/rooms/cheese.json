@@ -1,0 +1,2687 @@
+{
+ "key": "cheese",
+ "pieces": [
+  {
+   "key": "rackW0",
+   "base": "02E6CD:Skyrim.esm",
+   "at": [
+    6491,
+    10840,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    270
+   ]
+  },
+  {
+   "key": "ledgeW0",
+   "base": "031AD6:Dragonborn.esm",
+   "at": [
+    6432,
+    10840.0,
+    212.5
+   ],
+   "turn": [
+    0,
+    0,
+    270
+   ]
+  },
+  {
+   "key": "ledgeW0c0",
+   "base": "meshes\\clutter\\food\\cheesewheel02b.nif",
+   "at": [
+    6449.0,
+    10822.0,
+    215.0
+   ],
+   "turn": [
+    0,
+    0,
+    270
+   ]
+  },
+  {
+   "key": "ledgeW0c1",
+   "base": "meshes\\clutter\\food\\cheesewheel01a.nif",
+   "at": [
+    6449.0,
+    10856.0,
+    215.0
+   ],
+   "turn": [
+    0,
+    0,
+    285
+   ]
+  },
+  {
+   "key": "rackW1",
+   "base": "02E6CD:Skyrim.esm",
+   "at": [
+    6491,
+    11190,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    270
+   ]
+  },
+  {
+   "key": "ledgeW1",
+   "base": "031AD6:Dragonborn.esm",
+   "at": [
+    6432,
+    11190.0,
+    212.5
+   ],
+   "turn": [
+    0,
+    0,
+    270
+   ]
+  },
+  {
+   "key": "ledgeW1c0",
+   "base": "meshes\\clutter\\food\\cheesewheel01a.nif",
+   "at": [
+    6449.0,
+    11172.0,
+    215.0
+   ],
+   "turn": [
+    0,
+    0,
+    270
+   ]
+  },
+  {
+   "key": "ledgeW1c1",
+   "base": "meshes\\clutter\\food\\cheesewedge01.nif",
+   "at": [
+    6449.0,
+    11210.0,
+    215.0
+   ],
+   "turn": [
+    0,
+    0,
+    285
+   ]
+  },
+  {
+   "key": "rackW2",
+   "base": "02E6CD:Skyrim.esm",
+   "at": [
+    6491,
+    11330,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    270
+   ]
+  },
+  {
+   "key": "ledgeW2",
+   "base": "031AD6:Dragonborn.esm",
+   "at": [
+    6432,
+    11330.0,
+    212.5
+   ],
+   "turn": [
+    0,
+    0,
+    270
+   ]
+  },
+  {
+   "key": "ledgeW2c0",
+   "base": "meshes\\clutter\\food\\cheesewheel02a.nif",
+   "at": [
+    6449.0,
+    11308.0,
+    215.0
+   ],
+   "turn": [
+    0,
+    0,
+    270
+   ]
+  },
+  {
+   "key": "ledgeW2c1",
+   "base": "meshes\\clutter\\food\\cheesewheel01b.nif",
+   "at": [
+    6449.0,
+    11344.0,
+    215.0
+   ],
+   "turn": [
+    0,
+    0,
+    285
+   ]
+  },
+  {
+   "key": "rackN1",
+   "base": "02E6CD:Skyrim.esm",
+   "at": [
+    6578,
+    11429,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "ledgeN1",
+   "base": "031AD6:Dragonborn.esm",
+   "at": [
+    6578.0,
+    11488,
+    212.5
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "ledgeN1c0",
+   "base": "meshes\\clutter\\food\\cheesewheel01a.nif",
+   "at": [
+    6558.0,
+    11471.0,
+    215.0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "ledgeN1c1",
+   "base": "meshes\\clutter\\food\\cheesewheel02b.nif",
+   "at": [
+    6592.0,
+    11471.0,
+    215.0
+   ],
+   "turn": [
+    0,
+    0,
+    15
+   ]
+  },
+  {
+   "key": "rackN2",
+   "base": "02E6CD:Skyrim.esm",
+   "at": [
+    6718,
+    11429,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "ledgeN2",
+   "base": "031AD6:Dragonborn.esm",
+   "at": [
+    6718.0,
+    11488,
+    212.5
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "ledgeN2c0",
+   "base": "meshes\\clutter\\food\\cheesewedge01.nif",
+   "at": [
+    6694.0,
+    11471.0,
+    215.0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "ledgeN2c1",
+   "base": "meshes\\clutter\\food\\cheesewheel01a.nif",
+   "at": [
+    6726.0,
+    11471.0,
+    215.0
+   ],
+   "turn": [
+    0,
+    0,
+    15
+   ]
+  },
+  {
+   "key": "rackN3",
+   "base": "02E6CD:Skyrim.esm",
+   "at": [
+    7106,
+    11429,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "ledgeN3",
+   "base": "031AD6:Dragonborn.esm",
+   "at": [
+    7106.0,
+    11488,
+    212.5
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "ledgeN3c0",
+   "base": "meshes\\clutter\\food\\cheesewheel01a.nif",
+   "at": [
+    7096.0,
+    11471.0,
+    215.0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "ledgeN3c1",
+   "base": "meshes\\clutter\\food\\cheesewheel02a.nif",
+   "at": [
+    7128.0,
+    11471.0,
+    215.0
+   ],
+   "turn": [
+    0,
+    0,
+    15
+   ]
+  },
+  {
+   "key": "rackN4",
+   "base": "02E6CD:Skyrim.esm",
+   "at": [
+    7246,
+    11429,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "ledgeN4",
+   "base": "031AD6:Dragonborn.esm",
+   "at": [
+    7246.0,
+    11488,
+    212.5
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "ledgeN4c0",
+   "base": "meshes\\clutter\\food\\cheesewheel02b.nif",
+   "at": [
+    7224.0,
+    11471.0,
+    215.0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "ledgeN4c1",
+   "base": "meshes\\clutter\\food\\cheesewheel01a.nif",
+   "at": [
+    7258.0,
+    11471.0,
+    215.0
+   ],
+   "turn": [
+    0,
+    0,
+    15
+   ]
+  },
+  {
+   "key": "rackE1",
+   "base": "02E6CD:Skyrim.esm",
+   "at": [
+    7333,
+    11330,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "key": "ledgeE1",
+   "base": "031AD6:Dragonborn.esm",
+   "at": [
+    7392,
+    11330.0,
+    212.5
+   ],
+   "turn": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "key": "ledgeE1c0",
+   "base": "meshes\\clutter\\food\\cheesewheel01b.nif",
+   "at": [
+    7375.0,
+    11344.0,
+    215.0
+   ],
+   "turn": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "key": "ledgeE1c1",
+   "base": "meshes\\clutter\\food\\cheesewheel02a.nif",
+   "at": [
+    7375.0,
+    11308.0,
+    215.0
+   ],
+   "turn": [
+    0,
+    0,
+    105
+   ]
+  },
+  {
+   "key": "rackE2",
+   "base": "02E6CD:Skyrim.esm",
+   "at": [
+    7333,
+    11190,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "key": "ledgeE2",
+   "base": "031AD6:Dragonborn.esm",
+   "at": [
+    7392,
+    11190.0,
+    212.5
+   ],
+   "turn": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "key": "ledgeE2c0",
+   "base": "meshes\\clutter\\food\\cheesewedge01.nif",
+   "at": [
+    7375.0,
+    11210.0,
+    215.0
+   ],
+   "turn": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "key": "ledgeE2c1",
+   "base": "meshes\\clutter\\food\\cheesewheel01a.nif",
+   "at": [
+    7375.0,
+    11174.0,
+    215.0
+   ],
+   "turn": [
+    0,
+    0,
+    105
+   ]
+  },
+  {
+   "key": "rackE3",
+   "base": "02E6CD:Skyrim.esm",
+   "at": [
+    7333,
+    10840,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "key": "ledgeE3",
+   "base": "031AD6:Dragonborn.esm",
+   "at": [
+    7392,
+    10840.0,
+    212.5
+   ],
+   "turn": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "key": "ledgeE3c0",
+   "base": "meshes\\clutter\\food\\cheesewheel01a.nif",
+   "at": [
+    7375.0,
+    10854.0,
+    215.0
+   ],
+   "turn": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "key": "ledgeE3Lamp",
+   "base": "02D847:Skyrim.esm",
+   "at": [
+    7375.0,
+    10816.0,
+    215.0
+   ],
+   "turn": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "key": "ledgeE3Light",
+   "base": "088238:Skyrim.esm",
+   "at": [
+    7375.0,
+    10816.0,
+    243.0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0
+  },
+  {
+   "key": "shelfW0v0s2",
+   "base": "meshes\\clutter\\food\\cheesewheel02b.nif",
+   "at": [
+    6490.5,
+    10879.4,
+    17.0
+   ],
+   "turn": [
+    0,
+    0,
+    270
+   ]
+  },
+  {
+   "key": "shelfW0v0s2u1",
+   "base": "meshes\\clutter\\food\\cheesewheel02a.nif",
+   "at": [
+    6490.5,
+    10879.4,
+    25.5
+   ],
+   "turn": [
+    0,
+    0,
+    320
+   ]
+  },
+  {
+   "key": "shelfW0v0s2u2",
+   "base": "meshes\\clutter\\food\\cheesewheel02a.nif",
+   "at": [
+    6490.5,
+    10879.4,
+    34.0
+   ],
+   "turn": [
+    0,
+    0,
+    10
+   ]
+  },
+  {
+   "key": "shelfW0v1s1",
+   "base": "meshes\\clutter\\food\\cheesewheel02a.nif",
+   "at": [
+    6490.5,
+    10829.7,
+    62.0
+   ],
+   "turn": [
+    0,
+    0,
+    307
+   ]
+  },
+  {
+   "key": "shelfW0v1s1u1",
+   "base": "meshes\\clutter\\food\\cheesewheel02b.nif",
+   "at": [
+    6490.5,
+    10829.7,
+    70.5
+   ],
+   "turn": [
+    0,
+    0,
+    357
+   ]
+  },
+  {
+   "key": "shelfW0v1s1u2",
+   "base": "meshes\\clutter\\food\\cheesewheel02b.nif",
+   "at": [
+    6490.5,
+    10829.7,
+    79.0
+   ],
+   "turn": [
+    0,
+    0,
+    47
+   ]
+  },
+  {
+   "key": "shelfW0v1s3",
+   "base": "meshes\\clutter\\food\\cheesewedge01.nif",
+   "at": [
+    6490.5,
+    10882.9,
+    62.0
+   ],
+   "turn": [
+    0,
+    0,
+    270
+   ]
+  },
+  {
+   "key": "shelfW0v2s2",
+   "base": "meshes\\clutter\\food\\cheesewedge02.nif",
+   "at": [
+    6490.5,
+    10841.6,
+    107.0
+   ],
+   "turn": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "key": "shelfW0v3s1",
+   "base": "meshes\\clutter\\food\\cheesewheel02b.nif",
+   "at": [
+    6491.0,
+    10827.6,
+    153.6
+   ],
+   "turn": [
+    0,
+    0,
+    58
+   ]
+  },
+  {
+   "key": "shelfW0v3s1u1",
+   "base": "meshes\\clutter\\food\\cheesewheel02a.nif",
+   "at": [
+    6491.0,
+    10827.6,
+    162.1
+   ],
+   "turn": [
+    0,
+    0,
+    108
+   ]
+  },
+  {
+   "key": "shelfW0v3s1u2",
+   "base": "meshes\\clutter\\food\\cheesewheel02a.nif",
+   "at": [
+    6491.0,
+    10827.6,
+    170.6
+   ],
+   "turn": [
+    0,
+    0,
+    158
+   ]
+  },
+  {
+   "key": "shelfW0v3s3",
+   "base": "meshes\\clutter\\food\\cheesewedge01.nif",
+   "at": [
+    6491.0,
+    10883.3,
+    153.6
+   ],
+   "turn": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "key": "shelfW1v0s2",
+   "base": "meshes\\clutter\\food\\cheesewheel02b.nif",
+   "at": [
+    6490.5,
+    11228.2,
+    17.0
+   ],
+   "turn": [
+    0,
+    0,
+    132
+   ]
+  },
+  {
+   "key": "shelfW1v0s2u1",
+   "base": "meshes\\clutter\\food\\cheesewheel02a.nif",
+   "at": [
+    6490.5,
+    11228.2,
+    25.5
+   ],
+   "turn": [
+    0,
+    0,
+    182
+   ]
+  },
+  {
+   "key": "shelfW1v0s2u2",
+   "base": "meshes\\clutter\\food\\cheesewheel02a.nif",
+   "at": [
+    6490.5,
+    11228.2,
+    34.0
+   ],
+   "turn": [
+    0,
+    0,
+    232
+   ]
+  },
+  {
+   "key": "shelfW1v1s2",
+   "base": "meshes\\clutter\\food\\cheesewheel01a.nif",
+   "at": [
+    6490.5,
+    11222.2,
+    62.0
+   ],
+   "turn": [
+    0,
+    0,
+    169
+   ]
+  },
+  {
+   "key": "shelfW1v1s2u1",
+   "base": "meshes\\clutter\\food\\cheesewheel01a.nif",
+   "at": [
+    6490.5,
+    11222.2,
+    77.8
+   ],
+   "turn": [
+    0,
+    0,
+    219
+   ]
+  },
+  {
+   "key": "shelfW1v2s2",
+   "base": "meshes\\clutter\\food\\cheesewedge02.nif",
+   "at": [
+    6490.5,
+    11190.9,
+    107.0
+   ],
+   "turn": [
+    0,
+    0,
+    270
+   ]
+  },
+  {
+   "key": "shelfW1v3s1",
+   "base": "meshes\\clutter\\food\\cheesewedge01.nif",
+   "at": [
+    6491.0,
+    11189.7,
+    153.6
+   ],
+   "turn": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "key": "shelfW1v3s3",
+   "base": "meshes\\clutter\\food\\cheesewheel02b.nif",
+   "at": [
+    6491.0,
+    11234.9,
+    153.6
+   ],
+   "turn": [
+    0,
+    0,
+    280
+   ]
+  },
+  {
+   "key": "shelfW1v3s3u1",
+   "base": "meshes\\clutter\\food\\cheesewheel02a.nif",
+   "at": [
+    6491.0,
+    11234.9,
+    162.1
+   ],
+   "turn": [
+    0,
+    0,
+    330
+   ]
+  },
+  {
+   "key": "shelfW1v3s3u2",
+   "base": "meshes\\clutter\\food\\cheesewheel02a.nif",
+   "at": [
+    6491.0,
+    11234.9,
+    170.6
+   ],
+   "turn": [
+    0,
+    0,
+    20
+   ]
+  },
+  {
+   "key": "lampW1",
+   "base": "02D847:Skyrim.esm",
+   "at": [
+    6491.0,
+    11141.0,
+    153.6
+   ],
+   "turn": [
+    0,
+    0,
+    270
+   ]
+  },
+  {
+   "key": "lampLightW1",
+   "base": "035F62:Skyrim.esm",
+   "at": [
+    6491.0,
+    11141.0,
+    181.6
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "radius": 64
+  },
+  {
+   "key": "shelfW2v0s2",
+   "base": "meshes\\clutter\\food\\cheesewheel01b.nif",
+   "at": [
+    6490.5,
+    11364.7,
+    17.0
+   ],
+   "turn": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "key": "shelfW2v1s1",
+   "base": "meshes\\clutter\\food\\cheesewedge01.nif",
+   "at": [
+    6490.5,
+    11317.5,
+    62.0
+   ],
+   "turn": [
+    0,
+    0,
+    270
+   ]
+  },
+  {
+   "key": "shelfW2v1s3",
+   "base": "meshes\\clutter\\food\\cheesewheel02a.nif",
+   "at": [
+    6490.5,
+    11371.0,
+    62.0
+   ],
+   "turn": [
+    0,
+    0,
+    31
+   ]
+  },
+  {
+   "key": "shelfW2v1s3u1",
+   "base": "meshes\\clutter\\food\\cheesewheel02b.nif",
+   "at": [
+    6490.5,
+    11371.0,
+    70.5
+   ],
+   "turn": [
+    0,
+    0,
+    81
+   ]
+  },
+  {
+   "key": "shelfW2v1s3u2",
+   "base": "meshes\\clutter\\food\\cheesewheel02b.nif",
+   "at": [
+    6490.5,
+    11371.0,
+    79.0
+   ],
+   "turn": [
+    0,
+    0,
+    131
+   ]
+  },
+  {
+   "key": "shelfW2v2s2",
+   "base": "meshes\\clutter\\food\\cheesewedge02.nif",
+   "at": [
+    6490.5,
+    11329.3,
+    107.0
+   ],
+   "turn": [
+    0,
+    0,
+    270
+   ]
+  },
+  {
+   "key": "shelfW2v3s1",
+   "base": "meshes\\clutter\\food\\cheesewheel01a.nif",
+   "at": [
+    6491.0,
+    11320.8,
+    153.6
+   ],
+   "turn": [
+    0,
+    0,
+    105
+   ]
+  },
+  {
+   "key": "shelfW2v3s1u1",
+   "base": "meshes\\clutter\\food\\cheesewheel01a.nif",
+   "at": [
+    6491.0,
+    11320.8,
+    169.4
+   ],
+   "turn": [
+    0,
+    0,
+    155
+   ]
+  },
+  {
+   "key": "shelfW2v3s3",
+   "base": "meshes\\clutter\\food\\cheesewheel02b.nif",
+   "at": [
+    6491.0,
+    11373.8,
+    153.6
+   ],
+   "turn": [
+    0,
+    0,
+    142
+   ]
+  },
+  {
+   "key": "shelfW2v3s3u1",
+   "base": "meshes\\clutter\\food\\cheesewheel02a.nif",
+   "at": [
+    6491.0,
+    11373.8,
+    162.1
+   ],
+   "turn": [
+    0,
+    0,
+    192
+   ]
+  },
+  {
+   "key": "shelfW2v3s3u2",
+   "base": "meshes\\clutter\\food\\cheesewheel02a.nif",
+   "at": [
+    6491.0,
+    11373.8,
+    170.6
+   ],
+   "turn": [
+    0,
+    0,
+    242
+   ]
+  },
+  {
+   "key": "shelfN1v0s2",
+   "base": "meshes\\clutter\\food\\cheesewheel01a.nif",
+   "at": [
+    6612.7,
+    11429.5,
+    17.0
+   ],
+   "turn": [
+    0,
+    0,
+    269
+   ]
+  },
+  {
+   "key": "shelfN1v0s2u1",
+   "base": "meshes\\clutter\\food\\cheesewheel01a.nif",
+   "at": [
+    6612.7,
+    11429.5,
+    32.8
+   ],
+   "turn": [
+    0,
+    0,
+    319
+   ]
+  },
+  {
+   "key": "shelfN1v1s1",
+   "base": "meshes\\clutter\\food\\cheesewheel02a.nif",
+   "at": [
+    6567.3,
+    11429.5,
+    62.0
+   ],
+   "turn": [
+    0,
+    0,
+    306
+   ]
+  },
+  {
+   "key": "shelfN1v1s1u1",
+   "base": "meshes\\clutter\\food\\cheesewheel02b.nif",
+   "at": [
+    6567.3,
+    11429.5,
+    70.5
+   ],
+   "turn": [
+    0,
+    0,
+    356
+   ]
+  },
+  {
+   "key": "shelfN1v1s1u2",
+   "base": "meshes\\clutter\\food\\cheesewheel02b.nif",
+   "at": [
+    6567.3,
+    11429.5,
+    79.0
+   ],
+   "turn": [
+    0,
+    0,
+    46
+   ]
+  },
+  {
+   "key": "shelfN1v1s3",
+   "base": "meshes\\clutter\\food\\cheesewedge01.nif",
+   "at": [
+    6620.8,
+    11429.5,
+    62.0
+   ],
+   "turn": [
+    0,
+    0,
+    180
+   ]
+  },
+  {
+   "key": "shelfN1v2s2",
+   "base": "meshes\\clutter\\food\\cheesewedge02.nif",
+   "at": [
+    6579.5,
+    11429.5,
+    107.0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "shelfN1v3s2",
+   "base": "meshes\\clutter\\food\\cheesewheel02b.nif",
+   "at": [
+    6598.9,
+    11429.0,
+    153.6
+   ],
+   "turn": [
+    0,
+    0,
+    57
+   ]
+  },
+  {
+   "key": "shelfN1v3s2u1",
+   "base": "meshes\\clutter\\food\\cheesewheel02a.nif",
+   "at": [
+    6598.9,
+    11429.0,
+    162.1
+   ],
+   "turn": [
+    0,
+    0,
+    107
+   ]
+  },
+  {
+   "key": "shelfN1v3s2u2",
+   "base": "meshes\\clutter\\food\\cheesewheel02a.nif",
+   "at": [
+    6598.9,
+    11429.0,
+    170.6
+   ],
+   "turn": [
+    0,
+    0,
+    157
+   ]
+  },
+  {
+   "key": "lampN1",
+   "base": "02D847:Skyrim.esm",
+   "at": [
+    6529.0,
+    11429.0,
+    153.6
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "lampLightN1",
+   "base": "035F62:Skyrim.esm",
+   "at": [
+    6529.0,
+    11429.0,
+    181.6
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "radius": 64
+  },
+  {
+   "key": "shelfN2v0s2",
+   "base": "meshes\\clutter\\food\\cheesewheel02b.nif",
+   "at": [
+    6755.8,
+    11429.5,
+    17.0
+   ],
+   "turn": [
+    0,
+    0,
+    94
+   ]
+  },
+  {
+   "key": "shelfN2v0s2u1",
+   "base": "meshes\\clutter\\food\\cheesewheel02a.nif",
+   "at": [
+    6755.8,
+    11429.5,
+    25.5
+   ],
+   "turn": [
+    0,
+    0,
+    144
+   ]
+  },
+  {
+   "key": "shelfN2v0s2u2",
+   "base": "meshes\\clutter\\food\\cheesewheel02a.nif",
+   "at": [
+    6755.8,
+    11429.5,
+    34.0
+   ],
+   "turn": [
+    0,
+    0,
+    194
+   ]
+  },
+  {
+   "key": "shelfN2v1s2",
+   "base": "meshes\\clutter\\food\\cheesewheel01a.nif",
+   "at": [
+    6750.0,
+    11429.5,
+    62.0
+   ],
+   "turn": [
+    0,
+    0,
+    131
+   ]
+  },
+  {
+   "key": "shelfN2v1s2u1",
+   "base": "meshes\\clutter\\food\\cheesewheel01a.nif",
+   "at": [
+    6750.0,
+    11429.5,
+    77.8
+   ],
+   "turn": [
+    0,
+    0,
+    181
+   ]
+  },
+  {
+   "key": "shelfN2v2s2",
+   "base": "meshes\\clutter\\food\\cheesewheel02a.nif",
+   "at": [
+    6731.7,
+    11429.5,
+    107.0
+   ],
+   "turn": [
+    0,
+    0,
+    168
+   ]
+  },
+  {
+   "key": "shelfN2v2s2u1",
+   "base": "meshes\\clutter\\food\\cheesewheel02b.nif",
+   "at": [
+    6731.7,
+    11429.5,
+    115.5
+   ],
+   "turn": [
+    0,
+    0,
+    218
+   ]
+  },
+  {
+   "key": "shelfN2v2s2u2",
+   "base": "meshes\\clutter\\food\\cheesewheel02b.nif",
+   "at": [
+    6731.7,
+    11429.5,
+    124.0
+   ],
+   "turn": [
+    0,
+    0,
+    268
+   ]
+  },
+  {
+   "key": "shelfN2v3s1",
+   "base": "meshes\\clutter\\food\\cheesewedge01.nif",
+   "at": [
+    6695.9,
+    11429.0,
+    153.6
+   ],
+   "turn": [
+    0,
+    0,
+    180
+   ]
+  },
+  {
+   "key": "shelfN2v3s4",
+   "base": "meshes\\clutter\\food\\cheesewheel02b.nif",
+   "at": [
+    6762.9,
+    11429.0,
+    153.6
+   ],
+   "turn": [
+    0,
+    0,
+    242
+   ]
+  },
+  {
+   "key": "shelfN2v3s4u1",
+   "base": "meshes\\clutter\\food\\cheesewheel02a.nif",
+   "at": [
+    6762.9,
+    11429.0,
+    162.1
+   ],
+   "turn": [
+    0,
+    0,
+    292
+   ]
+  },
+  {
+   "key": "shelfN2v3s4u2",
+   "base": "meshes\\clutter\\food\\cheesewheel02a.nif",
+   "at": [
+    6762.9,
+    11429.0,
+    170.6
+   ],
+   "turn": [
+    0,
+    0,
+    342
+   ]
+  },
+  {
+   "key": "shelfN3v0s2",
+   "base": "meshes\\clutter\\food\\cheesewheel01b.nif",
+   "at": [
+    7140.7,
+    11429.5,
+    17.0
+   ],
+   "turn": [
+    0,
+    0,
+    180
+   ]
+  },
+  {
+   "key": "shelfN3v1s1",
+   "base": "meshes\\clutter\\food\\cheesewedge01.nif",
+   "at": [
+    7093.1,
+    11429.5,
+    62.0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "shelfN3v1s3",
+   "base": "meshes\\clutter\\food\\cheesewheel02a.nif",
+   "at": [
+    7146.9,
+    11429.5,
+    62.0
+   ],
+   "turn": [
+    0,
+    0,
+    353
+   ]
+  },
+  {
+   "key": "shelfN3v1s3u1",
+   "base": "meshes\\clutter\\food\\cheesewheel02b.nif",
+   "at": [
+    7146.9,
+    11429.5,
+    70.5
+   ],
+   "turn": [
+    0,
+    0,
+    43
+   ]
+  },
+  {
+   "key": "shelfN3v1s3u2",
+   "base": "meshes\\clutter\\food\\cheesewheel02b.nif",
+   "at": [
+    7146.9,
+    11429.5,
+    79.0
+   ],
+   "turn": [
+    0,
+    0,
+    93
+   ]
+  },
+  {
+   "key": "shelfN3v2s2",
+   "base": "meshes\\clutter\\food\\cheesewedge02.nif",
+   "at": [
+    7106.0,
+    11429.5,
+    107.0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "shelfN3v3s1",
+   "base": "meshes\\clutter\\food\\cheesewheel01a.nif",
+   "at": [
+    7094.8,
+    11429.0,
+    153.6
+   ],
+   "turn": [
+    0,
+    0,
+    67
+   ]
+  },
+  {
+   "key": "shelfN3v3s1u1",
+   "base": "meshes\\clutter\\food\\cheesewheel01a.nif",
+   "at": [
+    7094.8,
+    11429.0,
+    169.4
+   ],
+   "turn": [
+    0,
+    0,
+    117
+   ]
+  },
+  {
+   "key": "shelfN3v3s3",
+   "base": "meshes\\clutter\\food\\cheesewheel02b.nif",
+   "at": [
+    7150.3,
+    11429.0,
+    153.6
+   ],
+   "turn": [
+    0,
+    0,
+    104
+   ]
+  },
+  {
+   "key": "shelfN3v3s3u1",
+   "base": "meshes\\clutter\\food\\cheesewheel02a.nif",
+   "at": [
+    7150.3,
+    11429.0,
+    162.1
+   ],
+   "turn": [
+    0,
+    0,
+    154
+   ]
+  },
+  {
+   "key": "shelfN3v3s3u2",
+   "base": "meshes\\clutter\\food\\cheesewheel02a.nif",
+   "at": [
+    7150.3,
+    11429.0,
+    170.6
+   ],
+   "turn": [
+    0,
+    0,
+    204
+   ]
+  },
+  {
+   "key": "shelfN4v0s2",
+   "base": "meshes\\clutter\\food\\cheesewheel01a.nif",
+   "at": [
+    7280.7,
+    11429.5,
+    17.0
+   ],
+   "turn": [
+    0,
+    0,
+    141
+   ]
+  },
+  {
+   "key": "shelfN4v0s2u1",
+   "base": "meshes\\clutter\\food\\cheesewheel01a.nif",
+   "at": [
+    7280.7,
+    11429.5,
+    32.8
+   ],
+   "turn": [
+    0,
+    0,
+    191
+   ]
+  },
+  {
+   "key": "shelfN4v1s1",
+   "base": "meshes\\clutter\\food\\cheesewheel02a.nif",
+   "at": [
+    7234.8,
+    11429.5,
+    62.0
+   ],
+   "turn": [
+    0,
+    0,
+    178
+   ]
+  },
+  {
+   "key": "shelfN4v1s1u1",
+   "base": "meshes\\clutter\\food\\cheesewheel02b.nif",
+   "at": [
+    7234.8,
+    11429.5,
+    70.5
+   ],
+   "turn": [
+    0,
+    0,
+    228
+   ]
+  },
+  {
+   "key": "shelfN4v1s1u2",
+   "base": "meshes\\clutter\\food\\cheesewheel02b.nif",
+   "at": [
+    7234.8,
+    11429.5,
+    79.0
+   ],
+   "turn": [
+    0,
+    0,
+    278
+   ]
+  },
+  {
+   "key": "shelfN4v1s3",
+   "base": "meshes\\clutter\\food\\cheesewedge01.nif",
+   "at": [
+    7288.9,
+    11429.5,
+    62.0
+   ],
+   "turn": [
+    0,
+    0,
+    180
+   ]
+  },
+  {
+   "key": "shelfN4v2s2",
+   "base": "meshes\\clutter\\food\\cheesewedge01.nif",
+   "at": [
+    7259.8,
+    11429.5,
+    107.0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "shelfN4v3s2",
+   "base": "meshes\\clutter\\food\\cheesewheel02b.nif",
+   "at": [
+    7260.4,
+    11429.0,
+    153.6
+   ],
+   "turn": [
+    0,
+    0,
+    289
+   ]
+  },
+  {
+   "key": "shelfN4v3s2u1",
+   "base": "meshes\\clutter\\food\\cheesewheel02a.nif",
+   "at": [
+    7260.4,
+    11429.0,
+    162.1
+   ],
+   "turn": [
+    0,
+    0,
+    339
+   ]
+  },
+  {
+   "key": "shelfN4v3s2u2",
+   "base": "meshes\\clutter\\food\\cheesewheel02a.nif",
+   "at": [
+    7260.4,
+    11429.0,
+    170.6
+   ],
+   "turn": [
+    0,
+    0,
+    29
+   ]
+  },
+  {
+   "key": "lampN4",
+   "base": "02D847:Skyrim.esm",
+   "at": [
+    7295.0,
+    11429.0,
+    153.6
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "lampLightN4",
+   "base": "035F62:Skyrim.esm",
+   "at": [
+    7295.0,
+    11429.0,
+    181.6
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "radius": 64
+  },
+  {
+   "key": "shelfE1v0s2",
+   "base": "meshes\\clutter\\food\\cheesewheel02b.nif",
+   "at": [
+    7333.5,
+    11292.3,
+    17.0
+   ],
+   "turn": [
+    0,
+    0,
+    56
+   ]
+  },
+  {
+   "key": "shelfE1v0s2u1",
+   "base": "meshes\\clutter\\food\\cheesewheel02a.nif",
+   "at": [
+    7333.5,
+    11292.3,
+    25.5
+   ],
+   "turn": [
+    0,
+    0,
+    106
+   ]
+  },
+  {
+   "key": "shelfE1v0s2u2",
+   "base": "meshes\\clutter\\food\\cheesewheel02a.nif",
+   "at": [
+    7333.5,
+    11292.3,
+    34.0
+   ],
+   "turn": [
+    0,
+    0,
+    156
+   ]
+  },
+  {
+   "key": "shelfE1v1s2",
+   "base": "meshes\\clutter\\food\\cheesewheel01a.nif",
+   "at": [
+    7333.5,
+    11298.0,
+    62.0
+   ],
+   "turn": [
+    0,
+    0,
+    93
+   ]
+  },
+  {
+   "key": "shelfE1v1s2u1",
+   "base": "meshes\\clutter\\food\\cheesewheel01a.nif",
+   "at": [
+    7333.5,
+    11298.0,
+    77.8
+   ],
+   "turn": [
+    0,
+    0,
+    143
+   ]
+  },
+  {
+   "key": "shelfE1v2s2",
+   "base": "meshes\\clutter\\food\\cheesewedge02.nif",
+   "at": [
+    7333.5,
+    11329.7,
+    107.0
+   ],
+   "turn": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "key": "shelfE1v3s1",
+   "base": "meshes\\clutter\\food\\cheesewedge01.nif",
+   "at": [
+    7333.0,
+    11350.3,
+    153.6
+   ],
+   "turn": [
+    0,
+    0,
+    270
+   ]
+  },
+  {
+   "key": "shelfE1v3s3",
+   "base": "meshes\\clutter\\food\\cheesewheel01a.nif",
+   "at": [
+    7333.0,
+    11293.2,
+    153.6
+   ],
+   "turn": [
+    0,
+    0,
+    204
+   ]
+  },
+  {
+   "key": "shelfE1v3s3u1",
+   "base": "meshes\\clutter\\food\\cheesewheel01a.nif",
+   "at": [
+    7333.0,
+    11293.2,
+    169.4
+   ],
+   "turn": [
+    0,
+    0,
+    254
+   ]
+  },
+  {
+   "key": "shelfE2v0s2",
+   "base": "meshes\\clutter\\food\\cheesewheel01b.nif",
+   "at": [
+    7333.5,
+    11155.8,
+    17.0
+   ],
+   "turn": [
+    0,
+    0,
+    270
+   ]
+  },
+  {
+   "key": "shelfE2v1s1",
+   "base": "meshes\\clutter\\food\\cheesewedge01.nif",
+   "at": [
+    7333.5,
+    11202.9,
+    62.0
+   ],
+   "turn": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "key": "shelfE2v1s3",
+   "base": "meshes\\clutter\\food\\cheesewheel02a.nif",
+   "at": [
+    7333.5,
+    11149.1,
+    62.0
+   ],
+   "turn": [
+    0,
+    0,
+    315
+   ]
+  },
+  {
+   "key": "shelfE2v1s3u1",
+   "base": "meshes\\clutter\\food\\cheesewheel02b.nif",
+   "at": [
+    7333.5,
+    11149.1,
+    70.5
+   ],
+   "turn": [
+    0,
+    0,
+    5
+   ]
+  },
+  {
+   "key": "shelfE2v1s3u2",
+   "base": "meshes\\clutter\\food\\cheesewheel02b.nif",
+   "at": [
+    7333.5,
+    11149.1,
+    79.0
+   ],
+   "turn": [
+    0,
+    0,
+    55
+   ]
+  },
+  {
+   "key": "shelfE2v2s2",
+   "base": "meshes\\clutter\\food\\cheesewedge02.nif",
+   "at": [
+    7333.5,
+    11192.7,
+    107.0
+   ],
+   "turn": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "key": "shelfE2v3s2",
+   "base": "meshes\\clutter\\food\\cheesewheel01a.nif",
+   "at": [
+    7333.0,
+    11178.7,
+    153.6
+   ],
+   "turn": [
+    0,
+    0,
+    29
+   ]
+  },
+  {
+   "key": "shelfE2v3s2u1",
+   "base": "meshes\\clutter\\food\\cheesewheel01a.nif",
+   "at": [
+    7333.0,
+    11178.7,
+    169.4
+   ],
+   "turn": [
+    0,
+    0,
+    79
+   ]
+  },
+  {
+   "key": "lampE2",
+   "base": "02D847:Skyrim.esm",
+   "at": [
+    7333.0,
+    11141.0,
+    153.6
+   ],
+   "turn": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "key": "lampLightE2",
+   "base": "035F62:Skyrim.esm",
+   "at": [
+    7333.0,
+    11141.0,
+    181.6
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "radius": 64
+  },
+  {
+   "key": "shelfE3v0s2",
+   "base": "meshes\\clutter\\food\\cheesewheel01a.nif",
+   "at": [
+    7333.5,
+    10805.8,
+    17.0
+   ],
+   "turn": [
+    0,
+    0,
+    66
+   ]
+  },
+  {
+   "key": "shelfE3v0s2u1",
+   "base": "meshes\\clutter\\food\\cheesewheel01a.nif",
+   "at": [
+    7333.5,
+    10805.8,
+    32.8
+   ],
+   "turn": [
+    0,
+    0,
+    116
+   ]
+  },
+  {
+   "key": "shelfE3v1s1",
+   "base": "meshes\\clutter\\food\\cheesewheel02a.nif",
+   "at": [
+    7333.5,
+    10851.3,
+    62.0
+   ],
+   "turn": [
+    0,
+    0,
+    103
+   ]
+  },
+  {
+   "key": "shelfE3v1s1u1",
+   "base": "meshes\\clutter\\food\\cheesewheel02b.nif",
+   "at": [
+    7333.5,
+    10851.3,
+    70.5
+   ],
+   "turn": [
+    0,
+    0,
+    153
+   ]
+  },
+  {
+   "key": "shelfE3v1s1u2",
+   "base": "meshes\\clutter\\food\\cheesewheel02b.nif",
+   "at": [
+    7333.5,
+    10851.3,
+    79.0
+   ],
+   "turn": [
+    0,
+    0,
+    203
+   ]
+  },
+  {
+   "key": "shelfE3v1s3",
+   "base": "meshes\\clutter\\food\\cheesewedge01.nif",
+   "at": [
+    7333.5,
+    10797.1,
+    62.0
+   ],
+   "turn": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "key": "shelfE3v2s2",
+   "base": "meshes\\clutter\\food\\cheesewedge02.nif",
+   "at": [
+    7333.5,
+    10842.3,
+    107.0
+   ],
+   "turn": [
+    0,
+    0,
+    270
+   ]
+  },
+  {
+   "key": "shelfE3v3s0",
+   "base": "meshes\\clutter\\food\\cheesewheel02b.nif",
+   "at": [
+    7333.0,
+    10885.3,
+    153.6
+   ],
+   "turn": [
+    0,
+    0,
+    214
+   ]
+  },
+  {
+   "key": "shelfE3v3s0u1",
+   "base": "meshes\\clutter\\food\\cheesewheel02a.nif",
+   "at": [
+    7333.0,
+    10885.3,
+    162.1
+   ],
+   "turn": [
+    0,
+    0,
+    264
+   ]
+  },
+  {
+   "key": "shelfE3v3s0u2",
+   "base": "meshes\\clutter\\food\\cheesewheel02a.nif",
+   "at": [
+    7333.0,
+    10885.3,
+    170.6
+   ],
+   "turn": [
+    0,
+    0,
+    314
+   ]
+  },
+  {
+   "key": "shelfE3v3s2",
+   "base": "meshes\\clutter\\food\\cheesewedge01.nif",
+   "at": [
+    7333.0,
+    10836.9,
+    153.6
+   ],
+   "turn": [
+    0,
+    0,
+    270
+   ]
+  },
+  {
+   "key": "shelfE3v3s4",
+   "base": "meshes\\clutter\\food\\cheesewedge01.nif",
+   "at": [
+    7333.0,
+    10792.8,
+    153.6
+   ],
+   "turn": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "key": "cask0",
+   "base": "0A6451:Skyrim.esm",
+   "at": [
+    6470,
+    10652,
+    89.8
+   ],
+   "turn": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "key": "caskLamp",
+   "base": "02D847:Skyrim.esm",
+   "at": [
+    6522,
+    10652,
+    167.5
+   ],
+   "turn": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "key": "caskLight",
+   "base": "088238:Skyrim.esm",
+   "at": [
+    6522,
+    10652,
+    197.5
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "radius": 32
+  },
+  {
+   "key": "barrelN0",
+   "base": "10C0E3:Skyrim.esm",
+   "at": [
+    6868,
+    11346,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    40
+   ]
+  },
+  {
+   "key": "barrelN1",
+   "base": "10C0E3:Skyrim.esm",
+   "at": [
+    6954,
+    11346,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    110
+   ]
+  },
+  {
+   "key": "barrelNc",
+   "base": "meshes\\clutter\\food\\cheesewheel01a.nif",
+   "at": [
+    6868,
+    11346,
+    80
+   ],
+   "turn": [
+    0,
+    0,
+    25
+   ]
+  },
+  {
+   "key": "barrelNc2",
+   "base": "meshes\\clutter\\food\\cheesewheel02a.nif",
+   "at": [
+    6954,
+    11346,
+    80
+   ],
+   "turn": [
+    0,
+    0,
+    70
+   ]
+  },
+  {
+   "key": "table",
+   "base": "024CB9:Skyrim.esm",
+   "at": [
+    6708,
+    10612,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "bench",
+   "base": "02E6CF:Skyrim.esm",
+   "at": [
+    6708,
+    10674,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    180
+   ]
+  },
+  {
+   "key": "tPlate",
+   "base": "meshes\\clutter\\dining set\\basicwoodenplate01.nif",
+   "at": [
+    6670.0,
+    10618.0,
+    63.0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "tWedge",
+   "base": "meshes\\clutter\\food\\cheesewedge01.nif",
+   "at": [
+    6664.0,
+    10618.0,
+    67.0
+   ],
+   "turn": [
+    0,
+    0,
+    200
+   ]
+  },
+  {
+   "key": "tSlice",
+   "base": "meshes\\clutter\\food\\cheesewedge02.nif",
+   "at": [
+    6684.0,
+    10620.0,
+    67.0
+   ],
+   "turn": [
+    0,
+    0,
+    160
+   ]
+  },
+  {
+   "key": "tKnife",
+   "base": "meshes\\clutter\\dining set\\basicknife01.nif",
+   "at": [
+    6672.0,
+    10642.0,
+    64.0
+   ],
+   "turn": [
+    0,
+    0,
+    75
+   ]
+  },
+  {
+   "key": "tWheel",
+   "base": "meshes\\clutter\\food\\cheesewheel01b.nif",
+   "at": [
+    6630.0,
+    10594.0,
+    63.0
+   ],
+   "turn": [
+    0,
+    0,
+    330
+   ]
+  },
+  {
+   "key": "tBread",
+   "base": "meshes\\clutter\\food\\bread01a.nif",
+   "at": [
+    6716.0,
+    10626.0,
+    63.0
+   ],
+   "turn": [
+    0,
+    0,
+    20
+   ]
+  },
+  {
+   "key": "tSmall",
+   "base": "meshes\\clutter\\food\\cheesewheel02a.nif",
+   "at": [
+    6730.0,
+    10590.0,
+    63.0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "tWine",
+   "base": "meshes\\clutter\\wine\\winebottle01b.nif",
+   "at": [
+    6748.0,
+    10582.0,
+    63.0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "tWine2",
+   "base": "meshes\\clutter\\wine\\winebottle02b.nif",
+   "at": [
+    6766.0,
+    10600.0,
+    63.0
+   ],
+   "turn": [
+    0,
+    0,
+    40
+   ]
+  },
+  {
+   "key": "tCandle",
+   "base": "meshes\\clutter\\candles\\candlehorntable01.nif",
+   "at": [
+    6796.0,
+    10588.0,
+    63.0
+   ],
+   "turn": [
+    0,
+    0,
+    180
+   ]
+  },
+  {
+   "key": "tLight",
+   "base": "088238:Skyrim.esm",
+   "at": [
+    6796.0,
+    10588.0,
+    97.0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0
+  },
+  {
+   "key": "crateW",
+   "base": "07A617:Skyrim.esm",
+   "at": [
+    6582,
+    11008,
+    24
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "crateWc0",
+   "base": "meshes\\clutter\\food\\cheesewheel01a.nif",
+   "at": [
+    6582,
+    11008,
+    48
+   ],
+   "turn": [
+    0,
+    0,
+    10
+   ]
+  },
+  {
+   "key": "crateWc1",
+   "base": "meshes\\clutter\\food\\cheesewheel01a.nif",
+   "at": [
+    6582,
+    11008,
+    63.8
+   ],
+   "turn": [
+    0,
+    0,
+    35
+   ]
+  },
+  {
+   "key": "crateE",
+   "base": "07A617:Skyrim.esm",
+   "at": [
+    7244,
+    11008,
+    24
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "crateEc0",
+   "base": "meshes\\clutter\\food\\cheesewheel02a.nif",
+   "at": [
+    7232,
+    11000,
+    48
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "crateEc1",
+   "base": "meshes\\clutter\\food\\cheesewheel02b.nif",
+   "at": [
+    7256,
+    11018,
+    48
+   ],
+   "turn": [
+    0,
+    0,
+    60
+   ]
+  },
+  {
+   "key": "beam",
+   "base": "meshes\\architecture\\whiterun\\wrinteriors\\wrintbeam768nobracket.nif",
+   "at": [
+    6912,
+    11060,
+    50.8
+   ],
+   "turn": [
+    0,
+    0,
+    90
+   ],
+   "scale": 1.2
+  },
+  {
+   "key": "ring0",
+   "base": "05AD5A:Skyrim.esm",
+   "at": [
+    6740,
+    11060,
+    291.0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "ring0m0",
+   "base": "meshes\\clutter\\deadanimals\\hangingpheasant01.nif",
+   "at": [
+    6740,
+    11060,
+    291.0
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "ring0m1",
+   "base": "meshes\\clutter\\deadanimals\\hangingrabbit01.nif",
+   "at": [
+    6740,
+    11060,
+    291.0
+   ],
+   "turn": [
+    0,
+    0,
+    120
+   ]
+  },
+  {
+   "key": "ring0m2",
+   "base": "meshes\\clutter\\deadanimals\\hangingpheasant01.nif",
+   "at": [
+    6740,
+    11060,
+    291.0
+   ],
+   "turn": [
+    0,
+    0,
+    240
+   ]
+  },
+  {
+   "key": "ring1",
+   "base": "05AD5A:Skyrim.esm",
+   "at": [
+    7084,
+    11060,
+    291.0
+   ],
+   "turn": [
+    0,
+    0,
+    30
+   ]
+  },
+  {
+   "key": "ring1m0",
+   "base": "meshes\\clutter\\deadanimals\\hangingpheasant01.nif",
+   "at": [
+    7084,
+    11060,
+    291.0
+   ],
+   "turn": [
+    0,
+    0,
+    30
+   ]
+  },
+  {
+   "key": "ring1m1",
+   "base": "meshes\\clutter\\deadanimals\\hangingrabbit01.nif",
+   "at": [
+    7084,
+    11060,
+    291.0
+   ],
+   "turn": [
+    0,
+    0,
+    150
+   ]
+  },
+  {
+   "key": "ring1m2",
+   "base": "meshes\\clutter\\deadanimals\\hangingpheasant01.nif",
+   "at": [
+    7084,
+    11060,
+    291.0
+   ],
+   "turn": [
+    0,
+    0,
+    270
+   ]
+  },
+  {
+   "key": "garlic0",
+   "base": "meshes\\plants\\hanginggarlicbraid01.nif",
+   "at": [
+    6830,
+    11060,
+    339.5
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "key": "garlic1",
+   "base": "meshes\\plants\\hanginggarlicbraid01.nif",
+   "at": [
+    6994,
+    11060,
+    339.5
+   ],
+   "turn": [
+    0,
+    0,
+    37
+   ]
+  }
+ ]
+}
