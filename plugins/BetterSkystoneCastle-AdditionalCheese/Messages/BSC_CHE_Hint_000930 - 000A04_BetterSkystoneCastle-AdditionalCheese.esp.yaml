@@ -1,0 +1,11 @@
+FormKey: 000A04:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_Hint_000930
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Whole ones are in Sadri's Used Wares and at the market, in Windhelm. Khajiit caravans carry it too.
+Name:
+  TargetLanguage: English
+  Value: Oiled Curd Pearls
+INAM: 0x00000000
+Flags:
+- MessageBox

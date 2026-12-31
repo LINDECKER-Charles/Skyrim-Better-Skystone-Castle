@@ -1,0 +1,35 @@
+FormKey: 000A7F:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_ACE_Cheese_shropshire_blueSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: GlassTemplate
+      Object: 0260ED:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0008C2:AdditionalCheese.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: PlainTemplate
+      Object: 0260EC:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-AdditionalCheese.esp
+ObjectBounds:
+  First: -10, -10, 0
+  Second: 10, 10, 24
+Name:
+  TargetLanguage: English
+  Value: Dusk-Vein Blue
+Model:
+  File: additionalcheese\shropshire_blue.nif
+  AlternateTextures:
+  - Name: shropshire_blue:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

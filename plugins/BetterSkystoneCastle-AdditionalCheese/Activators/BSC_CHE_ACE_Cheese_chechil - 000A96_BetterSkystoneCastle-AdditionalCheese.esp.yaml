@@ -1,0 +1,26 @@
+FormKey: 000A96:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_ACE_Cheese_chechil
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 000925:AdditionalCheese.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-AdditionalCheese.esp
+ObjectBounds:
+  First: -11, -3, 0
+  Second: 11, 4, 4
+Name:
+  TargetLanguage: English
+  Value: Horker-Rope Cheese
+Model:
+  File: additionalcheese\chechil.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

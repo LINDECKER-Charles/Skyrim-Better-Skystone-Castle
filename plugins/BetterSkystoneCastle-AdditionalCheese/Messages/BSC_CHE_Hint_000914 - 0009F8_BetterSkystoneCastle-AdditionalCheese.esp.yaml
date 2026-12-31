@@ -1,0 +1,11 @@
+FormKey: 0009F8:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_Hint_000914
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A whole one lies at the Windhelm market, and one in the Bards College, in Solitude.
+Name:
+  TargetLanguage: English
+  Value: Skald's Spindle
+INAM: 0x00000000
+Flags:
+- MessageBox

@@ -1,0 +1,11 @@
+FormKey: 0009CE:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_Hint_00088F
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A rare cheese. A whole one lies outdoors in Karthwasten, in the Reach.
+Name:
+  TargetLanguage: English
+  Value: Markarth Step Cheese
+INAM: 0x00000000
+Flags:
+- MessageBox

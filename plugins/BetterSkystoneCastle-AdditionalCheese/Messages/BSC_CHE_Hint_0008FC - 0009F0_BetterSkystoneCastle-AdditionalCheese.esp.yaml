@@ -1,0 +1,11 @@
+FormKey: 0009F0:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_Hint_0008FC
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Food stalls and general goods of Solitude sell it. A whole one is also in Calcelmo's Tower, in Markarth.
+Name:
+  TargetLanguage: English
+  Value: East Empire Cushion
+INAM: 0x00000000
+Flags:
+- MessageBox

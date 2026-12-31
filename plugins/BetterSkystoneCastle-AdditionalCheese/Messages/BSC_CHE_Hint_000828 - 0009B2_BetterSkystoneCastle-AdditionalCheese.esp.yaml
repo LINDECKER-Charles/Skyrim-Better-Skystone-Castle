@@ -1,0 +1,11 @@
+FormKey: 0009B2:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_Hint_000828
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A rare wheel. None lies whole that I know of. The food stall and general goods of the Reach, in Markarth, seldom have it. In the cheese mod's menu, Cheesemonger's cellar makes sure they have one.
+Name:
+  TargetLanguage: English
+  Value: Highpasture Wheel
+INAM: 0x00000000
+Flags:
+- MessageBox

@@ -1,0 +1,11 @@
+FormKey: 0009B9:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_Hint_000848
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Whole ones lie at Snow-Shod Farm and Sarethi Farm, in the Rift, and in the Pawned Prawn, in Riften.
+Name:
+  TargetLanguage: English
+  Value: Skeever Nugget
+INAM: 0x00000000
+Flags:
+- MessageBox

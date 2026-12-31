@@ -1,0 +1,11 @@
+FormKey: 000A02:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_Hint_00092B
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A whole one is in House Gray-Mane, in Whiterun, and one in House of Clan Cruel-Sea, in Windhelm.
+Name:
+  TargetLanguage: English
+  Value: Herbalist's Brick
+INAM: 0x00000000
+Flags:
+- MessageBox

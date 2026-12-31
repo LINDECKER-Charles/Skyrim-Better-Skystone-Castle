@@ -1,0 +1,11 @@
+FormKey: 0009EF:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_Hint_0008F9
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A rare cheese. A whole one lies in Understone Keep, in Markarth.
+Name:
+  TargetLanguage: English
+  Value: Blackreach Blue
+INAM: 0x00000000
+Flags:
+- MessageBox

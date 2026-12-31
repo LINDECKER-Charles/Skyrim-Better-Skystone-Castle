@@ -1,0 +1,26 @@
+FormKey: 000B66:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_ACE_Cheese_reblochon
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 000824:AdditionalCheese.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-AdditionalCheese.esp
+ObjectBounds:
+  First: -10, -10, 0
+  Second: 10, 10, 5
+Name:
+  TargetLanguage: English
+  Value: Second Milking Cheese
+Model:
+  File: additionalcheese\reblochon.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

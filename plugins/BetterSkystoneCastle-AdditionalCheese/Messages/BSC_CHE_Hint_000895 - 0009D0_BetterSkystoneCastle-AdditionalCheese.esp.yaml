@@ -1,0 +1,11 @@
+FormKey: 0009D0:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_Hint_000895
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A whole one is in Bits and Pieces, in Solitude. Food stalls and general goods of Haafingar sell it.
+Name:
+  TargetLanguage: English
+  Value: Basketweaver's Cheese
+INAM: 0x00000000
+Flags:
+- MessageBox

@@ -1,0 +1,35 @@
+FormKey: 000B7F:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_ACE_Cheese_saint_nectaireSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: GlassTemplate
+      Object: 0260ED:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 00082D:AdditionalCheese.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: PlainTemplate
+      Object: 0260EC:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-AdditionalCheese.esp
+ObjectBounds:
+  First: -12, -11, 0
+  Second: 12, 12, 6
+Name:
+  TargetLanguage: English
+  Value: Strawbed Cheese
+Model:
+  File: additionalcheese\saint_nectaire.nif
+  AlternateTextures:
+  - Name: saint_nectaire:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

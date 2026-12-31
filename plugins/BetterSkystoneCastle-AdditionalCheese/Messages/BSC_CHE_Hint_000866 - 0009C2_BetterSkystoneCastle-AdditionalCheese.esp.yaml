@@ -1,0 +1,11 @@
+FormKey: 0009C2:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_Hint_000866
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A rare cheese. Whole ones lie in the Blue Palace and at the market of Solitude, and in Dragonsreach.
+Name:
+  TargetLanguage: English
+  Value: Jagged Crown Cheese
+INAM: 0x00000000
+Flags:
+- MessageBox

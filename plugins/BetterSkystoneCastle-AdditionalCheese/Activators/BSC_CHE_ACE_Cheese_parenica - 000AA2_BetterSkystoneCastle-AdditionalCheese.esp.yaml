@@ -1,0 +1,26 @@
+FormKey: 000AA2:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_ACE_Cheese_parenica
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 000916:AdditionalCheese.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-AdditionalCheese.esp
+ObjectBounds:
+  First: -8, -5, 0
+  Second: 8, 5, 8
+Name:
+  TargetLanguage: English
+  Value: Moth Priest's Scroll
+Model:
+  File: additionalcheese\parenica.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

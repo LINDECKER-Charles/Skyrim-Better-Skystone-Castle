@@ -1,0 +1,26 @@
+FormKey: 000B56:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_ACE_Cheese_orgu
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 000928:AdditionalCheese.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-AdditionalCheese.esp
+ObjectBounds:
+  First: -12, -5, 0
+  Second: 12, 5, 6
+Name:
+  TargetLanguage: English
+  Value: Maiden's Braid
+Model:
+  File: additionalcheese\orgu.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

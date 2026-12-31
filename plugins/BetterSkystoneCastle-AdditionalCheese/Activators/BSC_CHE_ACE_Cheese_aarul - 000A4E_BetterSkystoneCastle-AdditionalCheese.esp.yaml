@@ -1,0 +1,26 @@
+FormKey: 000A4E:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_ACE_Cheese_aarul
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 000935:AdditionalCheese.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-AdditionalCheese.esp
+ObjectBounds:
+  First: -5, -5, 0
+  Second: 13, 8, 5
+Name:
+  TargetLanguage: English
+  Value: Trail Curds
+Model:
+  File: additionalcheese\aarul.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

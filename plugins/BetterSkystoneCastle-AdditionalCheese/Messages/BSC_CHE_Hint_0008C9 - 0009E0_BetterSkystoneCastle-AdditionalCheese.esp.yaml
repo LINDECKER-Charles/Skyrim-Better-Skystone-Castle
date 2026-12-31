@@ -1,0 +1,11 @@
+FormKey: 0009E0:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_Hint_0008C9
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A whole one is in the New Gnisis Cornerclub, in Windhelm. Food stalls and general goods of Whiterun sell it.
+Name:
+  TargetLanguage: English
+  Value: Oat-Rolled Cream
+INAM: 0x00000000
+Flags:
+- MessageBox

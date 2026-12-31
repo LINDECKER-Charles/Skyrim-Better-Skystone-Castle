@@ -1,0 +1,35 @@
+FormKey: 000B2B:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_ACE_Cheese_cotijaSpot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionSpot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: GlassTemplate
+      Object: 0260ED:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 00093B:AdditionalCheese.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotCarriedMessage
+      Object: 000865:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: PlainTemplate
+      Object: 0260EC:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-AdditionalCheese.esp
+ObjectBounds:
+  First: -13, -13, 0
+  Second: 13, 13, 10
+Name:
+  TargetLanguage: English
+  Value: Flame-Crusted Cheese
+Model:
+  File: additionalcheese\cotija.nif
+  AlternateTextures:
+  - Name: cotija:0
+    NewTexture: 000897:BetterSkystoneCastle.esp
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Place

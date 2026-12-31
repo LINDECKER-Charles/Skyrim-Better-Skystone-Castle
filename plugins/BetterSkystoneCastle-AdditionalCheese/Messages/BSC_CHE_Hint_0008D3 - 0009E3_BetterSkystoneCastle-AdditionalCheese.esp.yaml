@@ -1,0 +1,11 @@
+FormKey: 0009E3:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_Hint_0008D3
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A whole one lies in the cellar of the Frozen Hearth, in Winterhold.
+Name:
+  TargetLanguage: English
+  Value: Draugr's Supper
+INAM: 0x00000000
+Flags:
+- MessageBox

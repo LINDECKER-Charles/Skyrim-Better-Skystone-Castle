@@ -1,0 +1,11 @@
+FormKey: 0009E9:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_Hint_0008E7
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Whole ones lie at the markets of Solitude and Windhelm. Khajiit caravans carry it too.
+Name:
+  TargetLanguage: English
+  Value: Caravan Spice Wheel
+INAM: 0x00000000
+Flags:
+- MessageBox

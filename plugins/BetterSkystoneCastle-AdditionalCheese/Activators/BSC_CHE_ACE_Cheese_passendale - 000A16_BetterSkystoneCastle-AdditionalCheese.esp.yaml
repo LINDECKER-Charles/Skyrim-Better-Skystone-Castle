@@ -1,0 +1,26 @@
+FormKey: 000A16:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_ACE_Cheese_passendale
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0008EF:AdditionalCheese.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-AdditionalCheese.esp
+ObjectBounds:
+  First: -12, -12, 0
+  Second: 12, 12, 11
+Name:
+  TargetLanguage: English
+  Value: Breadloaf Cheese
+Model:
+  File: additionalcheese\passendale.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

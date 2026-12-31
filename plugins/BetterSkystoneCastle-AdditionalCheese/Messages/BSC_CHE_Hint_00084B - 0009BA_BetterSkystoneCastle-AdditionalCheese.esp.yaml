@@ -1,0 +1,11 @@
+FormKey: 0009BA:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_Hint_00084B
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A whole one is in the Vilemyr Inn, in Ivarstead. The food stall of Riften sells it too.
+Name:
+  TargetLanguage: English
+  Value: Pilgrim's Coins
+INAM: 0x00000000
+Flags:
+- MessageBox

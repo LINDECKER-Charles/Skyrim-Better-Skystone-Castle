@@ -1,0 +1,11 @@
+FormKey: 000A00:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_Hint_000926
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A whole one is in Understone Keep, in Markarth, one in the Red Wave, at Solitude. Khajiit caravans carry it.
+Name:
+  TargetLanguage: English
+  Value: Goatskin Cheese
+INAM: 0x00000000
+Flags:
+- MessageBox

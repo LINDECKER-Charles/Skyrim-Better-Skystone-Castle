@@ -1,0 +1,26 @@
+FormKey: 000A9E:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_ACE_Cheese_brin_amour
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 000879:AdditionalCheese.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-AdditionalCheese.esp
+ObjectBounds:
+  First: -8, -9, 0
+  Second: 10, 8, 8
+Name:
+  TargetLanguage: English
+  Value: Underbrush Cheese
+Model:
+  File: additionalcheese\brin_amour.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

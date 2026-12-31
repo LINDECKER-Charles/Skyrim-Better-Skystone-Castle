@@ -1,0 +1,26 @@
+FormKey: 000A9A:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_ACE_Cheese_selles_sur_cher
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 00084E:AdditionalCheese.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-AdditionalCheese.esp
+ObjectBounds:
+  First: -8, -8, 0
+  Second: 8, 8, 6
+Name:
+  TargetLanguage: English
+  Value: Ashfall Puck
+Model:
+  File: additionalcheese\selles_sur_cher.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

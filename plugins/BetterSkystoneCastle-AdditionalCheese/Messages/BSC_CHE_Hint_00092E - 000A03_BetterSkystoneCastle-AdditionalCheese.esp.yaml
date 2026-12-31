@@ -1,0 +1,11 @@
+FormKey: 000A03:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_Hint_00092E
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A whole one lies at the Raven Rock market, on Solstheim, and one in the Arch-Mage's Quarters, at Winterhold's College.
+Name:
+  TargetLanguage: English
+  Value: Ashlander Spice Balls
+INAM: 0x00000000
+Flags:
+- MessageBox

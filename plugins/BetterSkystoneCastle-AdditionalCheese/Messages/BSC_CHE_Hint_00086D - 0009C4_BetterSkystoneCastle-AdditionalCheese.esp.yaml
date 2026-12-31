@@ -1,0 +1,11 @@
+FormKey: 0009C4:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_Hint_00086D
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A whole one lies in Mistveil Keep, in Riften. The merchants of the Rift sometimes sell it.
+Name:
+  TargetLanguage: English
+  Value: Vintner's Tomme
+INAM: 0x00000000
+Flags:
+- MessageBox

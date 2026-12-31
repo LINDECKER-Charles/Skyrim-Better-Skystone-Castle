@@ -1,0 +1,11 @@
+FormKey: 0009D8:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_Hint_0008AE
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A whole one is in the Frozen Hearth, in Winterhold, and one in the warehouse of Windhelm.
+Name:
+  TargetLanguage: English
+  Value: White-Lacquer Cube
+INAM: 0x00000000
+Flags:
+- MessageBox

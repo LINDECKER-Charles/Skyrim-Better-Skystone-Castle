@@ -1,0 +1,11 @@
+FormKey: 0009C5:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_Hint_000870
+Description:
+  TargetLanguage: English
+  Value: "I do not carry it. A whole one is in Fort Dawnguard, in the Rift. Merchants of Falkreath sell it too: the Dead Man's Drink and the general store."
+Name:
+  TargetLanguage: English
+  Value: Leaf-Bed Cheese
+INAM: 0x00000000
+Flags:
+- MessageBox

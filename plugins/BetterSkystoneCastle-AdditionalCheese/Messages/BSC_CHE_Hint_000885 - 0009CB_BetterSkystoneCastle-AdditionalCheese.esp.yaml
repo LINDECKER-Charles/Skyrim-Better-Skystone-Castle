@@ -1,0 +1,11 @@
+FormKey: 0009CB:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_Hint_000885
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A whole one lies at the Riften market, and one at Sarethi Farm, in the Rift.
+Name:
+  TargetLanguage: English
+  Value: Damp-Cellar Slab
+INAM: 0x00000000
+Flags:
+- MessageBox

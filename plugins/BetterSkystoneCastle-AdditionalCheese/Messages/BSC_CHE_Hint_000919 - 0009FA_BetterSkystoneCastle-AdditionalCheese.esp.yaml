@@ -1,0 +1,11 @@
+FormKey: 0009FA:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_Hint_000919
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A whole one is in Windpeak Inn, in Dawnstar, and one in the Nightgate Inn, in the Pale.
+Name:
+  TargetLanguage: English
+  Value: Whipcord Cheese
+INAM: 0x00000000
+Flags:
+- MessageBox

@@ -1,0 +1,26 @@
+FormKey: 000A2A:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_ACE_Cheese_langres
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 000819:AdditionalCheese.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-AdditionalCheese.esp
+ObjectBounds:
+  First: -8, -8, 0
+  Second: 8, 8, 9
+Name:
+  TargetLanguage: English
+  Value: Kyne's Basin Cheese
+Model:
+  File: additionalcheese\langres.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

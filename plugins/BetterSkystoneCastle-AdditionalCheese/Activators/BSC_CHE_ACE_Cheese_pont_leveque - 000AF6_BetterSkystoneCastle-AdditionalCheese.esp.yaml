@@ -1,0 +1,26 @@
+FormKey: 000AF6:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_ACE_Cheese_pont_leveque
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 000809:AdditionalCheese.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-AdditionalCheese.esp
+ObjectBounds:
+  First: -8, -8, 0
+  Second: 8, 8, 5
+Name:
+  TargetLanguage: English
+  Value: Old Abbey Square
+Model:
+  File: additionalcheese\pont_leveque.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

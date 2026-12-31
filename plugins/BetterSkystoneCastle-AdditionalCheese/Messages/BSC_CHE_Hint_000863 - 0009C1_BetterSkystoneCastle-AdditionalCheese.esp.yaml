@@ -1,0 +1,11 @@
+FormKey: 0009C1:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_Hint_000863
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A whole one is in Severio Pelagia's House, in Whiterun. Food stalls and general goods of the hold sell it.
+Name:
+  TargetLanguage: English
+  Value: Wheelwright's Cheese
+INAM: 0x00000000
+Flags:
+- MessageBox

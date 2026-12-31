@@ -1,0 +1,11 @@
+FormKey: 0009C7:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_Hint_000879
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A whole one is in Nepos' House, in Markarth. The merchants of the Reach sometimes sell it.
+Name:
+  TargetLanguage: English
+  Value: Underbrush Cheese
+INAM: 0x00000000
+Flags:
+- MessageBox

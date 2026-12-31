@@ -1,0 +1,26 @@
+FormKey: 000A42:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_ACE_Cheese_formaggio_fossa
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 000892:AdditionalCheese.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-AdditionalCheese.esp
+ObjectBounds:
+  First: -11, -8, 0
+  Second: 11, 9, 11
+Name:
+  TargetLanguage: English
+  Value: Pit-Buried Cheese
+Model:
+  File: additionalcheese\formaggio_fossa.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

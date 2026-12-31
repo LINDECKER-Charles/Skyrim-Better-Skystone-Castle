@@ -1,0 +1,11 @@
+FormKey: 000A0C:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_Hint_00093E
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A whole one is in Bits and Pieces, in Solitude, one in the New Gnisis Cornerclub, in Windhelm.
+Name:
+  TargetLanguage: English
+  Value: Skewered Cheese
+INAM: 0x00000000
+Flags:
+- MessageBox

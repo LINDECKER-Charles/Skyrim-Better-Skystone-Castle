@@ -1,0 +1,11 @@
+FormKey: 0009D7:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_Hint_0008AA
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A rare cheese of Solstheim. A whole one is in Morvayn Manor, in Raven Rock, one in the Skaal Greathall.
+Name:
+  TargetLanguage: English
+  Value: Ash-Mite Cheese
+INAM: 0x00000000
+Flags:
+- MessageBox

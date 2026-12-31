@@ -1,0 +1,11 @@
+FormKey: 000A09:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_Hint_000937
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A rare cheese. A whole one is in Viola Giordano's House, in Windhelm, one deep in Ansilvund.
+Name:
+  TargetLanguage: English
+  Value: Gildergreen Blossom Cheese
+INAM: 0x00000000
+Flags:
+- MessageBox

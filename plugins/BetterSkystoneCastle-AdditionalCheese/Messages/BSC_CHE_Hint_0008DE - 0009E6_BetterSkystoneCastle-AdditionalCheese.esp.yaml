@@ -1,0 +1,11 @@
+FormKey: 0009E6:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_Hint_0008DE
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A whole one is in Jala's House, in Solitude. It is also sold in Morthal, though mostly cut.
+Name:
+  TargetLanguage: English
+  Value: Linen-Pressed Curd
+INAM: 0x00000000
+Flags:
+- MessageBox

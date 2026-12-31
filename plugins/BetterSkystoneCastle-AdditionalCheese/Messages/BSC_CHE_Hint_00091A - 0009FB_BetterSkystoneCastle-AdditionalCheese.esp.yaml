@@ -1,0 +1,11 @@
+FormKey: 0009FB:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_Hint_00091A
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A whole one is in the Dead Man's Drink, in Falkreath.
+Name:
+  TargetLanguage: English
+  Value: Pinebark Cheese
+INAM: 0x00000000
+Flags:
+- MessageBox

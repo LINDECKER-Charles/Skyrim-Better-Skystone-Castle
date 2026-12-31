@@ -1,0 +1,11 @@
+FormKey: 0009BE:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_Hint_000859
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A whole one lies at the Riften market, and one in the Longhouse of Largashbur, in the Rift.
+Name:
+  TargetLanguage: English
+  Value: Walnut-Washed Cheese
+INAM: 0x00000000
+Flags:
+- MessageBox

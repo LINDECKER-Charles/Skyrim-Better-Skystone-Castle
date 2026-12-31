@@ -1,0 +1,11 @@
+FormKey: 0009D6:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_Hint_0008A7
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A whole one is in the Blue Palace and one in Vittoria Vici's House, in Solitude.
+Name:
+  TargetLanguage: English
+  Value: Septim Cheese
+INAM: 0x00000000
+Flags:
+- MessageBox

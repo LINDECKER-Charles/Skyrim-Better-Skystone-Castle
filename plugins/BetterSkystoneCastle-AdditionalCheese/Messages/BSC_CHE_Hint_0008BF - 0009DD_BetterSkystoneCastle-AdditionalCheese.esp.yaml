@@ -1,0 +1,11 @@
+FormKey: 0009DD:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_Hint_0008BF
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A whole one lies in Swindler's Den, in Whiterun Hold. The inns of the Pale also sell it now and then.
+Name:
+  TargetLanguage: English
+  Value: Miner's Crumble
+INAM: 0x00000000
+Flags:
+- MessageBox

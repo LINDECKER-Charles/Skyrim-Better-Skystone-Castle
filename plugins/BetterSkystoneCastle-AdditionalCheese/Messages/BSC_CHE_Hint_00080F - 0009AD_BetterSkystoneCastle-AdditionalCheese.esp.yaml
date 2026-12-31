@@ -1,0 +1,11 @@
+FormKey: 0009AD:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_Hint_00080F
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A whole one lies at the Windhelm market. The food stall and general goods of Windhelm sell it.
+Name:
+  TargetLanguage: English
+  Value: Brickmason's Cheese
+INAM: 0x00000000
+Flags:
+- MessageBox

@@ -1,0 +1,21 @@
+SpriggitSource:
+  PackageName: Spriggit.Yaml.Skyrim
+  Version: 0.41
+ModKey: BetterSkystoneCastle-AdditionalCheese.esp
+GameRelease: SkyrimSE
+ModHeader:
+  Flags:
+  - Small
+  Stats:
+    Version: 1.7
+  Author: LINDECKER Charles
+  Description: Additional Cheese on display in the cheese cellar of the crafting wing. Requires Better Skystone Castle and the original mod.
+  MasterReferences:
+  - Master: Skyrim.esm
+    FileSize: 0
+  - Master: SkystoneCastle.esp
+    FileSize: 0
+  - Master: BetterSkystoneCastle.esp
+    FileSize: 0
+  - Master: AdditionalCheese.esp
+    FileSize: 0

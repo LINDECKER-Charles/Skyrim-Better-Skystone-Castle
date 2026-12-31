@@ -1,0 +1,11 @@
+FormKey: 0009EE:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_Hint_0008F7
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A whole one is at Heartwood Mill, in the Rift, and one in the Temple of Mara, in Riften.
+Name:
+  TargetLanguage: English
+  Value: Smokehouse Spire
+INAM: 0x00000000
+Flags:
+- MessageBox

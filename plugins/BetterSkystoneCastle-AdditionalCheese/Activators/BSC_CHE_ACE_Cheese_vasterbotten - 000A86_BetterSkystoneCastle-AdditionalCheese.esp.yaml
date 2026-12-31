@@ -1,0 +1,26 @@
+FormKey: 000A86:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_ACE_Cheese_vasterbotten
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0008D6:AdditionalCheese.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-AdditionalCheese.esp
+ObjectBounds:
+  First: -16, -15, 0
+  Second: 16, 15, 13
+Name:
+  TargetLanguage: English
+  Value: Eastmarch Longkeep
+Model:
+  File: additionalcheese\vasterbotten.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

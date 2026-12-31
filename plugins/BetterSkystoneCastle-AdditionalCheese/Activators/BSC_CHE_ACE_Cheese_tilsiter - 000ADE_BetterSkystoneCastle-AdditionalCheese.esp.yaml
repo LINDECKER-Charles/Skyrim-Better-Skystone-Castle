@@ -1,0 +1,26 @@
+FormKey: 000ADE:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_ACE_Cheese_tilsiter
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 0008B1:AdditionalCheese.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-AdditionalCheese.esp
+ObjectBounds:
+  First: -13, -6, 0
+  Second: 13, 6, 10
+Name:
+  TargetLanguage: English
+  Value: Skaal Loaf
+Model:
+  File: additionalcheese\tilsiter.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take

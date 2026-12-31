@@ -1,0 +1,11 @@
+FormKey: 0009D2:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_Hint_00089B
+Description:
+  TargetLanguage: English
+  Value: "I do not carry it. The merchants of the Rift sell it: the food stall and general goods of Riften above all. None lies whole that I know of. In the cheese mod's menu, Cheesemonger's cellar makes sure they have one."
+Name:
+  TargetLanguage: English
+  Value: Rift Orchard Wheel
+INAM: 0x00000000
+Flags:
+- MessageBox

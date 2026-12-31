@@ -1,0 +1,11 @@
+FormKey: 0009B4:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_Hint_000831
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A whole one is in Elgrim's Elixirs or in Mistveil Keep, in Riften. Another lies at Ivarstead.
+Name:
+  TargetLanguage: English
+  Value: Greybeard Tomme
+INAM: 0x00000000
+Flags:
+- MessageBox

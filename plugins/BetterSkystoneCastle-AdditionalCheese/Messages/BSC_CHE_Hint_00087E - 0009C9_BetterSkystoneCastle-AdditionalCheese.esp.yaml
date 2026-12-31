@@ -1,0 +1,11 @@
+FormKey: 0009C9:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_Hint_00087E
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A rare cheese. A whole one lies in the Blue Palace, and one in Bryling's House, in Solitude.
+Name:
+  TargetLanguage: English
+  Value: Cream Purse
+INAM: 0x00000000
+Flags:
+- MessageBox

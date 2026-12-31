@@ -1,0 +1,11 @@
+FormKey: 0009DA:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_Hint_0008B4
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. Sold in Morthal, at the Moorside Inn and by Lami, though mostly cut. None lies whole that I know of. In the cheese mod's menu, Cheesemonger's cellar makes sure the inn has one.
+Name:
+  TargetLanguage: English
+  Value: Greywater Cheese
+INAM: 0x00000000
+Flags:
+- MessageBox

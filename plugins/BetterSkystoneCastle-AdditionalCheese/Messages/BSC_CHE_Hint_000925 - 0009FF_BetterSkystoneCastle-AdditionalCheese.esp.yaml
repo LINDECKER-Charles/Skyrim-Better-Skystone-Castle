@@ -1,0 +1,11 @@
+FormKey: 0009FF:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_Hint_000925
+Description:
+  TargetLanguage: English
+  Value: I do not carry it. A whole one is in the Riverwood Trader, and one in the cellar of the Nightgate Inn, in the Pale.
+Name:
+  TargetLanguage: English
+  Value: Horker-Rope Cheese
+INAM: 0x00000000
+Flags:
+- MessageBox

@@ -1,0 +1,26 @@
+FormKey: 000AB2:BetterSkystoneCastle-AdditionalCheese.esp
+EditorID: BSC_CHE_ACE_Cheese_metsovone
+VirtualMachineAdapter:
+  Scripts:
+  - Name: BSC_CollectionPiece
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Item
+      Object: 000922:AdditionalCheese.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NotOwnedMessage
+      Object: 000805:BetterSkystoneCastle.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vault
+      Object: 000800:BetterSkystoneCastle-AdditionalCheese.esp
+ObjectBounds:
+  First: -14, -5, 0
+  Second: 17, 5, 9
+Name:
+  TargetLanguage: English
+  Value: Longhouse Rope Cheese
+Model:
+  File: additionalcheese\metsovone.nif
+ActivateTextOverride:
+  TargetLanguage: English
+  Value: Take
