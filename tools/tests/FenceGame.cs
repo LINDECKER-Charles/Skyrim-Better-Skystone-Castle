@@ -1,6 +1,8 @@
 namespace CastleTests;
 
-/// <summary>The sorting hall around the fence: the cart and its bins, the player and his gold, and the hold under the floor. Played on the text of the real script.</summary>
+/// <summary>The sorting hall around the fence: the cart and its bins, the player and his gold, and the hold under the floor. Played on the text of the real script.
+/// What the game does with owners is as the saves of a player show it, before and after a paid visit on 2026-12-31: a container that is emptied into another keeps every
+/// owner, whatever abKeepOwnership says; RemoveAllStolenItems only finds something on a person; and more than one piece let go of at once comes back to one of them.</summary>
 sealed class FenceGame : Papyrus.IHost
 {
     public const int Price = 1000, Clean = 0, Leave = 1;
@@ -13,6 +15,9 @@ sealed class FenceGame : Papyrus.IHost
         public string Owner { get; set; }
         public string Faction { get; set; }
         public string Carries { get; init; }
+
+        /// <summary>The player wears it or holds it.</summary>
+        public bool Worn { get; set; }
 
         /// <summary>The game will not let it go: a quest item.</summary>
         public bool Quest { get; init; }
@@ -33,6 +38,9 @@ sealed class FenceGame : Papyrus.IHost
         public List<Stack> Stacks { get; } = [];
         public int StolenTaken { get; set; }
         public int Emptied { get; set; }
+
+        /// <summary>Pieces let go of one by one.</summary>
+        public int Dropped { get; set; }
 
         public Box With(params Stack[] stacks)
         {
@@ -78,6 +86,18 @@ sealed class FenceGame : Papyrus.IHost
     public Box Hold { get; } = new("hold");
     public int Gold { get; set; } = 5000;
     public bool Sorting { get; set; }
+
+    /// <summary>What the player left in the cart itself.</summary>
+    public Box CartBox { get; } = new("cart");
+
+    /// <summary>What <c>Form.GetType</c> says of an item: miscellaneous when it is not told.</summary>
+    public Dictionary<string, int> Types { get; } = new() { ["sword"] = 41, ["dagger"] = 41, ["ring"] = 26, ["necklace"] = 26, ["cuirass"] = 26, ["petty soul gem"] = 52, ["common soul gem"] = 52 };
+
+    /// <summary>The slot that an armor takes, as a mask.</summary>
+    static readonly Dictionary<string, int> Slots = new() { ["ring"] = 0x40, ["necklace"] = 0x20, ["cuirass"] = 0x4 };
+
+    /// <summary>Frames that the whole visit took.</summary>
+    public int Frames => time.Frames;
     public List<Said> Told { get; } = [];
 
     /// <summary>Frames between the click and the menu.</summary>
@@ -111,6 +131,8 @@ sealed class FenceGame : Papyrus.IHost
                 return true;
             case (Papyrus.Instance, "BlockActivation"): return null;
             case (Papyrus.Instance chest, "IsActivationBlocked") when chest == cart: return Sorting;
+            case (Papyrus.Instance chest, _) when chest == cart: return Answer(CartBox, function, arguments);
+            case (string item, "GetType"): return Types.GetValueOrDefault(item, 32);
             case (Thing { Name: "Menu" } menu, "Show"):
                 MenuFrames = time.Frames;
                 Told.Add(new(menu.Name, arguments));
@@ -138,43 +160,63 @@ sealed class FenceGame : Papyrus.IHost
                 if (box != Player) return null;
                 var stolen = box.Stacks.Where(s => s.Stolen).ToList();
                 box.Stacks.RemoveAll(stolen.Contains);
+                stolen.ForEach(s => s.Worn = false);
                 ((Box)arguments[0]).Stacks.AddRange(stolen);
                 return null;
             case "DropObject":
-                // One stack at a time, as much of it as asked: what the game will not let go of stays.
+                if ((int)arguments[1] != 1) throw new NotSupportedException("the game mixes up the owners of several pieces let go of at once");
                 var stack = box.Stacks.FirstOrDefault(s => s.Item == (string)arguments[0] && !s.Quest);
                 if (stack == null) return null;
-                var dropped = stack.Count <= (int)arguments[1] ? stack : stack.Split((int)arguments[1]);
+                box.Dropped++;
+                var dropped = stack.Count == 1 ? stack : stack.Split(1);
                 if (dropped == stack) box.Stacks.Remove(stack);
                 return new Piece(dropped);
             case "RemoveAllItems":
-                // abKeepOwnership False leaves the owners behind; quest items move only when asked.
+                // The owners stay on the goods, whatever abKeepOwnership says; quest items move only when asked.
                 box.Emptied++;
-                var (into, keep, quests) = ((Box)arguments[0], (bool)arguments[1], (bool)arguments[2]);
+                var (into, quests) = ((Box)arguments[0], arguments.Length > 2 && (bool)arguments[2]);
                 var all = box.Stacks.Where(s => quests || !s.Quest).ToList();
                 box.Stacks.RemoveAll(all.Contains);
-                if (!keep) all.ForEach(s => (s.Owner, s.Faction) = (null, null));
                 into.Stacks.AddRange(all);
                 return null;
+            case "AddItem" when arguments[0] is string made:
+                // New goods: nobody's, and plain.
+                box.Stacks.Add(new(made, (int)arguments[1]));
+                return null;
             case "AddItem":
-                // The stricter reading of the game: the count given is the count added, whatever the reference holds.
-                var added = ((Piece)arguments[0]).Stack;
-                added.Count = Math.Min(added.Count, (int)arguments[1]);
-                box.Stacks.Add(added);
+                // "Forcing item count to 1 - cannot add more then one copy of a reference to a container" (Papyrus.0.log).
+                if ((int)arguments[1] != 1) throw new NotSupportedException("a reference goes into a container alone");
+                box.Stacks.Add(((Piece)arguments[0]).Stack);
                 return null;
             case "RemoveItem":
-                var (item, left, to) = ((string)arguments[0], (int)arguments[1], (Box)arguments[3]);
+                var (item, left, to) = ((string)arguments[0], (int)arguments[1], arguments.Length > 3 ? (Box)arguments[3] : null);
                 foreach (var some in box.Stacks.Where(s => s.Item == item).ToList())
                 {
                     var moved = some.Count <= left ? some : some.Split(left);
                     if (moved == some) box.Stacks.Remove(some);
-                    to.Stacks.Add(moved);
+                    to?.Stacks.Add(moved);
                     left -= moved.Count;
                     if (left == 0) break;
                 }
                 return null;
         }
-        throw new NotSupportedException($"{function} of {box}");
+        return box == Player ? Dressed(function, arguments) : throw new NotSupportedException($"{function} of {box}");
+    }
+
+    /// <summary>What the player wears and holds: a weapon in the right hand (1), or in the left one (0).</summary>
+    object Dressed(string function, object[] arguments)
+    {
+        string Held(int hand) => Player.Stacks.Where(s => s.Worn && Types.GetValueOrDefault(s.Item) == 41).Select(s => s.Item).ElementAtOrDefault(1 - hand);
+        switch (function)
+        {
+            case "GetEquippedObject": return Held((int)arguments[0]);
+            case "GetWornForm": return Player.Stacks.FirstOrDefault(s => s.Worn && Slots.GetValueOrDefault(s.Item) == (int)arguments[0])?.Item;
+            case "IsEquipped": return Player.Stacks.Any(s => s.Worn && s.Item == (string)arguments[0]);
+            case "EquipItem" or "EquipItemEx":
+                (Player.Stacks.FirstOrDefault(s => s.Item == (string)arguments[0] && !s.Worn) ?? throw new NotSupportedException($"he has no {arguments[0]} to put on")).Worn = true;
+                return null;
+        }
+        throw new NotSupportedException($"{function} of the player");
     }
 
     static object Answer(Stack stack, string function, object[] arguments)

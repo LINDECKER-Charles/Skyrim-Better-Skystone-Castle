@@ -54,18 +54,16 @@ public class SortChestScriptTests
         Assert.Contains("Hand(Item, Count, Self, akBin, akBin)", Body(source, "CleanBin"));
     }
 
-    /// <summary>No transfer of the mod forgets who owns what it moves: a stolen item never comes out clean for free. The fence is the one
-    /// that does, for a fee: its two transfers of a whole bin drop the owners on purpose, and nothing else of his moves goods at once.</summary>
+    /// <summary>No transfer of the mod asks the game to forget who owns what it moves: a stolen item never comes out clean for free. The fence, who is paid for it, does not either: in a save of
+    /// 2026-12-31 the game had kept every owner all the same.</summary>
     [Fact]
     public void Every_transfer_keeps_the_owner()
     {
-        var fence = Regex.Matches(Source("BSC_Fence"), @"RemoveAllItems\(([^\n]*)\)[ \t]*$", RegexOptions.Multiline).Select(m => m.Groups[1].Value).ToList();
-        Assert.Equal(new[] { "Hold, False, False", "akStore, False, True" }, fence);
-        var calls = Directory.GetFiles(Repository.Scripts, "*.psc").Where(f => Path.GetFileNameWithoutExtension(f) != "BSC_Fence")
+        var calls = Directory.GetFiles(Repository.Scripts, "*.psc")
             .SelectMany(f => Regex.Matches(Source(Path.GetFileNameWithoutExtension(f)), @"RemoveAllItems\(([^\n]*)\)[ \t]*$", RegexOptions.Multiline).Select(m => (Script: Path.GetFileNameWithoutExtension(f), Arguments: m.Groups[1].Value)))
             .ToList();
         Assert.NotEmpty(calls);
-        Assert.Equal(9, calls.Count);
+        Assert.Equal(10, calls.Count);
         Assert.All(calls, c => Assert.Matches(@"^[^,]+, True(, (True|False))?$", c.Arguments));
     }
 }

@@ -5,7 +5,7 @@ Talking to him opens a menu instead of a conversation: there are no words of his
 BSC_SortChest Property SortChest Auto
 {The cart: its bins are read at each visit, so a bin given to it later is cleaned too.}
 ObjectReference Property Hold Auto
-{Out of sight, under the floor: the stolen pieces wait there while he works, one source at a time.}
+{Out of sight, under the floor: the goods wait there while he works, one source at a time.}
 Int Property Fee = 1000 Auto
 {Asked at each visit: as what is paid for day after day, it keeps its price whatever the price level of the castle.}
 Message Property Menu Auto
@@ -19,6 +19,12 @@ Message Property CleanedMessage Auto
 Message Property KeptMessage Auto
 {Receives the count of pieces he would not touch: they went back stolen.}
 Message Property CartBusyMessage Auto
+
+Int Property TypeArmor = 26 AutoReadOnly Hidden
+Int Property TypeWeapon = 41 AutoReadOnly Hidden
+Int Property TypeSoulGem = 52 AutoReadOnly Hidden
+Int Property Handful = 50 AutoReadOnly Hidden
+{Up to that many of one item, the player's go through his hands one at a time: the game only says of a quest item that it is one by not letting go of it.}
 
 ; Where the pieces in the hold come from, until they are back: a visit cut short by a loaded game gives them back at the next one.
 ObjectReference Source
@@ -53,10 +59,10 @@ State Busy
 EndState
 
 Function Serve(ObjectReference akPlayer)
-	Kept = 0
 	If Hold.GetNumItems() > 0
 		GiveBack()
 	EndIf
+	Kept = 0
 	If Menu.Show(Fee) != 0
 		Return
 	EndIf
@@ -73,7 +79,9 @@ Function Serve(ObjectReference akPlayer)
 	EndIf
 
 	WorkingMessage.Show()
-	Int Kinds = 0
+	; The player first: he may walk away while the bins are gone through.
+	Int Count = CleanPlayer(akPlayer as Actor)
+	Int Kinds = CleanStore(SortChest)
 	ObjectReference[] Bins = SortChest.RuleBins
 	Int Index = 0
 	While Index < Bins.Length
@@ -87,7 +95,6 @@ Function Serve(ObjectReference akPlayer)
 	If Other && Bins.Find(Other) < 0
 		Kinds += CleanStore(Other)
 	EndIf
-	Int Count = CleanSource(akPlayer)
 	Debug.Trace("BSC_Fence: " + Kinds + " kinds of goods from the bins, " + Count + " stolen pieces from the player, " + Kept + " kept")
 
 	If Count > 0 || Kinds > 0
@@ -102,79 +109,118 @@ Function Serve(ObjectReference akPlayer)
 	EndIf
 EndFunction
 
-; Kinds of goods that went through his hands. RemoveAllStolenItems finds nothing in a container that is not a person: after a paid visit on 2026-12-31,
-; the bins of his save still held every stolen piece they had. So everything in the bin goes through the hold, its owners left behind
-; (abKeepOwnership False, as the game gives an actor's goods to the player), and comes back. Quest items stay where they are, as the game wants them.
+; Kinds of goods that went through his hands. The game tells of nothing in a container whether it is stolen, and takes no owner away as it empties one into another,
+; even with abKeepOwnership False: after a paid visit on 2026-12-31 the bins of a save still held every stolen piece they had. So everything in the bin goes through
+; the hold and is given back clean. Quest items stay where they are, as the game wants them.
 Int Function CleanStore(ObjectReference akStore)
+	If akStore.GetNumItems() == 0
+		Return 0
+	EndIf
 	Source = akStore
-	akStore.RemoveAllItems(Hold, False, False)
+	akStore.RemoveAllItems(Hold, True, False)
 	Int Kinds = Hold.GetNumItems()
-	Hold.RemoveAllItems(akStore, False, True)
+	CleanHold(akStore, 1)
 	Source = None
 	Return Kinds
 EndFunction
 
-; Stolen pieces on the player made clean. Each one goes back to him.
-Int Function CleanSource(ObjectReference akSource)
-	Source = akSource
-	akSource.RemoveAllStolenItems(Hold)
+; Stolen pieces on the player made clean. Each one goes back to him, and what he wore of them is put on again.
+Int Function CleanPlayer(Actor akPlayer)
+	Form RightHand = akPlayer.GetEquippedObject(1)
+	Form LeftHand = akPlayer.GetEquippedObject(0)
+	Form[] Worn = WornBy(akPlayer)
+	Source = akPlayer
+	akPlayer.RemoveAllStolenItems(Hold)
+	Int Count = CleanHold(akPlayer, Handful)
+	Source = None
+	If Count > 0
+		Dress(akPlayer, Worn)
+		Hand(akPlayer, RightHand, 1)
+		Hand(akPlayer, LeftHand, 0)
+	EndIf
+	Return Count
+EndFunction
+
+; Everything in the hold goes back clean. Returns the count of pieces.
+Int Function CleanHold(ObjectReference akBack, Int aiByHand)
 	Int Count = 0
-	; Each item leaves the hold whole before the next, so the ones before it keep their number.
+	; Each kind leaves the hold whole before the next, so the ones before it keep their number.
 	Int Left = Hold.GetNumItems()
 	While Left > 0
 		Left -= 1
-		Count += CleanItem(Hold.GetNthForm(Left), akSource)
+		Count += CleanKind(Hold.GetNthForm(Left), akBack, aiByHand)
 	EndWhile
-	GiveBack()
 	Return Count
 EndFunction
 
-; A piece comes out of the hold on its own, with all it carries: its enchantment, its temper, its count. It goes back to nobody, then to its source.
-Int Function CleanItem(Form akItem, ObjectReference akSource)
-	Int Count = 0
-	Int Left = Hold.GetItemCount(akItem)
+; A piece comes out of the hold on its own, with all it carries: its enchantment, its temper, its soul. It goes to nobody, then back. One at a time: of two pieces from two
+; owners let go of together, one came back stolen. More than aiByHand plain goods carry nothing of their own: as many new ones take their place.
+Int Function CleanKind(Form akItem, ObjectReference akBack, Int aiByHand)
+	Int Count = Hold.GetItemCount(akItem)
+	Int Type = akItem.GetType()
+	If Count > aiByHand && Type != TypeArmor && Type != TypeWeapon && Type != TypeSoulGem
+		akBack.AddItem(akItem, Count, True)
+		Hold.RemoveItem(akItem, Count, True)
+		Return Count
+	EndIf
+	Int Left = Count
 	While Left > 0
-		ObjectReference Piece = Hold.DropObject(akItem, Left)
+		ObjectReference Piece = Hold.DropObject(akItem, 1)
 		If !Piece
 			; What the game will not drop, a quest item, goes back as it was.
-			Return Count + KeepRest(akItem, akSource)
+			KeepRest(akItem, akBack)
+			Return Count - Left
 		EndIf
-		Int Before = Left
-		Left = Hold.GetItemCount(akItem)
-		Pardon(Piece)
 		Disown(Piece)
-		; What was let go of, in case the game takes the count of a reference as it is given.
-		akSource.AddItem(Piece, Before - Left, True)
-		If Left >= Before
-			Return Count + KeepRest(akItem, akSource)
-		EndIf
-		Count += Before - Left
+		akBack.AddItem(Piece, 1, True)
+		Left -= 1
 	EndWhile
 	Return Count
 EndFunction
 
-; Always 0 made clean.
-Int Function KeepRest(Form akItem, ObjectReference akSource)
+Function KeepRest(Form akItem, ObjectReference akSource)
 	Int Left = Hold.GetItemCount(akItem)
 	If Left > 0
 		Kept += Left
 		Hold.RemoveItem(akItem, Left, True, akSource)
 	EndIf
-	Return 0
 EndFunction
 
-; The service itself: whoever owned the piece, person or faction, does no more.
-Function Pardon(ObjectReference akPiece)
-	akPiece.SetActorOwner(None)
-	If akPiece.GetFactionOwner()
-		akPiece.SetFactionOwner(None)
+; By slot of the body. A piece that takes several is there as many times.
+Form[] Function WornBy(Actor akPlayer)
+	Form[] Worn = new Form[32]
+	Int Slot = 1
+	Int Index = 0
+	While Index < 32
+		Worn[Index] = akPlayer.GetWornForm(Slot)
+		Slot *= 2
+		Index += 1
+	EndWhile
+	Return Worn
+EndFunction
+
+Function Dress(Actor akPlayer, Form[] akWorn)
+	Int Index = 0
+	While Index < akWorn.Length
+		If akWorn[Index] && !akPlayer.IsEquipped(akWorn[Index]) && akPlayer.GetItemCount(akWorn[Index]) > 0
+			akPlayer.EquipItem(akWorn[Index], False, True)
+		EndIf
+		Index += 1
+	EndWhile
+EndFunction
+
+; 1 is the right hand and 0 the left one, but 2 to put something in it.
+Function Hand(Actor akPlayer, Form akHeld, Int aiHand)
+	If akHeld as Weapon && akPlayer.GetEquippedObject(aiHand) != akHeld && akPlayer.GetItemCount(akHeld) > 0
+		akPlayer.EquipItemEx(akHeld, 2 - aiHand, False, False)
 	EndIf
 EndFunction
 
-; As the sorting cart does: a container owns what it lets go of, unless a person or a faction already does.
+; The service itself: whoever owned the piece, a person, a faction, or the hold that let go of it, does no more.
 Function Disown(ObjectReference akPiece)
-	If !akPiece.GetActorOwner() && !akPiece.GetFactionOwner()
-		akPiece.SetActorOwner(None)
+	akPiece.SetActorOwner(None)
+	If akPiece.GetFactionOwner()
+		akPiece.SetFactionOwner(None)
 	EndIf
 EndFunction
 
