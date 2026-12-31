@@ -7,6 +7,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+The crafting wing is rebuilt. Checked outside the game and played in test versions; what a player with a save of 1.0.1 meets is in the [notes on the rebuild](../docs/CRAFTING-WING.md#the-rebuild-of-the-wing).
+
+### Added
+
+- **A fence, Zhan'dari**, in the sorting rotunda. Hire him for 2,000 gold with the contract on his table; then, for 1,000 gold each time, he cleans every stolen item in the bins of the wing and in your packs.
+  It takes up to a minute when the bins are full.
+- **A cheese cellar** behind the kitchen, with a place for each of the 100 cheeses of [Additional Cheese](../docs/mods/additional-cheese.md). Its patch is an option of the installer.
+- **What a replica costs is your choice**, in the configuration menu: its materials, nothing, or their worth in gold.
+
+### Changed
+
+- **The crafting wing** has larger rooms of different shapes around a domed sorting rotunda, with the cart in the middle and richer dressing. Containers, stations, registers and merchants keep what they hold.
+  What you had left lying about waits by the entrance of the rotunda.
+- The decoration themes do not dress the wing for now: what you bought for it shows nothing there until they are laid again.
+
+### Fixed
+
+- **The sorting cart** no longer marks your own weapons and armor as stolen, and cleans once those it had marked in its bins.
+- **The steward's register** no longer makes a stolen material clean.
+
 ## [1.0.1] - 2026-12-27
 
 Two corrections in the Deep Armory, after a first visit of 1.0.0 in game. Checked outside the game, on the saves of that visit.
