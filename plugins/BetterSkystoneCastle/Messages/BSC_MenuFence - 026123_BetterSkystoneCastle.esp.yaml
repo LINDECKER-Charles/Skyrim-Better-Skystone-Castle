@@ -3,7 +3,7 @@ EditorID: BSC_MenuFence
 Description:
   TargetLanguage: English
   Value: >-
-    Zhan'dari buys nothing and sells nothing. For a fixed price, every stolen piece in the bins of the sorting cart and in your packs comes back clean, as if it had been paid for. What you wear is taken off. What he will not touch, a quest item, stays as it is.
+    Zhan'dari buys nothing and sells nothing. For a fixed price, everything in the bins of the sorting cart and every stolen piece in your packs comes back clean, as if it had been paid for. What he will not touch, a quest item, stays as it is.
 
 
     Price: %.0f gold.

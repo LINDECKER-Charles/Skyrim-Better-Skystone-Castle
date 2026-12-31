@@ -13,6 +13,8 @@ abstract class LooseMoveGame : Papyrus.IHost
         public int Type { get; init; }
         public int Id { get; init; }
         public (double X, double Y, double Z) At { get; set; }
+        /// <summary>Where the plugin placed it: <c>MoveToMyEditorLocation</c> brings it back there.</summary>
+        public (double X, double Y, double Z)? Home { get; init; }
         public bool On { get; set; } = true;
         public bool Moved { get; set; }
         public bool IsMannequin { get; set; }
@@ -62,9 +64,11 @@ abstract class LooseMoveGame : Papyrus.IHost
         return thing;
     }
 
-    public Thing Person(string name, double x, double y, double z)
+    /// <param name="id">Its FormID; one of the game by default.</param>
+    /// <param name="home">Where the plugin placed it; where it stands by default.</param>
+    public Thing Person(string name, double x, double y, double z, int id = 0, (double X, double Y, double Z)? home = null)
     {
-        var who = new Thing(name) { Type = 43, Id = 0x14 + Things.Count, At = (x, y, z) };
+        var who = new Thing(name) { Type = 43, Id = id != 0 ? id : 0x14 + Things.Count, At = (x, y, z), Home = home ?? (x, y, z) };
         Things.Add(who);
         return who;
     }
@@ -134,6 +138,9 @@ abstract class LooseMoveGame : Papyrus.IHost
                 var to = (arguments[0] as Thing ?? carrier).At;
                 double By(int i) => arguments.Length > i ? Convert.ToDouble(arguments[i]) : 0;
                 (thing.At, thing.Moved) = ((to.X + By(1), to.Y + By(2), to.Z + By(3)), true);
+                return null;
+            case (Thing, "MoveToMyEditorLocation"):
+                (thing.At, thing.Moved) = (thing.Home ?? throw new NotSupportedException($"{thing.Name} was not placed by a plugin"), true);
                 return null;
             default: throw new NotSupportedException($"{target}.{function}");
         }

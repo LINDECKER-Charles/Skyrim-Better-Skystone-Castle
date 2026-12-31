@@ -122,6 +122,88 @@ public class WingMoveTests
         Assert.False(body.Moved);
     }
 
+    /// <summary>The apothecary, beside his register, and his stall in the plugin.</summary>
+    static readonly (double X, double Y, double Z) Stall = (6776, 9755, 0), BesideStall = (6700, 9824, 0);
+
+    [Fact]
+    public void A_keeper_goes_back_to_his_stall_and_a_follower_to_the_entrance()
+    {
+        var game = new Game();
+        var follower = game.Person("follower", 9728, 9728, 0);
+        var keeper = game.Keeper(1, BesideStall, Stall);
+        game.Visit();
+        Assert.Equal(Stall, keeper.At);
+        Assert.Equal(Arrival, follower.At);
+    }
+
+    /// <summary>He leaves as soon as the keeper is sent: the move is not done, so only the way people are sent can have put the keeper at his stall.</summary>
+    [Fact]
+    public void A_keeper_is_never_sent_to_the_entrance()
+    {
+        var game = new Game();
+        var keeper = game.Keeper(1, BesideStall, Stall);
+        game.After("MoveToMyEditorLocation", () => game.Leave());
+        game.Visit();
+        Assert.Equal(false, game.Move["Done"]);
+        Assert.Equal(Stall, keeper.At);
+    }
+
+    /// <summary>A save where an earlier build of the move sent every keeper to the entrance: the next load seats them, wherever the player is, and only once.</summary>
+    [Fact]
+    public void A_save_moved_before_seats_its_keepers_once()
+    {
+        var game = new Game();
+        game.Move["Done"] = true;
+        var keepers = Enumerable.Range(0, 7).Select(i => game.Keeper(i, Arrival, (6000 + 300 * i, 9000, 0))).ToList();
+        var follower = game.Person("follower", Arrival.X, Arrival.Y, Arrival.Z);
+        game.Player.At = (-9000, 0, 0);
+        game.Move.Call("Loaded");
+        Assert.All(keepers, k => Assert.Equal(k.Home, k.At));
+        Assert.Equal(Arrival, follower.At);
+        Assert.Equal(true, game.Move["Seated"]);
+
+        keepers[0].At = Arrival;
+        game.Move.Call("Loaded");
+        game.Visit();
+        Assert.Equal(Arrival, keepers[0].At);
+        Assert.Empty(game.Said);
+    }
+
+    [Fact]
+    public void A_visit_seats_them_too()
+    {
+        var game = new Game();
+        game.Move["Done"] = true;
+        var keeper = game.Keeper(6, Arrival, (7900, 8300, 0));
+        game.Visit();
+        Assert.Equal(keeper.Home, keeper.At);
+        Assert.Equal(true, game.Move["Seated"]);
+    }
+
+    /// <summary>A keeper the game does not find, as with a plugin older than the script, leaves the others to be seated.</summary>
+    [Fact]
+    public void A_missing_keeper_stops_nobody()
+    {
+        var game = new Game();
+        game.Move["Done"] = true;
+        var keeper = game.Keeper(3, Arrival, (9189, 10392, 0));
+        game.Move.Call("Loaded");
+        Assert.Equal(keeper.Home, keeper.At);
+        Assert.Equal(true, game.Move["Seated"]);
+    }
+
+    /// <summary>Before the move is done, the keepers wait for it: a save of an earlier version is not touched at load.</summary>
+    [Fact]
+    public void Nobody_is_seated_before_the_move()
+    {
+        var game = new Game();
+        game.Player.At = (-9000, 0, 0);
+        var keeper = game.Keeper(1, BesideStall, Stall);
+        game.Move.Call("Loaded");
+        Assert.False(keeper.Moved);
+        Assert.NotEqual(true, game.Move["Seated"]);
+    }
+
     [Fact]
     public void Without_SKSE_nothing_moves_and_it_says_so()
     {
@@ -168,7 +250,32 @@ public class WingMoveTests
         });
     }
 
-    sealed class Game() : LooseMoveGame("BSC_WingMove", WingMoveWriter.MoveId, Arrival, (Shell.Move.Laid[0], Shell.Move.Laid[1], Shell.Move.Laid[2]));
+    sealed class Game() : LooseMoveGame("BSC_WingMove", WingMoveWriter.MoveId, Arrival, (Shell.Move.Laid[0], Shell.Move.Laid[1], Shell.Move.Laid[2]))
+    {
+        /// <summary>The numbers that the script looks up, in the order of <see cref="WingMoveWriter.Keepers"/>.</summary>
+        public static readonly IReadOnlyList<uint> KeeperIds = new ScriptSources(Repository.Scripts).LookedUpIn(WingMoveWriter.Script, "Keepers");
+
+        readonly Dictionary<int, Thing> keepers = [];
+
+        /// <param name="index">In <see cref="WingMoveWriter.Keepers"/>. The game finds no other keeper.</param>
+        public Thing Keeper(int index, (double X, double Y, double Z) at, (double X, double Y, double Z) home)
+        {
+            var id = (int)KeeperIds[index];
+            return keepers[id] = Person(WingMoveWriter.Keepers[index], at.X, at.Y, at.Z, Ours + id, home);
+        }
+
+        protected override bool Answers(object target, string function, object[] arguments, out object answer)
+        {
+            switch (target, function)
+            {
+                case (Papyrus.Library { Name: "BSC_Hall" }, "PluginName"): answer = "BetterSkystoneCastle.esp"; return true;
+                case (Papyrus.Library { Name: "Game" }, "GetFormFromFile") when (string)arguments[1] == "BetterSkystoneCastle.esp" && KeeperIds.Contains((uint)(int)arguments[0]):
+                    answer = keepers.GetValueOrDefault((int)arguments[0]);
+                    return true;
+                default: answer = null; return false;
+            }
+        }
+    }
 }
 
 /// <summary>What the audit says of the move, as the works write it, then one defect at a time.</summary>
@@ -181,6 +288,15 @@ public class WingMoveAuditTests
     {
         room = castle.Builder.AddCell("CraftingWing", Rooms.Crafting.Cell, "Crafting Wing", castle.Hall);
         new WingMoveWriter(castle.Builder, room).Write(new([0, -500, 0], [100, -400, 0]));
+        var ids = new ScriptSources(Repository.Scripts).LookedUpIn(WingMoveWriter.Script, "Keepers");
+        for (int i = 0; i < WingMoveWriter.Keepers.Count; i++) room.Persistent.Add(Keeper(WingMoveWriter.Keepers[i], ids[i]));
+    }
+
+    PlacedNpc Keeper(string editorId, uint id)
+    {
+        var person = new PlacedNpc(new FormKey(castle.Main.ModKey, id), SkyrimRelease.SkyrimSE) { EditorID = editorId, MajorRecordFlagsRaw = 0x400 };
+        person.Base.SetTo(castle.Guard);
+        return person;
     }
 
     PlacedObject Move => castle.Main.EnumerateMajorRecords<PlacedObject>().Single(p => p.FormKey.ID == WingMoveWriter.MoveId);
@@ -216,6 +332,22 @@ public class WingMoveAuditTests
         var other = castle.Builder.Place(room, "other", PluginBuilder.Heading, default, default, persistent: true);
         (other.VirtualMachineAdapter, Move.VirtualMachineAdapter) = (Move.VirtualMachineAdapter, null);
         Assert.Contains("is not where BSC_WingMove looks for it", Assert.Single(Problems()));
+    }
+
+    [Fact]
+    public void A_keeper_that_is_gone()
+    {
+        room.Persistent.Remove(room.Persistent.Single(p => p.EditorID == FenceWriter.PersonId));
+        Assert.Contains($"{FenceWriter.PersonId} is no person kept in", Assert.Single(Problems()));
+    }
+
+    /// <summary>The fence of an earlier replay, under another number: the script would send him to the entrance.</summary>
+    [Fact]
+    public void A_keeper_that_the_script_does_not_look_up()
+    {
+        room.Persistent.Remove(room.Persistent.Single(p => p.EditorID == FenceWriter.PersonId));
+        room.Persistent.Add(Keeper(FenceWriter.PersonId, 0x02FF00));
+        Assert.Contains($"does not look up {FenceWriter.PersonId}", Assert.Single(Problems()));
     }
 
     [Fact]
