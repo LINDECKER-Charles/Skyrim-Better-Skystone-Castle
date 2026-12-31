@@ -129,9 +129,10 @@ public partial class SceneryTests
         }
     }
 
-    /// A scope of cells brings the cells that a load door joins to them, either way: where people arrive in a room is read from the door of the other one.
+    /// A scope of cells brings the cells that a reference joins to them, either way: where people arrive in a room is read from the door of the other one,
+    /// and a piece of a theme shows with its enable parent, in the showroom.
     [Fact]
-    public void The_neighbours_of_a_cell_are_the_cells_its_load_doors_join_it_to()
+    public void The_neighbours_of_a_cell_are_the_cells_its_references_join_it_to()
     {
         var mod = new SkyrimMod(ModKey.FromFileName("BetterSkystoneCastle.esp"), SkyrimRelease.SkyrimSE);
         var door = mod.Doors.AddNew("BSC_Door");
@@ -142,17 +143,21 @@ public partial class SceneryTests
             room.Temporary.Add(placed);
             return placed;
         }
-        var (hall, wing, cellar, attic) = (Room("Hall"), Room("Wing"), Room("Cellar"), Room("Attic"));
+        var (hall, wing, cellar, attic, loft) = (Room("Hall"), Room("Wing"), Room("Cellar"), Room("Attic"), Room("Loft"));
         var (toWing, toHall) = (Door(hall), Door(wing));
         toWing.TeleportDestination.Door.SetTo(toHall);
         toHall.TeleportDestination.Door.SetTo(toWing);
         Door(cellar).TeleportDestination.Door.SetTo(Door(hall)); // A door of the hall that leads nowhere: only the cellar's side knows it.
         attic.Temporary.Add(new PlacedObject(mod.GetNextFormKey(), SkyrimRelease.SkyrimSE) { Base = door.ToNullableLink<IPlaceableObjectGetter>(), Placement = new() });
-        mod.Cells.Records.Add(new CellBlock { SubBlocks = { new CellSubBlock { Cells = { hall, wing, cellar, attic } } } });
+        var follower = new PlacedObject(mod.GetNextFormKey(), SkyrimRelease.SkyrimSE) { Base = door.ToNullableLink<IPlaceableObjectGetter>(), Placement = new(), EnableParent = new EnableParent() };
+        follower.EnableParent.Reference.SetTo(toHall.FormKey);
+        loft.Temporary.Add(follower);
+        mod.Cells.Records.Add(new CellBlock { SubBlocks = { new CellSubBlock { Cells = { hall, wing, cellar, attic, loft } } } });
         var reader = new SceneReader([mod], new MeshReader(new GameFiles([])));
 
         Assert.Equal(new[] { "Wing", "Cellar" }, reader.Neighbours("Hall"));
-        Assert.Equal(new[] { "Hall" }, reader.Neighbours("Wing"));
+        Assert.Equal(new[] { "Hall", "Loft" }, reader.Neighbours("Wing"));
+        Assert.Equal(new[] { "Wing" }, reader.Neighbours("Loft"));
         Assert.Equal(new[] { "Hall" }, reader.Neighbours("Cellar"));
         Assert.Empty(reader.Neighbours("Attic"));
         Assert.Empty(reader.Neighbours("Elsewhere"));

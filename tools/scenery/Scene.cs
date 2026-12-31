@@ -182,17 +182,21 @@ sealed class SceneReader
         return teleports.Where(t => doors.Contains(t.Door.FormKey)).Select(t => new Vector3(t.Position.X, t.Position.Y, t.Position.Z)).ToList();
     }
 
-    /// <summary>The other cells of <see cref="Cells"/> that a load door joins to this one, either way.</summary>
+    /// <summary>The other cells of <see cref="Cells"/> that a reference of this one points at, or that point at one of its references, either way: a load
+    /// door (where people arrive is read from the other side), an enable parent (most pieces of the themes follow a marker of the showroom), a linked
+    /// reference, a script property. What one of them shows can follow from the other.</summary>
     public IEnumerable<string> Neighbours(string cell)
     {
-        var doors = Cells.Distinct().ToDictionary(c => c, c => References(c).Select(r => r.FormKey).ToHashSet());
-        if (!doors.TryGetValue(cell, out var own)) return [];
-        var leadsTo = Destinations(cell).ToHashSet();
-        return doors.Keys.Where(other => other != cell && (doors[other].Overlaps(leadsTo) || Destinations(other).Any(own.Contains))).ToList();
+        var placed = Cells.Distinct().ToDictionary(c => c, c => References(c).ToList());
+        if (!placed.TryGetValue(cell, out var mine)) return [];
+        var own = mine.Select(r => r.FormKey).ToHashSet();
+        var pointedAt = Targets(mine).ToHashSet();
+        return placed.Where(other => other.Key != cell && (other.Value.Any(r => pointedAt.Contains(r.FormKey)) || Targets(other.Value).Any(own.Contains)))
+            .Select(other => other.Key).ToList();
     }
 
-    IEnumerable<FormKey> Destinations(string cell) => References(cell).OfType<IPlacedObjectGetter>().Where(r => r.TeleportDestination != null)
-        .Select(r => r.TeleportDestination.Door.FormKey);
+    static IEnumerable<FormKey> Targets(IEnumerable<IPlacedGetter> references) =>
+        references.SelectMany(r => r.EnumerateFormLinks()).Where(l => !l.IsNull).Select(l => l.FormKey);
 
     /// <summary>Where each door that leads to the cell drops people, for any cell: read from the other side of its own doors.</summary>
     public IReadOnlyList<Vector3> ArrivalsByDoors(string cell) => References(cell).OfType<IPlacedObjectGetter>().Select(r => r.TeleportDestination).Where(t => t != null)

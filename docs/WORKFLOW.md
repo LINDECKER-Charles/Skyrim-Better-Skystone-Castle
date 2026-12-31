@@ -34,7 +34,7 @@ scenery of every cell (3.5), the replay of the works (2.5 to 4), the build (1.5 
 
 | Changed | Judged again |
 |---|---|
-| A cell of a plugin (`plugins/<plugin>/Cells/.../<cell> - <FormID>/`) | The scenery and the levels of detail of that cell and of the cells its load doors lead to, the xEdit check of that plugin, the replay of the works |
+| A cell of a plugin (`plugins/<plugin>/Cells/.../<cell> - <FormID>/`) | The scenery and the levels of detail of that cell and of the cells joined to it by a reference (load door, enable parent, linked reference, script property: a cell of the themes brings the showroom), the xEdit check of that plugin, the replay of the works |
 | A record taken out, a message, a navigation mesh | The xEdit check of its plugin, the replay of the works |
 | Any other record, the outside, `tools/scenery/` | The scenery and the levels of detail of every cell |
 | `assets/`, `tools/containers/` | The stand-ins, and every cell |

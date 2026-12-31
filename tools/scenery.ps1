@@ -13,8 +13,12 @@
     Only this cell, by EditorID. All of them by default. Several by commas with the checks of the rooms and -Levels too.
 
 .PARAMETER Neighbours
-    With -Cell, for the checks of the rooms and -Levels: also the cells that a load door joins to these ones, since where people arrive in a cell is
-    read from the doors of the other one. This is how tools/test.ps1 -Changed judges only the cells that changed.
+    With -Cell, for the checks of the rooms and -Levels: also the cells that a load door, an enable parent, a linked reference or a script property
+    joins to these ones, either way: what one shows can follow from the other. A name that the main plugin does not have widens to every cell.
+    This is how tools/test.ps1 -Changed judges only the cells that changed.
+
+.PARAMETER ThemesOnlyIn
+    For the checks of the rooms: judges this cell as -ThemesOnly would, and the others in full. For BSC_CollectionHall among other cells.
 
 .PARAMETER Skip
     Leave this cell out, by EditorID.
@@ -106,6 +110,7 @@ param(
     [Parameter(ParameterSetName = 'Check')] [Parameter(ParameterSetName = 'Dump')] [Parameter(ParameterSetName = 'Levels')] [string] $Skip = '-',
     [Parameter(ParameterSetName = 'Check')] [switch] $ThemesOnly,
     [Parameter(ParameterSetName = 'Check')] [Parameter(ParameterSetName = 'Levels')] [switch] $Neighbours,
+    [Parameter(ParameterSetName = 'Check')] [string] $ThemesOnlyIn,
     [Parameter(ParameterSetName = 'Dump', Mandatory)] [string] $Dump,
     [Parameter(ParameterSetName = 'View', Mandatory)] [string] $View,
     [Parameter(ParameterSetName = 'Dump', Mandatory)] [Parameter(ParameterSetName = 'View', Mandatory)] [Parameter(ParameterSetName = 'Defects')] [Parameter(ParameterSetName = 'Levels')] [string] $State,
@@ -136,6 +141,7 @@ $masters = @(Get-MasterNames -PluginsDir $layout.PluginsDir | ForEach-Object { F
 $names = @(Get-ChildItem -LiteralPath $layout.PluginsDir -Directory | Sort-Object Name | ForEach-Object Name)
 $rooms = @()
 if ($Neighbours) { $rooms += '--neighbours' }
+if ($ThemesOnlyIn) { $rooms += '--themes-only-in', $ThemesOnlyIn }
 if ($Patches) {
     $installed = @($Patches | Where-Object { $_ -ne 'None' })
     $names = @($names | Where-Object { $_ -eq 'BetterSkystoneCastle' -or $installed -contains $_.Substring('BetterSkystoneCastle-'.Length) })

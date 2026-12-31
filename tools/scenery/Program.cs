@@ -14,6 +14,9 @@ static class SceneryProgram
     /// <summary>From the option <c>--neighbours</c>: the cells given to <c>check</c> and <c>levels</c> bring the cells that a load door joins them to.</summary>
     static bool neighbours;
 
+    /// <summary>From the option <c>--themes-only-in</c>: the cell whose pieces <c>check</c> judges as with <c>--themes-only</c>, among the others.</summary>
+    static string themesOnlyIn;
+
     static int Main(string[] args)
     {
         if (Array.IndexOf(args, "--rooms") is > 0 and var option)
@@ -30,6 +33,11 @@ static class SceneryProgram
         {
             neighbours = true;
             args = [.. args[..near], .. args[(near + 1)..]];
+        }
+        if (Array.IndexOf(args, "--themes-only-in") is > 0 and var themed)
+        {
+            themesOnlyIn = args[themed + 1];
+            args = [.. args[..themed], .. args[(themed + 2)..]];
         }
         try
         {
@@ -71,7 +79,8 @@ static class SceneryProgram
         var wanted = Wanted(reader, only);
         foreach (var cell in reader.Cells.Where(c => c != skipped && (wanted == null || wanted.Contains(c))))
         {
-            var judge = new CellJudge(reader, cell, reviews, layers, themesOnly ? reader.IsThemePiece : null, accepted);
+            bool themed = themesOnly || string.Equals(cell, themesOnlyIn, StringComparison.OrdinalIgnoreCase);
+            var judge = new CellJudge(reader, cell, reviews, layers, themed ? reader.IsThemePiece : null, accepted);
             var cellProblems = judge.Problems().ToList();
             if (cell != Outside.World)
             {
@@ -83,7 +92,7 @@ static class SceneryProgram
             foreach (string left in judge.LeftAsIs) Console.WriteLine($"ACCEPTED {cell}: {left}");
             Console.WriteLine($"{cell}: {judge.Known.Count} pieces of ours, {judge.Boxes} boxes of ours, theme pieces judged: {judge.ThemePieces}, pieces found by the player: {judge.ProgressPieces}, cloths that sway: {judge.Cloths.Count}, {cellProblems.Count} problem(s)");
             problems += cellProblems.Count;
-            if (!themesOnly) judge.Count(budget);
+            if (!themed) judge.Count(budget);
         }
         if (reader.Themes.HasThemes && !themesOnly)
         {
@@ -290,14 +299,19 @@ static class SceneryProgram
 
     /// The plugins, then the other copies of the masters after --versions, whose files are read last.
     /// <returns>The cells to judge, from <c>*</c> (all of them: <see langword="null"/>) or names by commas; with <c>--neighbours</c>, the cells that a load
-    /// door joins to one of them too, since where people arrive in a cell is read from the doors of the other one. Says which of them the main
-    /// plugin does not have: those are never judged, with or without a scope.</returns>
+    /// door, an enable parent, a linked reference or a script property joins to one of them too (<see cref="SceneReader.Neighbours"/>). A name that
+    /// the main plugin does not have is said; with <c>--neighbours</c> it widens the scope to every cell, since a scope must never judge less than it says.</returns>
     static HashSet<string> Wanted(SceneReader reader, string only)
     {
         if (only == "*") return null;
         var known = reader.Cells.ToHashSet(StringComparer.OrdinalIgnoreCase);
         var wanted = only.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).ToHashSet(StringComparer.OrdinalIgnoreCase);
         var unknown = wanted.Where(c => !known.Contains(c)).ToList();
+        if (unknown.Count > 0 && neighbours)
+        {
+            Console.WriteLine($"not a cell of the main plugin: {string.Join(", ", unknown)}; every cell is judged");
+            return null;
+        }
         if (unknown.Count > 0 && wanted.Count > 1) Console.WriteLine($"not a cell of the main plugin, not judged: {string.Join(", ", unknown)}");
         if (neighbours) wanted.UnionWith(wanted.SelectMany(reader.Neighbours).ToList());
         if (wanted.Count > 1) Console.WriteLine($"cells judged: {string.Join(", ", reader.Cells.Where(wanted.Contains))}");

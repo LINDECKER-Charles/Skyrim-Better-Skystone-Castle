@@ -26,7 +26,7 @@
 
 .PARAMETER Changed
     Only what the files changed since -Since can reach (tools/lib/Scope.ps1): the scenery and the levels of detail of the cells that changed and of
-    the cells their load doors lead to, the xEdit check of the plugins that changed, the stand-ins when a recipe changed, the replay of the works
+    the cells joined to them (doors, enable parents, links, script properties), the xEdit check of the plugins that changed, the stand-ins when a recipe changed, the replay of the works
     when a plugin or the works changed. Always: the builds, check-repo, the tests of the tools, the audit, the textures and navmesh. A path that
     no rule knows brings the whole run back. For a fix on the way; the whole run stays the one for a merge or a release.
 
@@ -137,19 +137,20 @@ if (-not $WithoutGame) {
     if (-not $scope -or $scope.Works) { $steps += New-ScriptStep 'works' (Join-Path $PSScriptRoot 'works.ps1') @('-Replace', '-Check', '-NoBuild', '-DataPath', $data) }
     else { $skipped += "works: neither the plugins nor the works $unchanged" }
 
-    if (-not $scope -or $scope.AllCells -or @($rooms | Where-Object { $_ -ne $hall }).Count) {
-        $steps += New-ScriptStep 'scenery' (Join-Path $PSScriptRoot 'scenery.ps1') (@('-Skip', $hall, '-NoBuild', '-DataPath', $data) + $roomsArguments)
+    if ($rooms.Count) {
+        # The changed cells and those joined to them, the hall among them judged on the pieces of its themes, as in the step of its own.
+        $steps += New-ScriptStep 'scenery' (Join-Path $PSScriptRoot 'scenery.ps1') (@('-ThemesOnlyIn', $hall, '-NoBuild', '-DataPath', $data) + $roomsArguments)
     }
-    else { $skipped += "scenery: no cell $unchanged" }
-    if (-not $scope -or $scope.AllCells -or $rooms -contains $hall) {
+    elseif (-not $scope -or $scope.AllCells) {
+        $steps += New-ScriptStep 'scenery' (Join-Path $PSScriptRoot 'scenery.ps1') @('-Skip', $hall, '-NoBuild', '-DataPath', $data)
         $steps += New-ScriptStep "scenery of the themes in $hall" (Join-Path $PSScriptRoot 'scenery.ps1') @('-Cell', $hall, '-ThemesOnly', '-NoBuild', '-DataPath', $data)
     }
-    else { $skipped += "scenery of the themes in ${hall}: $unchanged" }
+    else { $skipped += "scenery: no cell $unchanged" }
     if (-not $scope -or $scope.AllCells -or $rooms.Count) {
         $steps += New-ScriptStep 'levels of detail' (Join-Path $PSScriptRoot 'scenery.ps1') (@('-Levels', '-NoBuild', '-DataPath', $data) + $roomsArguments)
     }
     else { $skipped += "levels of detail: no cell $unchanged" }
-    if ($rooms.Count) { $skipped += "scenery and levels of detail of the cells that no load door joins to $($rooms -join ', '): $unchanged" }
+    if ($rooms.Count) { $skipped += "scenery and levels of detail of the cells that nothing joins to $($rooms -join ', '): $unchanged" }
     $steps += New-ScriptStep 'textures' (Join-Path $PSScriptRoot 'scenery.ps1') @('-Textures', '-NoBuild', '-DataPath', $data)
     if (-not $scope -or $scope.Assets) { $steps += New-ScriptStep 'stand-ins' (Join-Path $PSScriptRoot 'containers.ps1') @('-WithoutSources', '-NoBuild') }
     else { $skipped += "stand-ins: no recipe $unchanged" }
