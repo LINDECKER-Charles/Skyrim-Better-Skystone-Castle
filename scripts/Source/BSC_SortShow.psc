@@ -117,6 +117,8 @@ Event OnUpdate()
 		Left = new Int[10]
 	EndIf
 	If Step == 1
+		; A save may keep the marker where an older version stood it: the show starts from the place of the plugin, as the goods do.
+		MoveToMyEditorLocation()
 		MiddleX = GetPositionX()
 		MiddleY = GetPositionY()
 		MiddleZ = GetPositionZ()
