@@ -33,6 +33,9 @@
 .PARAMETER Since
     With -Changed: the revision to compare with, through its merge base with HEAD. main by default: everything the branch changed, committed or not.
 
+.PARAMETER Throttle
+    How many checks run side by side, 6 by default. Each step of the game takes 3 to 7 GB of memory: 1 on a machine that others share.
+
 .EXAMPLE
     .\tools\test.ps1
 
@@ -40,7 +43,7 @@
     .\tools\test.ps1 -Changed
 #>
 [CmdletBinding()]
-param([switch] $WithoutGame, [switch] $Changed, [string] $Since = 'main')
+param([switch] $WithoutGame, [switch] $Changed, [string] $Since = 'main', [ValidateRange(1, 32)] [int] $Throttle = 6)
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
@@ -104,7 +107,7 @@ if (-not $WithoutGame) {
     $settings = Get-LocalSettings -Required 'gamePath', 'mo2ModsPath', 'spriggitPath', 'papyrusCompilerPath', 'castlePluginPath'
     $prepare += New-ScriptStep 'plugins and scripts build' (Join-Path $PSScriptRoot 'build.ps1') @('-OutputPath', $data, '-WithoutContainers')
 }
-$built = @(Invoke-Parallel -Steps $prepare -LogDir $logs)
+$built = @(Invoke-Parallel -Steps $prepare -LogDir $logs -Throttle $Throttle)
 if (-not $WithoutGame -and @($built | Where-Object { $_.ExitCode -ne 0 }).Count -eq 0) {
     # After the tools: compiling the same one twice at once fails.
     $built += @(Invoke-Parallel -Steps (New-ScriptStep 'containers build' (Join-Path $PSScriptRoot 'containers.ps1') @('-DataPath', $data, '-NoBuild')) -LogDir $logs)
@@ -166,7 +169,7 @@ if (-not $WithoutGame) {
 }
 else { $skipped += 'audit, works and xEdit (-WithoutGame)' }
 
-$results = @(Invoke-Parallel -Steps $steps -LogDir $logs -Throttle 6)
+$results = @(Invoke-Parallel -Steps $steps -LogDir $logs -Throttle $Throttle)
 foreach ($result in @($results | Where-Object { $_.Name -like 'xEdit *' -and $_.ExitCode -eq 0 })) { $result.ExitCode = Get-XEditExitCode $result.Log }
 Write-Results $results
 # A model that no installed mod ships is not checked: say so even when everything passed.
