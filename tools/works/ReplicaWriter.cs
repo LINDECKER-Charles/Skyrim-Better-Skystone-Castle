@@ -13,6 +13,9 @@ sealed class ReplicaWriter
 {
     static readonly FormKey PlayerRef = FormKey.Factory("000014:Skyrim.esm");
 
+    /// Gold001: what a replica costs when the player pays in gold.
+    static readonly FormKey Gold = FormKey.Factory("00000F:Skyrim.esm");
+
     /// VendorItemClutter: any general store buys a replica.
     static readonly FormKey Clutter = FormKey.Factory("0914E9:Skyrim.esm");
 
@@ -44,11 +47,12 @@ sealed class ReplicaWriter
         WriteBench(keyword);
         var which = plugin.Message(plugin.Fixed("msg:ReplicaChoice", Replicas.WhichId), "BSC_ReplicaChoice", "I carry the original and its replica. Which one goes here?", "Replica", "The original", "The replica", "Nothing for now");
         plugin.MessageOf(which).Flags |= Message.Flag.MessageBox;
+        var cost = plugin.Global(plugin.Fixed("glob:ReplicaCost", Replicas.CostId), "BSC_ReplicaCost");
         foreach (var replica in set.Items)
         {
             var original = catalogue.Items.Single(i => i.Key == replica.Of);
             var copy = WriteCopy(replica, original);
-            WriteRecipe(replica, original, copy, keyword, chests[original.Stratum]);
+            WriteRecipes(replica, original, copy, keyword, chests[original.Stratum], cost);
         }
         Console.WriteLine($"{set.Items.Length} replicas to make at the {set.Bench.Name}");
     }
@@ -114,39 +118,67 @@ sealed class ReplicaWriter
         }
     }
 
-    void WriteRecipe(Replicas.Item replica, Uniques.Item original, FormKey copy, FormKey keyword, FormKey chest)
+    /// <summary>One recipe for each <see cref="Replicas.Cost"/>, shown by the same conditions, and by the value of <paramref name="cost"/>: whichever the player chose, one of them shows,
+    /// and the setting needs nothing done when a save loads. Gold costs what the materials are worth, so that the replica, which sells for less, is still no way to make it.</summary>
+    /// <param name="cost"><c>BSC_ReplicaCost</c>.</param>
+    void WriteRecipes(Replicas.Item replica, Uniques.Item original, FormKey copy, FormKey keyword, FormKey chest, FormKey cost)
     {
-        var recipe = new ConstructibleObject(plugin.Fixed("replica:recipe:" + replica.Of, replica.RecipeId), SkyrimRelease.SkyrimSE)
-        {
-            EditorID = "BSC_ReplicaRecipe_" + EditorIdOf(replica.Of), CreatedObjectCount = 1, Items = [],
-        };
-        recipe.CreatedObject.SetTo(copy);
-        recipe.WorkbenchKeyword.SetTo(keyword);
-        uint cost = 0;
-        foreach (var (material, count) in replica.Materials)
-        {
-            var key = FormKey.Factory(material);
-            cost += (uint)count * plugin.OfMasters(key) switch
+        var materials = replica.Materials.Select(m => (Item: FormKey.Factory(m.Key), Count: m.Value)).ToList();
+        uint worth = 0;
+        foreach (var (material, count) in materials)
+            worth += (uint)count * plugin.OfMasters(material) switch
             {
                 IMiscItemGetter misc => misc.Value,
                 IIngredientGetter ingredient => ingredient.Value,
                 _ => throw new InvalidOperationException($"{replica.Of}: {material} is not a plain material of the game"),
             };
-            var entry = new ContainerEntry { Item = new ContainerItem { Count = count } };
-            entry.Item.Item.SetTo(key);
-            recipe.Items.Add(entry);
-        }
-        if (replica.Value > cost) throw new InvalidOperationException($"{replica.Of}: the replica sells for {replica.Value}, more than the {cost} it costs");
+        if (replica.Value > worth) throw new InvalidOperationException($"{replica.Of}: the replica sells for {replica.Value}, more than the {worth} it costs");
 
-        // Conditions that follow one another with OR hold together as one, before the ones that all must hold.
+        foreach (var how in Enum.GetValues<Replicas.Cost>())
+        {
+            var recipe = new ConstructibleObject(plugin.Fixed(RecipeKey(replica, how), replica.RecipeIdAt(how)), SkyrimRelease.SkyrimSE)
+            {
+                EditorID = RecipeEditorId(replica.Of, how), CreatedObjectCount = 1,
+            };
+            recipe.CreatedObject.SetTo(copy);
+            recipe.WorkbenchKeyword.SetTo(keyword);
+            (FormKey Item, int Count)[] asked = how switch
+            {
+                Replicas.Cost.Materials => [.. materials],
+                Replicas.Cost.Gold => [(Gold, (int)Math.Max(1, worth))],
+                _ => [],
+            };
+            // None for nothing: an empty list is not written the same way by every tool.
+            if (asked.Length > 0) recipe.Items = [.. asked.Select(Entry)];
+            recipe.Conditions.AddRange(Shown(original, copy, replica, chest));
+            recipe.Conditions.Add(PackageCondition.GlobalIs(cost, (int)how));
+            plugin.Add(recipe);
+        }
+    }
+
+    /// <summary>The materials recipe keeps the key and EditorID that 1.0.1 delivered.</summary>
+    static string RecipeKey(Replicas.Item replica, Replicas.Cost how) => how == Replicas.Cost.Materials ? "replica:recipe:" + replica.Of : $"replica:recipe:{how.ToString().ToLowerInvariant()}:{replica.Of}";
+
+    public static string RecipeEditorId(string of, Replicas.Cost how) => "BSC_ReplicaRecipe" + (how == Replicas.Cost.Materials ? "" : how.ToString()) + "_" + EditorIdOf(of);
+
+    static ContainerEntry Entry((FormKey Item, int Count) asked)
+    {
+        var entry = new ContainerEntry { Item = new ContainerItem { Count = asked.Count } };
+        entry.Item.Item.SetTo(asked.Item);
+        return entry;
+    }
+
+    /// <summary>When the recipe shows, whatever it costs. Conditions that follow one another with OR hold together as one, before the ones that all must hold.</summary>
+    static List<Condition> Shown(Uniques.Item original, FormKey copy, Replicas.Item replica, FormKey chest)
+    {
         var opening = replica.Told.SelectMany(l => l.Stages.Select(stage => StageDone(FormKey.Factory(l.Quest), stage))).ToList();
         FormKey[] holders = [PlayerRef, chest];
         if (original.Kept) opening.AddRange(original.Forms.Where(f => f != copy).SelectMany(f => holders.Select(h => Holds(h, f, CompareOperator.GreaterThan))));
         foreach (var condition in opening.SkipLast(1)) condition.Flags |= Condition.Flag.OR;
-        recipe.Conditions.AddRange(opening);
+        List<Condition> shown = [.. opening];
         // The original keeps its replica from being made only when a quest takes it for good.
-        foreach (var record in original.Kept ? [copy] : original.Forms) recipe.Conditions.AddRange(holders.Select(h => Holds(h, record, CompareOperator.EqualTo)));
-        plugin.Add(recipe);
+        foreach (var record in original.Kept ? [copy] : original.Forms) shown.AddRange(holders.Select(h => Holds(h, record, CompareOperator.EqualTo)));
+        return shown;
     }
 
     static ConditionFloat StageDone(FormKey quest, int stage)

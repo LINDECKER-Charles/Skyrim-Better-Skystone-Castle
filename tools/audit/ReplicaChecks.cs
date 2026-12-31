@@ -1,3 +1,4 @@
+using CastleWorks;
 using Mutagen.Bethesda;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Plugins.Aspects;
@@ -7,7 +8,8 @@ using Mutagen.Bethesda.Skyrim;
 namespace CastleAudit;
 
 /// <summary>Replicas of the unique items that a quest takes back, or that the game wants elsewhere: each of these items has one, and no other. Its recipe only shows once the quest took the original, and while
-/// the player has neither, or for the others as soon as he has the original and no replica; the place of the original takes it; and it is nothing but a copy.</summary>
+/// the player has neither, or for the others as soon as he has the original and no replica; the place of the original takes it; and it is nothing but a copy. Each replica has one recipe for each
+/// <see cref="Replicas.Cost"/>, which <c>BSC_ReplicaCost</c> chooses between: one shows at a time, always under the same conditions, and gold costs what the materials are worth.</summary>
 sealed class ReplicaChecks
 {
     /// <param name="Item">The original that the place shows.</param>
@@ -96,9 +98,9 @@ sealed class ReplicaChecks
         new("0940D8:Skyrim.esm", null, true),
     ];
 
-    const string PieceScript = "BSC_ReplicaPiece";
+    const string PieceScript = "BSC_ReplicaPiece", CostGlobal = "BSC_ReplicaCost";
 
-    static readonly FormKey PlayerRef = FormKey.Factory("000014:Skyrim.esm");
+    static readonly FormKey PlayerRef = FormKey.Factory("000014:Skyrim.esm"), Gold = FormKey.Factory("00000F:Skyrim.esm");
 
     readonly PluginSet plugins;
     readonly Report report;
@@ -126,13 +128,12 @@ sealed class ReplicaChecks
         if (replicas.Count == 0) return;
 
         var bench = CheckBench();
+        var cost = CheckCost();
         var recipes = plugins.Ours.SelectMany(m => m.ConstructibleObjects).ToList();
         foreach (var (replica, (chest, records)) in replicas)
         {
             CheckCopy(replica, records[0]);
-            var made = recipes.Where(r => r.CreatedObject.FormKey == replica).ToList();
-            if (made.Count != 1) report.Problem($"{Name(replica)} has {made.Count} recipes");
-            foreach (var recipe in made) CheckRecipe(recipe, bench, chest, records);
+            CheckRecipes(replica, recipes.Where(r => r.CreatedObject.FormKey == replica).ToList(), cost, bench, chest, records);
         }
         foreach (var stray in recipes.Where(r => bench.HasValue && r.WorkbenchKeyword.FormKey == bench.Value && !replicas.ContainsKey(r.CreatedObject.FormKey)))
             report.Problem($"{stray.EditorID} makes {Name(stray.CreatedObject.FormKey)}, which is the replica of nothing");
@@ -207,12 +208,97 @@ sealed class ReplicaChecks
         return null;
     }
 
-    void CheckRecipe(IConstructibleObjectGetter recipe, FormKey? bench, IPlacedObjectGetter chest, IReadOnlyList<FormKey> records)
+    /// <returns>The global that chooses between the recipes, if it is there.</returns>
+    FormKey? CheckCost()
+    {
+        var found = plugins.Ours.SelectMany(m => m.Globals).Where(g => g.EditorID == CostGlobal).ToList();
+        if (found.Count == 0) report.Problem($"the global {CostGlobal} is missing: no recipe of a replica would show");
+        foreach (var cost in found)
+        {
+            if (!plugins.Sources.LookedUpBy(CostGlobal).Contains(cost.FormKey.ID)) report.Problem($"{cost} is not where {CostGlobal} looks for it");
+            if (cost is not IGlobalShortGetter { Data: 0 }) report.Problem($"{cost} does not start at 0: a replica would not cost its materials in a new game");
+        }
+        return found.Count > 0 ? found[0].FormKey : null;
+    }
+
+    /// <summary>Of each cost one recipe, which only differs from the others by what it asks for and by the value of the global, its last condition.</summary>
+    void CheckRecipes(FormKey replica, IReadOnlyList<IConstructibleObjectGetter> made, FormKey? cost, FormKey? bench, IPlacedObjectGetter chest, IReadOnlyList<FormKey> records)
+    {
+        if (made.Count == 0)
+        {
+            report.Problem($"{Name(replica)} has no recipe");
+            return;
+        }
+        var at = made.ToLookup(r => CostOf(r, cost));
+        if (cost.HasValue)
+        {
+            foreach (var how in Enum.GetValues<Replicas.Cost>().Where(h => at[h].Count() != 1)) report.Problem($"{Name(replica)} has {at[how].Count()} recipes for the cost {how}");
+            foreach (var stray in at[null]) report.Problem($"{stray.EditorID} does not end with {CostGlobal} == 0, 1 or 2: it would show whatever replicas cost");
+        }
+        var materials = at[Replicas.Cost.Materials].FirstOrDefault();
+        var shown = materials == null ? null : Shown(materials, Replicas.Cost.Materials).Select(KeyOf).ToList();
+        foreach (var recipe in made)
+        {
+            var how = CostOf(recipe, cost);
+            var conditions = Shown(recipe, how);
+            CheckRecipe(recipe, conditions, bench, chest, records);
+            if (shown != null && recipe != materials && !conditions.Select(KeyOf).SequenceEqual(shown)) report.Problem($"{recipe.EditorID} does not show when {materials.EditorID} does");
+            CheckPrice(recipe, how, materials);
+        }
+    }
+
+    /// <summary>The value of the global that shows it: its last condition, which must hold with all the others.</summary>
+    static Replicas.Cost? CostOf(IConstructibleObjectGetter recipe, FormKey? cost) =>
+        cost.HasValue && recipe.Conditions.LastOrDefault() is IConditionFloatGetter { CompareOperator: CompareOperator.EqualTo, Data: IGetGlobalValueConditionDataGetter global } last
+        && !last.Flags.HasFlag(Condition.Flag.OR) && global.Global.Link.FormKey == cost
+        && Enum.GetValues<Replicas.Cost>().Where(h => (int)h == last.ComparisonValue).Cast<Replicas.Cost?>().SingleOrDefault() is { } how ? how : null;
+
+    /// <summary>What shows the recipe whatever it costs.</summary>
+    static List<IConditionFloatGetter> Shown(IConstructibleObjectGetter recipe, Replicas.Cost? how) =>
+        [.. recipe.Conditions.OfType<IConditionFloatGetter>().SkipLast(how.HasValue ? 1 : 0)];
+
+    static string KeyOf(IConditionFloatGetter condition) => (condition.Data switch
+    {
+        IGetStageDoneConditionDataGetter stage => $"stage {stage.Quest.Link.FormKey} {stage.Stage}",
+        IGetItemCountConditionDataGetter count => $"count {count.Reference.FormKey} {count.ItemOrList.Link.FormKey}",
+        IGetGlobalValueConditionDataGetter global => $"global {global.Global.Link.FormKey}",
+        var other => other.GetType().Name,
+    }) + $" {condition.Data.RunOnType} {condition.CompareOperator} {condition.ComparisonValue} {condition.Flags}";
+
+    /// <summary>Materials, nothing, or their worth in gold.</summary>
+    void CheckPrice(IConstructibleObjectGetter recipe, Replicas.Cost? how, IConstructibleObjectGetter materials)
+    {
+        var asked = (recipe.Items ?? []).Select(i => (i.Item.Item.FormKey, i.Item.Count)).ToList();
+        switch (how)
+        {
+            case Replicas.Cost.Free:
+                if (asked.Count > 0) report.Problem($"{recipe.EditorID} is the recipe that costs nothing, and asks for {Name(asked[0].FormKey)}");
+                break;
+            case Replicas.Cost.Gold:
+                if (materials == null) break;
+                int worth = Math.Max(1, (materials.Items ?? []).Sum(i => i.Item.Count * ValueOf(i.Item.Item.FormKey)));
+                if (asked.Count != 1 || asked[0] != (Gold, worth)) report.Problem($"{recipe.EditorID} must ask for {worth} gold, what the materials of {materials.EditorID} are worth, and nothing else");
+                break;
+            default:
+                if (asked.Count == 0) report.Problem($"{recipe.EditorID} asks for nothing");
+                foreach (var material in asked.Select(a => a.FormKey))
+                    if (PluginSet.IsOurs(material.ModKey) || UniqueRecords.Contains(material)) report.Problem($"{recipe.EditorID} uses up {Name(material)}: only plain materials of the game may go into a replica");
+                break;
+        }
+    }
+
+    int ValueOf(FormKey material) => plugins.Links.TryResolve<ISkyrimMajorRecordGetter>(material, out var record) ? record switch
+    {
+        IMiscItemGetter misc => (int)misc.Value,
+        IIngredientGetter ingredient => (int)ingredient.Value,
+        _ => 0,
+    } : 0;
+
+    void CheckRecipe(IConstructibleObjectGetter recipe, IReadOnlyList<IConditionFloatGetter> conditions, FormKey? bench, IPlacedObjectGetter chest, IReadOnlyList<FormKey> records)
     {
         if (bench.HasValue && recipe.WorkbenchKeyword.FormKey != bench) report.Problem($"{recipe.EditorID} is not a recipe of the replica bench");
 
         // The first ones hold together: any of them opens the recipe.
-        var conditions = recipe.Conditions.OfType<IConditionFloatGetter>().ToList();
         var opening = new List<IConditionFloatGetter>();
         foreach (var condition in conditions)
         {
@@ -246,10 +332,6 @@ sealed class ReplicaChecks
             if (!absent.Contains((PlayerRef, record))) report.Problem($"{recipe.EditorID} shows while the player carries {Name(record)}");
             if (!absent.Contains((chest.FormKey, record))) report.Problem($"{recipe.EditorID} shows while {Name(record)} is on display");
         }
-
-        if (recipe.Items is not { Count: > 0 }) report.Problem($"{recipe.EditorID} asks for nothing");
-        foreach (var material in (recipe.Items ?? []).Select(i => i.Item.Item.FormKey))
-            if (PluginSet.IsOurs(material.ModKey) || UniqueRecords.Contains(material)) report.Problem($"{recipe.EditorID} uses up {Name(material)}: only plain materials of the game may go into a replica");
     }
 
     /// Everything that has a place in the collection.
