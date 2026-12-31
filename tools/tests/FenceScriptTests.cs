@@ -43,21 +43,56 @@ public class FenceScriptTests
         Assert.Equal(1, other.CountOf("ring"));
         Assert.Equal([1, 3], new[] { game.Player.CountOf("necklace"), game.Player.CountOf("bread") });
         var cleaned = Assert.Single(game.Told, t => t.Message == "Cleaned");
-        Assert.Equal(new object[] { 15, Price }, cleaned.Arguments);
+        // One stolen piece on the player; ingot and ore, the sword, the ring in the bins.
+        Assert.Equal(new object[] { 1, 4, Price }, cleaned.Arguments);
+    }
+
+    /// <summary>His save of 2026-12-31: paid, and every soul gem of the bin still stolen. RemoveAllStolenItems finds nothing in a container that is not a person.</summary>
+    [Fact]
+    public void Stolen_soul_gems_in_a_bin_come_out_clean()
+    {
+        var game = Hall();
+        var gems = Stolen("petty soul gem", 18, owner: null, faction: "Temple of Mara");
+        var common = Stolen("common soul gem", 10, owner: "Silus Vesuius");
+        var letter = Stolen("letter", quest: true);
+        armory.With(gems, common, letter);
+
+        game.Talk();
+
+        Assert.Equal(5000 - Price, game.Gold);
+        Assert.False(gems.Stolen);
+        Assert.False(common.Stolen);
+        Assert.Equal([18, 10], new[] { armory.CountOf("petty soul gem"), armory.CountOf("common soul gem") });
+        Assert.Contains(letter, armory.Stacks);
+        Assert.True(letter.Stolen);
+        Assert.Empty(game.Hold.Stacks);
     }
 
     [Fact]
-    public void Nothing_stolen_costs_nothing()
+    public void Empty_bins_and_nothing_stolen_cost_nothing()
     {
         var game = Hall();
-        smithy.With(Bought("ingot", 4));
         game.Player.With(Bought("bread"));
 
         game.Talk();
 
         Assert.Equal(5000, game.Gold);
         Assert.Equal(["Menu", "Working", "NothingStolen"], game.Messages);
+        Assert.Equal(1, game.Player.CountOf("bread"));
+    }
+
+    /// <summary>The game says of no piece in a container whether it is stolen: what is in the bins all goes through his hands, and that is what is paid for.</summary>
+    [Fact]
+    public void Goods_in_the_bins_are_paid_for_even_when_none_was_stolen()
+    {
+        var game = Hall();
+        smithy.With(Bought("ingot", 4));
+
+        game.Talk();
+
+        Assert.Equal(5000 - Price, game.Gold);
         Assert.Equal(4, smithy.CountOf("ingot"));
+        Assert.Equal(new object[] { 0, 1, Price }, Assert.Single(game.Told, t => t.Message == "Cleaned").Arguments);
     }
 
     [Fact]
@@ -75,7 +110,7 @@ public class FenceScriptTests
         Assert.Equal(["Menu", "TooPoor"], game.Messages);
         Assert.Contains(sword, armory.Stacks);
         Assert.True(sword.Stolen);
-        Assert.Equal(0, armory.StolenTaken + game.Player.StolenTaken);
+        Assert.Equal(0, armory.StolenTaken + game.Player.StolenTaken + armory.Emptied + smithy.Emptied + other.Emptied);
     }
 
     [Fact]
@@ -145,8 +180,9 @@ public class FenceScriptTests
 
         game.Talk();
 
-        Assert.Equal([1, 1, 1], new[] { smithy.StolenTaken, armory.StolenTaken, game.Player.StolenTaken });
-        Assert.Equal(0, other.StolenTaken);
+        Assert.Equal([1, 1, 1], new[] { smithy.Emptied, armory.Emptied, game.Player.StolenTaken });
+        Assert.Equal(0, other.Emptied);
+        Assert.Equal(0, game.Player.Emptied);
     }
 
     /// <summary>A game loaded in the middle of his work: the pieces in the hold go back, stolen, to where they came from, before anything else.</summary>
@@ -197,9 +233,16 @@ public class FenceScriptTests
         Assert.All(drops, d => Assert.Matches($@"\bPardon\({d.Groups[1].Value}\)[\s\S]*\bDisown\({d.Groups[1].Value}\)", d.Groups[2].Value));
     }
 
-    /// <summary>Nothing goes back without its owner: the pieces return one stack at a time, never all at once.</summary>
+    /// <summary>Only a bin is emptied at once, and only to leave the owners behind: what goes back stolen returns one stack at a time, and the player is never emptied.</summary>
     [Fact]
-    public void It_never_empties_a_container_at_once() => Assert.DoesNotMatch(@"\bRemoveAllItems\(", Text);
+    public void Only_a_bin_is_emptied_at_once_and_without_its_owners()
+    {
+        var calls = Regex.Matches(Text, @"\b(\w+)\.RemoveAllItems\(\w+, (\w+)");
+        Assert.NotEmpty(calls);
+        Assert.All(calls, c => Assert.Equal("False", c.Groups[2].Value));
+        var store = Regex.Match(Text, @"^Int Function CleanStore\(.*?^EndFunction", RegexOptions.Singleline | RegexOptions.Multiline).Value;
+        Assert.Equal(calls.Count, Regex.Matches(store, @"\.RemoveAllItems\(").Count);
+    }
 
     /// <summary>Once the cart has its own, both must do the same: their code, whatever each one's documentation says.</summary>
     [Fact]

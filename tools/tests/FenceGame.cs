@@ -32,6 +32,7 @@ sealed class FenceGame : Papyrus.IHost
         public string Name => name;
         public List<Stack> Stacks { get; } = [];
         public int StolenTaken { get; set; }
+        public int Emptied { get; set; }
 
         public Box With(params Stack[] stacks)
         {
@@ -102,6 +103,7 @@ sealed class FenceGame : Papyrus.IHost
         switch (target, function)
         {
             case (Papyrus.Library { Name: "Game" }, "GetPlayer"): return Player;
+            case (Papyrus.Library { Name: "Debug" }, "Trace"): return null;
             case (Papyrus.Library { Name: "BSC_Purse" }, "Gold"): return "gold";
             case (Papyrus.Library { Name: "BSC_Purse" }, "Pay"):
                 if (Gold < (int)arguments[0]) return false;
@@ -132,6 +134,8 @@ sealed class FenceGame : Papyrus.IHost
             case "GetItemCount": return box.CountOf((string)arguments[0]);
             case "RemoveAllStolenItems":
                 box.StolenTaken++;
+                // As his save of 2026-12-31 shows it: a container that is not a person gives up nothing, whatever it holds.
+                if (box != Player) return null;
                 var stolen = box.Stacks.Where(s => s.Stolen).ToList();
                 box.Stacks.RemoveAll(stolen.Contains);
                 ((Box)arguments[0]).Stacks.AddRange(stolen);
@@ -143,6 +147,15 @@ sealed class FenceGame : Papyrus.IHost
                 var dropped = stack.Count <= (int)arguments[1] ? stack : stack.Split((int)arguments[1]);
                 if (dropped == stack) box.Stacks.Remove(stack);
                 return new Piece(dropped);
+            case "RemoveAllItems":
+                // abKeepOwnership False leaves the owners behind; quest items move only when asked.
+                box.Emptied++;
+                var (into, keep, quests) = ((Box)arguments[0], (bool)arguments[1], (bool)arguments[2]);
+                var all = box.Stacks.Where(s => quests || !s.Quest).ToList();
+                box.Stacks.RemoveAll(all.Contains);
+                if (!keep) all.ForEach(s => (s.Owner, s.Faction) = (null, null));
+                into.Stacks.AddRange(all);
+                return null;
             case "AddItem":
                 // The stricter reading of the game: the count given is the count added, whatever the reference holds.
                 var added = ((Piece)arguments[0]).Stack;

@@ -1,6 +1,6 @@
 ScriptName BSC_Fence Extends Actor
-{The fence of the sorting hall. For a fixed price, every stolen piece in the bins of the sorting cart and on the player goes back to nobody.
-Talking to him opens a menu instead of a conversation: there are no words of his for it. Nothing is charged when nothing comes out clean.}
+{The fence of the sorting hall. For a fixed price, everything in the bins of the sorting cart and every stolen piece on the player goes back to nobody.
+Talking to him opens a menu instead of a conversation: there are no words of his for it. Nothing is charged when he has nothing to go through.}
 
 BSC_SortChest Property SortChest Auto
 {The cart: its bins are read at each visit, so a bin given to it later is cleaned too.}
@@ -15,7 +15,7 @@ Message Property NothingStolenMessage Auto
 Message Property TooPoorMessage Auto
 {Receives the fee.}
 Message Property CleanedMessage Auto
-{Receives the count of pieces made clean, then the fee.}
+{Receives the count of pieces made clean on the player, the count of kinds of goods that went through his hands from the bins, then the fee.}
 Message Property KeptMessage Auto
 {Receives the count of pieces he would not touch: they went back stolen.}
 Message Property CartBusyMessage Auto
@@ -62,6 +62,7 @@ Function Serve(ObjectReference akPlayer)
 	EndIf
 	; The cart moves pieces between its bins while it sorts.
 	If SortChest.IsActivationBlocked()
+		Debug.Trace("BSC_Fence: the cart is sorting, nothing done")
 		CartBusyMessage.Show()
 		Return
 	EndIf
@@ -72,26 +73,27 @@ Function Serve(ObjectReference akPlayer)
 	EndIf
 
 	WorkingMessage.Show()
-	Int Count = 0
+	Int Kinds = 0
 	ObjectReference[] Bins = SortChest.RuleBins
 	Int Index = 0
 	While Index < Bins.Length
 		; Several rules share a bin: each bin once.
 		If Bins[Index] && Bins.Find(Bins[Index]) == Index
-			Count += CleanSource(Bins[Index])
+			Kinds += CleanStore(Bins[Index])
 		EndIf
 		Index += 1
 	EndWhile
 	ObjectReference Other = SortChest.OtherBin
 	If Other && Bins.Find(Other) < 0
-		Count += CleanSource(Other)
+		Kinds += CleanStore(Other)
 	EndIf
-	Count += CleanSource(akPlayer)
+	Int Count = CleanSource(akPlayer)
+	Debug.Trace("BSC_Fence: " + Kinds + " kinds of goods from the bins, " + Count + " stolen pieces from the player, " + Kept + " kept")
 
-	If Count > 0
+	If Count > 0 || Kinds > 0
 		; Checked before, so it only fails for gold dropped while he worked: the pieces stay clean.
 		BSC_Purse.Pay(Fee)
-		CleanedMessage.Show(Count, Fee)
+		CleanedMessage.Show(Count, Kinds, Fee)
 	ElseIf Kept == 0
 		NothingStolenMessage.Show()
 	EndIf
@@ -100,7 +102,19 @@ Function Serve(ObjectReference akPlayer)
 	EndIf
 EndFunction
 
-; Pieces made clean. Each one goes back to where it came from.
+; Kinds of goods that went through his hands. RemoveAllStolenItems finds nothing in a container that is not a person: after a paid visit on 2026-12-31,
+; the bins of his save still held every stolen piece they had. So everything in the bin goes through the hold, its owners left behind
+; (abKeepOwnership False, as the game gives an actor's goods to the player), and comes back. Quest items stay where they are, as the game wants them.
+Int Function CleanStore(ObjectReference akStore)
+	Source = akStore
+	akStore.RemoveAllItems(Hold, False, False)
+	Int Kinds = Hold.GetNumItems()
+	Hold.RemoveAllItems(akStore, False, True)
+	Source = None
+	Return Kinds
+EndFunction
+
+; Stolen pieces on the player made clean. Each one goes back to him.
 Int Function CleanSource(ObjectReference akSource)
 	Source = akSource
 	akSource.RemoveAllStolenItems(Hold)
