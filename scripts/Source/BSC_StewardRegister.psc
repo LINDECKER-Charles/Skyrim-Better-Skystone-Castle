@@ -72,7 +72,8 @@ Int Function Lend(ObjectReference akBin, Actor akPlayer)
 			Lent.AddForm(Material)
 		EndIf
 	EndWhile
-	akBin.RemoveAllItems(akPlayer)
+	; Stolen materials stay stolen: handing them over does not make them clean.
+	akBin.RemoveAllItems(akPlayer, True)
 	Return Kinds
 EndFunction
 
