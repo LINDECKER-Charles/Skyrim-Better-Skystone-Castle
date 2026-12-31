@@ -1,0 +1,7 @@
+FormKey: 026128:BetterSkystoneCastle.esp
+EditorID: BSC_FenceKept
+Description:
+  TargetLanguage: English
+  Value: "Zhan'dari would not touch %.0f pieces: they went back stolen."
+INAM: 0x00000000
+DisplayTime: 2
