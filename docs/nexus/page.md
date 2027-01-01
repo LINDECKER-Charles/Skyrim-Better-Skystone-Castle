@@ -2,7 +2,7 @@
 
 What the page holds, for version 1.1.0. The description is in [`page.bbcode`](page.bbcode).
 
-**State on 2026-12-24**: the draft exists, not published: https://www.nexusmods.com/skyrimspecialedition/mods/204950, with the texts, the pictures and the archive of 0.2.0, and no video. What follows is the text of 1.1.0, written on 2027-01-01.
+**State on 2027-01-01**: the draft exists, not published: https://www.nexusmods.com/skyrimspecialedition/mods/204950. Texts, credits and the 25 pictures are those of 1.1.0; those of 0.2.0 are hidden from its gallery. Still to enter: the archive of 1.1.0, the content disclosure and the video. The page ends on the signature of the author, which is not in `page.bbcode`.
 
 The pictures, the thumbnail, the video and the archive are not in this repository: they are in `local/nexus/`, which git ignores. Smaller copies of most pictures are in [`docs/images`](../images/README.md).
 
@@ -17,7 +17,7 @@ The pictures, the thumbnail, the video and the archive are not in this repositor
 | Language | English |
 | Summary | Turns Skystone Castle SE into a home you rebuild and run: 18 sections to build, 3 decoration themes, staff and paying guests, a sorting crafting wing with a fence, a museum, a library and gardens. Requires Skystone Castle SE by Lazz. |
 | Tags | Locations - Player-Owned, Locations - Buildings, Quality of Life, Compatibility Patch. The form has no tag for the expansions |
-| Content disclosure | Answered on the page by the owner's choice on 2026-12-24. Mandatory for new mods, see the [rules](https://help.nexusmods.com/article/180-ai-policy-changes-2026) |
+| Content disclosure | To answer again, by the owner. Mandatory for new mods, see the [rules](https://help.nexusmods.com/article/180-ai-policy-changes-2026) |
 
 ## Description
 
