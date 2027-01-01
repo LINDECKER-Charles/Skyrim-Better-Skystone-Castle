@@ -1,10 +1,10 @@
 # The Nexus page, field by field
 
-What the page holds, for version 0.2.0. The description is in [`page.bbcode`](page.bbcode).
+What the page holds, for version 1.1.0. The description is in [`page.bbcode`](page.bbcode).
 
-**State on 2026-12-24**: the draft exists, not published: https://www.nexusmods.com/skyrimspecialedition/mods/204950. Everything below is entered, archive included, except the video. The credits of the three mods of 0.4.0 were added on 2026-12-25: at that release, move them to the mods on display.
+**State on 2026-12-24**: the draft exists, not published: https://www.nexusmods.com/skyrimspecialedition/mods/204950, with the texts, the pictures and the archive of 0.2.0, and no video. What follows is the text of 1.1.0, written on 2027-01-01.
 
-The pictures, the thumbnail, the video and the archive are not in this repository: they are in `local/nexus/`, which git ignores. The pictures come from `tools/visuals`.
+The pictures, the thumbnail, the video and the archive are not in this repository: they are in `local/nexus/`, which git ignores. Smaller copies of most pictures are in [`docs/images`](../images/README.md).
 
 ## Mod details
 
@@ -12,10 +12,10 @@ The pictures, the thumbnail, the video and the archive are not in this repositor
 |---|---|
 | Name | Better Skystone Castle |
 | Category | Player homes, as Skystone Castle SE |
-| Version | 0.2.0 |
+| Version | 1.1.0 |
 | Author | The name of the account that uploads |
 | Language | English |
-| Summary | Turns Skystone Castle SE into a home you rebuild and run: 18 sections to build, 3 decoration themes, staff and paying guests, a sorting crafting wing, a museum, a library and gardens. Requires Skystone Castle SE by Lazz. Early release. |
+| Summary | Turns Skystone Castle SE into a home you rebuild and run: 18 sections to build, 3 decoration themes, staff and paying guests, a sorting crafting wing with a fence, a museum, a library and gardens. Requires Skystone Castle SE by Lazz. |
 | Tags | Locations - Player-Owned, Locations - Buildings, Quality of Life, Compatibility Patch. The form has no tag for the expansions |
 | Content disclosure | Answered on the page by the owner's choice on 2026-12-24. Mandatory for new mods, see the [rules](https://help.nexusmods.com/article/180-ai-policy-changes-2026) |
 
@@ -41,8 +41,8 @@ Entered as "Mod requirements". The list of official DLC of the form does not nam
 
 | Field | Value |
 |---|---|
-| Archive | `BetterSkystoneCastle-0.2.0.zip`, the one of the [GitHub release](https://github.com/LINDECKER-Charles/Skyrim-Better-Skystone-Castle/releases/tag/v0.2.0), not a new build |
-| SHA-256 | `ec9c97fb582de98a87cd638337691237c4db89fcd45973e878ce8f869d61f865` |
+| Archive | `BetterSkystoneCastle-1.1.0.zip`, the one of the [GitHub release](https://github.com/LINDECKER-Charles/Skyrim-Better-Skystone-Castle/releases/tag/v1.1.0), not a new build |
+| SHA-256 | On the page of the GitHub release |
 | Name | Better Skystone Castle |
 | Kind | Main file |
 | Description | The castle and the patches of the supported mods. The installer offers a patch only when its mod is active. Take your things out of the armory pool, the jail and the alcoves of the old workshop before you install on an existing save. |
@@ -64,13 +64,13 @@ In this order. The first one is the thumbnail of the page. Every picture says th
 | `09_guests` | Paying guests |
 | `10_every_room` | Every room has a use |
 | `11_crafting_wing` | The Crafting Wing |
-| `12_workshops` | Six rooms, six merchants |
+| `12_workshops` | Six merchants and a fence |
 | `13_vip_quarters` | VIP Quarters: twenty beds for your followers |
 | `14_deep_armory` | The Deep Armory: 335 places |
 | `15_unique_items` | A place for each unique item |
 | `16_sanctum` | The sanctum of the Deep Armory |
 | `17_collection_hall` | The Collection Hall (mods optional, not included) |
-| `18_supported_mods` | Six collections on display (mods optional, not included) |
+| `18_supported_mods` | Nine collections on display (mods optional, not included) |
 | `19_great_library` | The Great Library |
 | `20_skyshards` | Skyshards, by Deadmano (optional, not included) |
 | `21_terraced_gardens` | Terraced Gardens |
@@ -108,8 +108,8 @@ Accepted by the owner on 2026-12-24: the choices are those of Skyshards Quest Ma
 
 > Lazz: Skystone Castle SE (nexusmods.com/skyrimspecialedition/mods/2323), the castle this mod is built on.
 > Mods on display, all optional and not included: Skyrim's Unique Treasures (clintmich, Icecreamassassin, SirJesto), More Colorful Collectibles (Mentha), HP Lovecraft Books (stabtown, DanielKelly1978), Golden Egg Treasure Hunt SSE
-> (Kahjiit Raj, fiskin1), World of Ducky (treboy, dae), Additional Hearthfire Dolls (Kelretu), Skyshards (Deadmano), Skyshards - Tweaks and ESLed (WhereDeadAngelsLie), Golden Egg Treasure Hunt SSE - ESL FLAGGED (uploaded by quasart).
-> In the making for version 0.4.0, optional and not included: Legacy of the Dragonborn BadGremlins Collection (BadGremlin), Immersive Stolen Goods (Skyward), 100 Demon Skulls (dwelker91).
+> (Kahjiit Raj, fiskin1), World of Ducky (treboy, dae), Additional Hearthfire Dolls (Kelretu), Skyshards (Deadmano), Skyshards - Tweaks and ESLed (WhereDeadAngelsLie), Golden Egg Treasure Hunt SSE - ESL FLAGGED (uploaded by quasart),
+> Legacy of the Dragonborn BadGremlins Collection (BadGremlin), Immersive Stolen Goods (Skyward), 100 Demon Skulls (dwelker91).
 > diziet: Player Home Bath Undressing, for which a patch is made, after the scripts of psychoslaphead.
 > SKSE team, SkyUI team, powerofthree.
 > Created using Lava 002, Leather 033 B, Marble 012, Metal 048 A and Metal 048 C from ambientCG.com, licensed under the Creative Commons CC0 1.0 Universal License.
@@ -123,7 +123,7 @@ YouTube, private until the page is public: its last screen invites to download t
 | Field | Value |
 |---|---|
 | Address | https://youtu.be/a7gKfRH4v9w, uploaded as private on 2026-12-24 |
-| File | `trailer_v8.mp4`, 2 min 34 s |
+| File | `trailer_v8.mp4`, 2 min 34 s. It shows the castle of 0.2.0: `trailer_1.1.0.mp4`, of the same length, replaces it |
 | Title | Better Skystone Castle - Skyrim SE Mod Trailer |
 | Thumbnail | `youtube_thumbnail.jpg` |
 | Made for kids | No |
