@@ -22,6 +22,8 @@ Skystone Castle SE ([`ARCHITECTURE.md`](ARCHITECTURE.md#1-legal-boundary-a-patch
 - [x] 0.4.2, on GitHub only: the stairs, rails and banners of the Deep Armory made again, two fountains with what their water pours from, and the fires in front of its door
 - [x] 1.0.0, on GitHub only: the first full release. Where to find each missing piece, 57 more replicas, followers and hired people sent to their place for good, a bath in the Company Hall, and a last look at every room
 - [x] 1.0.1, on GitHub only: the empty places of the jars whatever mod replaces them, and the Bloodskal Blade within reach
+- [x] 1.1.0: the crafting wing rebuilt with larger rooms, a fence, a cheese cellar, and the cost of the replicas to choose
+- [ ] Later: the decoration themes in the rebuilt crafting wing
 - [ ] Later: room markers in the rest of the Collection Hall, once the portal of the west wing has been tried in game
 - [ ] Nexus page, with pictures taken in game ([checklist](nexus/go-public-checklist.md))
 
@@ -32,19 +34,20 @@ Skystone Castle SE ([`ARCHITECTURE.md`](ARCHITECTURE.md#1-legal-boundary-a-patch
 | 1 | (first version done, see below) Complete crafting wing: forge, smelter, tanning rack, grindstone, workbench, arcane enchanter, alchemy lab, cooking, Atronach Forge, staff enchanter | N | M | [features](research/features.md#2-crafting) |
 | 2 | (first version done, see below) Storage with auto-sort for the castle | N + SKSE script | M | [decision](ARCHITECTURE.md#7-sorting-our-own-rules-into-physical-containers) |
 | 3 | Craft from storage | R | S | [SCIE](research/features.md#2-crafting) |
-| 4 | (all but fence, see below) Merchants: general, blacksmith, alchemist, spell vendor, books, fence | N | M | [features](research/features.md#1-merchants-trainers-services) |
+| 4 | (first version done, see below) Merchants: general, blacksmith, alchemist, spell vendor, books, fence | N | M | [features](research/features.md#1-merchants-trainers-services) |
 | 5 | Trainers (all skills, level cap) | N | M | [features](research/features.md#1-merchants-trainers-services) |
 
 The [crafting wing](CRAFTING-WING.md) covers items 1, 2 and 4.
 
-- [x] Six rooms around a central hall, door in the armory
+- [x] Eight rooms around a sorting rotunda, door in the armory
 - [x] Sorting cart with 40 containers, each one showing what it holds
 - [x] One merchant per room, with a register that hands over the materials
 - [x] Old workshop of the armory retired and turned into a weapon hall, its chests kept
 - [x] Door of the wing set against the wall, alcoves of the old workshop walled up, fires lit, merchants' stock matched to their room, checked by the audit
 - [ ] Test in game: sorting, gear enchanted by the player, trade, registers, lighting, doors
 - [ ] Look at the models of the Collection Hall, so that `tools/scenery` checks it too
-- [ ] Atronach Forge, fence, craft from storage
+- [x] Fence, for hire
+- [ ] Atronach Forge, craft from storage
 
 ### Castle works
 

@@ -1,5 +1,7 @@
 # Crafting wing
 
+![The eight rooms of the crafting wing](images/crafting-wing.jpg)
+
 The **Skystone Crafting Wing** is a new area behind the double door at the back of the Skystone Armory, in the axis of its entrance. A domed
 rotunda holds the sorting cart; a second one, to the west, is the enchanting tower; six vaulted rooms of different sizes open off them and
 off the halls, each with its stations, its containers and a merchant, and a cheese cellar opens off the kitchen. It replaces the
@@ -14,7 +16,7 @@ The kitchen cooks over an arched hearth of Solitude with a spit; the smithy has 
 
 **Drop everything into the sorting cart and close it: each item goes to the container that keeps its kind.**
 
-Requires [SKSE64](mods/skse64.md). Not tested in game yet.
+Requires [SKSE64](mods/skse64.md). Seen in game by the author on 2027-01-01, on a save of 1.0.1: the rooms, the merchants at their stalls and the [fence](#how-the-fence-works).
 
 ## Rooms
 
@@ -187,9 +189,9 @@ away from the sorting chest of the old hub. Two of them remain, in the library a
 ## Limits
 
 - The show of the sorting was never seen in game: its script was only simulated, and its goods drawn.
-- The fence as he is now was only simulated (`tools/tests/FenceScriptTests.cs`), on what two saves show of the game. That a piece let go of alone comes back clean was seen in a save, for the
+- The fence cleaned everything stolen that the author carried and kept there on 2027-01-01; the rest was only simulated (`tools/tests/FenceScriptTests.cs`), on what two saves show of the game. That a piece let go of alone comes back clean was seen in a save, for the
   player's packs and for the gear of the bins. To check in game: heaps, the gear put on again, a stolen quest item. The castle's other chests (library, vaults, patch chests) are not cleaned.
-- Not tested in game: the look was only checked in renders and by [`tools/scenery`](../tools/scenery/README.md), which finds the pieces that float, show their back or cannot be reached, and the rules were only simulated over the 9,197 items (378 keys included) of the game and Skystone Castle. [`tools/test.ps1`](WORKFLOW.md#tests) replays them and checks where 32 known items land.
+- The look was seen in one visit, and is checked in renders and by [`tools/scenery`](../tools/scenery/README.md), which finds the pieces that float, show their back or cannot be reached, and the rules were only simulated over the 9,197 items (378 keys included) of the game and Skystone Castle. [`tools/test.ps1`](WORKFLOW.md#tests) replays them and checks where 32 known items land.
 - The navigation mesh is written by [`tools/navmesh`](../tools/navmesh/README.md): followers can come in, and a merchant who was moved walks back to their counter. Not seen in game yet.
 - The sorting cart is separate from [General Stores](mods/general-stores.md), whose home patch may add a chest to the armory. Neither feeds
   the other.

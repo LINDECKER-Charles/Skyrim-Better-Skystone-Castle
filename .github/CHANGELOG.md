@@ -7,7 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-The crafting wing is rebuilt. Checked outside the game and played in test versions; what a player with a save of 1.0.1 meets is in the [notes on the rebuild](../docs/CRAFTING-WING.md#the-rebuild-of-the-wing).
+## [1.1.0] - 2027-01-01
+
+The crafting wing is rebuilt, and has a fence. Its author visited it on a save of 1.0.1: the rooms, the merchants at their stalls and the fence are as they should be; the rest was checked outside the game. What a player with such a save meets is in the [notes on the rebuild](../docs/CRAFTING-WING.md#the-rebuild-of-the-wing).
 
 ### Added
 
@@ -273,7 +275,8 @@ the stairs of the Great Library, the last visit to the Display Hall. The rest wa
   of the configuration menu, puts them right.
 - Without powerofthree's Papyrus Extender the glass of the empty places is an opaque pale stone.
 
-[Unreleased]: https://github.com/LINDECKER-Charles/Skyrim-Better-Skystone-Castle/compare/v1.0.1...HEAD
+[Unreleased]: https://github.com/LINDECKER-Charles/Skyrim-Better-Skystone-Castle/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/LINDECKER-Charles/Skyrim-Better-Skystone-Castle/compare/v1.0.1...v1.1.0
 [1.0.1]: https://github.com/LINDECKER-Charles/Skyrim-Better-Skystone-Castle/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/LINDECKER-Charles/Skyrim-Better-Skystone-Castle/compare/v0.4.2...v1.0.0
 [0.4.2]: https://github.com/LINDECKER-Charles/Skyrim-Better-Skystone-Castle/compare/v0.4.1...v0.4.2

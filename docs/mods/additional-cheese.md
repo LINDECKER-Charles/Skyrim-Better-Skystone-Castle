@@ -11,7 +11,7 @@
 | Patch strategy | [Collection patch](collections.md), prefix `BSC_CHE_`, in the cheese cellar of the crafting wing instead of the Collection Hall |
 | Compatibility | Needs `AdditionalCheese.esp` (light). Its USSEP and JK's Skyrim patches change nothing that ours reads |
 | Credit text | Additional Cheese, by the same author |
-| Status | integrated, not tested in game yet |
+| Status | integrated; the cellar was seen in game on 2027-01-01 |
 
 ## On display
 

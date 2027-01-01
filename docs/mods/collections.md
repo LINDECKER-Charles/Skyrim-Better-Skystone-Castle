@@ -1,5 +1,7 @@
 # Collection patches
 
+![The Collection Hall and the mods it displays, all optional and not included](../images/collection-hall.jpg)
+
 The **Skystone Collection Hall** is the gallery that the guests of the castle visit: an exhibition of arms, then the collections. It takes the place of the Display Hall (the weapon room). The room itself is in
 `BetterSkystoneCastle.esp`. Each supported mod has its own light plugin that brings its furniture, its display pieces, a
 register and a chest: **a player who has the mod enables the patch, and that part of the hall fills up.**

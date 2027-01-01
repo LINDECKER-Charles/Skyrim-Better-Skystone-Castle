@@ -1,5 +1,7 @@
 # The household
 
+![The people of the castle](images/people.jpg)
+
 Who lives and works in the castle, and what each room does for the player. The rooms are [built section by section](CASTLE-WORKS.md).
 
 Not tested in game yet.

@@ -1,5 +1,7 @@
 # Unique items
 
+![Places of the Deep Armory for claws, masks, armor and Daedric artifacts](images/unique-items.jpg)
+
 The [Deep Armory](DEEP-ARMORY.md) has a place of its own for each unique item of Skyrim and its three expansions: 335 places in twelve sections, 26 suits among them.
 Built from the records and the models of the player's own game: no mod is needed, and none of its files are shipped. The items of other mods stay in the
 [Collection Hall](mods/collections.md).

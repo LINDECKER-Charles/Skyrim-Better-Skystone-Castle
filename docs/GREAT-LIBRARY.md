@@ -1,5 +1,7 @@
 # Great Library
 
+![The Great Library around its war map](images/great-library.jpg)
+
 A round library of three storeys under one vault, for every book of Skyrim. In the middle, at the bottom of its well, lies the war map with the Skyshards.
 Its door, under a green banner of the castle, is in the back wall of the armory, on the right of the door of the crafting wing; the Deep Armory is on the left.
 

@@ -1,5 +1,7 @@
 # Castle works
 
+![The same throne room, bare and in the three themes](images/three-themes.jpg)
+
 Skystone Castle is **built piece by piece**. At the start the player has the throne room, the armory, the
 [Collection Hall](mods/collections.md) and the [Crafting wing](CRAFTING-WING.md). Everything else is boarded up until it is paid for.
 

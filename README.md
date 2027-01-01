@@ -2,16 +2,29 @@
 
 **English** | [Français](README.fr.md)
 
-![Status](https://img.shields.io/badge/status-1.0.1-brightgreen) ![Game](https://img.shields.io/badge/Skyrim-SE%20%2F%20AE-blue) [![License](https://img.shields.io/badge/license-GPL--3.0--or--later-green)](LICENSE)
+![Status](https://img.shields.io/badge/status-1.1.0-brightgreen) ![Game](https://img.shields.io/badge/Skyrim-SE%20%2F%20AE-blue) [![License](https://img.shields.io/badge/license-GPL--3.0--or--later-green)](LICENSE)
+
+![Better Skystone Castle: a home that lives, a castle you shape](docs/images/cover.jpg)
 
 An overhaul layer for **Skystone Castle SE** by Lazz: make it the most *useful* player home in Skyrim, not only a
 beautiful one. Merchants and services, a full crafting wing, linked storage with auto-sorting, collection and display
 rooms, and a curated aggregation of existing mods (each one required or patched, never bundled, always credited).
 
-> **[Download version 1.0.1](https://github.com/LINDECKER-Charles/Skyrim-Better-Skystone-Castle/releases)**, the first full release. In it: the [Collection Hall](docs/mods/collections.md), a new room that displays
-> what you collected from nine mods, the [Great Library](docs/GREAT-LIBRARY.md), three storeys of books around the war map where your Skyshards stand, and the [Crafting wing](docs/CRAFTING-WING.md): six rooms, a cart that
-> sorts everything into their containers, and one merchant per room. The rest of the castle is [built piece by piece](docs/CASTLE-WORKS.md), for gold, and
+> **[Download version 1.1.0](https://github.com/LINDECKER-Charles/Skyrim-Better-Skystone-Castle/releases)**. In it: the [Collection Hall](docs/mods/collections.md), a new room that displays
+> what you collected from nine mods, the [Great Library](docs/GREAT-LIBRARY.md), three storeys of books around the war map where your Skyshards stand, and the [Crafting wing](docs/CRAFTING-WING.md), rebuilt in this version: eight rooms, a cart that
+> sorts everything into their containers, six merchants, and a fence who cleans what you stole. The rest of the castle is [built piece by piece](docs/CASTLE-WORKS.md), for gold, and
 > [lived in](docs/HOUSEHOLD.md): people to hire, guests who pay rent, quarters for twenty followers, and a use for every room. Most of it has been played by its author only, some of it not at all: keep a save from before. See the [changelog](.github/CHANGELOG.md) and the [roadmap](docs/ROADMAP.md).
+
+## In pictures
+
+Cinematic renders of the rooms of the mod, not screenshots ([about them](docs/images/README.md)).
+
+|  |  |
+|---|---|
+| [![Three decoration themes, bought piece by piece](docs/images/three-themes.jpg)](docs/CASTLE-WORKS.md#themes)<br>Three decoration themes, bought piece by piece | [![A crafting wing, and a cart that sorts everything](docs/images/crafting-wing.jpg)](docs/CRAFTING-WING.md)<br>A crafting wing, and a cart that sorts everything |
+| [![31 people to hire](docs/images/people.jpg)](docs/HOUSEHOLD.md)<br>31 people to hire | [![335 places for the unique items of the game](docs/images/deep-armory.jpg)](docs/DEEP-ARMORY.md)<br>335 places for the unique items of the game |
+| [![A library for 618 books](docs/images/great-library.jpg)](docs/GREAT-LIBRARY.md)<br>A library for 618 books | [![52 beds to plant](docs/images/terraced-gardens.jpg)](docs/TERRACED-GARDENS.md)<br>52 beds to plant |
+| [![Nine collectible mods, all optional and not included](docs/images/supported-mods.jpg)](docs/mods/collections.md)<br>Nine collectible mods, all optional and not included | [![Beds for twenty followers](docs/images/vip-quarters.jpg)](docs/HOUSEHOLD.md#vip-quarters)<br>Beds for twenty followers |
 
 ## Permissions notice
 

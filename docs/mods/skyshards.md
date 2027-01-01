@@ -1,5 +1,7 @@
 # Skyshards
 
+![The Skyshards on the map of the Great Library](../images/skyshards.jpg)
+
 | Field | Value |
 |---|---|
 | Author | Deadmano |

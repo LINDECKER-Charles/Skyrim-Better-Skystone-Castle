@@ -1,5 +1,7 @@
 # Deep Armory
 
+![The Deep Armory: glass until the piece is found](images/deep-armory.jpg)
+
 The museum of the castle: a shaft of four storeys that goes down under the armory, where every [unique item](UNIQUE-ITEMS.md) of Skyrim and its three expansions has a place of its own.
 A door with its own blazon, beside the one of the crafting wing, leads out onto a balcony: from there one sees the bones of a dragon at the bottom, and a corner of each storey.
 

@@ -1,5 +1,7 @@
 # Terraced Gardens
 
+![The Terraced Gardens](images/terraced-gardens.jpg)
+
 A hall of the Snow Elves on two floors behind the [garden of the castle](HOUSEHOLD.md), with a grotto at its end: 52 bare beds where the player plants what they carry and picks
 the plants that grow there, and a gardener who brings in a harvest every day.
 
