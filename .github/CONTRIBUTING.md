@@ -45,7 +45,7 @@ commit. The history is written in French, with the description in the infinitive
 subject of 72 characters at most; English is accepted from outside contributors.
 
 - Types: `feat`, `fix`, `docs`, `refactor`, `perf`, `test`, `style`, `build`, `ci`, `chore`, `revert`.
-- Scopes, by path (also in `CLAUDE.md`):
+- Scopes, by path:
 
 | Path | Scope |
 |---|---|
@@ -57,7 +57,7 @@ subject of 72 characters at most; English is accepted from outside contributors.
 | `docs/nexus/**` | `docs(nexus)` |
 | `docs/mods/**` | `docs(mods)` |
 | `docs/ROADMAP.md` | `docs(roadmap)` |
-| `README*.md`, `SECURITY.md`, `CLAUDE.md`, `.github/*.md`, other `docs/**` | `docs` |
+| `README*.md`, `SECURITY.md`, `.github/*.md`, other `docs/**` | `docs` |
 | `.github/workflows/`, `.github/dependabot.yml` | `ci`, no scope |
 | `.gitignore`, `.gitattributes`, `LICENSE`, `local.settings.example.json`, issue and PR templates | `chore`, no scope |
 
