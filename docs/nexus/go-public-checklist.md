@@ -7,7 +7,7 @@ Nothing below is automatic: each step is a decision or action by the repository 
    required-only or dropped. Candidates not integrated may stay `candidate`.
    State on 2026-12-24: done for every mod that version 0.2.0 requires, patches or names.
 2. **Decide what to do with git history.** Early commits contain machine-specific paths and personal load-order notes
-   that [`CLAUDE.md`](../../CLAUDE.md) now forbids. Options: keep the history as is, rewrite it (for example with
+   that the files of today no longer hold. Options: keep the history as is, rewrite it (for example with
    `git filter-repo`), or squash into a clean initial commit. This is the owner's call; record the decision (and the
    date) here before flipping visibility, because making the repository public exposes every past commit.
    State on 2026-12-23: the repository is public with its whole history, which was not rewritten.

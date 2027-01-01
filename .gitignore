@@ -46,6 +46,3 @@ obj/
 Thumbs.db
 desktop.ini
 .DS_Store
-
-# Local assistant state
-.claude/settings.local.json
