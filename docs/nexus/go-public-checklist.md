@@ -17,7 +17,7 @@ Nothing below is automatic: each step is a decision or action by the repository 
    features described in [`SECURITY.md`](../../SECURITY.md).
 5. **Publish on GitHub** (owner's call, 2026-12-23: the first version goes out there, and nowhere else yet): the steps are in
    [`WORKFLOW.md`](../WORKFLOW.md#release).
-6. **Publish on Nexus**, with the values of [`page.md`](page.md) and the text of [`page.bbcode`](page.bbcode): create the page with a clear "requires Skystone Castle SE" notice, prominent credits for Lazz and
-   each integrated mod's author, the requirements list, the works of [`CREDITS.md`](../CREDITS.md) with their licences, and the repository link. The page is a patch: no Skystone Castle file is attached.
+6. **Publish on Nexus**, with the values of [`page.md`](page.md) and the text of [`description.bbcode`](description.bbcode): create the page with a clear "requires Skystone Castle SE" notice, prominent credits for Lazz and
+   each integrated mod's author, the requirements list and the works of [`CREDITS.md`](../CREDITS.md) with their licences. The page is a patch: no Skystone Castle file is attached.
 7. **Optional: send the courtesy notice** to Lazz ([`permission-request-lazz.md`](permission-request-lazz.md)). It is not
    a gate; if he objects, comply and archive the exchange in this folder.
