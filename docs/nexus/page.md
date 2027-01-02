@@ -1,8 +1,10 @@
 # The Nexus page, field by field
 
-What the page holds, for version 1.1.0. The description is in [`page.bbcode`](page.bbcode).
+What the page holds, for version 1.1.0. The texts to paste are in [`description.bbcode`](description.bbcode), [`summary.txt`](summary.txt) and
+[`file-description.txt`](file-description.txt).
 
-**State on 2027-01-01**: the draft exists, not published: https://www.nexusmods.com/skyrimspecialedition/mods/204950. Texts, credits and the 25 pictures are those of 1.1.0; those of 0.2.0 are hidden from its gallery. Still to enter: the archive of 1.1.0, the content disclosure and the video. The page ends on the signature of the author, which is not in `page.bbcode`.
+**State on 2027-01-02**: the draft exists, not published: https://www.nexusmods.com/skyrimspecialedition/mods/204950. Its file is still the archive of 0.2.0: that of 1.1.0 has to be there before the page goes public. Still to enter: the
+description, the order of the pictures, three of them made again (`03`, `04`, `07`), and the video.
 
 The pictures, the thumbnail, the video and the archive are not in this repository: they are in `local/nexus/`, which git ignores. Smaller copies of most pictures are in [`docs/images`](../images/README.md).
 
@@ -15,16 +17,16 @@ The pictures, the thumbnail, the video and the archive are not in this repositor
 | Version | 1.1.0 |
 | Author | The name of the account that uploads |
 | Language | English |
-| Summary | Turns Skystone Castle SE into a home you rebuild and run: 18 sections to build, 3 decoration themes, staff and paying guests, a sorting crafting wing with a fence, a museum, a library and gardens. Requires Skystone Castle SE by Lazz. |
+| Summary | [`summary.txt`](summary.txt), 350 characters at most |
 | Tags | Locations - Player-Owned, Locations - Buildings, Quality of Life, Compatibility Patch. The form has no tag for the expansions |
-| Content disclosure | To answer again, by the owner. Mandatory for new mods, see the [rules](https://help.nexusmods.com/article/180-ai-policy-changes-2026) |
+| Content disclosure | *AI Assisted*, chosen by the owner. Mandatory for new mods, see the [rules](https://help.nexusmods.com/article/180-ai-policy-changes-2026) |
 
 ## Description
 
-Paste `page.bbcode` once the pictures are uploaded, after replacing its marks:
+Paste `description.bbcode` as it is. Its pictures are those of [`docs/images`](../images/README.md), read from the `main` branch: a picture changed there changes on the page, and none may be renamed or removed while the page shows it.
+`python -m release.nexus preview --version 1.1.0` draws the page before it is pasted.
 
-- `{{01_cover}}` and the others: `[img]address of that picture on Nexus[/img]`;
-- `{{video}}`: `[youtube]a7gKfRH4v9w[/youtube]`, once the video can be seen by everyone. Until then, remove the line.
+The video goes under the first paragraph, on a line `[youtube]<identifier>[/youtube]`, once everyone can see it.
 
 ## Requirements
 
@@ -45,36 +47,36 @@ Entered as "Mod requirements". The list of official DLC of the form does not nam
 | SHA-256 | On the page of the GitHub release |
 | Name | Better Skystone Castle |
 | Kind | Main file |
-| Description | The castle and the patches of the supported mods. The installer offers a patch only when its mod is active. Take your things out of the armory pool, the jail and the alcoves of the old workshop before you install on an existing save. |
+| Description | [`file-description.txt`](file-description.txt), 255 characters at most |
 
 ## Pictures
 
-In this order. The first one is the thumbnail of the page. Every picture says that it is a cinematic render.
+In this order: what the mod does, then its themes room by room. The first one is the thumbnail of the page. Every picture says that it is a cinematic render.
 
 | File | Title |
 |---|---|
 | `01_cover` | A home that lives. A castle you shape. |
 | `02_three_themes` | One castle, three themes |
-| `03_piece_by_piece` | Bought piece by piece |
-| `04_dragon_hunters` | Hall of the Dragon Hunters |
-| `05_imperial_court` | Imperial Court |
-| `06_dwemer_arcanum` | Dwemer Arcanum |
-| `07_people` | 31 people to hire |
-| `08_dining_hall` | A castle that earns its keep |
-| `09_guests` | Paying guests |
-| `10_every_room` | Every room has a use |
-| `11_crafting_wing` | The Crafting Wing |
-| `12_workshops` | Six merchants and a fence |
-| `13_vip_quarters` | VIP Quarters: twenty beds for your followers |
-| `14_deep_armory` | The Deep Armory: 335 places |
-| `15_unique_items` | A place for each unique item |
-| `16_sanctum` | The sanctum of the Deep Armory |
-| `17_collection_hall` | The Collection Hall (mods optional, not included) |
-| `18_supported_mods` | Nine collections on display (mods optional, not included) |
-| `19_great_library` | The Great Library |
-| `20_skyshards` | Skyshards, by Deadmano (optional, not included) |
-| `21_terraced_gardens` | Terraced Gardens |
-| `22_books_crops_visitors` | Books, crops and visitors |
+| `03_crafting_wing` | The Crafting Wing |
+| `04_workshops` | Six merchants and a fence |
+| `05_deep_armory` | The Deep Armory: 335 places |
+| `06_unique_items` | A place for each unique item |
+| `07_collection_hall` | The Collection Hall (mods optional, not included) |
+| `08_supported_mods` | Nine collections on display (mods optional, not included) |
+| `09_great_library` | The Great Library |
+| `10_skyshards` | Skyshards, by Deadmano (optional, not included) |
+| `11_people` | 31 people to hire |
+| `12_dining_hall` | A castle that earns its keep |
+| `13_guests` | Paying guests |
+| `14_every_room` | Every room has a use |
+| `15_vip_quarters` | VIP Quarters: twenty beds for your followers |
+| `16_terraced_gardens` | Terraced Gardens |
+| `17_books_crops_visitors` | Books, crops and visitors |
+| `18_sanctum` | The sanctum of the Deep Armory |
+| `19_piece_by_piece` | Bought piece by piece |
+| `20_dragon_hunters` | Hall of the Dragon Hunters |
+| `21_imperial_court` | Imperial Court |
+| `22_dwemer_arcanum` | Dwemer Arcanum |
 | `23_panorama_dusk` | The castle at dusk |
 | `24_panorama_court` | The keep |
 | `25_panorama_walls` | The walls |
@@ -162,4 +164,6 @@ The video is blocked in Russia and Belarus only, without a strike on the channel
 1. Check that the virus scan of the archive is over.
 2. Open the page as a draft and read it whole: pictures, links, marks left in the text.
 3. Answer the question of YouTube on altered content, make the video public, or unlisted, and put it on the page.
-4. Publish, then link the page from the README and from the GitHub release.
+4. Check that the main file is the one of the version: the Manage files page names its version and its size.
+5. Publish, then link the page from the README and from the GitHub release.
+6. Turn the sending of the next versions on: [`WORKFLOW.md`](../WORKFLOW.md#sending-a-version-to-nexus).
