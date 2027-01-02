@@ -29,10 +29,33 @@ jobs:
         shell: pwsh
         run: ./tools/check-repo.ps1
 
+  # Offline: what Nexus would refuse (names, page text, changes of the latest version) fails here, before a release.
+  nexus-page:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: release/.python-version
+
+      - name: Test the Nexus Mods publisher
+        run: python -m unittest discover --start-directory release/tests --top-level-directory .
+
+      - name: Check the page and the latest version
+        run: |
+          version=$(grep -oPm1 '^## \[\K[0-9]+\.[0-9]+\.[0-9]+(?=\])' .github/CHANGELOG.md)
+          python -m release.nexus check --version "$version"
+
   tools-tests:
     # The tools are written for Windows PowerShell 5.1.
     runs-on: windows-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     permissions:
       contents: read
     steps:

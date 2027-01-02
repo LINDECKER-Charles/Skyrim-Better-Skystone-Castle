@@ -1,0 +1,72 @@
+name: Nexus Mods
+
+# Adds the archive of a GitHub release to the Nexus Mods file of release/nexus.json, byte for byte. The archive is made
+# on the maintainer's machine (tools/release.ps1: a runner has neither the game nor its script sources), so nothing is
+# built here. Runs when a release is published, and by hand for a version that did not make it; a version already on
+# Nexus is never sent twice. The publisher (Python standard library only) runs with the Nexus key alone: no write
+# token, no third-party code. Nothing is sent until the variable NEXUS_PUBLISH is true.
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version without "v", already published as the GitHub release v<version>
+        required: true
+        type: string
+
+permissions: {}
+
+jobs:
+  nexus:
+    name: Nexus Mods
+    if: >-
+      vars.NEXUS_PUBLISH == 'true' &&
+      (github.event_name == 'release' && !github.event.release.prerelease || github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read # read the release
+    # Reserved to main and to the tags v*, without required reviewers: a pending approval would hold the publication.
+    environment: nexus-mods
+    concurrency:
+      group: nexus
+      cancel-in-progress: false
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      REQUESTED: ${{ github.event.release.tag_name || inputs.version }}
+    steps:
+      # Actions pinned by commit: a moved tag cannot change what runs here.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: release/.python-version
+
+      # Nexus gets the very bytes of GitHub, checked against the digest that GitHub computed when they were uploaded.
+      - name: Download the release
+        run: |
+          version="${REQUESTED#v}"
+          if ! [[ "$version" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
+            echo "::error::Version attendue sous la forme X.Y.Z : $version."
+            exit 1
+          fi
+          name="BetterSkystoneCastle-$version.zip"
+          digest=$(gh release view "v$version" --json assets --jq ".assets[] | select(.name == \"$name\") | .digest")
+          if ! [[ "$digest" =~ ^sha256:[0-9a-f]{64}$ ]]; then
+            echo "::error::La release v$version ne porte pas $name avec son empreinte SHA-256."
+            exit 1
+          fi
+          folder="$RUNNER_TEMP/release"
+          gh release download "v$version" --pattern "$name" --dir "$folder"
+          (cd "$folder" && echo "${digest#sha256:}  $name" | sha256sum --check --strict)
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+          echo "ARCHIVE=$folder/$name" >> "$GITHUB_ENV"
+
+      - name: Publish
+        env:
+          NEXUS_API_KEY: ${{ secrets.NEXUS_API_KEY }}
+        run: python -m release.nexus publish --version "$VERSION" --file main --archive "$ARCHIVE"
