@@ -58,7 +58,7 @@ subject of 72 characters at most; English is accepted from outside contributors.
 | `docs/mods/**` | `docs(mods)` |
 | `docs/ROADMAP.md` | `docs(roadmap)` |
 | `README*.md`, `SECURITY.md`, `.github/*.md`, other `docs/**` | `docs` |
-| `.github/workflows/`, `.github/dependabot.yml` | `ci`, no scope |
+| `release/**`, `.github/workflows/`, `.github/dependabot.yml` | `ci`, no scope |
 | `.gitignore`, `.gitattributes`, `LICENSE`, `local.settings.example.json`, issue and PR templates | `chore`, no scope |
 
 - Branches: `type/short-kebab-description` (`feat/`, `fix/`, `docs/`, `refactor/`, `chore/`...), 2 to 5 words, created

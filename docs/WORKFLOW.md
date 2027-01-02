@@ -115,6 +115,26 @@ The rules are in `tools/lib/Scope.ps1`, each with its test in `tools/tests/scope
 
 A new patch needs its lines in the installer: `release tests` fails until it has them.
 
+### Sending a version to Nexus
+
+Publishing the GitHub release starts [`nexus.yml`](../.github/workflows/nexus.yml), which adds its archive to the file of the [mod page](https://www.nexusmods.com/skyrimspecialedition/mods/204950) declared in
+[`release/nexus.json`](../release/nexus.json). Nothing is built on the way: the workflow downloads `BetterSkystoneCastle-<version>.zip` from the release and checks it against the SHA-256 that GitHub computed.
+Attach the archive **before** the release is published, or the workflow finds nothing to send.
+
+- **It needs** the variable `NEXUS_PUBLISH` at `true`, and the secret `NEXUS_API_KEY` in the environment `nexus-mods`, which only `main` and the tags `v*` may use. Without the variable, the job is skipped.
+- **It sends** the version, which archives the previous one and becomes that of the mod, then the lines of the changelog since the version that Nexus already had. The text and the pictures of the page are changed by hand, from
+  [`docs/nexus`](nexus/page.md).
+- **It refuses** a pre-release, a version below the one of Nexus, and an archive with another name. A version that Nexus already has is never sent again.
+- **After a failure**, run the workflow by hand from `main` with the number of the version.
+
+CI checks the texts of the page and the changelog at each push. The same on this computer:
+
+```powershell
+python -m unittest discover --start-directory release/tests --top-level-directory .
+python -m release.nexus check --version 1.1.0
+python -m release.nexus preview --version 1.1.0
+```
+
 ## What the player has stored
 
 A save finds by its FormID whatever he put something in. The audit compares the build with each file of `tools/audit/published`, one for each published version (`0.3.0.json` stands for 0.1.0 and 0.2.0 too: it lacks nothing of theirs), and refuses:
